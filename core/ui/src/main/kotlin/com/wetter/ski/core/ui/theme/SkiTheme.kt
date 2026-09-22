@@ -70,7 +70,8 @@ private fun SkiColors.toMaterialScheme(): ColorScheme {
 
 /**
  * Web base is 12px/16px on mobile (`global.root.scss`); ski headings are 18px semibold,
- * body 14px, captions 12px. The web uses the system font stack, so we keep the platform default.
+ * body 15px, captions 12px. The web uses Open Sans 400/600 (`app/common/fonts/index.ts`); bundling it
+ * as a font resource is part of the design-system work package, until then the platform default is used.
  */
 val SkiTypography = Typography(
     headlineSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 26.sp),
