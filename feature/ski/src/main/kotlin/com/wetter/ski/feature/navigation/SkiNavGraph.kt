@@ -10,11 +10,14 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import com.wetter.ski.feature.list.SkiAreaListScreen
 
 /** Adds the four ski screens to a host NavGraph. Screens are placeholders until each work package lands. */
 fun NavGraphBuilder.skiNavGraph(navController: NavController) {
     composable<SkiRoute.SkiAreaList> {
-        PlaceholderScreen("Ski-area list")
+        SkiAreaListScreen(
+            onOpenSkiArea = { id, _ -> navController.navigate(SkiRoute.SkiAreaDetail(id)) },
+        )
     }
     composable<SkiRoute.SkiAreaDetail> { entry ->
         val route = entry.toRoute<SkiRoute.SkiAreaDetail>()

@@ -50,6 +50,7 @@ dependencies {
     implementation(projects.core.network)
     implementation(projects.core.ui)
 
+    implementation(libs.bundles.coil)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
