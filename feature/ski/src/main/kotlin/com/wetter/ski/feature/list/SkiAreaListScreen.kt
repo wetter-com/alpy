@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -68,7 +71,7 @@ fun SkiAreaListContent(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier = modifier.fillMaxSize().background(SkiTheme.colors.surface)) {
+    Box(modifier = modifier.fillMaxSize().background(SkiTheme.colors.surface).statusBarsPadding()) {
         when (state) {
             SkiAreaListUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
             is SkiAreaListUiState.Error -> ErrorState(onRetry, Modifier.align(Alignment.Center))
@@ -134,6 +137,7 @@ private fun PaginationRow(page: Int, totalPages: Int, onPrevious: () -> Unit, on
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SkiAreaCard(
     card: SkiAreaCardUi,
@@ -182,7 +186,11 @@ fun SkiAreaCard(
                 }
             }
             if (card.reviews.isNotEmpty()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(top = 4.dp),
+                ) {
                     card.reviews.forEach { review ->
                         Badge(text = review.name.lowercase().replace('_', ' '), background = colors.surface, foreground = colors.onSurfaceVariant)
                     }
