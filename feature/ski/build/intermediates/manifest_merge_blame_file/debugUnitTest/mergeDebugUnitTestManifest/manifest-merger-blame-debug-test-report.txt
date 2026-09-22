@@ -1,0 +1,208 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.wetter.ski.feature.test" >
+4
+5    <uses-sdk
+5-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:5:5-74
+6        android:minSdkVersion="26"
+6-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:5:15-41
+7        android:targetSdkVersion="37" />
+7-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:5:42-71
+8
+9    <instrumentation
+9-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:9:5-11:77
+10        android:name="androidx.test.runner.AndroidJUnitRunner"
+10-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:9:22-76
+11        android:label="Tests for com.wetter.ski.feature.test"
+11-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:11:22-75
+12        android:targetPackage="com.wetter.ski.feature.test" />
+12-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:10:22-73
+13
+14    <uses-permission android:name="android.permission.INTERNET" />
+14-->[:feature:ski] /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:5-67
+14-->[:feature:ski] /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:7:22-64
+15
+16    <permission
+16-->[androidx.core:core:1.16.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/52855dfe2f367380f01c66f5e0197c9a/transformed/core-1.16.0/AndroidManifest.xml:22:5-24:47
+17        android:name="com.wetter.ski.feature.test.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+17-->[androidx.core:core:1.16.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/52855dfe2f367380f01c66f5e0197c9a/transformed/core-1.16.0/AndroidManifest.xml:23:9-81
+18        android:protectionLevel="signature" />
+18-->[androidx.core:core:1.16.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/52855dfe2f367380f01c66f5e0197c9a/transformed/core-1.16.0/AndroidManifest.xml:24:9-44
+19
+20    <uses-permission android:name="com.wetter.ski.feature.test.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+20-->[androidx.core:core:1.16.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/52855dfe2f367380f01c66f5e0197c9a/transformed/core-1.16.0/AndroidManifest.xml:26:5-97
+20-->[androidx.core:core:1.16.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/52855dfe2f367380f01c66f5e0197c9a/transformed/core-1.16.0/AndroidManifest.xml:26:22-94
+21    <uses-permission android:name="android.permission.REORDER_TASKS" />
+21-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:24:5-72
+21-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:24:22-69
+22
+23    <queries>
+23-->[androidx.test:runner:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/112e674a8268b10af52a306c7d2ecfba/transformed/runner-1.5.0/AndroidManifest.xml:24:5-28:15
+24        <package android:name="androidx.test.orchestrator" />
+24-->[androidx.test:runner:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/112e674a8268b10af52a306c7d2ecfba/transformed/runner-1.5.0/AndroidManifest.xml:25:9-62
+24-->[androidx.test:runner:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/112e674a8268b10af52a306c7d2ecfba/transformed/runner-1.5.0/AndroidManifest.xml:25:18-59
+25        <package android:name="androidx.test.services" />
+25-->[androidx.test:runner:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/112e674a8268b10af52a306c7d2ecfba/transformed/runner-1.5.0/AndroidManifest.xml:26:9-58
+25-->[androidx.test:runner:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/112e674a8268b10af52a306c7d2ecfba/transformed/runner-1.5.0/AndroidManifest.xml:26:18-55
+26        <package android:name="com.google.android.apps.common.testing.services" />
+26-->[androidx.test:runner:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/112e674a8268b10af52a306c7d2ecfba/transformed/runner-1.5.0/AndroidManifest.xml:27:9-83
+26-->[androidx.test:runner:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/112e674a8268b10af52a306c7d2ecfba/transformed/runner-1.5.0/AndroidManifest.xml:27:18-80
+27    </queries>
+28
+29    <application
+29-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:7:5-46
+30        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+30-->[androidx.core:core:1.16.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/52855dfe2f367380f01c66f5e0197c9a/transformed/core-1.16.0/AndroidManifest.xml:28:18-86
+31        android:debuggable="true" >
+31-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/tmp/manifest/test/debug/tempFile1ProcessTestManifest11271211138865377711.xml:7:18-43
+32        <activity
+32-->[androidx.compose.ui:ui-tooling-android:1.12.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/be94b4f8e4e6162b50b10a91e22f2b68/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+33            android:name="androidx.compose.ui.tooling.PreviewActivity"
+33-->[androidx.compose.ui:ui-tooling-android:1.12.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/be94b4f8e4e6162b50b10a91e22f2b68/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+34            android:exported="true" />
+34-->[androidx.compose.ui:ui-tooling-android:1.12.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/be94b4f8e4e6162b50b10a91e22f2b68/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+35
+36        <provider
+36-->[androidx.emoji2:emoji2:1.4.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/e6686a9ead141ed86d7261f6d9c2a5a4/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+37            android:name="androidx.startup.InitializationProvider"
+37-->[androidx.emoji2:emoji2:1.4.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/e6686a9ead141ed86d7261f6d9c2a5a4/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+38            android:authorities="com.wetter.ski.feature.test.androidx-startup"
+38-->[androidx.emoji2:emoji2:1.4.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/e6686a9ead141ed86d7261f6d9c2a5a4/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+39            android:exported="false" >
+39-->[androidx.emoji2:emoji2:1.4.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/e6686a9ead141ed86d7261f6d9c2a5a4/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+40            <meta-data
+40-->[androidx.emoji2:emoji2:1.4.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/e6686a9ead141ed86d7261f6d9c2a5a4/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+41                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+41-->[androidx.emoji2:emoji2:1.4.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/e6686a9ead141ed86d7261f6d9c2a5a4/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+42                android:value="androidx.startup" />
+42-->[androidx.emoji2:emoji2:1.4.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/e6686a9ead141ed86d7261f6d9c2a5a4/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+43            <meta-data
+43-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/2329dcc2fd2bf37aad219226aea5ea85/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:29:13-31:52
+44                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+44-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/2329dcc2fd2bf37aad219226aea5ea85/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:30:17-78
+45                android:value="androidx.startup" />
+45-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/2329dcc2fd2bf37aad219226aea5ea85/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:31:17-49
+46            <meta-data
+46-->[com.squareup.okhttp3:okhttp-android:5.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/ee39a6bae4dbf91c03fb89485b27b874/transformed/okhttp/AndroidManifest.xml:16:13-18:52
+47                android:name="okhttp3.internal.platform.PlatformInitializer"
+47-->[com.squareup.okhttp3:okhttp-android:5.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/ee39a6bae4dbf91c03fb89485b27b874/transformed/okhttp/AndroidManifest.xml:17:17-77
+48                android:value="androidx.startup" />
+48-->[com.squareup.okhttp3:okhttp-android:5.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/ee39a6bae4dbf91c03fb89485b27b874/transformed/okhttp/AndroidManifest.xml:18:17-49
+49            <meta-data
+49-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:29:13-31:52
+50                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+50-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:30:17-85
+51                android:value="androidx.startup" />
+51-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:31:17-49
+52        </provider>
+53
+54        <uses-library
+54-->[androidx.window:window:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/461274bac277ee3ea5658c609288acd8/transformed/window-1.5.0/AndroidManifest.xml:23:9-25:40
+55            android:name="androidx.window.extensions"
+55-->[androidx.window:window:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/461274bac277ee3ea5658c609288acd8/transformed/window-1.5.0/AndroidManifest.xml:24:13-54
+56            android:required="false" />
+56-->[androidx.window:window:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/461274bac277ee3ea5658c609288acd8/transformed/window-1.5.0/AndroidManifest.xml:25:13-37
+57        <uses-library
+57-->[androidx.window:window:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/461274bac277ee3ea5658c609288acd8/transformed/window-1.5.0/AndroidManifest.xml:26:9-28:40
+58            android:name="androidx.window.sidecar"
+58-->[androidx.window:window:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/461274bac277ee3ea5658c609288acd8/transformed/window-1.5.0/AndroidManifest.xml:27:13-51
+59            android:required="false" />
+59-->[androidx.window:window:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/461274bac277ee3ea5658c609288acd8/transformed/window-1.5.0/AndroidManifest.xml:28:13-37
+60
+61        <activity
+61-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:27:9-34:20
+62            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
+62-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:28:13-99
+63            android:exported="true"
+63-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:29:13-36
+64            android:theme="@style/WhiteBackgroundTheme" >
+64-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:30:13-56
+65            <intent-filter android:priority="-100" >
+65-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:31:13-33:29
+65-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:31:28-51
+66                <category android:name="android.intent.category.LAUNCHER" />
+66-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:32:17-77
+66-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:32:27-74
+67            </intent-filter>
+68        </activity>
+69        <activity
+69-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:35:9-42:20
+70            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
+70-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:36:13-95
+71            android:exported="true"
+71-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:37:13-36
+72            android:theme="@style/WhiteBackgroundTheme" >
+72-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:38:13-56
+73            <intent-filter android:priority="-100" >
+73-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:31:13-33:29
+73-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:31:28-51
+74                <category android:name="android.intent.category.LAUNCHER" />
+74-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:32:17-77
+74-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:32:27-74
+75            </intent-filter>
+76        </activity>
+77        <activity
+77-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:43:9-50:20
+78            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
+78-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:44:13-103
+79            android:exported="true"
+79-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:45:13-36
+80            android:theme="@style/WhiteBackgroundDialogTheme" >
+80-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:46:13-62
+81            <intent-filter android:priority="-100" >
+81-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:31:13-33:29
+81-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:31:28-51
+82                <category android:name="android.intent.category.LAUNCHER" />
+82-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:32:17-77
+82-->[androidx.test:core:1.5.0] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/060af9baac345814451d71018bb8bf55/transformed/core-1.5.0/AndroidManifest.xml:32:27-74
+83            </intent-filter>
+84        </activity>
+85        <activity
+85-->[androidx.compose.ui:ui-test-manifest:1.12.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/2a16a9f310011806134d2cc3cdd8fdd4/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:23:9-26:79
+86            android:name="androidx.activity.ComponentActivity"
+86-->[androidx.compose.ui:ui-test-manifest:1.12.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/2a16a9f310011806134d2cc3cdd8fdd4/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:24:13-63
+87            android:exported="true"
+87-->[androidx.compose.ui:ui-test-manifest:1.12.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/2a16a9f310011806134d2cc3cdd8fdd4/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:25:13-36
+88            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+88-->[androidx.compose.ui:ui-test-manifest:1.12.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/2a16a9f310011806134d2cc3cdd8fdd4/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:26:13-76
+89
+90        <receiver
+90-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:34:9-52:20
+91            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+91-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:35:13-76
+92            android:directBootAware="false"
+92-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:36:13-44
+93            android:enabled="true"
+93-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:37:13-35
+94            android:exported="true"
+94-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:38:13-36
+95            android:permission="android.permission.DUMP" >
+95-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:39:13-57
+96            <intent-filter>
+96-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:40:13-42:29
+97                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+97-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:17-91
+97-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:25-88
+98            </intent-filter>
+99            <intent-filter>
+99-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:43:13-45:29
+100                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+100-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:17-85
+100-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:25-82
+101            </intent-filter>
+102            <intent-filter>
+102-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:46:13-48:29
+103                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+103-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:17-88
+103-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:25-85
+104            </intent-filter>
+105            <intent-filter>
+105-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:49:13-51:29
+106                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+106-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:17-95
+106-->[androidx.profileinstaller:profileinstaller:1.4.1] /Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/d05cdd8812facab43c0daa85eb6df17f/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:25-92
+107            </intent-filter>
+108        </receiver>
+109    </application>
+110
+111</manifest>

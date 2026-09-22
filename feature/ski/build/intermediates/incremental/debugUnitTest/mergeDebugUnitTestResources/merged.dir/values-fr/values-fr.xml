@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="ski_component_skiAreaLiftList_liftsOpen">
+        <item quantity="one">Actuellement, 1 remontée mécanique est ouverte(s), cependant nous ne disposons pas d\'informations détaillées.</item>
+        <item quantity="other">Actuellement, %1$d remontées mécaniques sont ouverte(s), cependant nous ne disposons pas d\'informations détaillées.</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaList_filter">
+        <item quantity="zero">%1$d Filtre</item>
+        <item quantity="other">%1$d Filtre (%1$d)</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaList_resultsCount">
+        <item quantity="one">%1$d Domaine skiable trouvé</item>
+        <item quantity="other">%1$d Domaines skiables trouvé</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_aerialCableway">
+        <item quantity="one">Téléphérique</item>
+        <item quantity="other">Téléphériques</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_funicular">
+        <item quantity="one">Funiculaire</item>
+        <item quantity="other">Funiculaires</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_gondola">
+        <item quantity="one">Télécabine</item>
+        <item quantity="other">Télécabines</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_lift">
+        <item quantity="one">Remontée mécanique</item>
+        <item quantity="other">Remontées mécaniques</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_liftCount">
+        <item quantity="one">Remontée mécanique</item>
+        <item quantity="other">Remontées mécaniques</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_magicCarpet">
+        <item quantity="one">Tapis roulant</item>
+        <item quantity="other">Tapis roulants</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_mixedLift">
+        <item quantity="one">Télémixte</item>
+        <item quantity="other">Télémixtes</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_ropeTow">
+        <item quantity="one">Télécorde</item>
+        <item quantity="other">Télécordes</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_slopeCount">
+        <item quantity="one">Piste</item>
+        <item quantity="other">Pistes</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeAndLiftInformation_tbarLift">
+        <item quantity="one">Téléski à perches</item>
+        <item quantity="other">Téléskis à perches</item>
+    </plurals>
+    <plurals name="ski_component_skiAreaSlopeList_slopesOpen">
+        <item quantity="one">Actuellement,  sont ouvertes, mais nous ne disposons pas d\'informations spécifiques sur les différents pistes.</item>
+        <item quantity="other">Actuellement, %1$d slopes sont ouvertes, mais nous ne disposons pas d\'informations spécifiques sur les différents pistes.</item>
+    </plurals>
+    <string msgid="5976598919945601918" name="abc_action_bar_home_description">"Revenir à l\'accueil"</string>
+    <string msgid="8388173803310557296" name="abc_action_bar_up_description">"Revenir en haut de la page"</string>
+    <string msgid="3937310113216875497" name="abc_action_menu_overflow_description">"Autres options"</string>
+    <string msgid="4692188335987374352" name="abc_action_mode_done">"OK"</string>
+    <string msgid="1189761859438369441" name="abc_activity_chooser_view_see_all">"Tout afficher"</string>
+    <string msgid="2165779757652331008" name="abc_activitychooserview_choose_application">"Sélectionner une application"</string>
+    <string msgid="4215997306490295099" name="abc_capital_off">"NON"</string>
+    <string msgid="884982626291842264" name="abc_capital_on">"OUI"</string>
+    <string msgid="8833365367933412986" name="abc_menu_alt_shortcut_label">"Alt+"</string>
+    <string msgid="2223301931652355242" name="abc_menu_ctrl_shortcut_label">"Ctrl+"</string>
+    <string msgid="838001238306846836" name="abc_menu_delete_shortcut_label">"supprimer"</string>
+    <string msgid="7986526966204849475" name="abc_menu_enter_shortcut_label">"entrée"</string>
+    <string msgid="375214403600139847" name="abc_menu_function_shortcut_label">"Fonction+"</string>
+    <string msgid="4192209724446364286" name="abc_menu_meta_shortcut_label">"Méta+"</string>
+    <string msgid="4741552369836443843" name="abc_menu_shift_shortcut_label">"Maj+"</string>
+    <string msgid="5473865519181928982" name="abc_menu_space_shortcut_label">"espace"</string>
+    <string msgid="6180552449598693998" name="abc_menu_sym_shortcut_label">"Sym+"</string>
+    <string msgid="5520303668377388990" name="abc_prepend_shortcut_label">"Menu+"</string>
+    <string msgid="7208076849092622260" name="abc_search_hint">"Rechercher…"</string>
+    <string msgid="3741173234950517107" name="abc_searchview_description_clear">"Effacer la requête"</string>
+    <string msgid="693312494995508443" name="abc_searchview_description_query">"Requête de recherche"</string>
+    <string msgid="3417662926640357176" name="abc_searchview_description_search">"Rechercher"</string>
+    <string msgid="1486535517437947103" name="abc_searchview_description_submit">"Envoyer la requête"</string>
+    <string msgid="2293578557972875415" name="abc_searchview_description_voice">"Recherche vocale"</string>
+    <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"Partager avec"</string>
+    <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"Partager avec <ns1:g id="APPLICATION_NAME">%s</ns1:g>"</string>
+    <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"Réduire"</string>
+    <string msgid="8719607706653693137" name="androidx_compose_foundation_autofill">"Saisie automatique"</string>
+    <string msgid="1150566100598813236" name="androidx_compose_ui_autofill">"Saisie automatique"</string>
+    <string msgid="881409763997275156" name="call_notification_answer_action">"Répondre"</string>
+    <string msgid="8793775615905189152" name="call_notification_answer_video_action">"Vidéo"</string>
+    <string msgid="3229508546291798546" name="call_notification_decline_action">"Refuser"</string>
+    <string msgid="2659457946726154263" name="call_notification_hang_up_action">"Raccrocher"</string>
+    <string msgid="6107532579223922871" name="call_notification_incoming_text">"Appel entrant"</string>
+    <string msgid="8623827134497363134" name="call_notification_ongoing_text">"Appel en cours"</string>
+    <string msgid="59049573811482460" name="call_notification_screening_text">"Filtrage d\'un appel entrant"</string>
+    <string msgid="406453423630273620" name="close_drawer">"Fermer le menu de navigation"</string>
+    <string msgid="7573152094250666567" name="close_sheet">"Fermer la feuille"</string>
+    <string msgid="8038256446254964252" name="default_error_message">"Données incorrectes"</string>
+    <string msgid="6312721426453364202" name="default_popup_window_title">"Fenêtre pop-up"</string>
+    <string msgid="1890207353314751437" name="dropdown_menu">"Menu déroulant"</string>
+    <string msgid="6827826412747255547" name="in_progress">"En cours"</string>
+    <string msgid="7933458017204019916" name="indeterminate">"Partiellement coché"</string>
+    <string msgid="2988463736136100848" name="m3c_bottom_sheet_collapse_description">"Réduire la bottom sheet"</string>
+    <string msgid="1555567894577437024" name="m3c_bottom_sheet_dismiss_description">"Fermer la bottom sheet"</string>
+    <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"Poignée de déplacement"</string>
+    <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"Développer la bottom sheet"</string>
+    <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"Bottom sheet"</string>
+    <string msgid="8166741421776570875" name="m3c_date_input_headline">"Date saisie"</string>
+    <string msgid="229313757840775812" name="m3c_date_input_headline_description">"Date saisie : %1$s"</string>
+    <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"La date ne correspond pas au format attendu : %1$s"</string>
+    <string msgid="2521768508935305279" name="m3c_date_input_invalid_not_allowed">"Date non autorisée : %1$s"</string>
+    <string msgid="7052898923934555305" name="m3c_date_input_invalid_year_range">"Date hors de la plage d\'années attendue : %1$s - %2$s"</string>
+    <string msgid="2895559812010326913" name="m3c_date_input_label">"Date"</string>
+    <string msgid="1237013946323089826" name="m3c_date_input_no_input_description">"Aucun"</string>
+    <string msgid="7306227249789210568" name="m3c_date_input_title">"Sélectionner une date"</string>
+    <string msgid="7605002211875882969" name="m3c_date_picker_headline">"Date sélectionnée"</string>
+    <string msgid="3664277305226978227" name="m3c_date_picker_headline_description">"Sélection actuelle : %1$s"</string>
+    <string msgid="8436650776581492840" name="m3c_date_picker_navigate_to_year_description">"Accéder à l\'année %1$s"</string>
+    <string msgid="5811000998184572395" name="m3c_date_picker_no_selection_description">"Aucun"</string>
+    <string msgid="7813882352367152251" name="m3c_date_picker_scroll_to_earlier_years">"Faites défiler pour afficher les années précédentes"</string>
+    <string msgid="5727367015496556177" name="m3c_date_picker_scroll_to_later_years">"Faites défiler pour afficher les années suivantes"</string>
+    <string msgid="1804346892470238807" name="m3c_date_picker_switch_to_calendar_mode">"Passer au mode de saisie Agenda"</string>
+    <string msgid="395627960681594326" name="m3c_date_picker_switch_to_day_selection">"Balayez l\'écran pour sélectionner une année ou appuyez pour revenir à la sélection d\'un jour"</string>
+    <string msgid="2219746470065162704" name="m3c_date_picker_switch_to_input_mode">"Passer au mode de saisie Texte"</string>
+    <string msgid="7142101321095356500" name="m3c_date_picker_switch_to_next_month">"Passer au mois suivant"</string>
+    <string msgid="228438865139394590" name="m3c_date_picker_switch_to_previous_month">"Passer au mois précédent"</string>
+    <string msgid="791651718641787594" name="m3c_date_picker_switch_to_year_selection">"Passer à la sélection d\'une année"</string>
+    <string msgid="7430790972741451689" name="m3c_date_picker_title">"Sélectionner une date"</string>
+    <string msgid="3199387177749801575" name="m3c_date_picker_today_description">"Aujourd\'hui"</string>
+    <string msgid="2068382232816991922" name="m3c_date_picker_year_picker_pane_title">"Sélecteur d\'année visible"</string>
+    <string msgid="3190049423327661366" name="m3c_date_range_input_invalid_range_input">"Plage de dates non valide"</string>
+    <string msgid="3148384720560189467" name="m3c_date_range_input_title">"Saisir des dates"</string>
+    <string msgid="2138321128465719402" name="m3c_date_range_picker_day_in_range">"Dans la plage"</string>
+    <string msgid="4947636797751277713" name="m3c_date_range_picker_end_headline">"Date de fin"</string>
+    <string msgid="602077859540990149" name="m3c_date_range_picker_scroll_to_next_month">"Faites défiler pour afficher le mois suivant"</string>
+    <string msgid="4592174524846109496" name="m3c_date_range_picker_scroll_to_previous_month">"Faites défiler pour afficher le mois précédent"</string>
+    <string msgid="4665981448952749820" name="m3c_date_range_picker_start_headline">"Date de début"</string>
+    <string msgid="3134165431120340385" name="m3c_date_range_picker_title">"Sélectionner des dates"</string>
+    <string msgid="7617233117134790350" name="m3c_dialog">"Boîte de dialogue"</string>
+    <string msgid="3177828188723359358" name="m3c_dropdown_menu_collapsed">"Réduit"</string>
+    <string msgid="2360841780724299882" name="m3c_dropdown_menu_expanded">"Développé"</string>
+    <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"Activer/désactiver le menu déroulant"</string>
+    <string msgid="6072492480528318635" name="m3c_floating_toolbar_collapse">"Réduire la barre d\'outils"</string>
+    <string msgid="6880757017246780255" name="m3c_floating_toolbar_expand">"Développer la barre d\'outils"</string>
+    <string msgid="6152806324422087846" name="m3c_search_bar_search">"Rechercher"</string>
+    <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"Fermer"</string>
+    <string msgid="3868801555855510515" name="m3c_snackbar_pane_title">"Alerte"</string>
+    <string msgid="7655536806087401899" name="m3c_suggestions_available">"Suggestions ci-dessous"</string>
+    <string msgid="409352516511718051" name="m3c_time_input_dialog_title">"Saisir l\'heure"</string>
+    <string msgid="2786685010796619560" name="m3c_time_picker_am">"AM"</string>
+    <string msgid="7412665527536641863" name="m3c_time_picker_dialog_title">"Sélectionner l\'heure"</string>
+    <string msgid="2349193472625211372" name="m3c_time_picker_hour">"Heure"</string>
+    <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d heures"</string>
+    <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"Sélectionner une heure"</string>
+    <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$d heures"</string>
+    <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"en heures"</string>
+    <string msgid="4313071914266462005" name="m3c_time_picker_minute">"Minute"</string>
+    <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"Sélectionner des minutes"</string>
+    <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"%1$d minutes"</string>
+    <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"en minutes"</string>
+    <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"Sélectionner le format AM ou PM"</string>
+    <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
+    <string msgid="4145073906612931838" name="m3c_time_picker_toggle_keyboard">"Passer en mode de saisie de texte pour indiquer l\'heure"</string>
+    <string msgid="8841786098195101324" name="m3c_time_picker_toggle_touch">"Passer en mode horloge pour la saisie de l\'heure"</string>
+    <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"Afficher l\'info-bulle"</string>
+    <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"Info-bulle"</string>
+    <string msgid="6564222473543418073" name="m3c_wide_navigation_rail_close_rail">"Fermer le rail"</string>
+    <string msgid="8350283435461615411" name="m3c_wide_navigation_rail_pane_title">"Rail de navigation"</string>
+    <string msgid="542007171693138492" name="navigation_menu">"Menu de navigation"</string>
+    <string msgid="6610465462668679431" name="not_selected">"Non sélectionné"</string>
+    <string msgid="5941395253238309765" name="range_end">"Fin de plage"</string>
+    <string msgid="7097486360902471446" name="range_start">"Début de plage"</string>
+    <string msgid="6264217191555673260" name="search_menu_title">"Rechercher"</string>
+    <string msgid="6043586758067023" name="selected">"Sélectionné"</string>
+    <string name="ski_component_currentWeather_legacy_headline">Current weather in</string>
+    <string name="ski_component_lightbox_backdrop">close overlay</string>
+    <string name="ski_component_lightbox_dialog">overlay</string>
+    <string name="ski_component_locationTiles_forecastWeather_ariaLabel">Weather %1$s, %2$s, %3$s°C maximum temperature, %4$s°C minimum temperature</string>
+    <string name="ski_component_locationTiles_forecastWeather_label">Weather %1$s</string>
+    <string name="ski_component_locationTiles_forecastWeather_labelAlternate">Weather forecast for %1$s</string>
+    <string name="ski_component_locationsNearby_headline">The weather in the area</string>
+    <string name="ski_component_precRisk_title">Précipitations dans les 2 h</string>
+    <string name="ski_component_skiAreaAvalancheInformation_warningLevel1">Risque de petites avalanches possible</string>
+    <string name="ski_component_skiAreaAvalancheInformation_warningLevel2">Risque d\'avalanches de taille moyenne possible</string>
+    <string name="ski_component_skiAreaAvalancheInformation_warningLevel3">Risque de grosses avalanches possible</string>
+    <string name="ski_component_skiAreaAvalancheInformation_warningLevel4">Des avalanches de très grande ampleur sont attendues</string>
+    <string name="ski_component_skiAreaAvalancheInformation_warningLevel5">Des avalanches de très grande ampleur sont attendues</string>
+    <string name="ski_component_skiAreaContact_heading">Contact et adresse</string>
+    <string name="ski_component_skiAreaCurrentWeather_feelsLike">Ressenti</string>
+    <string name="ski_component_skiAreaCurrentWeather_heading">Aujourd\'hui</string>
+    <string name="ski_component_skiAreaCurrentWeather_noWeatherData">Aucune donnée météorologique n\'est disponible pour ce lieu.</string>
+    <string name="ski_component_skiAreaCurrentWeather_rain">Pluie</string>
+    <string name="ski_component_skiAreaCurrentWeather_snowDepth">Épaisseur de neige</string>
+    <string name="ski_component_skiAreaCurrentWeather_snowfall">Chutes de neige</string>
+    <string name="ski_component_skiAreaCurrentWeather_sunHours">Heures d\'ensoleillement</string>
+    <string name="ski_component_skiAreaCurrentWeather_sunrise">Lever de soleil</string>
+    <string name="ski_component_skiAreaCurrentWeather_sunset">Coucher de soleil</string>
+    <string name="ski_component_skiAreaCurrentWeather_unavailable">n.d.</string>
+    <string name="ski_component_skiAreaCurrentWeather_windSpeed">Vitesse du vent</string>
+    <string name="ski_component_skiAreaDataSourceLabel_label">Source : snow-online.de</string>
+    <string name="ski_component_skiAreaFaqs_detail1_answer">%1$s est actuellement %2$s. La saison se déroule de %3$s à %4$s</string>
+    <string name="ski_component_skiAreaFaqs_detail1_question">Quand le site %1$s est-il ouvert ?</string>
+    <string name="ski_component_skiAreaFaqs_detail2_answer">%1$s est situé entre %2$s (vallée) et %3$s mètres (montagne) d\'altitude.</string>
+    <string name="ski_component_skiAreaFaqs_detail2_question">À quelle altitude se trouve le site %1$s ?</string>
+    <string name="ski_component_skiAreaFaqs_detail3131_answer">%1$s convient aux débutants, aux skieurs avancés, aux freeriders, aux freestylers ainsi qu\'aux familles et propose également un vaste programme d\'activités hors piste, telles que le ski de fond, la randonnée hivernale, le ski de randonnée, les raquettes à neige et bien plus encore.</string>
+    <string name="ski_component_skiAreaFaqs_detail3_answer">%1$s est adapté à \"%2$s\".</string>
+    <string name="ski_component_skiAreaFaqs_detail3_question">Quels sont les services proposés à %1$s?</string>
+    <string name="ski_component_skiAreaFaqs_detail4_answer_multiple">Oui, il y a %1$d écoles de ski à %2$s.</string>
+    <string name="ski_component_skiAreaFaqs_detail4_answer_one">Oui, il y a une école de ski à %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_detail4_answer_zero">Non, il n\'y a pas d\'école de ski à %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_detail4_question">Y a-t-il des écoles de ski à %1$s?</string>
+    <string name="ski_component_skiAreaFaqs_detail5_answer_level">Le domaine skiable %1$s a actuellement un indice %2$s de risque d\'avalanche.</string>
+    <string name="ski_component_skiAreaFaqs_detail5_answer_none">Aucune alerte d\'avalanche n\'est actuellement recensée pour le domaine skiable %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_detail5_question">Y a-t-il actuellement un risque d\'avalanche pour le domaine skiable %1$s ?</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts1_answer_multiple">Actuellement, %1$s/%2$s pistes sont ouvertes à %3$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts1_answer_one">Actuellement, 1/%1$s piste est ouverte à %2$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts1_answer_unavailable">Actuellement, nous n\'avons pas d\'informations sur l\'ouverture des pistes à %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts1_answer_zero">Actuellement, aucune piste n\'est ouverte à %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts1_question">Combien de pistes sont ouvertes à %1$s ?</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts2_answer_multiple">Actuellement, %1$s/%2$s remontées mécaniques sont ouvertes à %3$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts2_answer_one">Actuellement, 1/%1$s remontée mécanique est ouverte à %2$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts2_answer_unavailable">Actuellement, nous n\'avons pas d\'informations sur l\'ouverture des remontées mécaniques à %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts2_answer_zero">Actuellement, aucune remontée mécanique n\'est ouverte à %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts2_question">Combien de remontées mécaniques sont ouvertes à %1$s?</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts3_answer_multiple">Actuellement, %1$s/%2$s piste(s) de ski de fond est/sont ouvertes à %3$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts3_answer_one">Actuellement, 1/%1$s piste de ski de fond est ouverte à %2$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts3_answer_unavailable">Actuellement, nous n\'avons pas d\'information sur l\'ouverture des pistes de ski de fond à %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts3_answer_zero">Actuellement, aucune piste de ski de fond n\'est ouverte sur le site %1$s.</string>
+    <string name="ski_component_skiAreaFaqs_slopesAndLifts3_question">Combien de pistes de ski de fond sont ouvertes à %1$s?</string>
+    <string name="ski_component_skiAreaFaqs_status_closed">fermé</string>
+    <string name="ski_component_skiAreaFaqs_status_open">ouvert</string>
+    <string name="ski_component_skiAreaFaqs_status_unavailable">n.d.</string>
+    <string name="ski_component_skiAreaForecastDetail_feelsLikeTemp">Ressenti en °C</string>
+    <string name="ski_component_skiAreaForecastDetail_heading">Météo %1$s tendance à 16 jours</string>
+    <string name="ski_component_skiAreaForecastDetail_maxMinTemp">Max Min °C</string>
+    <string name="ski_component_skiAreaForecastDetail_mountainWeather">Météo en montagne</string>
+    <string name="ski_component_skiAreaForecastDetail_today">Auj.</string>
+    <string name="ski_component_skiAreaForecastDetail_valleyWeather">Météo de la vallée</string>
+    <string name="ski_component_skiAreaGoBack_backToOverviewLink">Retour à la vue d\'ensemble</string>
+    <string name="ski_component_skiAreaGoBack_backToSkiAreaLink">Retour au domaine skiable</string>
+    <string name="ski_component_skiAreaHeading_imageAlt">Domaines skiables</string>
+    <string name="ski_component_skiAreaInfrastructure_airport">Aéroport</string>
+    <string name="ski_component_skiAreaInfrastructure_barsAndClubs">Bars et clubs</string>
+    <string name="ski_component_skiAreaInfrastructure_heading">Infrastructure</string>
+    <string name="ski_component_skiAreaInfrastructure_hospital">Hôpital</string>
+    <string name="ski_component_skiAreaInfrastructure_localities">Localités</string>
+    <string name="ski_component_skiAreaInfrastructure_region">Région</string>
+    <string name="ski_component_skiAreaInfrastructure_restaurants">Restaurants</string>
+    <string name="ski_component_skiAreaInfrastructure_skiSchools">Écoles de ski</string>
+    <string name="ski_component_skiAreaInfrastructure_state">État / Canton</string>
+    <string name="ski_component_skiAreaInfrastructure_trainStation">Gare ferroviaire</string>
+    <string name="ski_component_skiAreaInfrastructure_unavailable">n.d.</string>
+    <string name="ski_component_skiAreaLiftList_heading">Liste des remontées mécaniques</string>
+    <string name="ski_component_skiAreaLiftList_liftsClosed">Toutes les remontées mécaniques sont actuellement fermées.</string>
+    <string name="ski_component_skiAreaLiftList_liftsCurrentlyOpen">Actuellement ouvert : %1$d</string>
+    <string name="ski_component_skiAreaList_allCountries">Tous les pays</string>
+    <string name="ski_component_skiAreaList_apres">Après-ski</string>
+    <string name="ski_component_skiAreaList_beginner">Débutant</string>
+    <string name="ski_component_skiAreaList_clearFilters">Effacer les filtres</string>
+    <string name="ski_component_skiAreaList_closestFirst">le plus proche en premier</string>
+    <string name="ski_component_skiAreaList_country">Pays</string>
+    <string name="ski_component_skiAreaList_families">Familles</string>
+    <string name="ski_component_skiAreaList_farthestFirst">le plus éloigné en premier</string>
+    <string name="ski_component_skiAreaList_filter_zero">%1$d Filtre</string>
+    <string name="ski_component_skiAreaList_freeride">Hors-piste</string>
+    <string name="ski_component_skiAreaList_freestyle">Ski acrobatique</string>
+    <string name="ski_component_skiAreaList_heightMountain">Hauteur de la montagne</string>
+    <string name="ski_component_skiAreaList_largestFirst">le plus grand en premier</string>
+    <string name="ski_component_skiAreaList_locationError">Une erreur s\'est produite avec la localisation. Veuillez réessayer.</string>
+    <string name="ski_component_skiAreaList_locationPermission">Vous avez bloqué l\'autorisation de géolocalisation. Si nécessaire, vous pouvez à nouveau accorder cette autorisation dans le menu Réglages téléphone.</string>
+    <string name="ski_component_skiAreaList_nearby">Près de chez moi (jusqu\'à 100 km)</string>
+    <string name="ski_component_skiAreaList_noResults">Aucun résultat n\'a été trouvé lors de la recherche</string>
+    <string name="ski_component_skiAreaList_nowOpen">Ouvert maintenant</string>
+    <string name="ski_component_skiAreaList_onMountainDining">Chalet</string>
+    <string name="ski_component_skiAreaList_reset">Tout effacer</string>
+    <string name="ski_component_skiAreaList_search">Recherche de domaines skiables</string>
+    <string name="ski_component_skiAreaList_searchBy">Qu\'est-ce qui est important pour vous ?</string>
+    <string name="ski_component_skiAreaList_season">Saison</string>
+    <string name="ski_component_skiAreaList_showSkiAreas">Afficher les domaines skiables</string>
+    <string name="ski_component_skiAreaList_slopeLength">Taille de la piste (en km)</string>
+    <string name="ski_component_skiAreaList_slopes">Pistes</string>
+    <string name="ski_component_skiAreaList_smallestFirst">le plus petit premier</string>
+    <string name="ski_component_skiAreaList_snow">Neige garantie</string>
+    <string name="ski_component_skiAreaList_sortBy_distance">Afficher</string>
+    <string name="ski_component_skiAreaList_sortBy_other">Proche de chez vous</string>
+    <string name="ski_component_skiAreaList_sortBy_slopes">Taille de la piste</string>
+    <string name="ski_component_skiAreaList_sortedByDistance">Classés par distance par rapport à %1$s</string>
+    <string name="ski_component_skiAreaList_thumbnail">Vignette du domaine skiable %1$s</string>
+    <string name="ski_component_skiAreaList_travelDate">Quand souhaitez-vous partir ?</string>
+    <string name="ski_component_skiAreaList_unavailable">n.d.</string>
+    <string name="ski_component_skiAreaLivecams_thumbnail">Vignette du domaine skiable %1$s</string>
+    <string name="ski_component_skiAreaNearbySkiAreas_countries_austria">Autriche</string>
+    <string name="ski_component_skiAreaNearbySkiAreas_countries_germany">Allemagne</string>
+    <string name="ski_component_skiAreaNearbySkiAreas_popularSkiAreas">Les domaines skiables les plus populaires</string>
+    <string name="ski_component_skiAreaNearbySkiAreas_skiAreasNearby">Domaines skiables à proximité</string>
+    <string name="ski_component_skiAreaOpeningBadge_closed">Actuellement fermé</string>
+    <string name="ski_component_skiAreaOpeningBadge_open">Actuellement ouvert</string>
+    <string name="ski_component_skiAreaPrices_1_day">1 jour</string>
+    <string name="ski_component_skiAreaPrices_7_days">7 jours</string>
+    <string name="ski_component_skiAreaPrices_adults">Adultes</string>
+    <string name="ski_component_skiAreaPrices_heading">Prix des forfaits de ski%1$s</string>
+    <string name="ski_component_skiAreaPrices_kids">Enfants</string>
+    <string name="ski_component_skiAreaPrices_seniors">Personnes âgées</string>
+    <string name="ski_component_skiAreaSeasonCalendar_heading">Dates de la saison</string>
+    <string name="ski_component_skiAreaSeasonCalendar_unavailableSeasonData">Pas de données saisonnières disponibles</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_chair">Télésiège</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_details">Détails sur les pistes et les remontées mécaniques</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_difficultyNoSlopes">aucune piste %1$s disponible</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_difficulty_black_color">noir</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_difficulty_black_level">difficile</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_difficulty_blue_color">bleu</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_difficulty_blue_level">facile</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_difficulty_red_color">rouge</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_difficulty_red_level">moyen</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_floodlightDistance">%1$s pistes, %2$s sentiers</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_floodlights">Projecteurs</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_heading">Information sur le domaine skiable</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_heightMountain">Altitude de la montagne</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_heightValley">Altitude de la vallée</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_imageTitle">image schématique d\'une montagne</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_kidParks">Aire de jeux pour enfants</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_mogulSlopes">Pistes de bosses</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_mountainImage">image schématique d\'une montagne</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_no">Non</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_noDifficultyLevelSlopes">aucune piste %1$s disponible</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_seasonInfo">Saison %1$s - %2$s</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_skiRoute">Itinéraires de ski</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_slopeLength">Longeur de piste : %1$s</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_snowmaking">Enneigement artificiel</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_snowmakingStats">%1$s (%2$s%%), %3$s canons à neige</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_terrainParks">Snowparks</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_tobogganRuns">Pistes de luge</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_unavailable">n.d.</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_valleyRuns">Descentes en vallée</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_viewAll">Voir tous %1$d</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_viewLess">Voir moins</string>
+    <string name="ski_component_skiAreaSlopeAndLiftInformation_yes">Oui</string>
+    <string name="ski_component_skiAreaSlopeAndLiftNavigation_skiLiftsTabText">Remontées mécaniques</string>
+    <string name="ski_component_skiAreaSlopeAndLiftNavigation_skiSlopesTabText">Pistes de ski</string>
+    <string name="ski_component_skiAreaSlopeList_difficult">difficile</string>
+    <string name="ski_component_skiAreaSlopeList_heading">Liste des pistes</string>
+    <string name="ski_component_skiAreaSlopeList_light">facile</string>
+    <string name="ski_component_skiAreaSlopeList_middle">moyenne</string>
+    <string name="ski_component_skiAreaSlopeList_slopesClosed">Toutes les pistes sont actuellement fermées.</string>
+    <string name="ski_component_skiAreaSlopeList_slopesCurrentlyOpen">Actuellement ouvert : %1$d</string>
+    <string name="ski_component_skiAreaSlopePlans_heading">Pistes, remontées mécaniques et pistes de ski de fond</string>
+    <string name="ski_component_skiAreaSlopePlans_slopePlan">Carte des pistes</string>
+    <string name="ski_component_skiAreaSlopePlans_trailPlan">Carte des sentiers</string>
+    <string name="ski_component_skiAreaWeather_16dayForecast">prévisions à 16 jours</string>
+    <string name="ski_component_skiAreaWeather_cta">Détails sur la météo des montagnes et des vallées</string>
+    <string name="ski_component_skiAreaWeather_heading">Météo en montagne</string>
+    <string name="ski_component_skiAreaWeather_today">Aujourd\'hui</string>
+    <string name="ski_component_skiAreaWeather_weatherDataUnavailable">Aucune donnée météorologique n\'est disponible pour ce lieu.</string>
+    <string name="ski_component_slider_arrow_label_scrollLeft">Scroll left</string>
+    <string name="ski_component_slider_arrow_label_scrollRight">Scroll right</string>
+    <string name="ski_component_sunHoursText_fewSun">The sun is only visible for about 1 hour</string>
+    <string name="ski_component_sunHoursText_manySun">Today up to %1$s hours of sunshine are expected</string>
+    <string name="ski_component_sunHoursText_noSun">The sun is hardly visible today</string>
+    <string name="ski_component_sunHoursText_someSun">Today there are up to %1$s hours of sunshine</string>
+    <string name="ski_component_weatherDiagram_precRisk_legend_extreme">extrême</string>
+    <string name="ski_component_weatherDiagram_precRisk_legend_low">faible</string>
+    <string name="ski_component_weatherDiagram_precRisk_legend_moderate">modéré</string>
+    <string name="ski_page_skiArea_detail_description">Domaine skiable %1$s - Toutes les informations pour faire du ski : tarifs, caméras en direct, météo, bulletin d\'enneigement, conditions de pistes, remontées mécaniques, location de matériel et cours de ski</string>
+    <string name="ski_page_skiArea_detail_faqs">Foire aux questions</string>
+    <string name="ski_page_skiArea_detail_heading">Domaine skiable %1$s</string>
+    <string name="ski_page_skiArea_detail_logo">Logo du domaine skiable sponsorisé %1$s</string>
+    <string name="ski_page_skiArea_detail_thumbnail">Vignette du domaine skiable %1$s</string>
+    <string name="ski_page_skiArea_detail_title">Domaine skiable %1$s à %2$s - Prix, caméras en direct, conditions météo, enneigement et pistes</string>
+    <string name="ski_page_skiArea_home_description">Domaines skiables en Europe : ✓ Découvrez les meilleures pistes européennes ✓ Consultez la météo actuelle et locale ✓ Accédez à des bulletins d\'enneigement détaillés sous forme de liste ou de diagrammes. Trouvez votre station de ski idéale DÈS AUJOURD\'HUI.</string>
+    <string name="ski_page_skiArea_home_heading">Domaines skiables en Europe</string>
+    <string name="ski_page_skiArea_home_title">Les meilleures stations de ski en Europe - Conditions météorologiques, enneigement et conditions des pistes</string>
+    <string name="ski_page_skiArea_slopesAndLifts_description">Pistes de ski et remontées mécaniques ouvertes dans la station de ski %1$s sur le site %2$s. Vérifiez les conditions de piste et planifiez une journée parfaite grâce à nos informations actuelles sur les remontées mécaniques et l\'état des pistes</string>
+    <string name="ski_page_skiArea_slopesAndLifts_faqs">Foire aux questions</string>
+    <string name="ski_page_skiArea_slopesAndLifts_heading">Pistes de ski et remontées mécaniques %1$s</string>
+    <string name="ski_page_skiArea_slopesAndLifts_title">Pistes de ski et remontées mécaniques %1$s à %2$s - Conditions des pistes, remontées mécaniques et téléphériques ouverts</string>
+    <string name="ski_page_skiArea_weatherAndSnow_description">Pistes de ski et remontées mécaniques ouvertes dans la station de ski %1$s sur le site %2$s. Vérifiez les conditions de piste et planifiez une journée parfaite grâce à nos informations actuelles sur les remontées mécaniques et l\'état des pistes.</string>
+    <string name="ski_page_skiArea_weatherAndSnow_faqs">Foire aux questions</string>
+    <string name="ski_page_skiArea_weatherAndSnow_heading">Météo et enneigement sur 16 jours ; %1$s</string>
+    <string name="ski_page_skiArea_weatherAndSnow_rainRadar_cta">Accéder au radar de neige et de pluie</string>
+    <string name="ski_page_skiArea_weatherAndSnow_rainRadar_heading">Radar de neige et de pluie</string>
+    <string name="ski_page_skiArea_weatherAndSnow_rainRadar_title">Radar de pluie</string>
+    <string name="ski_page_skiArea_weatherAndSnow_title">Pistes de ski et remontées mécaniques %1$s à %2$s - Conditions des pistes &amp; remontées mécaniques ouvertes</string>
+    <string msgid="2792228137354697160" name="snackbar_pane_title">"Alerte"</string>
+    <string msgid="4139871816613051306" name="state_empty">"Vide"</string>
+    <string msgid="5834637030682409883" name="state_off">"Désactivé"</string>
+    <string msgid="1490883874751719580" name="state_on">"Activé"</string>
+    <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string msgid="2561197295334830845" name="switch_role">"Changer"</string>
+    <string msgid="1672349317127674378" name="tab">"Onglet"</string>
+    <string msgid="5946805113151406391" name="template_percent">"<ns1:g id="PERCENTAGE">%1$d</ns1:g> pour cent."</string>
+    <string msgid="3765533235322692011" name="tooltip_description">"Info-bulle"</string>
+    <string msgid="3124740595719787496" name="tooltip_label">"Afficher l\'info-bulle"</string>
+</resources>

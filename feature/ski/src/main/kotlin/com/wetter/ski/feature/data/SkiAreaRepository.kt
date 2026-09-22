@@ -5,6 +5,7 @@ import com.wetter.ski.core.common.SkiResult
 import com.wetter.ski.core.network.MatlocqApi
 import com.wetter.ski.core.network.model.DailyForecastDto
 import com.wetter.ski.core.network.model.NowcastDto
+import com.wetter.ski.core.network.model.SkiAreaCountriesDto
 import com.wetter.ski.core.network.model.SkiAreaDto
 import com.wetter.ski.core.network.model.SkiAreasDto
 import java.util.concurrent.ConcurrentHashMap
@@ -46,6 +47,12 @@ class SkiAreaRepository(private val api: MatlocqApi) {
         SkiResult.Success(dto)
     } catch (e: HttpException) {
         if (e.code() == 404) SkiResult.Empty else SkiResult.Error(e)
+    } catch (e: Exception) {
+        SkiResult.Error(e)
+    }
+
+    suspend fun getSkiAreaCountries(): SkiResult<SkiAreaCountriesDto> = try {
+        SkiResult.Success(api.getSkiAreaCountries())
     } catch (e: Exception) {
         SkiResult.Error(e)
     }

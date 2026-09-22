@@ -11,25 +11,28 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.wetter.ski.feature.list.SkiAreaListScreen
+import com.wetter.ski.feature.ui.SkiLocalized
 
-/** Adds the four ski screens to a host NavGraph. Screens are placeholders until each work package lands. */
+/** Adds the four ski screens to a host NavGraph. Remaining screens are placeholders until their work package lands. */
 fun NavGraphBuilder.skiNavGraph(navController: NavController) {
     composable<SkiRoute.SkiAreaList> {
-        SkiAreaListScreen(
-            onOpenSkiArea = { id, _ -> navController.navigate(SkiRoute.SkiAreaDetail(id)) },
-        )
+        SkiLocalized {
+            SkiAreaListScreen(
+                onOpenSkiArea = { id, _ -> navController.navigate(SkiRoute.SkiAreaDetail(id)) },
+            )
+        }
     }
     composable<SkiRoute.SkiAreaDetail> { entry ->
         val route = entry.toRoute<SkiRoute.SkiAreaDetail>()
-        PlaceholderScreen("Ski area ${route.id} – overview")
+        SkiLocalized { PlaceholderScreen("Ski area ${route.id} – overview") }
     }
     composable<SkiRoute.SkiAreaWeather> { entry ->
         val route = entry.toRoute<SkiRoute.SkiAreaWeather>()
-        PlaceholderScreen("Ski area ${route.id} – weather & snow (${route.elevation})")
+        SkiLocalized { PlaceholderScreen("Ski area ${route.id} – weather & snow (${route.elevation})") }
     }
     composable<SkiRoute.SkiAreaSlopes> { entry ->
         val route = entry.toRoute<SkiRoute.SkiAreaSlopes>()
-        PlaceholderScreen("Ski area ${route.id} – slopes & lifts")
+        SkiLocalized { PlaceholderScreen("Ski area ${route.id} – slopes & lifts") }
     }
 }
 

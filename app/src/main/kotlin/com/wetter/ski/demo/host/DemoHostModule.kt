@@ -35,13 +35,10 @@ val demoHostModule = module {
     single<SkiAnalytics> { LoggingAnalytics() }
 }
 
+/** The demo mimics the DACH app: German UI, country `de`. The real host passes its own locale. */
 class DemoHostConfigProvider : SkiHostConfigProvider {
-    private val locale: Locale = Locale.getDefault()
     override val config: StateFlow<SkiHostConfig> = MutableStateFlow(
-        SkiHostConfig(
-            locale = locale,
-            country = locale.country.lowercase().ifEmpty { "de" },
-        ),
+        SkiHostConfig(locale = Locale.GERMANY, country = "de"),
     )
 }
 

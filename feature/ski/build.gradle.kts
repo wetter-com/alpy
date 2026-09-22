@@ -30,6 +30,7 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
+    implementation(libs.koin.compose)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.bundles.unit.test)

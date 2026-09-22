@@ -1,16 +1,16 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml:2:13-83
-INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml:2:13-83
+ADDED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml:2:13-83
+INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml:2:13-83
 	package
-		INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml
+		INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml
 	xmlns:android
-		ADDED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml:2:23-81
+		ADDED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml:2:23-81
 uses-sdk
-INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml reason: use-sdk injection requested
-INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml
-INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml
+INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml reason: use-sdk injection requested
+INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml
+INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml
 	android:targetSdkVersion
-		INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml
+		INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml
 	android:minSdkVersion
-		INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest13333212312492040031.xml
+		INJECTED from /Users/mohamedbrahem/Desktop/wetter-ski-android/core/network/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest1396648677512551483.xml

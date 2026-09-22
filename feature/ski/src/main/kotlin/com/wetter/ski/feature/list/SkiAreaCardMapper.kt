@@ -3,6 +3,7 @@ package com.wetter.ski.feature.list
 import com.wetter.ski.core.common.LocaleMap
 import com.wetter.ski.core.common.SkiFormatters
 import com.wetter.ski.core.network.model.SkiAreaDto
+import com.wetter.ski.core.network.model.SkiAreaReviewType
 import com.wetter.ski.feature.data.CombinedWeather
 import com.wetter.ski.feature.data.SkiAssets
 import java.time.OffsetDateTime
@@ -37,7 +38,7 @@ class SkiAreaCardMapper {
                     showBar = it > 0,
                 )
             },
-            reviews = dto.reviews.filter { it.tags != null && it.type != null }.map { it.type!! }.sortedBy { it.ordinal },
+            reviews = dto.reviews.filter { it.tags != null && it.type != null }.map { it.type!! }.sortedBy { REVIEW_ORDER.indexOf(it) },
             latitude = dto.coordinates.mountain.latitude,
             longitude = dto.coordinates.mountain.longitude,
         )
@@ -59,7 +60,18 @@ class SkiAreaCardMapper {
     private fun formatSeasonDate(iso: String, zone: ZoneId): String? =
         runCatching { OffsetDateTime.parse(iso).atZoneSameInstant(zone).format(seasonFormat) }.getOrNull()
 
-    private companion object {
-        const val MIN_AVALANCHE_LEVEL = 2
+    companion object {
+        private const val MIN_AVALANCHE_LEVEL = 2
+
+        /** Display order = key order of `app/common/skiAreaReviewIconMapping.ts` (`api/skiArea.ts` sorts by it). */
+        val REVIEW_ORDER = listOf(
+            SkiAreaReviewType.APRES,
+            SkiAreaReviewType.BEGINNER,
+            SkiAreaReviewType.FAMILIES,
+            SkiAreaReviewType.FREERIDE,
+            SkiAreaReviewType.FREESTYLE,
+            SkiAreaReviewType.ON_MOUNTAIN_DINING,
+            SkiAreaReviewType.SNOW,
+        )
     }
 }

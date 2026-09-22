@@ -1,5 +1,6 @@
 package com.wetter.ski.feature.list
 
+import com.wetter.ski.core.network.model.SkiAreaCountryDto
 import com.wetter.ski.core.network.model.SkiAreaReviewType
 
 sealed interface SkiAreaListUiState {
@@ -13,6 +14,16 @@ sealed interface SkiAreaListUiState {
         val weather: Map<String, CardWeatherState>,
     ) : SkiAreaListUiState
 }
+
+/** State of the "near me" sorting flow (`useLocateMe`). */
+sealed interface LocationUiState {
+    data object Idle : LocationUiState
+    data class Loading(val direction: com.wetter.ski.feature.data.SkiAreaListParams.SortDirection) : LocationUiState
+    data object PermissionDenied : LocationUiState
+    data object Error : LocationUiState
+}
+
+data class FilterOptions(val countries: List<SkiAreaCountryDto> = emptyList())
 
 /** One list card, pre-formatted (`components/SkiAreaList/item.tsx`). */
 data class SkiAreaCardUi(

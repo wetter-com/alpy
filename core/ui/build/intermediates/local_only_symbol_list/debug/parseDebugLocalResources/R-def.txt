@@ -1,2 +1,4 @@
 R_DEF: Internal format may change without notice
 local
+font ski_snow_icons
+font ski_wcom_icons
