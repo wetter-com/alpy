@@ -1,0 +1,40 @@
+# Bitbucket Pipelines for wetter-ski-android.
+# Repository variables required: MATLOCQ_BASE_URL, MATLOCQ_TOKEN, MATLOCQ_APP_ID (secured).
+image: mingc/android-build-box:latest
+
+definitions:
+  caches:
+    gradle-wrapper: ~/.gradle/wrapper
+    gradle-caches: ~/.gradle/caches
+  steps:
+    - step: &verify
+        name: Lint, detekt and unit tests
+        size: 2x
+        caches: [gradle-wrapper, gradle-caches]
+        script:
+          - export GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g"
+          - ./gradlew --no-daemon lintLiveDebug testLiveDebugUnitTest
+        artifacts:
+          - "**/build/reports/**"
+          - "**/build/test-results/**"
+    - step: &assemble
+        name: Assemble debug APKs
+        size: 2x
+        caches: [gradle-wrapper, gradle-caches]
+        script:
+          - export GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g"
+          - ./gradlew --no-daemon :app:assembleLiveDebug :app:assembleMockDebug
+        artifacts:
+          - app/build/outputs/apk/**/*.apk
+
+pipelines:
+  pull-requests:
+    "**":
+      - step: *verify
+  branches:
+    main:
+      - step: *verify
+      - step: *assemble
+    dev:
+      - step: *verify
+      - step: *assemble

@@ -1,0 +1,4206 @@
+{
+  "location": {
+    "coordinates": {
+      "latitude": 45.322,
+      "longitude": 8.42,
+      "elevation": 137
+    },
+    "timezone": "Europe/Rome"
+  },
+  "nowcast": {
+    "debug": {
+      "fingerprint": "20250402065004:8.420000:45.322000:137:137",
+      "source": "UWS-V2"
+    },
+    "date": "2025-04-02T08:50:00+02:00",
+    "temperature": 10,
+    "weather": {
+      "state": 63,
+      "text": "Mäßiger Regen",
+      "icon": "d_63.svg",
+      "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_63.svg"
+    },
+    "weatherAggregated": {
+      "state": 1322,
+      "text": "Regen",
+      "icon": "d250/icon.svg",
+      "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d250/icon.svg"
+    },
+    "isNight": false,
+    "hasWarnings": false
+  },
+  "nearcast": {
+    "hasPrecipitationNearby": false,
+    "debug": {
+      "fingerprint": "20250402065004:8.420000:45.322000:137:137",
+      "source": "UWS-V2"
+    },
+    "valueRange": {
+      "start": 0,
+      "end": 9,
+      "values": {
+        "rain": [
+          {
+            "value": 0,
+            "text": "kein Niederschlag",
+            "color": {
+              "lightMode": [
+                220,
+                220,
+                220,
+                30
+              ],
+              "darkMode": [
+                220,
+                220,
+                220,
+                30
+              ]
+            }
+          },
+          {
+            "value": 1,
+            "text": "Leichter Niederschlag möglich",
+            "color": {
+              "lightMode": [
+                156,
+                199,
+                252
+              ],
+              "darkMode": [
+                156,
+                199,
+                252
+              ]
+            }
+          },
+          {
+            "value": 2,
+            "text": "niedrig",
+            "color": {
+              "lightMode": [
+                107,
+                171,
+                250
+              ],
+              "darkMode": [
+                107,
+                171,
+                250
+              ]
+            }
+          },
+          {
+            "value": 3,
+            "text": "leicht",
+            "color": {
+              "lightMode": [
+                57,
+                143,
+                249
+              ],
+              "darkMode": [
+                57,
+                143,
+                249
+              ]
+            }
+          },
+          {
+            "value": 4,
+            "text": "mäßig",
+            "color": {
+              "lightMode": [
+                6,
+                92,
+                197
+              ],
+              "darkMode": [
+                6,
+                92,
+                197
+              ]
+            }
+          },
+          {
+            "value": 5,
+            "text": "mäßig oder schwer",
+            "color": {
+              "lightMode": [
+                3,
+                46,
+                99
+              ],
+              "darkMode": [
+                3,
+                46,
+                99
+              ]
+            }
+          },
+          {
+            "value": 6,
+            "text": "intensiv",
+            "color": {
+              "lightMode": [
+                250,
+                208,
+                0
+              ],
+              "darkMode": [
+                250,
+                208,
+                0
+              ]
+            }
+          },
+          {
+            "value": 7,
+            "text": "sehr schwer",
+            "color": {
+              "lightMode": [
+                251,
+                165,
+                102
+              ],
+              "darkMode": [
+                251,
+                165,
+                102
+              ]
+            }
+          },
+          {
+            "value": 8,
+            "text": "extrem",
+            "color": {
+              "lightMode": [
+                230,
+                80,
+                85
+              ],
+              "darkMode": [
+                230,
+                80,
+                85
+              ]
+            }
+          },
+          {
+            "value": 9,
+            "text": "extrem / Hagel möglich",
+            "color": {
+              "lightMode": [
+                184,
+                64,
+                80
+              ],
+              "darkMode": [
+                184,
+                64,
+                80
+              ]
+            }
+          }
+        ],
+        "snow": [
+          {
+            "value": 0,
+            "text": "kein Niederschlag",
+            "color": {
+              "lightMode": [
+                220,
+                220,
+                220,
+                30
+              ],
+              "darkMode": [
+                220,
+                220,
+                220,
+                30
+              ]
+            }
+          },
+          {
+            "value": 1,
+            "text": "leichter Schneefall möglich",
+            "color": {
+              "lightMode": [
+                254,
+                179,
+                230
+              ],
+              "darkMode": [
+                254,
+                179,
+                230
+              ]
+            }
+          },
+          {
+            "value": 2,
+            "text": "niedrig",
+            "color": {
+              "lightMode": [
+                254,
+                154,
+                222
+              ],
+              "darkMode": [
+                254,
+                154,
+                222
+              ]
+            }
+          },
+          {
+            "value": 3,
+            "text": "leicht",
+            "color": {
+              "lightMode": [
+                244,
+                138,
+                211
+              ],
+              "darkMode": [
+                244,
+                138,
+                211
+              ]
+            }
+          },
+          {
+            "value": 4,
+            "text": "mäßig",
+            "color": {
+              "lightMode": [
+                230,
+                101,
+                189
+              ],
+              "darkMode": [
+                230,
+                101,
+                189
+              ]
+            }
+          },
+          {
+            "value": 5,
+            "text": "mäßig oder schwer",
+            "color": {
+              "lightMode": [
+                209,
+                71,
+                165
+              ],
+              "darkMode": [
+                209,
+                71,
+                165
+              ]
+            }
+          },
+          {
+            "value": 6,
+            "text": "intensiv",
+            "color": {
+              "lightMode": [
+                187,
+                42,
+                141
+              ],
+              "darkMode": [
+                187,
+                42,
+                141
+              ]
+            }
+          },
+          {
+            "value": 7,
+            "text": "sehr schwer",
+            "color": {
+              "lightMode": [
+                168,
+                36,
+                126
+              ],
+              "darkMode": [
+                168,
+                36,
+                126
+              ]
+            }
+          },
+          {
+            "value": 8,
+            "text": "extrem",
+            "color": {
+              "lightMode": [
+                152,
+                27,
+                112
+              ],
+              "darkMode": [
+                152,
+                27,
+                112
+              ]
+            }
+          },
+          {
+            "value": 9,
+            "text": "extrem / Hagel möglich",
+            "color": {
+              "lightMode": [
+                138,
+                15,
+                99
+              ],
+              "darkMode": [
+                138,
+                15,
+                99
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "title": "Regenpause gegen 10:30",
+    "tempNoDataPercentage": 0,
+    "tempNoData": false,
+    "items": [
+      {
+        "date": "2025-04-02T08:50:00+02:00",
+        "from": "2025-04-02T08:45:00+02:00",
+        "to": "2025-04-02T08:50:00+02:00",
+        "value": 3,
+        "radar": 24,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T08:55:00+02:00",
+        "from": "2025-04-02T08:50:00+02:00",
+        "to": "2025-04-02T08:55:00+02:00",
+        "value": 3,
+        "radar": 25,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:00:00+02:00",
+        "from": "2025-04-02T08:55:00+02:00",
+        "to": "2025-04-02T09:00:00+02:00",
+        "value": 3,
+        "radar": 27,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:05:00+02:00",
+        "from": "2025-04-02T09:00:00+02:00",
+        "to": "2025-04-02T09:05:00+02:00",
+        "value": 3,
+        "radar": 29,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:10:00+02:00",
+        "from": "2025-04-02T09:05:00+02:00",
+        "to": "2025-04-02T09:10:00+02:00",
+        "value": 4,
+        "radar": 31,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "mäßig",
+        "color": {
+          "lightMode": [
+            6,
+            92,
+            197
+          ],
+          "darkMode": [
+            6,
+            92,
+            197
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:15:00+02:00",
+        "from": "2025-04-02T09:10:00+02:00",
+        "to": "2025-04-02T09:15:00+02:00",
+        "value": 4,
+        "radar": 30,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "mäßig",
+        "color": {
+          "lightMode": [
+            6,
+            92,
+            197
+          ],
+          "darkMode": [
+            6,
+            92,
+            197
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:20:00+02:00",
+        "from": "2025-04-02T09:15:00+02:00",
+        "to": "2025-04-02T09:20:00+02:00",
+        "value": 4,
+        "radar": 30,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "mäßig",
+        "color": {
+          "lightMode": [
+            6,
+            92,
+            197
+          ],
+          "darkMode": [
+            6,
+            92,
+            197
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:25:00+02:00",
+        "from": "2025-04-02T09:20:00+02:00",
+        "to": "2025-04-02T09:25:00+02:00",
+        "value": 3,
+        "radar": 29,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:30:00+02:00",
+        "from": "2025-04-02T09:25:00+02:00",
+        "to": "2025-04-02T09:30:00+02:00",
+        "value": 3,
+        "radar": 27,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:35:00+02:00",
+        "from": "2025-04-02T09:30:00+02:00",
+        "to": "2025-04-02T09:35:00+02:00",
+        "value": 3,
+        "radar": 22,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:40:00+02:00",
+        "from": "2025-04-02T09:35:00+02:00",
+        "to": "2025-04-02T09:40:00+02:00",
+        "value": 2,
+        "radar": 19,
+        "precType": "rain",
+        "precRisk": 3,
+        "text": "niedrig",
+        "color": {
+          "lightMode": [
+            107,
+            171,
+            250
+          ],
+          "darkMode": [
+            107,
+            171,
+            250
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:45:00+02:00",
+        "from": "2025-04-02T09:40:00+02:00",
+        "to": "2025-04-02T09:45:00+02:00",
+        "value": 3,
+        "radar": 20,
+        "precType": "rain",
+        "precRisk": 2,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:50:00+02:00",
+        "from": "2025-04-02T09:45:00+02:00",
+        "to": "2025-04-02T09:50:00+02:00",
+        "value": 3,
+        "radar": 21,
+        "precType": "rain",
+        "precRisk": 2,
+        "text": "leicht",
+        "color": {
+          "lightMode": [
+            57,
+            143,
+            249
+          ],
+          "darkMode": [
+            57,
+            143,
+            249
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T09:55:00+02:00",
+        "from": "2025-04-02T09:50:00+02:00",
+        "to": "2025-04-02T09:55:00+02:00",
+        "value": 2,
+        "radar": 18,
+        "precType": "rain",
+        "precRisk": 2,
+        "text": "niedrig",
+        "color": {
+          "lightMode": [
+            107,
+            171,
+            250
+          ],
+          "darkMode": [
+            107,
+            171,
+            250
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:00:00+02:00",
+        "from": "2025-04-02T09:55:00+02:00",
+        "to": "2025-04-02T10:00:00+02:00",
+        "value": 2,
+        "radar": 15,
+        "precType": "rain",
+        "precRisk": 2,
+        "text": "niedrig",
+        "color": {
+          "lightMode": [
+            107,
+            171,
+            250
+          ],
+          "darkMode": [
+            107,
+            171,
+            250
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:05:00+02:00",
+        "from": "2025-04-02T10:00:00+02:00",
+        "to": "2025-04-02T10:05:00+02:00",
+        "value": 2,
+        "radar": 11,
+        "precType": "rain",
+        "precRisk": 1,
+        "text": "niedrig",
+        "color": {
+          "lightMode": [
+            107,
+            171,
+            250
+          ],
+          "darkMode": [
+            107,
+            171,
+            250
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:10:00+02:00",
+        "from": "2025-04-02T10:05:00+02:00",
+        "to": "2025-04-02T10:10:00+02:00",
+        "value": 2,
+        "radar": 9,
+        "precType": "rain",
+        "precRisk": 1,
+        "text": "niedrig",
+        "color": {
+          "lightMode": [
+            107,
+            171,
+            250
+          ],
+          "darkMode": [
+            107,
+            171,
+            250
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:15:00+02:00",
+        "from": "2025-04-02T10:10:00+02:00",
+        "to": "2025-04-02T10:15:00+02:00",
+        "value": 2,
+        "radar": 14,
+        "precType": "rain",
+        "precRisk": 1,
+        "text": "niedrig",
+        "color": {
+          "lightMode": [
+            107,
+            171,
+            250
+          ],
+          "darkMode": [
+            107,
+            171,
+            250
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:20:00+02:00",
+        "from": "2025-04-02T10:15:00+02:00",
+        "to": "2025-04-02T10:20:00+02:00",
+        "value": 2,
+        "radar": 16,
+        "precType": "rain",
+        "precRisk": 1,
+        "text": "niedrig",
+        "color": {
+          "lightMode": [
+            107,
+            171,
+            250
+          ],
+          "darkMode": [
+            107,
+            171,
+            250
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:25:00+02:00",
+        "from": "2025-04-02T10:20:00+02:00",
+        "to": "2025-04-02T10:25:00+02:00",
+        "value": 1,
+        "radar": 7,
+        "precType": "rain",
+        "precRisk": 1,
+        "text": "Leichter Niederschlag möglich",
+        "color": {
+          "lightMode": [
+            156,
+            199,
+            252
+          ],
+          "darkMode": [
+            156,
+            199,
+            252
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:30:00+02:00",
+        "from": "2025-04-02T10:25:00+02:00",
+        "to": "2025-04-02T10:30:00+02:00",
+        "value": 0,
+        "radar": 1,
+        "precType": "rain",
+        "precRisk": 1,
+        "text": "kein Niederschlag",
+        "color": {
+          "lightMode": [
+            220,
+            220,
+            220,
+            30
+          ],
+          "darkMode": [
+            220,
+            220,
+            220,
+            30
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:35:00+02:00",
+        "from": "2025-04-02T10:30:00+02:00",
+        "to": "2025-04-02T10:35:00+02:00",
+        "value": 0,
+        "radar": 1,
+        "precType": "rain",
+        "precRisk": 1,
+        "text": "kein Niederschlag",
+        "color": {
+          "lightMode": [
+            220,
+            220,
+            220,
+            30
+          ],
+          "darkMode": [
+            220,
+            220,
+            220,
+            30
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:40:00+02:00",
+        "from": "2025-04-02T10:35:00+02:00",
+        "to": "2025-04-02T10:40:00+02:00",
+        "value": 0,
+        "radar": 1,
+        "precType": "rain",
+        "precRisk": 1,
+        "text": "kein Niederschlag",
+        "color": {
+          "lightMode": [
+            220,
+            220,
+            220,
+            30
+          ],
+          "darkMode": [
+            220,
+            220,
+            220,
+            30
+          ]
+        }
+      },
+      {
+        "date": "2025-04-02T10:45:00+02:00",
+        "from": "2025-04-02T10:40:00+02:00",
+        "to": "2025-04-02T10:45:00+02:00",
+        "value": 0,
+        "radar": 0,
+        "precType": null,
+        "precRisk": null,
+        "text": "kein Niederschlag",
+        "color": {
+          "lightMode": [
+            220,
+            220,
+            220,
+            30
+          ],
+          "darkMode": [
+            220,
+            220,
+            220,
+            30
+          ]
+        }
+      }
+    ]
+  },
+  "forecast": {
+    "dailyForecasts": [
+      {
+        "date": "2025-04-02T00:00:00+02:00",
+        "sunrise": "2025-04-02T07:04:41+02:00",
+        "sunset": "2025-04-02T19:54:43+02:00",
+        "astronomy": {
+          "dawn": "2025-04-02T06:34:50+02:00",
+          "sunrise": "2025-04-02T07:04:41+02:00",
+          "suntransit": "2025-04-02T13:29:48+02:00",
+          "sunset": "2025-04-02T19:54:43+02:00",
+          "dusk": "2025-04-02T20:25:43+02:00",
+          "moonrise": "2025-04-02T08:58:58+02:00",
+          "moontransit": "2025-04-02T17:17:51+02:00",
+          "moonset": "2025-04-03T01:47:28+02:00",
+          "moonphase": {
+            "value": 2,
+            "text": "Zunehmende Sichel"
+          },
+          "moonzodiac": {
+            "value": 3,
+            "text": "Zwillinge"
+          }
+        },
+        "summary": {
+          "typeLabel": "",
+          "from": "2025-04-02T06:00:00+02:00",
+          "to": "2025-04-02T22:00:00+02:00",
+          "temperature": {
+            "min": 10,
+            "max": 15
+          },
+          "weather": {
+            "state": 60,
+            "text": "Leichter Regen",
+            "icon": "d_60.svg",
+            "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+          },
+          "weatherAggregated": {
+            "state": 2083,
+            "text": "Zeitweise leichter Regen",
+            "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+          },
+          "prec": {
+            "sum": 2.4,
+            "rain": 2.4,
+            "snow": 0,
+            "probability": 90,
+            "class": 1
+          },
+          "wind": {
+            "unit": "km/h",
+            "direction": "Nordwind",
+            "text": "N",
+            "avg": 9,
+            "min": 4,
+            "max": 15,
+            "degree": 0,
+            "gusts": {
+              "value": 28,
+              "text": null
+            },
+            "significantWind": false
+          },
+          "windchill": {
+            "min": 8,
+            "max": 15
+          },
+          "pressure": {
+            "min": 1016,
+            "max": 1020,
+            "avg": 1018
+          },
+          "relativeHumidity": {
+            "min": 48,
+            "max": 70,
+            "avg": 58
+          },
+          "clouds": {
+            "min": 7,
+            "max": 8,
+            "avg": 8
+          },
+          "snowLine": {
+            "min": null,
+            "max": null,
+            "unit": "m"
+          },
+          "uvIndex": {
+            "min": 0,
+            "max": 2
+          },
+          "freshSnow": 0,
+          "sunHours": 0,
+          "rainHours": 8,
+          "isNight": false
+        },
+        "spaces": [
+          {
+            "type": "morning",
+            "typeLabel": "Morgens",
+            "from": "2025-04-02T06:00:00+02:00",
+            "to": "2025-04-02T12:00:00+02:00",
+            "temperature": {
+              "min": 10,
+              "max": 12
+            },
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "d_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 2041,
+              "text": "Überwiegend leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+            },
+            "prec": {
+              "sum": 1.9,
+              "rain": 1.9,
+              "snow": 0,
+              "probability": 90,
+              "class": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "avg": 10,
+              "min": 4,
+              "max": 15,
+              "degree": 0,
+              "gusts": {
+                "value": 28,
+                "text": null
+              },
+              "significantWind": false
+            },
+            "windchill": {
+              "min": 8,
+              "max": 10
+            },
+            "pressure": {
+              "min": 1016,
+              "max": 1019,
+              "avg": 1017
+            },
+            "relativeHumidity": {
+              "min": 56,
+              "max": 70,
+              "avg": 65
+            },
+            "clouds": {
+              "min": 8,
+              "max": 8,
+              "avg": 8
+            },
+            "snowLine": {
+              "min": null,
+              "max": null,
+              "unit": "m"
+            },
+            "uvIndex": {
+              "min": 0,
+              "max": 0
+            },
+            "freshSnow": 0,
+            "sunHours": 0,
+            "rainHours": 5,
+            "isNight": false
+          },
+          {
+            "type": "afternoon",
+            "typeLabel": "Mittags",
+            "from": "2025-04-02T12:01:00+02:00",
+            "to": "2025-04-02T18:00:00+02:00",
+            "temperature": {
+              "min": 13,
+              "max": 15
+            },
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "d_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 2083,
+              "text": "Zeitweise leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.5,
+              "rain": 0.5,
+              "snow": 0,
+              "probability": 90,
+              "class": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordostwind",
+              "text": "NO",
+              "avg": 10,
+              "min": 7,
+              "max": 13,
+              "degree": 45,
+              "gusts": {
+                "value": 27,
+                "text": null
+              },
+              "significantWind": false
+            },
+            "windchill": {
+              "min": 12,
+              "max": 15
+            },
+            "pressure": {
+              "min": 1018,
+              "max": 1019,
+              "avg": 1018
+            },
+            "relativeHumidity": {
+              "min": 48,
+              "max": 55,
+              "avg": 51
+            },
+            "clouds": {
+              "min": 7,
+              "max": 8,
+              "avg": 8
+            },
+            "snowLine": {
+              "min": null,
+              "max": null,
+              "unit": "m"
+            },
+            "uvIndex": {
+              "min": 0,
+              "max": 2
+            },
+            "freshSnow": 0,
+            "sunHours": 0,
+            "rainHours": 3,
+            "isNight": false
+          },
+          {
+            "type": "evening",
+            "typeLabel": "Abends",
+            "from": "2025-04-02T18:01:00+02:00",
+            "to": "2025-04-02T22:00:00+02:00",
+            "temperature": {
+              "min": 12,
+              "max": 14
+            },
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "d_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 2204,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 10,
+              "class": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "avg": 8,
+              "min": 6,
+              "max": 10,
+              "degree": 315,
+              "gusts": {
+                "value": 19,
+                "text": null
+              },
+              "significantWind": false
+            },
+            "windchill": {
+              "min": 12,
+              "max": 13
+            },
+            "pressure": {
+              "min": 1019,
+              "max": 1020,
+              "avg": 1019
+            },
+            "relativeHumidity": {
+              "min": 52,
+              "max": 63,
+              "avg": 57
+            },
+            "clouds": {
+              "min": 7,
+              "max": 7,
+              "avg": 7
+            },
+            "snowLine": {
+              "min": null,
+              "max": null,
+              "unit": "m"
+            },
+            "uvIndex": {
+              "min": 0,
+              "max": 0
+            },
+            "freshSnow": 0,
+            "sunHours": 0,
+            "rainHours": 0,
+            "isNight": false
+          },
+          {
+            "type": "night",
+            "typeLabel": "Nachts",
+            "from": "2025-04-02T22:01:00+02:00",
+            "to": "2025-04-03T06:00:00+02:00",
+            "temperature": {
+              "min": 8,
+              "max": 12
+            },
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 2207,
+              "text": "Überwiegend wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "avg": 4,
+              "min": 3,
+              "max": 5,
+              "degree": 270,
+              "gusts": {
+                "value": 11,
+                "text": null
+              },
+              "significantWind": false
+            },
+            "windchill": {
+              "min": 8,
+              "max": 12
+            },
+            "pressure": {
+              "min": 1020,
+              "max": 1022,
+              "avg": 1021
+            },
+            "relativeHumidity": {
+              "min": 66,
+              "max": 82,
+              "avg": 74
+            },
+            "clouds": {
+              "min": 5,
+              "max": 7,
+              "avg": 6
+            },
+            "snowLine": {
+              "min": null,
+              "max": null,
+              "unit": "m"
+            },
+            "uvIndex": {
+              "min": 0,
+              "max": 0
+            },
+            "freshSnow": 0,
+            "sunHours": 0,
+            "rainHours": 0,
+            "isNight": true
+          }
+        ],
+        "hourly": [
+          {
+            "date": "2025-04-02T00:00:00+02:00",
+            "from": "2025-04-01T23:00:00+02:00",
+            "to": "2025-04-02T00:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "n_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.2,
+              "rain": 0.2,
+              "snow": 0,
+              "probability": 90,
+              "class": 1
+            },
+            "temperature": {
+              "avg": 11
+            },
+            "relativeHumidity": 47,
+            "pressure": 1016,
+            "clouds": {
+              "high": 0,
+              "low": 3,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 19,
+              "degree": 313,
+              "gusts": {
+                "value": 35,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 9,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T01:00:00+02:00",
+            "from": "2025-04-02T00:00:00+02:00",
+            "to": "2025-04-02T01:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "n_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.1,
+              "rain": 0.1,
+              "snow": 0,
+              "probability": 90,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 11
+            },
+            "relativeHumidity": 46,
+            "pressure": 1016,
+            "clouds": {
+              "high": 0,
+              "low": 2,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 15,
+              "degree": 307,
+              "gusts": {
+                "value": 34,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 9,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T02:00:00+02:00",
+            "from": "2025-04-02T01:00:00+02:00",
+            "to": "2025-04-02T02:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 20,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 11
+            },
+            "relativeHumidity": 47,
+            "pressure": 1016,
+            "clouds": {
+              "high": 0,
+              "low": 3,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 12,
+              "degree": 312,
+              "gusts": {
+                "value": 27,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 10,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T03:00:00+02:00",
+            "from": "2025-04-02T02:00:00+02:00",
+            "to": "2025-04-02T03:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 11
+            },
+            "relativeHumidity": 51,
+            "pressure": 1016,
+            "clouds": {
+              "high": 0,
+              "low": 4,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 4,
+              "degree": 332,
+              "gusts": {
+                "value": 21,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 11,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T04:00:00+02:00",
+            "from": "2025-04-02T03:00:00+02:00",
+            "to": "2025-04-02T04:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 10
+            },
+            "relativeHumidity": 55,
+            "pressure": 1016,
+            "clouds": {
+              "high": 0,
+              "low": 4,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 2,
+              "degree": 156,
+              "gusts": {
+                "value": 6,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 12,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T05:00:00+02:00",
+            "from": "2025-04-02T04:00:00+02:00",
+            "to": "2025-04-02T05:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 20,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 10
+            },
+            "relativeHumidity": 61,
+            "pressure": 1016,
+            "clouds": {
+              "high": 0,
+              "low": 4,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südwestwind",
+              "text": "SW",
+              "speed": 4,
+              "degree": 242,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 10,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T06:00:00+02:00",
+            "from": "2025-04-02T05:00:00+02:00",
+            "to": "2025-04-02T06:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 45,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 10
+            },
+            "relativeHumidity": 70,
+            "pressure": 1016,
+            "clouds": {
+              "high": 0,
+              "low": 4,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 4,
+              "degree": 256,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 10,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T07:00:00+02:00",
+            "from": "2025-04-02T06:00:00+02:00",
+            "to": "2025-04-02T07:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "n_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.1,
+              "rain": 0.1,
+              "snow": 0,
+              "probability": 90,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 9
+            },
+            "relativeHumidity": 69,
+            "pressure": 1017,
+            "clouds": {
+              "high": 0,
+              "low": 6,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "speed": 4,
+              "degree": 340,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 10,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T08:00:00+02:00",
+            "from": "2025-04-02T07:00:00+02:00",
+            "to": "2025-04-02T08:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "d_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.6,
+              "rain": 0.6,
+              "snow": 0,
+              "probability": 90,
+              "class": 1
+            },
+            "temperature": {
+              "avg": 10
+            },
+            "relativeHumidity": 62,
+            "pressure": 1017,
+            "clouds": {
+              "high": 0,
+              "low": 8,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "speed": 8,
+              "degree": 2,
+              "gusts": {
+                "value": 15,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 9,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T09:00:00+02:00",
+            "from": "2025-04-02T08:00:00+02:00",
+            "to": "2025-04-02T09:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 63,
+              "text": "Mäßiger Regen",
+              "icon": "d_63.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_63.svg"
+            },
+            "weatherAggregated": {
+              "state": 2002,
+              "text": "Anhaltender Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d250/icon.svg"
+            },
+            "prec": {
+              "sum": 1.6,
+              "rain": 1.6,
+              "snow": 0,
+              "probability": 90,
+              "class": 1
+            },
+            "temperature": {
+              "avg": 10
+            },
+            "relativeHumidity": 65,
+            "pressure": 1018,
+            "clouds": {
+              "high": 0,
+              "low": 7,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "speed": 13,
+              "degree": 356,
+              "gusts": {
+                "value": 25,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 8,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T10:00:00+02:00",
+            "from": "2025-04-02T09:00:00+02:00",
+            "to": "2025-04-02T10:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 63,
+              "text": "Mäßiger Regen",
+              "icon": "d_63.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_63.svg"
+            },
+            "weatherAggregated": {
+              "state": 2002,
+              "text": "Anhaltender Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d250/icon.svg"
+            },
+            "prec": {
+              "sum": 1.8,
+              "rain": 1.8,
+              "snow": 0,
+              "probability": 90,
+              "class": 1
+            },
+            "temperature": {
+              "avg": 11
+            },
+            "relativeHumidity": 68,
+            "pressure": 1018,
+            "clouds": {
+              "high": 0,
+              "low": 6,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "speed": 15,
+              "degree": 358,
+              "gusts": {
+                "value": 28,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 9,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T11:00:00+02:00",
+            "from": "2025-04-02T10:00:00+02:00",
+            "to": "2025-04-02T11:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 63,
+              "text": "Mäßiger Regen",
+              "icon": "d_63.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_63.svg"
+            },
+            "weatherAggregated": {
+              "state": 2086,
+              "text": "Zeitweise Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d250/icon.svg"
+            },
+            "prec": {
+              "sum": 0.1,
+              "rain": 0.1,
+              "snow": 0,
+              "probability": 75,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 11
+            },
+            "relativeHumidity": 62,
+            "pressure": 1019,
+            "clouds": {
+              "high": 0,
+              "low": 6,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "speed": 11,
+              "degree": 3,
+              "gusts": {
+                "value": 28,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 10,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T12:00:00+02:00",
+            "from": "2025-04-02T11:00:00+02:00",
+            "to": "2025-04-02T12:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "d_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.1,
+              "rain": 0.1,
+              "snow": 0,
+              "probability": 90,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 12
+            },
+            "relativeHumidity": 56,
+            "pressure": 1019,
+            "clouds": {
+              "high": 0,
+              "low": 5,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "speed": 14,
+              "degree": 356,
+              "gusts": {
+                "value": 26,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 10,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T13:00:00+02:00",
+            "from": "2025-04-02T12:00:00+02:00",
+            "to": "2025-04-02T13:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "d_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.1,
+              "rain": 0.1,
+              "snow": 0,
+              "probability": 90,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 13
+            },
+            "relativeHumidity": 55,
+            "pressure": 1019,
+            "clouds": {
+              "high": 0,
+              "low": 5,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "speed": 13,
+              "degree": 16,
+              "gusts": {
+                "value": 27,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 12,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T14:00:00+02:00",
+            "from": "2025-04-02T13:00:00+02:00",
+            "to": "2025-04-02T14:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "d_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.2,
+              "rain": 0.2,
+              "snow": 0,
+              "probability": 90,
+              "class": 1
+            },
+            "temperature": {
+              "avg": 14
+            },
+            "relativeHumidity": 54,
+            "pressure": 1019,
+            "clouds": {
+              "high": 0,
+              "low": 5,
+              "middle": 8,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordostwind",
+              "text": "NO",
+              "speed": 13,
+              "degree": 47,
+              "gusts": {
+                "value": 27,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 13,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T15:00:00+02:00",
+            "from": "2025-04-02T14:00:00+02:00",
+            "to": "2025-04-02T15:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "d_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.1,
+              "rain": 0.1,
+              "snow": 0,
+              "probability": 90,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 14
+            },
+            "relativeHumidity": 52,
+            "pressure": 1019,
+            "clouds": {
+              "high": 0,
+              "low": 4,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordostwind",
+              "text": "NO",
+              "speed": 10,
+              "degree": 41,
+              "gusts": {
+                "value": 24,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 13,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T16:00:00+02:00",
+            "from": "2025-04-02T15:00:00+02:00",
+            "to": "2025-04-02T16:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 60,
+              "text": "Leichter Regen",
+              "icon": "d_60.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_60.svg"
+            },
+            "weatherAggregated": {
+              "state": 1312,
+              "text": "Leichter Regen",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d220/icon.svg"
+            },
+            "prec": {
+              "sum": 0.1,
+              "rain": 0.1,
+              "snow": 0,
+              "probability": 90,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 15
+            },
+            "relativeHumidity": 50,
+            "pressure": 1018,
+            "clouds": {
+              "high": 0,
+              "low": 3,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordostwind",
+              "text": "NO",
+              "speed": 9,
+              "degree": 26,
+              "gusts": {
+                "value": 22,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 2,
+            "windchill": 15,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T17:00:00+02:00",
+            "from": "2025-04-02T16:00:00+02:00",
+            "to": "2025-04-02T17:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "d_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 45,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 15
+            },
+            "relativeHumidity": 48,
+            "pressure": 1018,
+            "clouds": {
+              "high": 0,
+              "low": 5,
+              "middle": 6,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordostwind",
+              "text": "NO",
+              "speed": 7,
+              "degree": 30,
+              "gusts": {
+                "value": 17,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 1,
+            "windchill": 15,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T18:00:00+02:00",
+            "from": "2025-04-02T17:00:00+02:00",
+            "to": "2025-04-02T18:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "d_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 25,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 15
+            },
+            "relativeHumidity": 49,
+            "pressure": 1018,
+            "clouds": {
+              "high": 0,
+              "low": 7,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "speed": 7,
+              "degree": 18,
+              "gusts": {
+                "value": 14,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 15,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T19:00:00+02:00",
+            "from": "2025-04-02T18:00:00+02:00",
+            "to": "2025-04-02T19:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "d_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 10,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 14
+            },
+            "relativeHumidity": 52,
+            "pressure": 1019,
+            "clouds": {
+              "high": 0,
+              "low": 5,
+              "middle": 6,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 10,
+              "degree": 327,
+              "gusts": {
+                "value": 18,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 13,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T20:00:00+02:00",
+            "from": "2025-04-02T19:00:00+02:00",
+            "to": "2025-04-02T20:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 13
+            },
+            "relativeHumidity": 55,
+            "pressure": 1019,
+            "clouds": {
+              "high": 0,
+              "low": 3,
+              "middle": 7,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 8,
+              "degree": 320,
+              "gusts": {
+                "value": 19,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 13,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T21:00:00+02:00",
+            "from": "2025-04-02T20:00:00+02:00",
+            "to": "2025-04-02T21:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 5,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 13
+            },
+            "relativeHumidity": 58,
+            "pressure": 1020,
+            "clouds": {
+              "high": 0,
+              "low": 3,
+              "middle": 6,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 7,
+              "degree": 302,
+              "gusts": {
+                "value": 14,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 13,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T22:00:00+02:00",
+            "from": "2025-04-02T21:00:00+02:00",
+            "to": "2025-04-02T22:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 12
+            },
+            "relativeHumidity": 63,
+            "pressure": 1020,
+            "clouds": {
+              "high": 0,
+              "low": 3,
+              "middle": 6,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 6,
+              "degree": 301,
+              "gusts": {
+                "value": 12,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 12,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-02T23:00:00+02:00",
+            "from": "2025-04-02T22:00:00+02:00",
+            "to": "2025-04-02T23:00:00+02:00",
+            "dateFormated": "2025-04-02",
+            "period": 1,
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 1106,
+              "text": "Wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 12
+            },
+            "relativeHumidity": 66,
+            "pressure": 1020,
+            "clouds": {
+              "high": 0,
+              "low": 3,
+              "middle": 5,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 5,
+              "degree": 291,
+              "gusts": {
+                "value": 11,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 12,
+            "isNight": true,
+            "hasWarnings": false
+          }
+        ]
+      },
+      {
+        "date": "2025-04-03T00:00:00+02:00",
+        "sunrise": "2025-04-03T07:02:48+02:00",
+        "sunset": "2025-04-03T19:55:59+02:00",
+        "astronomy": {
+          "dawn": "2025-04-03T06:32:54+02:00",
+          "sunrise": "2025-04-03T07:02:48+02:00",
+          "suntransit": "2025-04-03T13:29:31+02:00",
+          "sunset": "2025-04-03T19:55:59+02:00",
+          "dusk": "2025-04-03T20:27:04+02:00",
+          "moonrise": "2025-04-03T09:47:39+02:00",
+          "moontransit": "2025-04-03T18:20:09+02:00",
+          "moonset": "2025-04-04T02:54:44+02:00",
+          "moonphase": {
+            "value": 2,
+            "text": "Zunehmende Sichel"
+          },
+          "moonzodiac": {
+            "value": 3,
+            "text": "Zwillinge"
+          }
+        },
+        "summary": {
+          "typeLabel": "",
+          "from": "2025-04-03T06:00:00+02:00",
+          "to": "2025-04-03T22:00:00+02:00",
+          "temperature": {
+            "min": 8,
+            "max": 20
+          },
+          "weather": {
+            "state": 1,
+            "text": "Leicht bewölkt",
+            "icon": "d_1.svg",
+            "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_1.svg"
+          },
+          "weatherAggregated": {
+            "state": 2209,
+            "text": "Wechselnd bewölkt, teils sonnig",
+            "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d110/icon.svg"
+          },
+          "prec": {
+            "sum": 0,
+            "rain": 0,
+            "snow": 0,
+            "probability": 0,
+            "class": 0
+          },
+          "wind": {
+            "unit": "km/h",
+            "direction": "Südostwind",
+            "text": "SO",
+            "avg": 4,
+            "min": 1,
+            "max": 6,
+            "degree": 135,
+            "gusts": {
+              "value": 13,
+              "text": null
+            },
+            "significantWind": false
+          },
+          "windchill": {
+            "min": 8,
+            "max": 22
+          },
+          "pressure": {
+            "min": 1020,
+            "max": 1023,
+            "avg": 1021
+          },
+          "relativeHumidity": {
+            "min": 34,
+            "max": 83,
+            "avg": 53
+          },
+          "clouds": {
+            "min": 0,
+            "max": 6,
+            "avg": 1
+          },
+          "snowLine": {
+            "min": null,
+            "max": null,
+            "unit": "m"
+          },
+          "uvIndex": {
+            "min": 0,
+            "max": 8
+          },
+          "freshSnow": 0,
+          "sunHours": 11,
+          "rainHours": 0,
+          "isNight": false
+        },
+        "spaces": [
+          {
+            "type": "morning",
+            "typeLabel": "Morgens",
+            "from": "2025-04-03T06:00:00+02:00",
+            "to": "2025-04-03T12:00:00+02:00",
+            "temperature": {
+              "min": 8,
+              "max": 17
+            },
+            "weather": {
+              "state": 1,
+              "text": "Leicht bewölkt",
+              "icon": "d_1.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_1.svg"
+            },
+            "weatherAggregated": {
+              "state": 2209,
+              "text": "Wechselnd bewölkt, teils sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d110/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "avg": 3,
+              "min": 2,
+              "max": 4,
+              "degree": 270,
+              "gusts": {
+                "value": 9,
+                "text": null
+              },
+              "significantWind": false
+            },
+            "windchill": {
+              "min": 8,
+              "max": 19
+            },
+            "pressure": {
+              "min": 1022,
+              "max": 1023,
+              "avg": 1022
+            },
+            "relativeHumidity": {
+              "min": 45,
+              "max": 83,
+              "avg": 70
+            },
+            "clouds": {
+              "min": 0,
+              "max": 6,
+              "avg": 3
+            },
+            "snowLine": {
+              "min": null,
+              "max": null,
+              "unit": "m"
+            },
+            "uvIndex": {
+              "min": 0,
+              "max": 7
+            },
+            "freshSnow": 0,
+            "sunHours": 3,
+            "rainHours": 0,
+            "isNight": false
+          },
+          {
+            "type": "afternoon",
+            "typeLabel": "Mittags",
+            "from": "2025-04-03T12:01:00+02:00",
+            "to": "2025-04-03T18:00:00+02:00",
+            "temperature": {
+              "min": 18,
+              "max": 20
+            },
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 2201,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "avg": 4,
+              "min": 1,
+              "max": 6,
+              "degree": 135,
+              "gusts": {
+                "value": 13,
+                "text": null
+              },
+              "significantWind": false
+            },
+            "windchill": {
+              "min": 19,
+              "max": 22
+            },
+            "pressure": {
+              "min": 1020,
+              "max": 1022,
+              "avg": 1021
+            },
+            "relativeHumidity": {
+              "min": 34,
+              "max": 40,
+              "avg": 36
+            },
+            "clouds": {
+              "min": 0,
+              "max": 1,
+              "avg": 0
+            },
+            "snowLine": {
+              "min": null,
+              "max": null,
+              "unit": "m"
+            },
+            "uvIndex": {
+              "min": 3,
+              "max": 8
+            },
+            "freshSnow": 0,
+            "sunHours": 5,
+            "rainHours": 0,
+            "isNight": false
+          },
+          {
+            "type": "evening",
+            "typeLabel": "Abends",
+            "from": "2025-04-03T18:01:00+02:00",
+            "to": "2025-04-03T22:00:00+02:00",
+            "temperature": {
+              "min": 15,
+              "max": 19
+            },
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 2201,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "avg": 5,
+              "min": 4,
+              "max": 6,
+              "degree": 135,
+              "gusts": {
+                "value": 13,
+                "text": null
+              },
+              "significantWind": false
+            },
+            "windchill": {
+              "min": 15,
+              "max": 20
+            },
+            "pressure": {
+              "min": 1020,
+              "max": 1022,
+              "avg": 1021
+            },
+            "relativeHumidity": {
+              "min": 36,
+              "max": 57,
+              "avg": 47
+            },
+            "clouds": {
+              "min": 0,
+              "max": 0,
+              "avg": 0
+            },
+            "snowLine": {
+              "min": null,
+              "max": null,
+              "unit": "m"
+            },
+            "uvIndex": {
+              "min": 0,
+              "max": 2
+            },
+            "freshSnow": 0,
+            "sunHours": 1,
+            "rainHours": 0,
+            "isNight": false
+          },
+          {
+            "type": "night",
+            "typeLabel": "Nachts",
+            "from": "2025-04-03T22:01:00+02:00",
+            "to": "2025-04-04T06:00:00+02:00",
+            "temperature": {
+              "min": 10,
+              "max": 14
+            },
+            "weather": {
+              "state": 0,
+              "text": "Klar",
+              "icon": "n_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 2201,
+              "text": "Klar",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwind",
+              "text": "N",
+              "avg": 4,
+              "min": 3,
+              "max": 4,
+              "degree": 0,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significantWind": false
+            },
+            "windchill": {
+              "min": 10,
+              "max": 15
+            },
+            "pressure": {
+              "min": 1022,
+              "max": 1022,
+              "avg": 1022
+            },
+            "relativeHumidity": {
+              "min": 61,
+              "max": 79,
+              "avg": 72
+            },
+            "clouds": {
+              "min": 0,
+              "max": 0,
+              "avg": 0
+            },
+            "snowLine": {
+              "min": null,
+              "max": null,
+              "unit": "m"
+            },
+            "uvIndex": {
+              "min": 0,
+              "max": 0
+            },
+            "freshSnow": 0,
+            "sunHours": 0,
+            "rainHours": 0,
+            "isNight": true
+          }
+        ],
+        "hourly": [
+          {
+            "date": "2025-04-03T00:00:00+02:00",
+            "from": "2025-04-02T23:00:00+02:00",
+            "to": "2025-04-03T00:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 1106,
+              "text": "Wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 11
+            },
+            "relativeHumidity": 67,
+            "pressure": 1021,
+            "clouds": {
+              "high": 0,
+              "low": 4,
+              "middle": 4,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 5,
+              "degree": 287,
+              "gusts": {
+                "value": 10,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 11,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T01:00:00+02:00",
+            "from": "2025-04-03T00:00:00+02:00",
+            "to": "2025-04-03T01:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 1106,
+              "text": "Wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 11
+            },
+            "relativeHumidity": 70,
+            "pressure": 1021,
+            "clouds": {
+              "high": 0,
+              "low": 3,
+              "middle": 4,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 5,
+              "degree": 293,
+              "gusts": {
+                "value": 10,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 11,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T02:00:00+02:00",
+            "from": "2025-04-03T01:00:00+02:00",
+            "to": "2025-04-03T02:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 1106,
+              "text": "Wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 10
+            },
+            "relativeHumidity": 74,
+            "pressure": 1022,
+            "clouds": {
+              "high": 5,
+              "low": 3,
+              "middle": 4,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 4,
+              "degree": 286,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 10,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T03:00:00+02:00",
+            "from": "2025-04-03T02:00:00+02:00",
+            "to": "2025-04-03T03:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 3,
+              "text": "Bedeckt",
+              "icon": "n_3.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_3.svg"
+            },
+            "weatherAggregated": {
+              "state": 1107,
+              "text": "Stark bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n130/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 10
+            },
+            "relativeHumidity": 77,
+            "pressure": 1022,
+            "clouds": {
+              "high": 7,
+              "low": 2,
+              "middle": 5,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 4,
+              "degree": 268,
+              "gusts": {
+                "value": 7,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 10,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T04:00:00+02:00",
+            "from": "2025-04-03T03:00:00+02:00",
+            "to": "2025-04-03T04:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 1106,
+              "text": "Wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 9
+            },
+            "relativeHumidity": 78,
+            "pressure": 1022,
+            "clouds": {
+              "high": 7,
+              "low": 3,
+              "middle": 3,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 3,
+              "degree": 275,
+              "gusts": {
+                "value": 7,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 9,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T05:00:00+02:00",
+            "from": "2025-04-03T04:00:00+02:00",
+            "to": "2025-04-03T05:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 1106,
+              "text": "Wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 9
+            },
+            "relativeHumidity": 79,
+            "pressure": 1022,
+            "clouds": {
+              "high": 8,
+              "low": 3,
+              "middle": 1,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 4,
+              "degree": 273,
+              "gusts": {
+                "value": 6,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 9,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T06:00:00+02:00",
+            "from": "2025-04-03T05:00:00+02:00",
+            "to": "2025-04-03T06:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 1106,
+              "text": "Wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 8
+            },
+            "relativeHumidity": 82,
+            "pressure": 1022,
+            "clouds": {
+              "high": 8,
+              "low": 4,
+              "middle": 2,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 4,
+              "degree": 282,
+              "gusts": {
+                "value": 7,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 8,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T07:00:00+02:00",
+            "from": "2025-04-03T06:00:00+02:00",
+            "to": "2025-04-03T07:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 2,
+              "text": "Wolkig",
+              "icon": "n_2.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_2.svg"
+            },
+            "weatherAggregated": {
+              "state": 1106,
+              "text": "Wolkig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n120/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 8
+            },
+            "relativeHumidity": 83,
+            "pressure": 1022,
+            "clouds": {
+              "high": 8,
+              "low": 2,
+              "middle": 2,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 4,
+              "degree": 293,
+              "gusts": {
+                "value": 7,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 8,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T08:00:00+02:00",
+            "from": "2025-04-03T07:00:00+02:00",
+            "to": "2025-04-03T08:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 1,
+              "text": "Leicht bewölkt",
+              "icon": "d_1.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_1.svg"
+            },
+            "weatherAggregated": {
+              "state": 1103,
+              "text": "Leicht bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d110/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 8
+            },
+            "relativeHumidity": 82,
+            "pressure": 1022,
+            "clouds": {
+              "high": 3,
+              "low": 1,
+              "middle": 2,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Nordwestwind",
+              "text": "NW",
+              "speed": 3,
+              "degree": 295,
+              "gusts": {
+                "value": 7,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 8,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T09:00:00+02:00",
+            "from": "2025-04-03T08:00:00+02:00",
+            "to": "2025-04-03T09:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 1,
+              "text": "Leicht bewölkt",
+              "icon": "d_1.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_1.svg"
+            },
+            "weatherAggregated": {
+              "state": 1103,
+              "text": "Leicht bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d110/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 10
+            },
+            "relativeHumidity": 77,
+            "pressure": 1023,
+            "clouds": {
+              "high": 1,
+              "low": 0,
+              "middle": 2,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 4,
+              "degree": 284,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 1,
+            "windchill": 10,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T10:00:00+02:00",
+            "from": "2025-04-03T09:00:00+02:00",
+            "to": "2025-04-03T10:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 12
+            },
+            "relativeHumidity": 67,
+            "pressure": 1023,
+            "clouds": {
+              "high": 2,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 4,
+              "degree": 268,
+              "gusts": {
+                "value": 9,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 3,
+            "windchill": 12,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T11:00:00+02:00",
+            "from": "2025-04-03T10:00:00+02:00",
+            "to": "2025-04-03T11:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 1,
+              "text": "Leicht bewölkt",
+              "icon": "d_1.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_1.svg"
+            },
+            "weatherAggregated": {
+              "state": 1103,
+              "text": "Leicht bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d110/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 15
+            },
+            "relativeHumidity": 56,
+            "pressure": 1023,
+            "clouds": {
+              "high": 6,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südwestwind",
+              "text": "SW",
+              "speed": 2,
+              "degree": 239,
+              "gusts": {
+                "value": 9,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 5,
+            "windchill": 16,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T12:00:00+02:00",
+            "from": "2025-04-03T11:00:00+02:00",
+            "to": "2025-04-03T12:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 1,
+              "text": "Leicht bewölkt",
+              "icon": "d_1.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_1.svg"
+            },
+            "weatherAggregated": {
+              "state": 1103,
+              "text": "Leicht bewölkt",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d110/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 17
+            },
+            "relativeHumidity": 45,
+            "pressure": 1023,
+            "clouds": {
+              "high": 5,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Westwind",
+              "text": "W",
+              "speed": 2,
+              "degree": 257,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 7,
+            "windchill": 19,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T13:00:00+02:00",
+            "from": "2025-04-03T12:00:00+02:00",
+            "to": "2025-04-03T13:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 18
+            },
+            "relativeHumidity": 40,
+            "pressure": 1022,
+            "clouds": {
+              "high": 3,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südwestwind",
+              "text": "SW",
+              "speed": 2,
+              "degree": 220,
+              "gusts": {
+                "value": 7,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 8,
+            "windchill": 20,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T14:00:00+02:00",
+            "from": "2025-04-03T13:00:00+02:00",
+            "to": "2025-04-03T14:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 19
+            },
+            "relativeHumidity": 37,
+            "pressure": 1021,
+            "clouds": {
+              "high": 1,
+              "low": 1,
+              "middle": 0,
+              "eights": 1
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 1,
+              "degree": 151,
+              "gusts": {
+                "value": 6,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 8,
+            "windchill": 19,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T15:00:00+02:00",
+            "from": "2025-04-03T14:00:00+02:00",
+            "to": "2025-04-03T15:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 20
+            },
+            "relativeHumidity": 35,
+            "pressure": 1021,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 2,
+              "degree": 146,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 8,
+            "windchill": 22,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T16:00:00+02:00",
+            "from": "2025-04-03T15:00:00+02:00",
+            "to": "2025-04-03T16:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 20
+            },
+            "relativeHumidity": 34,
+            "pressure": 1020,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 5,
+              "degree": 140,
+              "gusts": {
+                "value": 12,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 7,
+            "windchill": 21,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T17:00:00+02:00",
+            "from": "2025-04-03T16:00:00+02:00",
+            "to": "2025-04-03T17:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 20
+            },
+            "relativeHumidity": 34,
+            "pressure": 1020,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 5,
+              "degree": 151,
+              "gusts": {
+                "value": 13,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 5,
+            "windchill": 21,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T18:00:00+02:00",
+            "from": "2025-04-03T17:00:00+02:00",
+            "to": "2025-04-03T18:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 20
+            },
+            "relativeHumidity": 35,
+            "pressure": 1020,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 6,
+              "degree": 140,
+              "gusts": {
+                "value": 13,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 3,
+            "windchill": 21,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T19:00:00+02:00",
+            "from": "2025-04-03T18:00:00+02:00",
+            "to": "2025-04-03T19:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Sonnig",
+              "icon": "d_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/d_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Sonnig",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/d100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 19
+            },
+            "relativeHumidity": 36,
+            "pressure": 1020,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 6,
+              "degree": 131,
+              "gusts": {
+                "value": 13,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 2,
+            "windchill": 20,
+            "isNight": false,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T20:00:00+02:00",
+            "from": "2025-04-03T19:00:00+02:00",
+            "to": "2025-04-03T20:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Klar",
+              "icon": "n_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Klar",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 18
+            },
+            "relativeHumidity": 43,
+            "pressure": 1021,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 4,
+              "degree": 135,
+              "gusts": {
+                "value": 12,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 19,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T21:00:00+02:00",
+            "from": "2025-04-03T20:00:00+02:00",
+            "to": "2025-04-03T21:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Klar",
+              "icon": "n_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Klar",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 16
+            },
+            "relativeHumidity": 50,
+            "pressure": 1022,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 4,
+              "degree": 117,
+              "gusts": {
+                "value": 7,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 17,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T22:00:00+02:00",
+            "from": "2025-04-03T21:00:00+02:00",
+            "to": "2025-04-03T22:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Klar",
+              "icon": "n_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Klar",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 15
+            },
+            "relativeHumidity": 57,
+            "pressure": 1022,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 5,
+              "degree": 119,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 15,
+            "isNight": true,
+            "hasWarnings": false
+          },
+          {
+            "date": "2025-04-03T23:00:00+02:00",
+            "from": "2025-04-03T22:00:00+02:00",
+            "to": "2025-04-03T23:00:00+02:00",
+            "dateFormated": "2025-04-03",
+            "period": 1,
+            "weather": {
+              "state": 0,
+              "text": "Klar",
+              "icon": "n_0.svg",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv5/images/icons/weather/n_0.svg"
+            },
+            "weatherAggregated": {
+              "state": 1101,
+              "text": "Klar",
+              "iconUrl": "https://cs3.wettercomassets.com/wcomv6/uwsv2/iconsv2/n100/icon.svg"
+            },
+            "prec": {
+              "sum": 0,
+              "rain": 0,
+              "snow": 0,
+              "probability": 0,
+              "class": 0
+            },
+            "temperature": {
+              "avg": 14
+            },
+            "relativeHumidity": 61,
+            "pressure": 1022,
+            "clouds": {
+              "high": 0,
+              "low": 0,
+              "middle": 0,
+              "eights": 0
+            },
+            "wind": {
+              "unit": "km/h",
+              "direction": "Südostwind",
+              "text": "SO",
+              "speed": 4,
+              "degree": 115,
+              "gusts": {
+                "value": 8,
+                "text": null
+              },
+              "significationWind": false
+            },
+            "uvIndex": 0,
+            "windchill": 15,
+            "isNight": true,
+            "hasWarnings": false
+          }
+        ]
+      }
+    ]
+  }
+}

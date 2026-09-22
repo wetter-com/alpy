@@ -1,0 +1,99 @@
+{
+  "items": [
+    {
+      "id": "4143",
+      "name": "Saas-Almagell",
+      "distance": 6.49587841586532,
+      "normalized": {
+        "countryName": "schweiz",
+        "name": "saas-almagell",
+        "distance": "6 km"
+      },
+      "locationInformation": {
+        "countryName": "Schweiz"
+      },
+      "season": {
+        "open": false
+      },
+      "sponsoring": {
+        "isSponsored": true
+      }
+    },
+    {
+      "id": "4129",
+      "name": "Saas-Fee",
+      "distance": 6.585359478391384,
+      "normalized": {
+        "countryName": "schweiz",
+        "name": "saas-fee",
+        "distance": "7 km"
+      },
+      "locationInformation": {
+        "countryName": "Schweiz"
+      },
+      "season": {
+        "open": true
+      },
+      "sponsoring": {
+        "isSponsored": false
+      }
+    },
+    {
+      "id": "4067",
+      "name": "Saas-Grund – Hohsaas",
+      "distance": 9.151168397212944,
+      "normalized": {
+        "countryName": "schweiz",
+        "name": "saas-grund-hohsaas",
+        "distance": "9 km"
+      },
+      "locationInformation": {
+        "countryName": "Schweiz"
+      },
+      "season": {
+        "open": false
+      },
+      "sponsoring": {
+        "isSponsored": false
+      }
+    },
+    {
+      "id": "4318",
+      "name": "Macugnaga",
+      "distance": 9.851299711534127,
+      "normalized": {
+        "countryName": "italien",
+        "name": "macugnaga",
+        "distance": "10 km"
+      },
+      "locationInformation": {
+        "countryName": "Italien"
+      },
+      "season": {
+        "open": false
+      },
+      "sponsoring": {
+        "isSponsored": false
+      }
+    },
+    {
+      "id": "69491",
+      "name": "Saas-Balen",
+      "distance": 11.971573753057646,
+      "normalized": {
+        "countryName": "schweiz",
+        "name": "saas-balen",
+        "distance": "12 km"
+      },
+      "locationInformation": {
+        "countryName": "Schweiz"
+      },
+      "season": {
+        "open": false
+      },
+      "sponsoring": {
+        "isSponsored": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "items": [
+    {
+      "name": "Albonabahn I",
+      "type": "chair",
+      "open": true
+    },
+    {
+      "name": "Albonabahn II",
+      "type": "gondolas",
+      "open": true
+    },
+    {
+      "name": "Albonagratbahn",
+      "type": "chair",
+      "open": true
+    },
+    {
+      "name": "Angerlift",
+      "type": "ropeTow",
+      "open": false
+    },
+    {
+      "name": "Arlenmähderbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Fangbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Flexenbahn",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Galzigbahn",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Gampbergbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Gampenbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Kapallbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Kindlisfeldlift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Maassbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Maienseelift I",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Mattunbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Muldenlift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Nasserein-Kinderpark (Übungslift)",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Nassereinbahn",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Nassereinlift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Osthangbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Rauzlift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Rendlbahn",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Riffelbahn I",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Riffelbahn II",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Salzbödenlift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Schindlergratbahn",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Schöngrabenlift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "St. Christophbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Tanzbödenbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Uebungslift St. Christoph",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Valfagehrbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Vallugabahn I",
+      "type": "aerialCableway",
+      "open": false
+    },
+    {
+      "name": "Vallugabahn II",
+      "type": "aerialCableway",
+      "open": false
+    },
+    {
+      "name": "Vallugalift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Walchlift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Zammermoosbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Übungslifte Gampen I + II",
+      "type": "tbar",
+      "open": null
+    },
+    {
+      "name": "Auenfeldjet",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Babylift",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Babylift Berghof",
+      "type": "ropeTow",
+      "open": null
+    },
+    {
+      "name": "Balmengrat",
+      "type": "ropeTow",
+      "open": false
+    },
+    {
+      "name": "Bergbahn Oberlech",
+      "type": "aerialCableway",
+      "open": true
+    },
+    {
+      "name": "Flexenbahn",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Hasensprung",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Hexenboden",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Hinterwies",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Kriegerhorn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Madlochbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Muggengrat",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Petersbodenbahn",
+      "type": "chair",
+      "open": true
+    },
+    {
+      "name": "Rotschrofen",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Rüfikopfbahn I",
+      "type": "aerialCableway",
+      "open": true
+    },
+    {
+      "name": "Rüfikopf II",
+      "type": "aerialCableway",
+      "open": false
+    },
+    {
+      "name": "Schafalp",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Schlegelkopf",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Schlegelkopf",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Schlosskopf",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Schüttboden",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Seekopf",
+      "type": "chair",
+      "open": true
+    },
+    {
+      "name": "Skischullift",
+      "type": "ropeTow",
+      "open": null
+    },
+    {
+      "name": "Steinmähder",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Super Baby",
+      "type": "ropeTow",
+      "open": false
+    },
+    {
+      "name": "Trittalp",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Trittkopfbahn I",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Trittkopfbahn II",
+      "type": "gondolas",
+      "open": false
+    },
+    {
+      "name": "Weibermahd",
+      "type": "mixed",
+      "open": false
+    },
+    {
+      "name": "Zugerberg",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Zürsersee",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Übungshang",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Übungslift Flühen",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Übungslift Oberlech",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Übungslift Schwarzwand",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Hochalpbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Jägeralp-Express",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Karhornbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Kitzeliftle",
+      "type": "magicCarpets",
+      "open": false
+    },
+    {
+      "name": "Kuchlbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Körbliftle",
+      "type": "tbar",
+      "open": false
+    },
+    {
+      "name": "Salober-Jet",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Skischaukel Falken-Körbersee",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Skischaukel Falken-Spielboden",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Sonnen-Jet",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Sonnencruiser",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Steffisalp-Express",
+      "type": "chair",
+      "open": true
+    },
+    {
+      "name": "Wannenkopfbahn",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Wartherhorn-Express",
+      "type": "chair",
+      "open": false
+    },
+    {
+      "name": "Maienseelift II",
+      "type": null,
+      "open": false
+    }
+  ]
+}

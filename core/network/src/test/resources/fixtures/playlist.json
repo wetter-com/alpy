@@ -1,0 +1,215 @@
+{
+  "id": "1234567890",
+  "name": "foobar",
+  "items": [
+    {
+      "type": "teaser",
+      "id": "1000",
+      "content": {
+        "id": "1000",
+        "title": "foobar",
+        "isAdvert": false,
+        "description": {
+          "short": "baz"
+        },
+        "thumbnails": {
+          "pattern": "<<HEIGHT>>_<<WIDTH>>.webp"
+        },
+        "link": {
+          "path": "/deutschland/DE0001020.html",
+          "text": null,
+          "target": "_self"
+        },
+        "buttonText": "show more",
+        "tags": [],
+        "tracking": {
+          "ai": false
+        },
+        "dates": {
+          "created": "mockedDate",
+          "modified": "mockedDate"
+        },
+        "duration": null,
+        "normalized": {
+          "channel": "",
+          "title": "foobar"
+        },
+        "seo": {
+          "slug": "some/slug",
+          "title": "seo title"
+        },
+        "partner": {
+          "id": "1234567890",
+          "canonicalName": "foobar",
+          "name": "foobar",
+          "isActive": true
+        }
+      }
+    },
+    {
+      "type": "article",
+      "id": "2000",
+      "content": {
+        "id": "2000",
+        "thumbnails": {
+          "pattern": "<<WIDTH>>_<<HEIGHT>>.jpg"
+        },
+        "link": {
+          "path": "/deutschland/DE0001020.html",
+          "text": null,
+          "target": "_self"
+        },
+        "buttonText": "show more",
+        "title": "foobar",
+        "normalized": {
+          "title": "foobar",
+          "channel": ""
+        },
+        "description": {
+          "short": ""
+        },
+        "isAdvert": false,
+        "tracking": {
+          "ai": false
+        },
+        "duration": null
+      }
+    },
+    {
+      "type": "video",
+      "id": "3000",
+      "content": {
+        "id": "3000",
+        "thumbnails": {
+          "pattern": "<<WIDTH>>_<<HEIGHT>>.jpg"
+        },
+        "link": {
+          "path": "/deutschland/DE0001020.html",
+          "text": null,
+          "target": "_self"
+        },
+        "buttonText": "show more",
+        "tags": [],
+        "title": "foobar",
+        "media": [
+          {
+            "status": "active"
+          }
+        ],
+        "channel": {
+          "name": "news"
+        },
+        "dates": {
+          "created": "mockedDate",
+          "modified": "mockedDate"
+        },
+        "isAdvert": true,
+        "tracking": {
+          "ai": true
+        },
+        "duration": 123,
+        "normalized": {
+          "title": "foobar",
+          "channel": "news"
+        },
+        "seo": {
+          "slug": "news/foobar",
+          "title": "seo title"
+        },
+        "description": {
+          "short": ""
+        }
+      }
+    },
+    {
+      "type": "livecam",
+      "id": "4000",
+      "content": {
+        "id": "4000",
+        "thumbnails": {
+          "pattern": "<<WIDTH>>_<<HEIGHT>>.jpg"
+        },
+        "link": {
+          "path": "/deutschland/DE0001020.html",
+          "text": null,
+          "target": "_self"
+        },
+        "buttonText": "show more",
+        "tags": [
+          "playerversion2"
+        ],
+        "title": "foobar",
+        "media": [
+          {
+            "status": "active"
+          }
+        ],
+        "channel": {
+          "name": "Kolumne"
+        },
+        "dates": {
+          "created": "mockedDate",
+          "modified": "mockedDate"
+        },
+        "isAdvert": true,
+        "tracking": {
+          "ai": true
+        },
+        "normalized": {
+          "title": "foobar",
+          "channel": "kolumne"
+        },
+        "description": {
+          "short": ""
+        },
+        "duration": null
+      }
+    },
+    {
+      "type": "livecam",
+      "id": "5000",
+      "content": {
+        "id": "5000",
+        "thumbnails": {
+          "pattern": "<<WIDTH>>_<<HEIGHT>>.jpg"
+        },
+        "link": {
+          "path": "/deutschland/DE0004130.html",
+          "text": null,
+          "target": "_self"
+        },
+        "buttonText": "show more",
+        "tags": [],
+        "title": "foobar",
+        "media": [
+          {
+            "status": "active"
+          }
+        ],
+        "channel": {
+          "name": "Kolumne"
+        },
+        "dates": {
+          "created": "mockedDate",
+          "modified": "mockedDate"
+        },
+        "isAdvert": true,
+        "tracking": {
+          "ai": true
+        },
+        "normalized": {
+          "title": "hello-world",
+          "channel": "kolumne"
+        },
+        "description": {
+          "short": ""
+        },
+        "duration": null,
+        "seo": {
+          "slug": "some/livecam/slug",
+          "title": "hello-world"
+        }
+      }
+    }
+  ]
+}

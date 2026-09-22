@@ -1,0 +1,361 @@
+{
+  "id": "4105",
+  "name": "Portes du Soleil",
+  "normalized": {
+    "name": "portes-du-soleil",
+    "countryName": "schweiz"
+  },
+  "avalancheInformation": {
+    "warningLevel": 3
+  },
+  "locationInformation": {
+    "state": {
+      "name": "Wallis"
+    },
+    "region": {
+      "name": "Portes du Soleil - Chablais"
+    },
+    "localities": [
+      "Abondance",
+      "Avoriaz",
+      "Champéry",
+      "Champoussin",
+      "Châtel",
+      "La Chapelle d'Abondance",
+      "Les Gets",
+      "Montriond",
+      "Morgins",
+      "Morzine",
+      "St. Jean d'Aulps",
+      "Torgon"
+    ]
+  },
+  "season": {
+    "start": "2022-12-16T23:00:00Z",
+    "end": "2023-04-22T22:00:00Z",
+    "open": false,
+    "openingHours": {
+      "start": "08:30:00",
+      "end": "16:30:00"
+    }
+  },
+  "coordinates": {
+    "valley": {
+      "elevation": 900,
+      "latitude": 46.174895062789,
+      "longitude": 6.8711858502879
+    },
+    "mountain": {
+      "elevation": 2466,
+      "latitude": 46.191937375118,
+      "longitude": 6.8159207753567
+    }
+  },
+  "slopeCount": {
+    "overall": 42,
+    "open": 21
+  },
+  "trailCount": {
+    "overall": 42,
+    "open": 21
+  },
+  "liftCount": {
+    "overall": 197,
+    "open": 8,
+    "tbar": 20,
+    "chair": 44,
+    "ropeTow": 5,
+    "gondolas": 10,
+    "funiculars": 0,
+    "magicCarpets": 1,
+    "aerialCableway": 5,
+    "mixed": 1
+  },
+  "slopeMeters": {
+    "red": 380000,
+    "blue": 170000,
+    "black": 100000,
+    "overall": 650000,
+    "skiroute": 2000,
+    "lighted": {
+      "slope": 2000,
+      "trail": 21000
+    }
+  },
+  "reviews": [
+    {
+      "type": "freestyle",
+      "value": 8,
+      "tags": [
+        "Freestyle Möglichkeiten vorhanden"
+      ]
+    },
+    {
+      "type": "families",
+      "value": 8,
+      "tags": [
+        "Familienfreundliches Skigebiet",
+        "Tolle Spielplätze"
+      ]
+    },
+    {
+      "type": "onMountainDining",
+      "value": 7,
+      "tags": [
+        "Einkehrmöglichkeiten vorhanden"
+      ]
+    },
+    {
+      "type": "beginner",
+      "value": 8,
+      "tags": [
+        "Skigebiet für Anfänger geeignet"
+      ]
+    },
+    {
+      "type": "snow",
+      "value": 8,
+      "tags": [
+        "Schneesicheres Skigebiet"
+      ]
+    },
+    {
+      "type": "freeride",
+      "value": 9,
+      "tags": [
+        "Freeride Möglichkeiten vorhanden"
+      ]
+    },
+    {
+      "type": "apres",
+      "value": 7,
+      "tags": [
+        "Après Ski Möglichkeiten vorhanden"
+      ]
+    }
+  ],
+  "mapUrls": {
+    "slope": "https://media.skigebiete-test.de/images/ecu/entity/e_skiresort/trail-map_portes-du-soleil_n4105-167664-0_raw.jpg",
+    "trail": "https://media.skigebiete-test.de/images/ecu/entity/e_xcskiing/langlauf_avoriaz_n66482-168864-0_raw.jpg"
+  },
+  "prices": {
+    "currency": "EUR",
+    "peakSeason": [
+      {
+        "type": "4days",
+        "senior": 195,
+        "kid": 163,
+        "adult": 217,
+        "youth": 195
+      },
+      {
+        "type": "from11",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "9days",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "13days",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "from12",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "from13",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "from14",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "2days",
+        "senior": 106,
+        "kid": 89,
+        "adult": 118,
+        "youth": 106
+      },
+      {
+        "type": "10days",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "11days",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "6days",
+        "senior": 279,
+        "kid": 233,
+        "adult": 310,
+        "youth": 279
+      },
+      {
+        "type": "8days",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "10of14",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "5of7",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "14days",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "12days",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "5days",
+        "senior": 238,
+        "kid": 198,
+        "adult": 264,
+        "youth": 238
+      },
+      {
+        "type": "7of10",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "3days",
+        "senior": 152,
+        "kid": 127,
+        "adult": 169,
+        "youth": 152
+      },
+      {
+        "type": "till12",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      },
+      {
+        "type": "7days",
+        "senior": 315,
+        "kid": 262,
+        "adult": 350,
+        "youth": 315
+      },
+      {
+        "type": "1day",
+        "senior": 56,
+        "kid": 47,
+        "adult": 62,
+        "youth": 56
+      },
+      {
+        "type": "2hours",
+        "senior": null,
+        "kid": null,
+        "adult": null,
+        "youth": null
+      }
+    ]
+  },
+  "infrastructure": {
+    "trainStation": {
+      "distance": null,
+      "name": null
+    },
+    "hospital": {
+      "distance": null,
+      "name": null
+    },
+    "airport": {
+      "distance": null,
+      "name": null
+    }
+  },
+  "features": {
+    "bars": 0,
+    "restaurants": null,
+    "skiSchools": 8,
+    "terrainParks": 2,
+    "kidsParks": 1,
+    "tobogganRuns": null,
+    "hasValleyRun": false,
+    "hasMogulSlopes": true,
+    "snowMaking": {
+      "percentage": 77,
+      "numberOfMachines": 20
+    }
+  },
+  "text": "## Skifahren mit Olympiagefühl\r\n\r\nDie Olympiaregion Seefeld ist ein Paradies für Skifahrer und Snowboarder. Gleich drei Skigebiete erstrecken sich rund um den Ort Seefeld in Tirol zwischen Garmisch-Partenkirchen und Innsbruck. Die Saison dauert normalerweise von Anfang Dezember bis Anfang April. Im Skigebiet Rosshütte, im Skigebiet Gschwandtkopf und am Birkenlift tummeln sich dann Anfänger, Familien und Fortgeschrittene. Besonders für Familien sind die über 20 Kilometer blauen Pisten in den drei Gebieten ein toller Anlaufpunkt.\r\n\r\nDank der geografischen Lage verfügt die Region über besonders gutes Wetter und wird von der Sonne verwöhnt. Über 50 Sonnentage pro Saison locken Skifahrer nach Seefeld. Der sonnenreichste Monat ist normalerweise der Januar mit 14 Sonnentagen. Und auch Schneesicherheit ist garantiert. Durchschnittlich beträgt die Schneehöhe während der gesamten Saison am Berg etwa 85 Zentimeter und im Tal knapp 40 Zentimeter. Zudem laden perfekt präparierte Pisten vor allem Familien ein. Besondere Angebote für Kinder sorgen im Gebiet Rosshütte und am Birkenlift bei den Skizwergen für besonderen Spaß.\r\nDie Aussicht vom Seefelder Hochplateau auf die umliegenden Alpen ist zudem ein besonderes Schmankerl.\r\nDie Region blickt auf eine lange Wintersporttradition zurück und war bereits zweimal Austragungsort der Olympischen Spiele. Jedes Jahr zieht das Hochplateau deswegen wieder Gäste aus nah und fern an.\r\n\r\n### Das Skigebiet Rosshütte im Überblick\r\n\r\nIm Skigebiet Rosshütte kommen Familien, Anfänger, Fortgeschrittene und Freestyler gleichermaßen auf ihre Kosten. 20 Kilometer Pisten laden zum Wedeln und Carven ein. 10 Kilometer sind blau markiert, 9 Kilometer sind rote Pisten und ein Kilometer ist schwarz markiert und den Profis vorbehalten.\r\nAnfänger fühlen sich vor allem auf den Pisten Nummer 4, 6b und 9 wohl, die sich rund um die Hochangerbahn und die Standseilbahn erschließen. Fortgeschrittene Fahrer nehmen am besten die Härmelekopfbahn zur Bergstation und ziehen ihre Schwünge über die Piste Nummer 6a und die Piste Nummer 7.\r\n\r\nFilmen lassen kann man sich im Skigebiet Rosshütte auf einer eigens eingerichteten Skimovie-Strecke. Ausdauernde Skifahrer sollten die anspruchsvolle Talabfahrt vom Seefelder Joch ins Tal nicht verpassen. Auf knapp 5 Kilometern legt man stolze 834 Höhenmeter zurück. Zugleich ist das erste Stück vom Seefelder Joch – die schwarze Abfahrt Nummer 1a – auch die schwierigste Abfahrt im ganzen Skigebiet.\r\nDie Nachwuchsskifahrer tummeln sich in einem 20.000 Quadratmeter großen Skiareal. Mehrere Zauberteppiche, kindgerechte Lifte und ein Skikarussel helfen den Kindern dabei, immer wieder nach oben zu gelangen.\r\n\r\nSeefeld bietet auch Pistenspaß nach Feierabend, denn viermal in der Woche ist die blaue Abfahrt vom Härmelekopf/Hochanger zwischen 18.30 und 21.30 Uhr beleuchtet.\r\nFreestyler steuern am besten den Funpark „crazy hole“ an. Dort sorgt eine spezielle 28 Meter lange Landingbag für Sicherheit bei den Sprüngen und Tricks. Zudem garantieren verschiedene Obstacles und Rails Spaß und Adrenalin.\r\nFür Skitourengeher gibt es eigens angelegte Aufstiegspuren im Gebiet, zum Beispiel Richtung Seejoch, Rosshütte oder Härmelejoch.\r\n\r\nIm Skigebiet Rosshütte ist die gleichnamige Rosshütte an der Bergstation ein beliebter Anlaufpunkt. Uriges Hüttenflair verströmt die Hochegg-Alm. An der Familienabfahrt warten Tiroler Spezialitäten beim Einkehrschwung. Vom „Murmelbau“ aus kann man die Tricks der Freestyler im nahegelegenen Park bewundern.\r\nAn der Talstation gibt es zwei Anlaufpunkte für den Après Ski: Die Skialm und die Après-Ski-Schirmbar. Beide Lokale laden bei guter Musik und leckeren Getränken zum Feiern und Ausklang eines Skitages ein. In Seefeld selbst gibt es entlang der Olympiastraße weitere Bars und Diskotheken zum Weiterfeiern bis spät in die Nacht.\r\n\r\n### Details zum Skigebiet Gschwandtkopf\r\n\r\nFamilien und Anfänger finden sich am besten am Gschwandtkopf ein. Rund um den Gschwandtkopf erschließen sich insgesamt 5 Kilometer blaue Pisten, die für Familien und Anfänger bestens geeignet sind. Wer es ganz gemütlich angehen will, nimmt erst einmal die Schlepplifte zu den Abfahrten im unteren Teil, bevor es mit dem Sessellift Richtung Gschwandtkopf-Gipfel geht. Von dort wedelt man entweder auf 2 Kilometern zurück zur Talstation oder Richtung Seewaldalm, die zwischen Seefeld und Mösern liegt.\r\nEinkehren kann man in der Sonnenalm, die am Gipfel des Gschwandtkopf liegt. Hier gibt es Tiroler Spezialitäten oder eine deftige Brettl-Jausn mit Speck und Käse. Besonders empfehlenswert sind hier oben auch die Nachspeisen, wie der Kaiserschmarrn oder die verschiedenen Strudel. Ein weiterer Tipp für den Einkehrschwung ist die Seewaldalm. Sie ist entweder über die Abfahrt von der Bergstation oder direkt von unten erreichbar und man steigt von dort ins Skigebiet ein. Der offene Kamin verströmt ein uriges Flair und ein besonderer Tipp sind die Forellen.\r\n\r\n### Spaß für Kinder am Geigenbühel und Birkenlift\r\n\r\nSpeziell für die Kleinen gibt es am Birkenlift eine eigene Welt für Kinder. Kinderland, Zauberteppiche und eine Snowtubing-Bahn garantieren Spaß und Action für die Kleinsten. Das Maskottchen Birky bietet zusätzliche Unterhaltung für die Kleinsten und führt die Nachwuchsskifahrer spielerisch an die ersten Schwünge heran. Die Eltern können das bunte Treiben von der Sonnenterasse des Café Birkenlift beobachten. Die 5 Kilometer blauen Pisten rund um die drei Schlepplifte eigenen sich ideal dafür, anschließend das auszuprobieren, was die Kinder im Kinderland gelernt haben.\r\n\r\n### Alternativprogramm in und um Seefeld#\r\n\r\nIn Seefeld gibt es jede Menge Alternativen zum Pistentrubel:\r\n\r\n• Wasserratten und Saunaliebhaber sind im Olympiabad Seefeld genau richtig. Das 25 Meter lange Sportbecken ist perfekt, um seine Bahnen zu ziehen. Unterwasser-Massage-Liegen sorgen für die Entspannung der müden Knochen und Muskeln. Kinder toben sich in eigenem Kinderbecken aus, erkunden die Felseninsel mit Fontäne oder haben im Rutschenparadies auf drei verschiedenen Rutschen ihren Spaß. Eine großzügige Saunalandschaft auf zwei Etagen komplettiert das Angebot.\r\n\r\n• Die Tennishalle Seefeld mit acht Plätzen lädt dazu ein, den Schläger zu schwingen.\r\n\r\n• Die Region zu Fuß erkunden? Kein Problem, denn rund um Seefeld warten knapp 150 Kilometer geräumte und beschilderte Wanderwege und einige Schneeschuh-Routen.\r\n\r\n• Wer lieber auf zwei Kufen unterwegs ist, sollte das Sport- und Kongresszentrum besuchen. Dort kann man Schlittschulaufen und Eisstock schießen.\r\n\r\n• Außerdem lockt in Seefeld das Nordische Kompetenzzentrum mit Biathlonanlage oder Skisprungschanze.\r\n\r\n• Bei einem Schlechtwettertag bietet sich ein Ausflug in der Umgebung an. Entweder man fährt über die Grenze Richtung Deutschland und erkundet Garmisch-Partenkirchen oder man steuert das nahegelegene Innsbruck mit seinen Sehenswürdigkeiten an. Dort gibt es neben dem weltberühmten Goldenen Dachl, einige sehenswerte Museen, eine belebte Einkaufsstraße und ein tolles gastronomisches Angebot.\r\n\r\n• Doch auch in Seefeld ist Kulinarik für den Gaumen geboten: Insgesamt sorgen in der Olympiaregion Seefeld 38 Restaurants dafür, dass kein Gast hungrig bleiben muss. Der Zusammenschluss „Culinarium Alpenraum“ sorgt dabei für speziellen Genuss. Auf den Teller kommen regionale und saisonale Spezialitäten wie Forellen, Rind und Wild.",
+  "contact": {
+    "name": "Association Internationale des Portes du Soleil",
+    "city": "Châtel",
+    "street": "1401, rte de Vonnes",
+    "streetNumber": "1401",
+    "zipCode": "74390",
+    "phone": "+33 / 450 / 733254",
+    "snow_phone": "+41 (0)24 479 02 11",
+    "email": "info@portesdusoleil.com",
+    "url": "https://www.portesdusoleil.com"
+  },
+  "sponsoring": {
+    "isSponsored": false,
+    "headerLinkUrl": "https://www.seefeld.com/",
+    "headerImageUrl": "https://ls1.wettercomassets.com/filemanager/upload/Sales/Tirol/Header_2018/SeefeldDesktop_1145x200_Header2.jpg",
+    "logoImageUrl": "https://cs3.wettercomassets.com/wcomv5/images/specials/alpbachtal/logo.png?202309211103",
+    "playlistId": "59006b4acebfc064558b4582"
+  },
+  "meta": {
+    "distance": 42
+  },
+  "snowInformation": {
+    "heightMountain": 146,
+    "heightValley": 95
+  }
+}

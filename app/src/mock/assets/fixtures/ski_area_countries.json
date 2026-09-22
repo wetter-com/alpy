@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "code": "DE",
+      "name": "Deutschland"
+    },
+    {
+      "code": "CH",
+      "name": "Schweiz"
+    },
+    {
+      "code": "AT",
+      "name": "Österreich"
+    },
+    {
+      "code": "FR",
+      "name": "Frankreich"
+    },
+    {
+      "code": "US",
+      "name": "Vereinigte Staaten"
+    },
+    {
+      "code": "GB",
+      "name": "Vereinigtes Königreich"
+    },
+    {
+      "code": "IT",
+      "name": "Italien"
+    }
+  ]
+}

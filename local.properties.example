@@ -1,0 +1,7 @@
+# Copy to local.properties (git-ignored). The SDK path is added by Android Studio.
+# sdk.dir=/Users/<you>/Library/Android/sdk
+
+# wetter.com matlocq API (ask the backend team; the web app keeps them in .env.*)
+matlocq.baseUrl=https://qa.api.wttr.io/web-app/v2/
+matlocq.token=
+matlocq.appId=

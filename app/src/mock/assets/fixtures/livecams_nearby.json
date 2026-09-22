@@ -1,0 +1,919 @@
+[
+  {
+    "id": "5bea0829ce012",
+    "active": true,
+    "canonicalName": null,
+    "title": "Saas-Fee - Drehrestaurant Allalin",
+    "normalized": {
+      "title": "saas-fee-drehrestaurant-allalin"
+    },
+    "description": {
+      "short": "<p>Die Live Webcam zeigt das Drehrestaurant Allalin oberhalb von Saas-Fee im Oberwallis. Das Restaurant befindet sich an der Bergstation der Metro Alpin auf dem Mittelallalin Gipfel. Mit einer Höhe von knapp 3.500 Metern ü.M. hält es damit den Rekord als höchstes Restaurant der Schweiz und höchstes Drehrestaurant weltweit. Bei abwechselnden regionalen und internationalen Speisen dreht sich das Restaurant innerhalb einer Stunde einmal um die eigene Achse und bietet so einen Rundblick auf die umliegenden Viertausender in den Walliser Alpen.</p>\r\n<p>Das Mittelallalin ist ein Nebengipfel des Allalinhorns in der Mischabelgruppe und liegt auf dem Allalingrat zwischen Feegletscher und Hohlaubgletscher. Es bildet den Mittelpunkt des Gletscherskigebiets Saas-Fee und ist ganzjährig über die Felskinn Bahn und die Metro Alpin erreichbar.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": "<div>something</div"
+    },
+    "tags": [
+      "feratel-4290",
+      "i18n",
+      "playlist-63331a167a69e5226b0976a2",
+      "playlist-63440b065c858989910e04c7",
+      "playlist-634509be6432f64ffa00b094",
+      "playlist-63467a4d581a380a4a097bad"
+    ],
+    "views": 1007,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2018-11-12T23:09:29Z",
+      "modified": "2023-10-24T09:09:14Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH0CH4238",
+        "title": "Saas-Fee"
+      },
+      "region": "",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/saas-fee-drehrestaurant-allalin",
+      "title": "",
+      "description": ""
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 46.05782,
+      "longitude": 7.90471,
+      "elevation": 3093
+    },
+    "additionalContent": [],
+    "upstreamId": "4290",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829ce012/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829ce012/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829ce012/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829ce012/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts006.feratel.co.at/streams/stsstore003/1/04290_653787ef-bb1cVid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "source": "wetter.com",
+        "description": "",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829ce012/<<WIDTH>>_<<HEIGHT>>.jpg",
+        "mimeType": "image/jpeg",
+        "status": "active",
+        "copyright": null,
+        "id": null,
+        "dates": null
+      }
+    ],
+    "meta": {
+      "distance": 0.9192811170760115
+    },
+    "upcId": "ferate_5bea0829ce012",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "5bea0829dfdac",
+    "active": true,
+    "canonicalName": null,
+    "title": "Saas-Fee - Bergrestaurant Längfluh",
+    "normalized": {
+      "title": "saas-fee-bergrestaurant-laengfluh"
+    },
+    "description": {
+      "short": "<p>Die HD Live Webcam befindet sich am Bergrestaurant Längfluh oberhalb von Saas-Fee im Saastal im schweizerischen Kanton Wallis. Die Längfluh kann über die Seilbahn Spielboden-Längfluh erreicht werden. Die Bergstation auf 2.870 Metern ü.M. bietet einen eindrücklichen Blick auf die Gletscherwelt des angrenzenden Feengletscher und - Wetter vorausgesetzt - bis zum Dom, mit 4545 Metern ü. M. der höchste Berg der Schweiz.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-4291",
+      "i18n",
+      "playlist-63331a167a69e5226b0976a2",
+      "playlist-63440b065c858989910e04c7",
+      "playlist-63467a4d581a380a4a097bad"
+    ],
+    "views": 757,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2018-11-12T23:09:29Z",
+      "modified": "2023-10-24T09:09:11Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH0CH3461",
+        "title": "Saas-Fee"
+      },
+      "region": "Kanton Wallis",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/saas-fee-bergrestaurant-laengfluh",
+      "title": "",
+      "description": ""
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 46.08318,
+      "longitude": 7.89582,
+      "elevation": 2658
+    },
+    "additionalContent": [],
+    "upstreamId": "4291",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829dfdac/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829dfdac/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829dfdac/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829dfdac/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts067.feratel.co.at/streams/stsstore053/1/04291_65378847-95d0Vid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829dfdac/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 3.586195137344464
+    },
+    "upcId": "ferate_5bea0829dfdac",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "62628177e70b7013206ca723",
+    "active": true,
+    "canonicalName": null,
+    "title": "Saas-Almagell - Bergstation Heidbodme",
+    "normalized": {
+      "title": "saas-almagell-bergstation-heidbodme"
+    },
+    "description": {
+      "short": "<p>Die Live Webcam steht an der Bergstation Heidbodme im Skigebiet Saas-Almagell im Kanton Wallis. In unmittelbarer Nachbarschaft befindet sich das Bergrestaurant Heidbodme, auch im Sommer ein beliebtes Wander- und Ausflugsziel. Hierher gelangst Du mit dem Heidbodme Sessellift von Furggstalden.</p>\r\n<p>Die Panoramakamera zeigt einen einzigartigen Blick auf das Monte-Rosa-Massiv und viele der umliegenden Viertausender in den Walliser Alpen. Nach Süden blickt die Kamera auf das Nollenhorn und das langgezogene Furggtal in Richtung Antronapass. Danach geht der Blick in Richtung Strahlhorn, Allalingletscher und die Dufourspitze, mit 4.634m der höchste Berg der Schweiz. Nach Westen zeigen sich der Mischabelkamm mit dem Allalinhorn (4.027m), Egginer und Mittagshorn. Danach schwenkt die Kamera talauswärts in Richtung <a href=\"https://www.wetter.com/hd-live-webcams/schweiz/saas-fee-hannig/62612ff6274d9d31f8116543/\">Saas-Fee</a>.</p>\r\n<p>Saas-Almagell liegt am Ende des Saastals und ist das kleinste Dorf in der Ferienregion Saas Fee / Saastal.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-4292",
+      "playlist-63331a167a69e5226b0976a2",
+      "playlist-63440b065c858989910e04c7",
+      "playlist-634509be6432f64ffa00b094"
+    ],
+    "views": 0,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2022-04-22T10:20:39Z",
+      "modified": "2023-10-24T09:09:11Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH0CH3459001",
+        "title": "Saas-Almagell"
+      },
+      "region": "",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/saas-almagell-heidbodme",
+      "title": "",
+      "description": ""
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 46.08202,
+      "longitude": 7.97563,
+      "elevation": 2521
+    },
+    "additionalContent": [],
+    "upstreamId": "4292",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/62628177e70b7013206ca723/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/62628177e70b7013206ca723/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/62628177e70b7013206ca723/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/62628177e70b7013206ca723/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts068.feratel.co.at/streams/stsstore053/1/04292_65378855-51b2Vid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/62628177e70b7013206ca723/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 6.919071000146551
+    },
+    "upcId": "ferate_62628177e70b7013206ca723",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "62612ff6274d9d31f8116543",
+    "active": true,
+    "canonicalName": null,
+    "title": "Saas-Fee - Bergstation Hannig",
+    "normalized": {
+      "title": "saas-fee-bergstation-hannig"
+    },
+    "description": {
+      "short": "<p>Die Live Webcam steht auf der Hannigalp im Saastal im Kanton Wallis. Genauer Standort ist die Bergstation der Gondelbahn Saas-Fee - Hannig auf 2.340m ü.M. Hier befindet sich auch das Bergrestaurant Hannig. Von der Sonnenterrasse eröffnet sich ein einmaliges Panorama auf die Saastaler Berg- und Gletscherwelt und macht die Hannigalp daher im Sommer und Winter zu einem beliebten Ausflugsziel. Aber Achtung, die Hannigalp im Saastal ist nicht zu verwechseln mit der Hannigalp in Grächen im benachbarten Mattertal!</p>\r\n<p>Saas-Fee ist ein hochalpiner, autofreier Ferienort im Oberwallis. Das Dorf liegt auf 1.800 Metern und wird von 18 Viertausendern umgeben. Bei gutem Wetter und klarer Sicht zeigt Dir die Panoramakamera u.a. Weismies, <a href=\"https://www.wetter.com/hd-live-webcams/schweiz/saas-fee-drehrestaurant-allalin/5bea0829ce012/\">Allalinhorn</a> und den Dom.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-4293"
+    ],
+    "views": 0,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2022-04-21T10:20:38Z",
+      "modified": "2023-10-24T09:09:12Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH2660412",
+        "title": "Saas-Fee"
+      },
+      "region": "",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/saas-fee-hannig",
+      "title": null,
+      "description": null
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 46.11496,
+      "longitude": 7.91681,
+      "elevation": 1848
+    },
+    "additionalContent": [],
+    "upstreamId": "4293",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/62612ff6274d9d31f8116543/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/62612ff6274d9d31f8116543/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/62612ff6274d9d31f8116543/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/62612ff6274d9d31f8116543/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts006.feratel.co.at/streams/stsstore005/1/04293_653786d0-084cVid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/62612ff6274d9d31f8116543/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 7.266574536660112
+    },
+    "upcId": "ferate_62612ff6274d9d31f8116543",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "5b0e783c1782d",
+    "active": true,
+    "canonicalName": null,
+    "title": "Zermatt - Rothorn - Bergstation 3103m",
+    "normalized": {
+      "title": "zermatt-rothorn-bergstation-3103m"
+    },
+    "description": {
+      "short": "<p>Die HD Live Webcam steht an der Bergstation der Sunnegga Rothorn Luftseilbahn oberhalb von Zermatt im Kanton Wallis. Das Rothorn, genauer das Unterrothorn, bildet mit 3103 Metern ü. M. den höchsten Punkt im Skigebiet Zermatt-Rothorn. Im Sommer ist der Berg Ausgangspunkt für schwierige hochalpine Touren; im Winter starten hier viele Talabfahrten nach Zermatt. Das Rothorn bietet aufgrund seiner Lage einen Panoramablick auf das Matterhorn, Dent Blance, Monte Rosa, Weisshorn und das Mischabel-Massiv - allesamt höchste Viertausender in den Walliser Alpen.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-4282",
+      "i18n",
+      "playlist-63331a167a69e5226b0976a2",
+      "playlist-63440b065c858989910e04c7",
+      "playlist-63467a4d581a380a4a097bad"
+    ],
+    "views": 448,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2018-05-30T10:09:00Z",
+      "modified": "2023-10-24T08:10:10Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH0CH4238",
+        "title": "Zermatt"
+      },
+      "region": "Kanton Wallis",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/zermatt-rothorn",
+      "title": "",
+      "description": ""
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 46.02141,
+      "longitude": 7.79739,
+      "elevation": 2944
+    },
+    "additionalContent": [],
+    "upstreamId": "4282",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/5b0e783c1782d/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/5b0e783c1782d/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/5b0e783c1782d/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/5b0e783c1782d/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts067.feratel.co.at/streams/stsstore052/1/04282_653778a2-a882Vid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/5b0e783c1782d/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 8.443905286737206
+    },
+    "upcId": "ferate_5b0e783c1782d",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "60476b88da687",
+    "active": true,
+    "canonicalName": null,
+    "title": "Zermatt - Hohtälli - Gornergletscher",
+    "normalized": {
+      "title": "zermatt-hohtaelli-gornergletscher"
+    },
+    "description": {
+      "short": "<p>Die HD Live Webcam steht auf dem Hohtälli Gipfel auf 3.275m oberhalb von Zermatt im Kanton Wallis in der Schweiz. Der Hohtälli kann per Seilbahn erreicht werden. Von hier bietet sich eine der großartigsten Kulissen der Alpen. Der Blick reicht über den Gornergrat zum Matterhorn. Im Panoramaschwenk gut sichtbar ist der Gornergletscher und die umgebenden Gipfel im Monte-Rosa-Massiv.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-4285",
+      "playlist-63331a167a69e5226b0976a2",
+      "playlist-63440b065c858989910e04c7",
+      "playlist-63450abcc077a76e93004132",
+      "playlist-63467a4d581a380a4a097bad"
+    ],
+    "views": 0,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2021-03-09T12:35:20Z",
+      "modified": "2023-10-24T08:10:07Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH0CH1537",
+        "title": "Hohtälli"
+      },
+      "region": "",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/zermatt-hohtaelli-gornergletscher",
+      "title": "",
+      "description": ""
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 45.98932,
+      "longitude": 7.80208,
+      "elevation": 3209
+    },
+    "additionalContent": [],
+    "upstreamId": "4285",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/60476b88da687/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/60476b88da687/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/60476b88da687/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/60476b88da687/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts013.feratel.co.at/streams/stsstore004/1/04285_65377874-5ab7Vid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/60476b88da687/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 10.10549444916424
+    },
+    "upcId": "ferate_60476b88da687",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "54327787e3736",
+    "active": true,
+    "canonicalName": null,
+    "title": "Zermatt - Gornergrat - Matterhorn",
+    "normalized": {
+      "title": "zermatt-gornergrat-matterhorn"
+    },
+    "description": {
+      "short": "<p>Die HD Live Webcam zeigt den berühmten Blick zum Matternhorn vom <span class=\"yext-field yext-name\" data-field=\"name\" data-location=\"CH013\" data-lang=\"en\">Gornergrat </span>oberhalb von Zermatt im Kanton Wallis. Dieser Panoramablick ist wirklich atemberaubend! Wenn wir nicht von Wolken eingehüllt sind - was auf dieser Höhe natürlich durchaus passieren kann - eröffnet sich von hier ein Blick auf über 20 Viertausender. Darunter einer der berühmtesten Berge der Welt: Das markante Matterhorn!</p>\r\n<p>Die Panoramakamera befindet sich am Kulmhotel Gornergrat, dem höchsten Hotel der Schweizer Alpen. In den Kuppeln des als Hotel Belvédère erbauten Berghotels wurde früher aktive Forschung betrieben. Heute lädt es als Sternwarte zur Entdeckung der Tiefen des Alls ein. Der Gornergrat wird über die Gornergrat Bahn aus Zermatt erreicht. Die Bahn wurde 1898 eröffnet und war damals die erste elektrische Zahnradbahn der Schweiz und ist immernoch die höchste im freien angelegte Zahnradbahn Europas.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-4076",
+      "playlist-63331a167a69e5226b0976a2",
+      "playlist-63440b065c858989910e04c7",
+      "playlist-63467a4d581a380a4a097bad"
+    ],
+    "views": 997,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2016-01-19T13:44:08Z",
+      "modified": "2023-10-24T09:07:26Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH0CH1537",
+        "title": "Zermatt"
+      },
+      "region": "",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/zermatt-gornergrat-matterhorn",
+      "title": "HD Live Webcam Kanton Wallis - Zermatt - Gornergrat - Matterhorn",
+      "description": "Jetzt die HD Live Webcam Kanton Wallis - Zermatt - Gornergrat - Matterhorn ansehen und eines der schönsten Alpenmotive neu erleben.\r\n\r\nDie HD Live Webcam befindet sich auf einem der höchstgelegenen Bauwerke Europas in 3100 Metern Höhe an einem Berghotel am Gornergrat.\r\n\r\nDieser Blick ist in Europa einmalig: Vom höchstgelegenen Berghotel der Schweiz aus sind bei gutem Wetter bis zu 29 Gipfel zu sehen, von denen jeder einzelne über 4000 Meter hoch ist – darunter mit dem Matterhorn auch einer der bekanntesten Berge der Welt. Von hier oben eröffnet sich somit ein Ausblick auf das Monte-Rosa-Massiv, zu dem unter anderem die Dufourspitze gehört. Sie ist mit 4634 Metern der höchste Gipfel der Schweiz.\r\n\r\nDas Matterhorn ist mit 4478 Metern ebenfalls einer der höchsten Berge der Alpen. Seine markante Form und die teils dramatische Geschichte seiner Besteigungen haben den Berg zu einem Wahrzeichen der Schweiz gemacht. So gibt es in Zermatt ein Matterhorn-Museum, das viele wissenswerte Details über den Gipfel und seine bewegte Geschichte vermittelt.\r\n\r\nNeben dieser außergewöhnlichen Bergkulisse erfasst der Kameraschwenk auch die beiden Kuppeln des Hotelgebäudes. Hinauf kommen Touristen mit der Gornergratbahn. Die zweithöchste Bahn Europas ist für sich allein schon eine Attraktion. In den 1960er Jahren ist das jetzige Hotel zu einem der höchstgelegenen Observatorien der Alpen umgebaut worden. Den südlichen Turm nutzt die Universität Köln nach wie vor zu Forschungszwecken. Der Nordturm steht seit 2005 den Gästen des Hotels zur Verfügung. An ausgewählten Tagen können auch andere Besucher einen Blick in die Sternwarte werfen. Zusätzlich eröffnet ein Planetarium die Möglichkeit, auch bei schlechten Wetterbedingungen mehr über den Weltraum zu erfahren."
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 45.98363,
+      "longitude": 7.78307,
+      "elevation": 2742
+    },
+    "additionalContent": [],
+    "upstreamId": "4076",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/54327787e3736/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/54327787e3736/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/54327787e3736/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/54327787e3736/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts011.feratel.co.at/streams/stsstore001/1/04076_65378685-ef7bVid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/54327787e3736/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 11.62665719893003
+    },
+    "upcId": "ferate_54327787e3736",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "5785fdbba7e1f",
+    "active": true,
+    "canonicalName": null,
+    "title": "Zermatt - Riffelberg",
+    "normalized": {
+      "title": "zermatt-riffelberg"
+    },
+    "description": {
+      "short": "<p>Über die HD Live Webcam Wallis - Zermatt - Riffelberg - Gornergratbahn einen reizvollen Ausblick auf das Matterhorn und die Schweizer Alpen genießen.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-4077",
+      "i18n",
+      "playlist-63331a167a69e5226b0976a2",
+      "playlist-63440b065c858989910e04c7",
+      "playlist-63467a4d581a380a4a097bad"
+    ],
+    "views": 327,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2016-07-13T08:37:15Z",
+      "modified": "2023-10-24T09:07:34Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH0CH4465",
+        "title": "Zermatt"
+      },
+      "region": "Kanton Wallis",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/zermatt-riffelberg",
+      "title": "HD Live Webcam Wallis - Zermatt - Riffelberg - Gornergratbahn",
+      "description": "Die HD Live Webcam zeigt das Gebiet Riffelberg im Schweizer Zermatt rund um die gleichnamige Station der Gornergratbahn. Sie bietet eine atemberaubende Aussicht auf die Bergwelt im Kanton Wallis mit dem Matterhorn als Highlight.\r\n\r\nDie HD Live Webcam filmt das Gebiet auf einer Höhe von 2.582 Metern. Von hier aus bietet sich ein grandioses Panorama auf das Matterhorn. Mit 4.478 Metern ist es einer der höchsten Berge der Schweiz. Seine unverwechselbare Form macht es zum einem herausragenden Wahrzeichen der Alpen. \r\n\r\nAm linken Bildrand sind die Gleise der Gornergratbahn zu erkennen. Die zweithöchste Bergbahn Europas wurde 1898 in Betrieb genommen. Sie führt von Zermatt über Riffelalp und Riffelberg bis zur Endstation Gornergrat auf 3.089 Metern Höhe. Das Haus unmittelbar neben der Bahnstation beherbergt ein Restaurant.\r\n\r\nBeim Schwenk der Kamera nach rechts kommt etwas weiter im Hintergrund ein traditionsreiches Hotel ins Bild. Ebenfalls deutlich zu erkennen ist die Endstation der Gondelbahn Riffelberg Express, die von Furi über Schweigmatten bis hierher führt. Sie macht es möglich, in die Sesselbahn Gifthittli umzusteigen, mit der man in Richtung Gornergrat weiter bis auf 2.932 Meter Höhe fahren kann. Beim weiteren Kameraschwenk nach rechts bietet sich ein eindrucksvoller Blick auf die Schweizer Alpen.\r\n\r\nDas Gebiet Riffelberg ist ein begehrtes Ziel für Ski- und Snowboardfahrer. Insbesondere die Abfahrt vom 3.089 Meter hohen Gornergrat aus ist sehr beliebt. Im Sommer können unterdessen Wandertouren auf die umliegenden Viertausender unternommen werden. Besonders beeindruckend dabei ist die Aussicht auf das berühmte Monte-Rosa-Massiv."
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 45.99293,
+      "longitude": 7.7551,
+      "elevation": 2820
+    },
+    "additionalContent": [],
+    "upstreamId": "4077",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/5785fdbba7e1f/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/5785fdbba7e1f/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/5785fdbba7e1f/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/5785fdbba7e1f/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts012.feratel.co.at/streams/stsstore002/1/04077_65378784-74baVid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/5785fdbba7e1f/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 12.798360656682318
+    },
+    "upcId": "ferate_5785fdbba7e1f",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "6368cb9b5ba7672bf60a5ef3",
+    "active": true,
+    "canonicalName": null,
+    "title": "Gressoney-La-Trinité - Punta Indren",
+    "normalized": {
+      "title": "gressoney-la-trinite-punta-indren"
+    },
+    "description": {
+      "short": "Livecam Gressoney-La-Trinité - Punta Indren in Italien",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-6281"
+    ],
+    "views": 0,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2022-11-07T09:10:51Z",
+      "modified": "2023-10-24T09:08:24Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "IT8968990",
+        "title": "Tschaval"
+      },
+      "region": "Aostatal",
+      "country": "Italien",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "italien/gressoney-la-trinite-punta-indren",
+      "title": null,
+      "description": null
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 45.89816,
+      "longitude": 7.85655,
+      "elevation": 3302
+    },
+    "additionalContent": [],
+    "upstreamId": "6281",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/6368cb9b5ba7672bf60a5ef3/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/6368cb9b5ba7672bf60a5ef3/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/6368cb9b5ba7672bf60a5ef3/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/6368cb9b5ba7672bf60a5ef3/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts002.feratel.co.at/streams/stsstore001/1/06281_65378873-cb32Vid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/6368cb9b5ba7672bf60a5ef3/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 17.31353276913331
+    },
+    "upcId": "ferate_6368cb9b5ba7672bf60a5ef3",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  },
+  {
+    "id": "5b0dceb334232",
+    "active": true,
+    "canonicalName": null,
+    "title": "Zermatt - Matterhorn Glacier Paradise",
+    "normalized": {
+      "title": "zermatt-matterhorn-glacier-paradise"
+    },
+    "description": {
+      "short": "<p>Die HD Live Webcam steht oberhalb von Zermatt am Matterhorn Glacier Paradise. Die Bergstation am Kleinen Matterhorn auf 3.383m Höhe kann von Zermatt mit der Seilbahn über Furi, Schwarzsee, Furgg und Trockner Steg erreicht werden und gilt als höchstgelegener per Seilbahn erreichbarer Punkt Europas. Von der Aussichtsplattform eröffnet sich ein einmaliges Panorama auf 38 Viertausender und 14 Gletscher der Französischen, Italienischen und Schweizer Alpen. Auf dem Theodulgletscher kann ganzjährig Ski gefahren werden.</p>",
+      "long": null,
+      "extended": null
+    },
+    "partner": {
+      "id": "fe58f8c2920b4f8e9d63cd7bc3966a58",
+      "canonicalName": null,
+      "name": "feratel",
+      "isActive": true,
+      "trackingPixel": null
+    },
+    "tags": [
+      "feratel-4280",
+      "i18n",
+      "playlist-63331a167a69e5226b0976a2",
+      "playlist-63440b065c858989910e04c7",
+      "playlist-63467a4d581a380a4a097bad"
+    ],
+    "views": 128,
+    "rating": {
+      "count": 0,
+      "value": 0,
+      "avg": 0
+    },
+    "dates": {
+      "created": "2018-05-29T22:05:39Z",
+      "modified": "2023-10-24T08:10:07Z"
+    },
+    "mappedLocation": {
+      "city": {
+        "code": "CH0CH4465",
+        "title": "Zermatt"
+      },
+      "region": "",
+      "country": "Schweiz",
+      "timezone": "Europe/Berlin"
+    },
+    "seo": {
+      "slug": "schweiz/zermatt-klein-matterhorn-glacier-paradise",
+      "title": "",
+      "description": ""
+    },
+    "partnerContent": {
+      "link": null,
+      "logo": null,
+      "name": null,
+      "template": null
+    },
+    "coordinates": {
+      "latitude": 45.93832,
+      "longitude": 7.72984,
+      "elevation": 3887
+    },
+    "additionalContent": [],
+    "upstreamId": "4280",
+    "thumbnails": {
+      "source": "wetter.com",
+      "pattern": "https://cs3.wettercomassets.com/thumbnails/variants/5b0dceb334232/<<WIDTH>>_<<HEIGHT>>.jpg",
+      "size_1920x1080": "https://cs3.wettercomassets.com/thumbnails/variants/5b0dceb334232/1920_1080.jpg",
+      "size_640x480": "https://cs3.wettercomassets.com/thumbnails/variants/5b0dceb334232/640_480.jpg",
+      "size_170x94": "https://cs3.wettercomassets.com/thumbnails/variants/5b0dceb334232/170_94.jpg"
+    },
+    "media": [
+      {
+        "label": "hls",
+        "mimeType": "video/mp4",
+        "url": "https://sts062.feratel.co.at/streams/stsstore055/1/04280_653776a4-6d54Vid.mp4?dcsdesign=WTP_wetter.com"
+      },
+      {
+        "label": "thumbnail_pattern",
+        "mimeType": "image/jpeg",
+        "url": "https://cs3.wettercomassets.com/thumbnails/variants/5b0dceb334232/<<WIDTH>>_<<HEIGHT>>.jpg"
+      }
+    ],
+    "meta": {
+      "distance": 18.06826775017247
+    },
+    "upcId": "ferate_5b0dceb334232",
+    "channel": {
+      "name": "Deutschlandwetter",
+      "canonicalName": null
+    }
+  }
+]
