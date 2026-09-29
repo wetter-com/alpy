@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Snowthority · 3D-Skigebietskarte (Prototyp)</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="map"></div>
+
+<header class="topbar">
+  <div class="title">
+    <img src="data/skiAreas.svg" alt="" width="36" height="36" />
+    <div>
+      <div class="title-main" id="areaTitle">Portes du Soleil</div>
+      <div class="title-sub" id="areaStats">3D-Karte · Pisten, Lifte, Livecams</div>
+    </div>
+  </div>
+  <div class="chips" id="areaChips"></div>
+</header>
+
+<div class="fabs">
+  <button class="fab" id="btn3d" title="2D / 3D">3D</button>
+  <button class="fab" id="btnNorth" title="Nach Norden ausrichten"><span id="compass">➤</span></button>
+  <button class="fab" id="btnLayers" title="Ebenen">☰</button>
+  <button class="fab" id="btnLifts" title="Liftliste">🚡</button>
+</div>
+
+<div class="legend" id="legend">
+  <span><i style="background:var(--p-novice)"></i>Anfänger</span>
+  <span><i style="background:var(--p-easy)"></i>Leicht</span>
+  <span><i style="background:var(--p-intermediate)"></i>Mittel</span>
+  <span><i style="background:var(--p-advanced)"></i>Schwer</span>
+  <span><i class="lift"></i>Lift</span>
+</div>
+
+<div class="clouds-bar" id="cloudsBar">
+  <div class="clouds-head">
+    <span>☁️ Wolkenschatten</span>
+    <span id="cloudsLabel">jetzt</span>
+  </div>
+  <input type="range" id="cloudsTime" min="0" max="12" step="1" value="0" />
+  <div class="clouds-meta" id="cloudsMeta"></div>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-handle"></div>
+  <button class="sheet-close" id="sheetClose" aria-label="Schließen">✕</button>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div class="panel" id="layersPanel" aria-hidden="true">
+  <div class="panel-title">Ebenen</div>
+  <label><input type="checkbox" data-layer="pistes" checked /> Pisten</label>
+  <label><input type="checkbox" data-layer="lifts" checked /> Lifte &amp; Stationen</label>
+  <label><input type="checkbox" data-layer="peaks" checked /> Gipfel</label>
+  <label><input type="checkbox" data-layer="livecams" checked /> Livecams</label>
+  <label><input type="checkbox" data-layer="clouds" checked /> Wolkenschatten</label>
+  <label><input type="checkbox" data-layer="winter" /> Winter-Look</label>
+  <div class="panel-note">Prototyp · Pisten/Lifte: © OpenStreetMap · Bild: Esri World Imagery · Gelände: AWS Terrain Tiles</div>
+</div>
+
+<div class="loading" id="loading">Lade 3D-Gelände …</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="clouds.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

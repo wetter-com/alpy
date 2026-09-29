@@ -17,3 +17,5 @@ local.properties
 /.idea
 *.hprof
 /scripts/fonts/.venv
+/prototypes/ski-3d-map/scripts/.osm_*.json
+/.claude/launch.json
