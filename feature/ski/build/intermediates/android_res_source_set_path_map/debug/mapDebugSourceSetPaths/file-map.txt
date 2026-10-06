@@ -1,9 +1,0 @@
-com.wetter.ski.feature.ski-pngs-0 /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/generated/res/pngs/debug
-com.wetter.ski.feature.ski-updated_navigation_xml-1 /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/generated/updated_navigation_xml/debug
-com.wetter.ski.feature.ski-mergeDebugResources-2 /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
-com.wetter.ski.feature.ski-mergeDebugResources-3 /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
-com.wetter.ski.feature.ski-debug-4 /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/merged_res/debug/mergeDebugResources
-com.wetter.ski.feature.ski-debug-5 /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/build/intermediates/packaged_res/debug/packageDebugResources
-com.wetter.ski.feature.ski-debug-6 /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/src/debug/res
-com.wetter.ski.feature.ski-main-7 /Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/src/main/res
-gradleHome-0 /Users/mohamedbrahem/.gradle

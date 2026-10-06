@@ -1,3 +1,0 @@
-com.wetter.ski.core.ui
-font ski_snow_icons
-font ski_wcom_icons
