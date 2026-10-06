@@ -89,3 +89,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, 
   color: #fff; border-radius: 12px; padding: 8px 14px; font-size: 13px; display: none; }
 .ride-hud.on { display: block; }
 .maplibregl-ctrl-attrib { font-size: 9px; }
+
+/* embedded in the Android app: native UI replaces the HTML controls */
+.embedded .topbar, .embedded .fabs, .embedded .legend, .embedded .clouds-bar, .embedded .sheet, .embedded .panel, .embedded .ride-hud { display: none !important; }
+.embedded .loading { display: none; }
+.embedded .maplibregl-ctrl-bottom-right { bottom: 0; }

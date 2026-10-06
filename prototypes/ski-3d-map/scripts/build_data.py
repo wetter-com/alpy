@@ -65,6 +65,7 @@ def convert(src, dst):
 
 convert(os.path.join(HERE, ".osm_portes-du-soleil.json"), os.path.join(OUT, "portes-du-soleil.geojson"))
 convert(os.path.join(HERE, ".osm_zermatt.json"), os.path.join(OUT, "zermatt.geojson"))
+convert(os.path.join(HERE, ".osm_zillertal.json"), os.path.join(OUT, "zillertal.geojson"))
 
 # ---- livecams: real positions (Zermatt/Saas-Fee) from the API fixture ----
 cams = []
@@ -83,10 +84,25 @@ pds_spots = [
     ("Morgins - Portes du Soleil", 46.2351, 6.8601, 1350),
     ("Morzine - Le Pleney", 46.1682, 6.6969, 1500),
 ]
+# only these fixture cams currently return real images (the Zermatt ones serve a "no image" placeholder)
+WORKING_IMAGES = ["5bea0829ce012", "5bea0829dfdac", "62628177e70b7013206ca723", "62612ff6274d9d31f8116543"]
+image_sources = [c for c in cams if c["id"] in WORKING_IMAGES]
 for i, (title, lat, lng, ele) in enumerate(pds_spots):
-    src = cams[i % len(cams)]
+    src = image_sources[i % len(image_sources)]
     cams.append({"id": f"demo-{i}", "title": title, "lat": lat, "lng": lng, "elevation": ele, "thumbnail": src["thumbnail"],
                  "stream": src["stream"], "area": "portes-du-soleil", "demo": True, "imageFrom": src["title"]})
+# ---- Zillertal: demo positions near lift stations, images borrowed from the fixture cams ----
+zil_spots = [
+    ("Hochzillertal - Kristallhütte", 47.2600, 11.8300, 2147),
+    ("Spieljoch - Bergstation", 47.3330, 11.8170, 1865),
+    ("Hintertuxer Gletscher - Gefrorene Wand", 47.0757, 11.6665, 3250),
+    ("Zillertal Arena - Übergangsjoch", 47.2421, 11.9974, 2000),
+    ("Mayrhofen - Penken", 47.1711, 11.8180, 2000),
+]
+for i, (title, lat, lng, ele) in enumerate(zil_spots):
+    src = image_sources[(i + 1) % len(image_sources)]
+    cams.append({"id": f"demo-zil-{i}", "title": title, "lat": lat, "lng": lng, "elevation": ele, "thumbnail": src["thumbnail"],
+                 "stream": src["stream"], "area": "zillertal", "demo": True, "imageFrom": src["title"]})
 json.dump(cams, open(os.path.join(OUT, "livecams.json"), "w"), indent=1, ensure_ascii=False)
 print(f"livecams.json: {len(cams)} cams")
 

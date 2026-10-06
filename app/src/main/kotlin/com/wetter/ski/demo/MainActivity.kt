@@ -1,32 +1,31 @@
 package com.wetter.ski.demo
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
-import androidx.navigation.compose.NavHost
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.navigation.compose.rememberNavController
-import com.wetter.ski.core.ui.theme.SkiTheme
-import com.wetter.ski.feature.navigation.SkiRoute
-import com.wetter.ski.feature.navigation.skiNavGraph
+import com.wetter.ski.feature.planner.navigation.PlannerApp
+import com.wetter.ski.feature.planner.notify.BriefNotifications
 
 class MainActivity : ComponentActivity() {
+    private var deepLink by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        deepLink = intent?.getStringExtra(BriefNotifications.EXTRA_DESTINATION)
         setContent {
-            SkiTheme {
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    val navController = rememberNavController()
-                    NavHost(navController = navController, startDestination = SkiRoute.SkiAreaList) {
-                        skiNavGraph(navController)
-                    }
-                }
-            }
+            PlannerApp(rememberNavController(), deepLink)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        deepLink = intent.getStringExtra(BriefNotifications.EXTRA_DESTINATION)
     }
 }

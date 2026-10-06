@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.wetter.ski.feature.list.SkiPaginationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-09-22T22:38:03.843Z" hostname="MacBookPro" time="0.012">
+<testsuite name="com.wetter.ski.feature.list.SkiPaginationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-06T12:50:42.306Z" hostname="Mohameds-MacBook-Pro.local" time="0.122">
   <properties/>
-  <testcase name="6 pages current 1" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.004"/>
+  <testcase name="6 pages current 1" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.118"/>
   <testcase name="6 pages current 4" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.0"/>
   <testcase name="3 pages" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.0"/>
-  <testcase name="10 pages current 10" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.005"/>
-  <testcase name="only 1 page" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.0"/>
+  <testcase name="10 pages current 10" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.001"/>
+  <testcase name="only 1 page" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.001"/>
   <testcase name="8 pages current 1" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.0"/>
   <testcase name="8 pages current 8" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.0"/>
   <testcase name="10 pages current 1" classname="com.wetter.ski.feature.list.SkiPaginationTest" time="0.0"/>

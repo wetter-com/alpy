@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.wetter.ski.feature.test.ski-mergeDebugUnitTestResources-54:/values-h720dp-v13/values-h720dp-v13.xml",
+            "outputFile": "com.wetter.ski.feature.test.ski-mergeDebugUnitTestResources-64:/values-h720dp-v13/values-h720dp-v13.xml",
             "map": [
                 {
-                    "source": "/Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/f914413689d7ffba88f06d49edf61c40/transformed/appcompat-1.7.1/res/values-h720dp-v13/values-h720dp-v13.xml",
+                    "source": "/Users/mohamedbrahem/.gradle/caches/9.6.1/transforms/00cc715e48ffdbc0802120273e46830e/transformed/appcompat-1.7.1/res/values-h720dp-v13/values-h720dp-v13.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

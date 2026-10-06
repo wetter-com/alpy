@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.wetter.ski.feature.planner.PlannerLogicTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-06T12:50:42.141Z" hostname="Mohameds-MacBook-Pro.local" time="0.162">
+  <properties/>
+  <testcase name="mocked lift names exist in the bundled 3D map data" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.091"/>
+  <testcase name="ski days cycle through morning, ski day and evening" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.002"/>
+  <testcase name="no trip means general mode" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.0"/>
+  <testcase name="day before trip shows countdown until the evening brief" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.0"/>
+  <testcase name="leave-by time is first lift minus drive and buffer" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.061"/>
+  <testcase name="mixed group gets the resort that suits everyone first" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.005"/>
+  <testcase name="ten days before is countdown" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.0"/>
+  <testcase name="resorts without live status rank last" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.0"/>
+  <testcase name="demo clock overrides the real time" classname="com.wetter.ski.feature.planner.PlannerLogicTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.wetter.ski.core.network.MatlocqApiTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-09-22T22:06:03.685Z" hostname="MacBookPro" time="0.165">
+<testsuite name="com.wetter.ski.core.network.MatlocqApiTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-06T12:49:51.843Z" hostname="Mohameds-MacBook-Pro.local" time="0.217">
   <properties/>
-  <testcase name="sends the same headers as the web app" classname="com.wetter.ski.core.network.MatlocqApiTest" time="0.158"/>
-  <testcase name="list query joins array params with commas" classname="com.wetter.ski.core.network.MatlocqApiTest" time="0.007"/>
+  <testcase name="sends the same headers as the web app" classname="com.wetter.ski.core.network.MatlocqApiTest" time="0.207"/>
+  <testcase name="list query joins array params with commas" classname="com.wetter.ski.core.network.MatlocqApiTest" time="0.01"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[Possibly running android unit test without robolectric
 java.lang.RuntimeException: Method isLoggable in android.util.Log not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details.

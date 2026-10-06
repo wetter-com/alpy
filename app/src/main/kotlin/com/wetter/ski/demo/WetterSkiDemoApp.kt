@@ -16,6 +16,7 @@ import org.koin.core.context.startKoin
 class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
+        com.wetter.ski.feature.planner.notify.BriefNotifications.createChannels(this)
         startKoin {
             androidLogger()
             androidContext(this@WetterSkiDemoApp)

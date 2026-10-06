@@ -1,0 +1,86 @@
+# Ski planner ("alpy" design) – implementation plan
+
+Source: UX team's *User Journey.pdf* (9 phases, problems P1–P20 / opportunities O1–O20) and
+*MoodBoard.pdf* (4 visual versions of Onboarding, Resorts, Resort detail, Evening brief,
+Morning update, Insights). Decisions taken on 2026-10-06 (user had no preference, defaults applied):
+
+- Visual direction: **MoodBoard version 2** (clean illustration, vibrant ski colours).
+- Name and icon stay **Snowthority**; screens follow the alpy design.
+- **3D map**: the evaluated prototype (MapLibre GL JS, `prototypes/ski-3d-map`) runs bundled inside a
+  native Compose screen (WebView + JS bridge). Native MapLibre has no stable 3D terrain on Android yet;
+  the bridge keeps the map swappable later.
+- The planner is the app's start experience. The earlier wetter.com-style list stays in
+  `:feature:ski` (`list/`) for the main-app integration but is no longer shown.
+- **All data is mocked** (`planner/data/MockSkiData.kt`) behind `PlannerRepository`, so the real
+  API can replace it without touching screens.
+
+## Scope (journey → screen)
+
+| Phase | Journey item | Status in design | Screen / component |
+|---|---|---|---|
+| 1 Pick resort | O1 match resorts to the group's skill, difficulty mix, altitude, sun | Decided | Resorts (best-match sort, filters, match reasons) |
+| 1 | O2 two similar resorts next to the favourite | New idea | Resort detail · "Similar resorts" |
+| 1 | Data risk: not a live resort | – | "No live status · basic data" label |
+| 2 Set up | O3 sample brief, explain, ask for notifications | Decided, key moment | Onboarding (trip, group, sample brief, notifications) |
+| 2 | O4 general mode until a trip is set | Decided | Brief tab "Snow near you" |
+| 3 Countdown | Countdown card, forecast range when uncertain | In app | Brief tab countdown card |
+| 5 Evening 19:00 | O9 brief: where, when, why + data freshness | Decided, key moment | Evening brief + "See day plan" |
+| 5 | O10 summit vs valley, sun and shade by hour | Decided | Insights |
+| 5 | O11 share the plan in one tap | New idea | Share action on the brief |
+| 6 Morning 07:00 | O12 only what changed overnight, readable in the notification | Decided, key moment | Morning update + notification |
+| 6 | O13 leave-by time from travel time and first lift | Decided | Brief / day plan |
+| 7 Ski | Today's plan and live lifts | In app | Day plan |
+| 7 | O16 time left to reach the last lift home | New idea | Day plan banner |
+| all | Map with pistes, lifts, livecams, cloud shadows | Prototype approved | Map tab |
+| all | Data freshness labels (live, x min ago, fallback, could change, degraded) | Data risk row | `FreshnessChip` everywhere |
+
+Not in scope (parked or no data source): daily countdown push (O5), packing checklist (O6),
+arrival card and travel time from hotel (O7, O8), lift-closure alerts (O14), offline mode (O15),
+day stats, gear reminder, trip recap, first-snow alert (O17–O20), accommodation, lift queues.
+
+## Architecture
+
+```
+:feature:ski
+  planner/data        models, PlannerRepository (interface), MockSkiData, PlannerStore (prefs)
+  planner/designsystem  colours, type, cards, chips, FreshnessChip, WeatherGlyph, charts
+  planner/onboarding  welcome → trip → group → sample brief → notifications
+  planner/home        bottom navigation: Brief · Resorts · Map · Profile
+  planner/brief       brief tab (general mode, countdown, evening, morning), evening brief, morning update, day plan
+  planner/resorts     list with search, filters, best-match sort
+  planner/detail      resort detail
+  planner/insights    summit/valley temperature, snow, wind limit, sun and shade
+  planner/map         WebView map host, JS bridge, native sheets (livecam, lift, piste)
+  planner/profile     trip, group, notifications, demo clock, data sources
+  planner/notify      notification channels, daily workers (19:00 brief, 06:30 morning update)
+assets/map            bundled map (index.html, app.js, clouds.js, data, vendored MapLibre GL JS)
+```
+
+Demo clock: Profile lets testers switch between *countdown*, *evening* and *morning* so every journey
+phase can be shown without waiting for the real time of day.
+
+## Verification
+
+Unit tests for the mock repository and best-match ranking; build both flavors; run on the
+Pixel emulator and screenshot every screen against the moodboard.
+
+## Status (2026-10-06)
+
+Implemented in `:feature:ski/planner` and verified on the Pixel emulator (mock flavor):
+onboarding (4 steps + welcome), Brief tab in all five phases (general, countdown, evening, morning,
+ski day), evening brief, morning update, day plan, Resorts (search, filter chips, filter sheet,
+best-match sort with reasons, favourites), resort detail (stats, summit hourly, live lifts, difficulty
+mix, similar resorts), insights (7-day snow, summit vs valley temperature, wind limit, sun and shade),
+3D map tab (embedded MapLibre, layers, lift list, ride-along, livecam and lift/piste sheets, cloud
+shadow timeline), profile (trip, group, notifications with test buttons, demo clock, data sources),
+daily notifications via WorkManager with deep links into the brief and morning update.
+
+Unit tests: `PlannerLogicTest` (journey phase per date and time, best-match ranking, leave-by time,
+mocked lift names exist in the bundled map data).
+
+Open items:
+- UI texts are English and inline in Kotlin; move them to `strings.xml` before translation.
+- Replace `MockPlannerRepository` with the API implementation (same interface).
+- Real cloud-shadow source in `assets/map/clouds.js` (`CloudShadowProvider`), real livecam streams.
+- Licensed satellite imagery and self-hosted map fonts before release.
+- Lift open/closed on the map is matched by lift name to the mock data; needs stable IDs from the API.

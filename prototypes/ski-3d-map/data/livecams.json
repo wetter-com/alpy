@@ -163,11 +163,11 @@
   "lat": 46.2351,
   "lng": 6.8601,
   "elevation": 1350,
-  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/5b0e783c1782d/<<WIDTH>>_<<HEIGHT>>.jpg",
-  "stream": "https://sts067.feratel.co.at/streams/stsstore052/1/04282_653778a2-a882Vid.mp4?dcsdesign=WTP_wetter.com",
+  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829ce012/<<WIDTH>>_<<HEIGHT>>.jpg",
+  "stream": "https://sts006.feratel.co.at/streams/stsstore003/1/04290_653787ef-bb1cVid.mp4?dcsdesign=WTP_wetter.com",
   "area": "portes-du-soleil",
   "demo": true,
-  "imageFrom": "Zermatt - Rothorn - Bergstation 3103m"
+  "imageFrom": "Saas-Fee - Drehrestaurant Allalin"
  },
  {
   "id": "demo-5",
@@ -175,10 +175,70 @@
   "lat": 46.1682,
   "lng": 6.6969,
   "elevation": 1500,
-  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/60476b88da687/<<WIDTH>>_<<HEIGHT>>.jpg",
-  "stream": "https://sts013.feratel.co.at/streams/stsstore004/1/04285_65377874-5ab7Vid.mp4?dcsdesign=WTP_wetter.com",
+  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829dfdac/<<WIDTH>>_<<HEIGHT>>.jpg",
+  "stream": "https://sts067.feratel.co.at/streams/stsstore053/1/04291_65378847-95d0Vid.mp4?dcsdesign=WTP_wetter.com",
   "area": "portes-du-soleil",
   "demo": true,
-  "imageFrom": "Zermatt - Hohtälli - Gornergletscher"
+  "imageFrom": "Saas-Fee - Bergrestaurant Längfluh"
+ },
+ {
+  "id": "demo-zil-0",
+  "title": "Hochzillertal - Kristallhütte",
+  "lat": 47.26,
+  "lng": 11.83,
+  "elevation": 2147,
+  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829dfdac/<<WIDTH>>_<<HEIGHT>>.jpg",
+  "stream": "https://sts067.feratel.co.at/streams/stsstore053/1/04291_65378847-95d0Vid.mp4?dcsdesign=WTP_wetter.com",
+  "area": "zillertal",
+  "demo": true,
+  "imageFrom": "Saas-Fee - Bergrestaurant Längfluh"
+ },
+ {
+  "id": "demo-zil-1",
+  "title": "Spieljoch - Bergstation",
+  "lat": 47.333,
+  "lng": 11.817,
+  "elevation": 1865,
+  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/62628177e70b7013206ca723/<<WIDTH>>_<<HEIGHT>>.jpg",
+  "stream": "https://sts068.feratel.co.at/streams/stsstore053/1/04292_65378855-51b2Vid.mp4?dcsdesign=WTP_wetter.com",
+  "area": "zillertal",
+  "demo": true,
+  "imageFrom": "Saas-Almagell - Bergstation Heidbodme"
+ },
+ {
+  "id": "demo-zil-2",
+  "title": "Hintertuxer Gletscher - Gefrorene Wand",
+  "lat": 47.0757,
+  "lng": 11.6665,
+  "elevation": 3250,
+  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/62612ff6274d9d31f8116543/<<WIDTH>>_<<HEIGHT>>.jpg",
+  "stream": "https://sts006.feratel.co.at/streams/stsstore005/1/04293_653786d0-084cVid.mp4?dcsdesign=WTP_wetter.com",
+  "area": "zillertal",
+  "demo": true,
+  "imageFrom": "Saas-Fee - Bergstation Hannig"
+ },
+ {
+  "id": "demo-zil-3",
+  "title": "Zillertal Arena - Übergangsjoch",
+  "lat": 47.2421,
+  "lng": 11.9974,
+  "elevation": 2000,
+  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829ce012/<<WIDTH>>_<<HEIGHT>>.jpg",
+  "stream": "https://sts006.feratel.co.at/streams/stsstore003/1/04290_653787ef-bb1cVid.mp4?dcsdesign=WTP_wetter.com",
+  "area": "zillertal",
+  "demo": true,
+  "imageFrom": "Saas-Fee - Drehrestaurant Allalin"
+ },
+ {
+  "id": "demo-zil-4",
+  "title": "Mayrhofen - Penken",
+  "lat": 47.1711,
+  "lng": 11.818,
+  "elevation": 2000,
+  "thumbnail": "https://cs3.wettercomassets.com/thumbnails/variants/5bea0829dfdac/<<WIDTH>>_<<HEIGHT>>.jpg",
+  "stream": "https://sts067.feratel.co.at/streams/stsstore053/1/04291_65378847-95d0Vid.mp4?dcsdesign=WTP_wetter.com",
+  "area": "zillertal",
+  "demo": true,
+  "imageFrom": "Saas-Fee - Bergrestaurant Längfluh"
  }
 ]

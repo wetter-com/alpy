@@ -9,5 +9,8 @@
 7    <uses-permission android:name="android.permission.INTERNET" />
 7-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/src/main/AndroidManifest.xml:3:5-67
 7-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/src/main/AndroidManifest.xml:3:22-64
-8
-9</manifest>
+8    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+8-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/src/main/AndroidManifest.xml:4:5-77
+8-->/Users/mohamedbrahem/Desktop/wetter-ski-android/feature/ski/src/main/AndroidManifest.xml:4:22-74
+9
+10</manifest>

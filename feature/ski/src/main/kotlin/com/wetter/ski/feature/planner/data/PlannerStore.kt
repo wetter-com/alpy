@@ -1,0 +1,80 @@
+package com.wetter.ski.feature.planner.data
+
+import android.content.Context
+import java.time.LocalDate
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+/** Journey phase the Brief tab shows. [AUTO] derives it from the trip date and the clock. */
+enum class DemoPhase { AUTO, COUNTDOWN, EVENING, MORNING, SKI_DAY }
+
+data class PlannerSettings(
+    val onboardingDone: Boolean = false,
+    val trip: Trip? = null,
+    val group: Group? = null,
+    val eveningBrief: Boolean = true,
+    val morningUpdate: Boolean = true,
+    val favourites: Set<String> = emptySet(),
+    val demoPhase: DemoPhase = DemoPhase.AUTO,
+)
+
+/** Local persistence of the planner set-up (SharedPreferences). */
+class PlannerStore(context: Context) {
+    private val prefs = context.getSharedPreferences("ski_planner", Context.MODE_PRIVATE)
+    private val _settings = MutableStateFlow(read())
+    val settings: StateFlow<PlannerSettings> = _settings.asStateFlow()
+
+    fun update(transform: (PlannerSettings) -> PlannerSettings) {
+        _settings.update(transform)
+        write(_settings.value)
+    }
+
+    fun toggleFavourite(resortId: String) = update {
+        it.copy(favourites = if (resortId in it.favourites) it.favourites - resortId else it.favourites + resortId)
+    }
+
+    fun reset() {
+        prefs.edit().clear().apply()
+        _settings.value = PlannerSettings()
+    }
+
+    private fun read(): PlannerSettings {
+        val tripResort = prefs.getString("trip_resort", null)
+        val trip = tripResort?.let {
+            Trip(it, LocalDate.ofEpochDay(prefs.getLong("trip_start", LocalDate.now().plusDays(1).toEpochDay())), prefs.getInt("trip_days", 1))
+        }
+        val skills = prefs.getStringSet("group_skills", null)
+        val group = skills?.let { s -> Group(prefs.getInt("group_size", 2), s.mapNotNull { runCatching { SkillLevel.valueOf(it) }.getOrNull() }.toSet()) }
+        return PlannerSettings(
+            onboardingDone = prefs.getBoolean("onboarding_done", false),
+            trip = trip,
+            group = group,
+            eveningBrief = prefs.getBoolean("notify_evening", true),
+            morningUpdate = prefs.getBoolean("notify_morning", true),
+            favourites = prefs.getStringSet("favourites", null) ?: MockSkiData.resorts.filter { it.isFavourite }.map { it.id }.toSet(),
+            demoPhase = runCatching { DemoPhase.valueOf(prefs.getString("demo_phase", "AUTO")!!) }.getOrDefault(DemoPhase.AUTO),
+        )
+    }
+
+    private fun write(s: PlannerSettings) {
+        prefs.edit().apply {
+            putBoolean("onboarding_done", s.onboardingDone)
+            if (s.trip != null) {
+                putString("trip_resort", s.trip.resortId); putLong("trip_start", s.trip.startDate.toEpochDay()); putInt("trip_days", s.trip.days)
+            } else {
+                remove("trip_resort"); remove("trip_start"); remove("trip_days")
+            }
+            if (s.group != null) {
+                putStringSet("group_skills", s.group.skills.map { it.name }.toSet()); putInt("group_size", s.group.size)
+            } else {
+                remove("group_skills"); remove("group_size")
+            }
+            putBoolean("notify_evening", s.eveningBrief)
+            putBoolean("notify_morning", s.morningUpdate)
+            putStringSet("favourites", s.favourites)
+            putString("demo_phase", s.demoPhase.name)
+        }.apply()
+    }
+}

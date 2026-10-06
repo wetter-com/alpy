@@ -1,0 +1,298 @@
+package com.wetter.ski.feature.planner.map
+
+import android.view.ViewGroup
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import coil3.compose.AsyncImage
+import com.wetter.ski.feature.planner.PlannerViewModel
+import com.wetter.ski.feature.planner.data.Freshness
+import com.wetter.ski.feature.planner.data.LiftKind
+import com.wetter.ski.feature.planner.data.Resort
+import com.wetter.ski.feature.planner.designsystem.CircleIconButton
+import com.wetter.ski.feature.planner.designsystem.FreshnessChip
+import com.wetter.ski.feature.planner.designsystem.LiftIcon
+import com.wetter.ski.feature.planner.designsystem.PlannerChip
+import com.wetter.ski.feature.planner.designsystem.PlannerColors
+import com.wetter.ski.feature.planner.designsystem.PrimaryButton
+import com.wetter.ski.feature.planner.designsystem.RiskNote
+import com.wetter.ski.feature.planner.designsystem.SecondaryButton
+import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
+import com.wetter.ski.feature.planner.data.WeatherState
+import kotlinx.coroutines.delay
+
+/**
+ * 3D ski-area map (approved prototype): native Compose controls and sheets around the bundled
+ * MapLibre GL JS map. [focusResortId] selects the resort to fly to.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MapTab(viewModel: PlannerViewModel, focusResortId: String?, onBack: (() -> Unit)? = null) {
+    val context = LocalContext.current
+    val mapped = remember { viewModel.repository.resorts().filter { it.mapArea != null } }
+    var selectedId by rememberSaveable(focusResortId) { mutableStateOf(focusResortId ?: viewModel.settings.value.trip?.resortId ?: mapped.first().id) }
+    val selected = mapped.firstOrNull { it.id == selectedId } ?: mapped.first()
+    val bridge = remember { MapBridge() }
+    val webView = remember { MapBridge.createWebView(context, bridge).also { it.loadUrl(MapBridge.url(selected.mapArea!!, selected.longitude, selected.latitude, selected.mapZoom)) } }
+    DisposableEffect(Unit) { onDispose { webView.destroy() } }
+
+    var layersOpen by rememberSaveable { mutableStateOf(false) }
+    var liftsOpen by rememberSaveable { mutableStateOf(false) }
+    var is3d by rememberSaveable { mutableStateOf(true) }
+    val layers = remember { mutableStateMapOf("pistes" to true, "lifts" to true, "peaks" to true, "livecams" to true, "clouds" to true, "winter" to false) }
+
+    // re-focus when another resort is picked (switches area if needed)
+    LaunchedEffect(selectedId, bridge.ready) {
+        if (!bridge.ready) return@LaunchedEffect
+        if (bridge.area?.area != selected.mapArea) { bridge.call("setArea('${selected.mapArea}')"); delay(400) }
+        bridge.call("focus(${selected.longitude}, ${selected.latitude}, ${selected.mapZoom})")
+    }
+
+    Box(Modifier.fillMaxSize().background(PlannerColors.skyTop)) {
+        AndroidView(factory = { (webView.parent as? ViewGroup)?.removeView(webView); webView }, modifier = Modifier.fillMaxSize())
+
+        Column(Modifier.statusBarsPadding().padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                onBack?.let { com.wetter.ski.feature.planner.designsystem.BackButton(it); Spacer(Modifier.width(8.dp)) }
+                Column(
+                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(Color(0xF2FFFFFF)).padding(horizontal = 14.dp, vertical = 10.dp),
+                ) {
+                    Text(selected.name, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        bridge.area?.let { "${it.pistes} pistes · ${it.lifts} lifts · ${it.livecams} livecams in ${it.name}" } ?: "Loading 3D terrain …",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+            LazyRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(mapped, key = { it.id }) { r -> PlannerChip(r.name, r.id == selectedId, { selectedId = r.id }) }
+            }
+        }
+
+        Column(Modifier.align(Alignment.CenterEnd).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MapFab(if (is3d) "3D" else "2D", active = is3d) { is3d = !is3d; bridge.call("set3d($is3d)") }
+            CircleIconButton(Icons.Outlined.Explore, "North", { bridge.call("resetNorth()") }, tint = PlannerColors.bad)
+            CircleIconButton(Icons.Outlined.Layers, "Layers", { layersOpen = true })
+            MapFabContent(onClick = { liftsOpen = true }) { LiftIcon(LiftKind.GONDOLA) }
+        }
+
+        if (bridge.riding) {
+            Row(
+                Modifier.align(Alignment.TopCenter).padding(top = 150.dp).clip(RoundedCornerShape(14.dp)).background(PlannerColors.primary)
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Riding along · tap the map to stop", color = Color.White, style = MaterialTheme.typography.labelMedium)
+                Spacer(Modifier.width(8.dp))
+                Icon(Icons.Outlined.Stop, "Stop", tint = Color.White, modifier = Modifier.size(18.dp))
+            }
+        }
+
+        if (layers["clouds"] == true) {
+            val c = bridge.clouds
+            Column(
+                Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp))
+                    .background(Color(0xF7FFFFFF)).padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    WeatherGlyph(WeatherState.CLOUDY, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp))
+                    Text("Cloud shadows", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text(c?.let { if (it.hour == 0) "now · ${it.clock}" else "+${it.hour} h · ${it.clock}" } ?: "", style = MaterialTheme.typography.labelMedium, color = PlannerColors.primary)
+                }
+                Slider(
+                    value = (c?.hour ?: 0).toFloat(), onValueChange = { bridge.call("setCloudHour(${it.toInt()})") },
+                    valueRange = 0f..(c?.maxHour ?: 12).toFloat(), steps = ((c?.maxHour ?: 12) - 1).coerceAtLeast(0),
+                    colors = SliderDefaults.colors(
+                        thumbColor = PlannerColors.primary, activeTrackColor = PlannerColors.primary, inactiveTrackColor = PlannerColors.primaryContainer,
+                        activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent,
+                    ),
+                )
+                Text(
+                    c?.let { "Cloud cover ${it.eighths}/8 · wind ${it.windDir} ${it.windSpeed} ${it.windUnit}${it.text?.let { t -> " · $t" } ?: ""} · sample data" } ?: "",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
+    }
+
+    if (layersOpen) {
+        ModalBottomSheet(onDismissRequest = { layersOpen = false }, containerColor = Color.White) {
+            Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+                Text("Layers", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(bottom = 8.dp))
+                listOf("pistes" to "Pistes", "lifts" to "Lifts and stations", "peaks" to "Peaks", "livecams" to "Livecams", "clouds" to "Cloud shadows", "winter" to "Winter look").forEach { (key, label) ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                        Switch(layers[key] == true, { on -> layers[key] = on; bridge.call("setLayer('$key', $on)") },
+                            colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.primary))
+                    }
+                }
+                Text("Pistes and lifts © OpenStreetMap · imagery Esri · terrain AWS Terrain Tiles", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
+            }
+        }
+    }
+
+    if (liftsOpen) {
+        var lifts by remember { mutableStateOf<List<MapLift>>(emptyList()) }
+        LaunchedEffect(Unit) { bridge.lifts { lifts = it } }
+        ModalBottomSheet(onDismissRequest = { liftsOpen = false }, containerColor = Color.White) {
+            Text("Lifts", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(horizontal = 20.dp))
+            Text("${lifts.size} lifts in ${bridge.area?.name ?: ""}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 20.dp))
+            LazyColumn(Modifier.padding(horizontal = 12.dp).height(460.dp)) {
+                val grouped = lifts.filter { it.name != null }.sortedBy { it.name }.groupBy { it.liftTypeLabel ?: "Lift" }
+                grouped.forEach { (type, list) ->
+                    item(key = "h-$type") { Text(type.uppercase(), style = MaterialTheme.typography.labelSmall, color = PlannerColors.inkMuted, modifier = Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp)) }
+                    items(list, key = { it.id }) { lift ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { liftsOpen = false; bridge.call("showFeature(${lift.id})") }.padding(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            LiftIcon(liftKind(lift.liftType)); Spacer(Modifier.width(10.dp))
+                            Text(lift.name.orEmpty(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                            Text(km(lift.length), style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    bridge.livecam?.let { cam ->
+        ModalBottomSheet(onDismissRequest = { bridge.livecam = null }, containerColor = Color.White) {
+            LivecamSheet(cam, onShowInMap = { bridge.livecam = null; bridge.call("focus(${cam.lng}, ${cam.lat}, 14.5, 70)") })
+        }
+    }
+
+    bridge.feature?.let { f ->
+        ModalBottomSheet(onDismissRequest = { bridge.feature = null; bridge.call("clearSelection()") }, containerColor = Color.White) {
+            FeatureSheet(f, selected, onRide = { bridge.feature = null; bridge.call("ride(${f.id})") })
+        }
+    }
+}
+
+@Composable
+private fun LivecamSheet(cam: MapLivecam, onShowInMap: () -> Unit) {
+    var refreshKey by remember { mutableStateOf(System.currentTimeMillis() / 60_000) }
+    LaunchedEffect(cam.id) { while (true) { delay(60_000); refreshKey = System.currentTimeMillis() / 60_000 } }
+    Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(14.dp)).background(Color(0xFF1B2333))) {
+            AsyncImage(model = cam.preview, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            AsyncImage(model = "${cam.image}?t=$refreshKey", contentDescription = cam.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            Text("● LIVE", color = Color.White, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(10.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFFE0343B)).padding(horizontal = 7.dp, vertical = 3.dp))
+        }
+        Text(cam.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 12.dp))
+        Row(Modifier.padding(top = 4.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Livecam${cam.elevation?.let { " · $it m" } ?: ""}", style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.width(8.dp))
+            FreshnessChip(Freshness.Live(1))
+        }
+        SecondaryButton("Show camera position in 3D", onShowInMap)
+        if (cam.demo) RiskNote("Demo position: until the livecam API is connected, this image comes from the livecam “${cam.imageFrom}”.", Modifier.padding(top = 10.dp))
+    }
+}
+
+@Composable
+private fun FeatureSheet(f: MapFeature, resort: Resort, onRide: () -> Unit) {
+    val liveLift = resort.lifts.firstOrNull { it.name.equals(f.name, ignoreCase = true) }
+    Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+        Text(f.name ?: if (f.kind == "lift") "Unnamed lift" else "Piste", style = MaterialTheme.typography.headlineSmall)
+        Text(if (f.kind == "lift") f.liftTypeLabel.orEmpty() else f.difficultyLabel.orEmpty(), style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
+        liveLift?.let {
+            Row(Modifier.padding(top = 8.dp)) { com.wetter.ski.feature.planner.brief.LiftRow(it) }
+        }
+        Spacer(Modifier.height(10.dp))
+        val facts = if (f.kind == "lift") listOf(
+            "Length" to km(f.length), "Vertical" to (f.drop?.let { "$it m" } ?: "–"),
+            "Top station" to (f.top?.let { "$it m" } ?: "–"), "Capacity" to (f.capacity?.let { "$it p/h" } ?: "–"),
+        ) else listOf(
+            "Length" to km(f.length), "Vertical" to (f.drop?.let { "$it m" } ?: "–"),
+            "Start" to (f.top?.let { "$it m" } ?: "–"), "Finish" to (f.bottom?.let { "$it m" } ?: "–"),
+        )
+        facts.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 8.dp)) {
+                row.forEach { (k, v) ->
+                    Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(PlannerColors.surfaceSoft).padding(10.dp)) {
+                        Text(k, style = MaterialTheme.typography.bodySmall); Text(v, style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+            }
+        }
+        if (f.kind == "lift" && liveLift == null) {
+            HorizontalDivider(color = PlannerColors.outline)
+            Text("No live status for this lift in the mock data.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 8.dp))
+        }
+        PrimaryButton(if (f.kind == "lift") "Ride along in 3D" else "Ski it in 3D", onRide, leading = Icons.Outlined.PlayArrow)
+    }
+}
+
+@Composable
+private fun MapFab(text: String, active: Boolean, onClick: () -> Unit) =
+    MapFabContent(onClick, background = if (active) PlannerColors.primary else Color(0xE6FFFFFF)) {
+        Text(text, color = if (active) Color.White else PlannerColors.primary, style = MaterialTheme.typography.labelLarge)
+    }
+
+@Composable
+private fun MapFabContent(onClick: () -> Unit, background: Color = Color(0xE6FFFFFF), content: @Composable () -> Unit) {
+    androidx.compose.material3.Surface(onClick = onClick, shape = androidx.compose.foundation.shape.CircleShape, color = background,
+        border = androidx.compose.foundation.BorderStroke(1.dp, PlannerColors.outline), modifier = Modifier.size(40.dp)) {
+        Box(contentAlignment = Alignment.Center) { content() }
+    }
+}
+
+private fun km(m: Int) = if (m >= 1000) "%.1f km".format(m / 1000.0).replace('.', ',') else "$m m"
+private fun liftKind(type: String?) = when (type) {
+    "gondola", "mixed_lift" -> LiftKind.GONDOLA
+    "cable_car", "funicular" -> LiftKind.CABLE_CAR
+    "chair_lift" -> LiftKind.CHAIR
+    "magic_carpet" -> LiftKind.CARPET
+    else -> LiftKind.DRAG
+}
