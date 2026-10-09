@@ -108,3 +108,22 @@ Flow:
 
 Emulator note: if the Pixel emulator hangs on start ("System UI isn't responding"), cold boot it with
 `emulator -avd Pixel_10_Pro_XL -no-snapshot-load`.
+
+## Review pass (2026-10-10)
+
+Design (checked side by side with MoodBoard.pdf version 3): dark status bar icons over light photos,
+48 dp glass buttons and pills, compact three-step evening timeline, "11 → 15 cm" change lines with an
+outline gondola icon, the lift to watch shown in the collapsed lift list, round temperature axis steps,
+filter badge counting every active filter, card glow warm top-left and cool bottom-right.
+
+Fixes from the code review:
+- Map view state (selected resort, camera, 3D, layers) lives in `MapBridge` with the WebView: tab switches keep
+  the user's camera, "Open 3D map" always re-centres, the switches always match the page. The WebView pauses
+  in the background; malformed map events are dropped instead of crashing.
+- Notifications: one-shot work chained to the exact next 19:00 / 06:30 (time-zone and DST safe), posted only
+  when the brief is due for the trip; "Restart set-up" cancels them. Tapping one no longer recreates the app,
+  and the deep link is applied once.
+- Brief tab re-checks its phase every minute; evening/morning labels name the trip's ski day (`briefDay`).
+- "Change trip" starts from the saved trip, group and notification choices and returns to the tabs as they were.
+- Dates are formatted in English to match the English UI copy (switch with the move to `strings.xml`).
+- Accessibility: tab roles, switch rows, selection states, stepper and favourite labels, chart descriptions.

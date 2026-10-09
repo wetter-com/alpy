@@ -1,5 +1,7 @@
 package com.wetter.ski.feature.planner.map
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Handler
@@ -9,9 +11,9 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.compose.runtime.getValue
+import android.util.Log
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.webkit.WebViewAssetLoader
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -47,8 +49,6 @@ data class MapLift(val id: Long, val name: String? = null, val liftType: String?
  * JS → Kotlin via this [JavascriptInterface] (exposed as `window.SkiNative`).
  */
 class MapBridge {
-    /** Area currently loaded in the page, so a re-focus can switch areas first. */
-    var loadedArea: String? = null
     var ready by mutableStateOf(false)
     var area by mutableStateOf<MapArea?>(null)
     var clouds by mutableStateOf<MapClouds?>(null)
@@ -57,16 +57,32 @@ class MapBridge {
     var riding by mutableStateOf(false)
     var webView: WebView? = null
 
+    // View state lives here, with the WebView's lifetime: the switches then always match what the page shows,
+    // also after tab switches (a remembered value in the tab would reset while the page keeps its state).
+    /** Resort picked in the chips or requested by "Open 3D map"; null = the trip's resort. */
+    var selectedId by mutableStateOf<String?>(null)
+    /** Resort the camera was last sent to; coming back to the tab must not undo the user's pan and zoom. */
+    var focusedId: String? = null
+    var is3d by mutableStateOf(true)
+    val layers = mutableStateMapOf("pistes" to true, "lifts" to true, "peaks" to true, "livecams" to true, "clouds" to true, "winter" to false)
+
+    /** "Open 3D map" for a resort: always re-centres, even on the resort already selected. */
+    fun requestFocus(resortId: String) { selectedId = resortId; focusedId = null }
+
     private val main = Handler(Looper.getMainLooper())
     private val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
 
     @JavascriptInterface fun onReady(payload: String) = main.post { ready = true }
-    @JavascriptInterface fun onAreaChanged(payload: String) = main.post { area = json.decodeFromString(payload) }
-    @JavascriptInterface fun onCloudsChanged(payload: String) = main.post { clouds = json.decodeFromString(payload) }
-    @JavascriptInterface fun onLivecamSelected(payload: String) = main.post { feature = null; livecam = json.decodeFromString(payload) }
-    @JavascriptInterface fun onFeatureSelected(payload: String) = main.post { livecam = null; feature = json.decodeFromString(payload) }
+    @JavascriptInterface fun onAreaChanged(payload: String) = main.post { decode<MapArea>(payload)?.let { area = it } }
+    @JavascriptInterface fun onCloudsChanged(payload: String) = main.post { decode<MapClouds>(payload)?.let { clouds = it } }
+    @JavascriptInterface fun onLivecamSelected(payload: String) = main.post { decode<MapLivecam>(payload)?.let { feature = null; livecam = it } }
+    @JavascriptInterface fun onFeatureSelected(payload: String) = main.post { decode<MapFeature>(payload)?.let { livecam = null; feature = it } }
     @JavascriptInterface fun onDismiss(payload: String) = main.post { livecam = null; feature = null }
     @JavascriptInterface fun onRideChanged(payload: String) = main.post { riding = payload.contains("\"riding\":true") }
+
+    /** A malformed event from the page is logged and dropped instead of crashing the app. */
+    private inline fun <reified T> decode(payload: String): T? =
+        runCatching { json.decodeFromString<T>(payload) }.onFailure { Log.w("SkiMap", "Bad map event: $payload", it) }.getOrNull()
 
     fun call(js: String) { webView?.evaluateJavascript("window.skiMap && window.skiMap.$js", null) }
 

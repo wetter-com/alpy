@@ -51,7 +51,21 @@ class PlannerViewModel(
     fun sendSampleEveningBrief() = scheduler.sendNow(evening = true)
     fun sendSampleMorningUpdate() = scheduler.sendNow(evening = false)
 
-    fun restartOnboarding() = store.reset()
+    fun restartOnboarding() {
+        store.reset()
+        scheduler.apply(evening = false, morning = false) // no trip any more; onboarding schedules again
+    }
+}
+
+/**
+ * The ski day a brief talks about: the next day for the evening brief, today for the morning update and
+ * the ski day, always kept inside the trip (the demo clock can show an evening brief on the trip day itself).
+ */
+fun briefDay(s: PlannerSettings, phase: BriefPhase, today: LocalDate): LocalDate {
+    val trip = s.trip ?: return today
+    val lastDay = trip.startDate.plusDays(trip.days - 1L)
+    val wanted = if (phase == BriefPhase.EVENING) today.plusDays(1) else today
+    return wanted.coerceIn(trip.startDate, lastDay)
 }
 
 /** Which journey phase the Brief tab shows for these settings at this moment. */

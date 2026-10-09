@@ -1,5 +1,9 @@
 package com.wetter.ski.feature.planner.designsystem
 
+import androidx.compose.runtime.getValue
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
@@ -20,26 +24,36 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import com.wetter.ski.feature.R
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
@@ -66,17 +80,17 @@ val LocalBottomBarInset = staticCompositionLocalOf { 0.dp }
 fun Modifier.glass(shape: Shape, tint: Color = Color.White.copy(alpha = 0.42f), border: Boolean = true): Modifier {
     val state = LocalHazeState.current?.takeIf { GlassConfig.blurEnabled }
     val base = this.clip(shape)
-    val blurred = if (state != null) {
-        base.hazeEffect(
-            state,
-            HazeStyle(
-                backgroundColor = PlannerColors.page,
-                tint = HazeTint(tint),
-                blurRadius = 24.dp,
-                noiseFactor = 0.03f,
-                fallbackTint = HazeTint(Color.White.copy(alpha = 0.88f)),
-            ),
+    val style = remember(tint) {
+        HazeStyle(
+            backgroundColor = PlannerColors.page,
+            tint = HazeTint(tint),
+            blurRadius = 24.dp,
+            noiseFactor = 0.03f,
+            fallbackTint = HazeTint(Color.White.copy(alpha = 0.88f)),
         )
+    }
+    val blurred = if (state != null) {
+        base.hazeEffect(state, style)
     } else {
         base.background(Color.White.copy(alpha = 0.88f))
     }
@@ -125,16 +139,19 @@ fun PhotoHeaderScreen(
             Spacer(Modifier.height(bottomInset + 28.dp))
         }
         CompositionLocalProvider(LocalHazeState provides haze) {
-            // iOS-style: a frosted bar appears behind the status bar and buttons once content scrolls under them
-            val density = androidx.compose.ui.platform.LocalDensity.current
+            // iOS-style: a frosted bar appears behind the status bar and buttons once content scrolls under them.
+            // Only the threshold crossings recompose; the fade itself is read in the draw phase.
+            val density = LocalDensity.current
             val fadeStart = with(density) { 60.dp.toPx() }
             val fadeLength = with(density) { 80.dp.toPx() }
-            val barAlpha = ((scrollState.value - fadeStart) / fadeLength).coerceIn(0f, 1f)
-            if (barAlpha > 0f) {
+            val stripShown by remember(scrollState, fadeStart) { derivedStateOf { scrollState.value > fadeStart } }
+            val stripSolid by remember(scrollState, fadeStart, fadeLength) { derivedStateOf { scrollState.value > fadeStart + fadeLength / 2 } }
+            StatusBarIcons(dark = photo in LightTopPhotos || stripSolid)
+            if (stripShown) {
                 Box(
-                    Modifier.fillMaxWidth().height(statusBarHeight() + 68.dp)
-                        .graphicsLayer { alpha = barAlpha }
-                        .glass(androidx.compose.ui.graphics.RectangleShape, tint = Color.White.copy(alpha = 0.55f), border = false),
+                    Modifier.fillMaxWidth().height(statusBarHeight() + 72.dp)
+                        .graphicsLayer { alpha = ((scrollState.value - fadeStart) / fadeLength).coerceIn(0f, 1f) }
+                        .glass(RectangleShape, tint = Color.White.copy(alpha = 0.55f), border = false),
                 )
             }
             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, content = topBar)
@@ -143,20 +160,40 @@ fun PhotoHeaderScreen(
     }
 }
 
+/** Photos whose top edge is bright: white status bar icons would vanish on them (mean luminance > 200). */
+private val LightTopPhotos = setOf(R.drawable.planner_bg_resorts, R.drawable.planner_bg_detail)
+
+/** Dark or light status bar icons for the screen on show (the screen composed last wins). */
+@Composable
+fun StatusBarIcons(dark: Boolean) {
+    val view = LocalView.current
+    if (view.isInEditMode) return
+    SideEffect {
+        val window = view.context.findActivity()?.window ?: return@SideEffect
+        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = dark
+    }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 @Composable
 private fun statusBarHeight(): Dp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
 /** Round glass button (back, favourite, map) as on the moodboard's photo headers. */
 @Composable
 fun GlassCircle(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    Box(modifier.size(44.dp).glass(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center, content = content)
+    Box(modifier.size(48.dp).glass(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center, content = content)
 }
 
 /** Pill on glass, e.g. "Live · 4 min ago" or "Updated 18:05" over a photo. */
 @Composable
 fun GlassPill(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Row(
-        modifier.glass(androidx.compose.foundation.shape.RoundedCornerShape(22.dp)).padding(horizontal = 14.dp, vertical = 9.dp),
+        modifier.heightIn(min = 48.dp).glass(RoundedCornerShape(24.dp)).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically, content = content,
     )
 }

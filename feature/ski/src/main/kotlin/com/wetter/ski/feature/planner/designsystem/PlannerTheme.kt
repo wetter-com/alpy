@@ -23,8 +23,8 @@ object PlannerColors {
     val page = Color(0xFFEEF2F7)
     val outline = Color(0xFFE2E7EF)
     val skyTop = Color(0xFFE4EAF2)
-    val skyBottom = Color(0xFFEEF2F7)
     val warmTint = Color(0xFFFFF4E6)          // the warm glow at the top-left of cards
+    val coolTint = Color(0xFFEAF1FA)          // and the cool one at the bottom-right
     val sun = Color(0xFFF2B84B)
     val sunSoft = Color(0xFFFFF1D6)
     val sunInk = Color(0xFF6E4A08)
@@ -32,8 +32,6 @@ object PlannerColors {
     val warn = Color(0xFFA9530F)
     val warnSoft = Color(0xFFFBEBDD)
     val warnInk = Color(0xFF9C4A0D)
-    val good = Color(0xFF1E8A57)
-    val goodSoft = Color(0xFFE7EBF2)
     val bad = Color(0xFFB4372E)
     val badSoft = Color(0xFFFBE4E1)
     val snow = Color(0xFF243A63)
@@ -50,7 +48,7 @@ val PlannerTypography = Typography(
     displaySmall = TextStyle(fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.6).sp, color = PlannerColors.ink),
     headlineMedium = TextStyle(fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp, color = PlannerColors.ink),
     headlineSmall = TextStyle(fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp, color = PlannerColors.ink),
-    titleLarge = TextStyle(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.Bold, color = PlannerColors.ink),
+    titleLarge = TextStyle(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.ExtraBold, color = PlannerColors.ink),
     titleMedium = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold, color = PlannerColors.ink),
     titleSmall = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = PlannerColors.ink),
     bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, color = PlannerColors.ink),

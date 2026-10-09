@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.planner.data.DayForecast
 
-data class LineSeries(val label: String, val values: List<Int>, val color: Color)
 
 private fun DrawScope.label(m: TextMeasurer, text: String, at: Offset, color: Color = PlannerColors.inkMuted, size: Float = 11f, bold: Boolean = false) {
     drawText(m, text, at, style = TextStyle(fontSize = size.sp, color = color, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal))
@@ -57,7 +56,7 @@ fun SnowWeekChart(days: List<DayForecast>, selected: Int, modifier: Modifier = M
                 val max = (days.maxOf { it.newSnowCm }).coerceAtLeast(1).toFloat()
                 fun x(i: Int) = slot * i + slot / 2
                 fun y(v: Int) = bottom - (bottom - top) * 0.85f * v / max
-                drawRoundRect(
+                if (selected in days.indices) drawRoundRect(
                     Brush.verticalGradient(listOf(Color(0xFFE6F0FA), Color(0xFFD5E5F6))),
                     Offset(slot * selected + slot * 0.1f, 0f), Size(slot * 0.8f, size.height), CornerRadius(18.dp.toPx()),
                 )
@@ -91,11 +90,15 @@ fun SnowWeekChart(days: List<DayForecast>, selected: Int, modifier: Modifier = M
 fun TemperatureBandChart(summit: List<Int>, valley: List<Int>, hours: List<Int>, modifier: Modifier = Modifier) {
     val m = rememberTextMeasurer()
     Canvas(modifier.fillMaxWidth().height(150.dp)) {
-        val min = (summit + valley).min() - 2; val max = (summit + valley).max() + 2
+        // round axis steps (0°, -5°, -10°) as on the moodboard instead of the data's own extremes
+        val rawMin = (summit + valley).min(); val rawMax = (summit + valley).max()
+        val step = if (rawMax - rawMin > 15) 10 else 5
+        val min = Math.floorDiv(rawMin, step) * step
+        val max = (-Math.floorDiv(-rawMax, step) * step).coerceAtLeast(min + step)
         val left = 34.dp.toPx(); val right = size.width - 92.dp.toPx(); val top = 10.dp.toPx(); val bottom = size.height - 22.dp.toPx()
         fun x(i: Int) = left + (right - left) * i / (hours.size - 1)
         fun y(v: Int) = bottom - (bottom - top) * (v - min) / (max - min).toFloat()
-        val ticks = listOf(max - 2, (max + min) / 2, min + 2)
+        val ticks = (min..max step step).toList()
         ticks.forEach { t ->
             drawLine(PlannerColors.outline, Offset(left, y(t)), Offset(right, y(t)), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
             label(m, "$t°", Offset(0f, y(t) - 8.dp.toPx()), PlannerColors.inkMuted, 12f)
@@ -116,12 +119,6 @@ fun TemperatureBandChart(summit: List<Int>, valley: List<Int>, hours: List<Int>,
         label(m, "Summit ${summit.last()}°", Offset(right + 10.dp.toPx(), y(summit.last()) - 9.dp.toPx()), PlannerColors.ink, 13f, bold = true)
         hours.forEachIndexed { i, h -> if (i % 2 == 0) label(m, "%02d".format(h), Offset(x(i) - 8.dp.toPx(), bottom + 5.dp.toPx()), PlannerColors.inkMuted, 12f) }
     }
-}
-
-/** Kept for other callers: generic multi-line chart. */
-@Composable
-fun LineChart(series: List<LineSeries>, xLabels: List<String>, modifier: Modifier = Modifier, unit: String = "°") {
-    TemperatureBandChart(series.getOrNull(0)?.values ?: emptyList(), series.getOrNull(1)?.values ?: emptyList(), xLabels.map { it.toInt() }, modifier)
 }
 
 /** Bars with an optional dashed limit; bars over the limit turn brown (wind at summit). */
@@ -183,7 +180,7 @@ fun BestWindowTimeline(from: Int, to: Int, bestFrom: Int, bestTo: Int, modifier:
             Row(Modifier.fillMaxWidth().height(40.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFFE4EFF8)).padding(horizontal = 6.dp, vertical = 5.dp)) {
                 val total = (to - from).toFloat()
                 if (bestFrom > from) Spacer(Modifier.weight((bestFrom - from) / total))
-                Box(
+                if (bestTo > bestFrom) Box(
                     Modifier.weight((bestTo - bestFrom) / total).fillMaxHeight().clip(RoundedCornerShape(9.dp)).background(PlannerColors.sun),
                     contentAlignment = Alignment.Center,
                 ) { Text("Best $bestFrom to $bestTo", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.ExtraBold, color = PlannerColors.ink) }

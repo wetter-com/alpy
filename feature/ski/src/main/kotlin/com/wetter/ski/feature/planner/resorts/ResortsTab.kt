@@ -1,5 +1,14 @@
 package com.wetter.ski.feature.planner.resorts
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.remember
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -39,11 +48,9 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,7 +77,6 @@ import com.wetter.ski.feature.planner.data.Group
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.ResortTag
 import com.wetter.ski.feature.planner.data.SkillLevel
-import com.wetter.ski.feature.planner.data.WeatherState
 import com.wetter.ski.feature.planner.designsystem.CircleIconButton
 import com.wetter.ski.feature.planner.designsystem.DataAgeIcon
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
@@ -82,7 +88,7 @@ import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
 import com.wetter.ski.feature.planner.designsystem.freshnessText
 import com.wetter.ski.feature.planner.designsystem.glass
-import com.wetter.ski.feature.planner.onboarding.formatDrive
+import com.wetter.ski.feature.planner.formatDrive
 
 private enum class Sort(val label: String) { BEST_MATCH("Best match"), WEATHER("Temperature"), NEW("Fresh snow"), DEPTH("Snow depth"), LIFTS("Lifts open"), PISTES("Pistes"), DRIVE("Drive time") }
 
@@ -102,12 +108,14 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
     var sortOpen by rememberSaveable { mutableStateOf(false) }
     var filtersOpen by rememberSaveable { mutableStateOf(false) }
 
-    val all = viewModel.repository.resorts()
-    val filtered = all.filter { r ->
-        (query.isBlank() || r.name.contains(query, true) || r.region.contains(query, true)) &&
-            (countries.isEmpty() || r.countryCode in countries) && tags.all { ResortTag.valueOf(it) in r.tags } && r.driveMinutes <= maxDrive
-    }
-    val ranked = BestMatch.rank(filtered, settings.group).let { list ->
+    val all = remember { viewModel.repository.resorts() }
+    // filtering and ranking only rerun when an input changes (not on every recomposition or slider frame)
+    val ranked = remember(all, query, countries, tags, maxDrive, sort, settings.group) {
+        val filtered = all.filter { r ->
+            (query.isBlank() || r.name.contains(query, true) || r.region.contains(query, true)) &&
+                (countries.isEmpty() || r.countryCode in countries) && tags.all { ResortTag.valueOf(it) in r.tags } && r.driveMinutes <= maxDrive
+        }
+        BestMatch.rank(filtered, settings.group).let { list ->
         when (sort) {
             Sort.BEST_MATCH -> list
             Sort.WEATHER -> list.sortedByDescending { it.resort.temperatureSummit }
@@ -117,9 +125,10 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
             Sort.PISTES -> list.sortedByDescending { it.resort.pistesOpenKm }
             Sort.DRIVE -> list.sortedBy { it.resort.driveMinutes }
         }
+        }
     }
-    val freshCount = all.count { it.newSnowCm >= 5 && it.isLive }
-    val filterCount = tags.size + (if (maxDrive < 120f) 1 else 0) + (if (settings.group?.skills?.isNotEmpty() == true) 0 else 0)
+    val freshCount = remember(all) { all.count { it.newSnowCm >= 5 && it.isLive } }
+    val filterCount = countries.size + tags.size + (if (maxDrive < 120f) 1 else 0)
 
     PhotoHeaderScreen(
         photo = R.drawable.planner_bg_resorts,
@@ -132,7 +141,7 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) Text("Search resorts or towns", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
-                    BasicTextField(query, { query = it }, singleLine = true, textStyle = TextStyle(fontSize = 16.sp, color = PlannerColors.ink), cursorBrush = SolidColor(PlannerColors.ink))
+                    BasicTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, textStyle = TextStyle(fontSize = 16.sp, color = PlannerColors.ink), cursorBrush = SolidColor(PlannerColors.ink))
                 }
             }
             Spacer(Modifier.width(10.dp))
@@ -333,8 +342,13 @@ fun DifficultyRing(r: Resort, size: Dp = 20.dp) {
 
 @Composable
 private fun Heart(on: Boolean, onClick: () -> Unit) {
-    Icon(if (on) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, "Favourite", tint = PlannerColors.ink,
-        modifier = Modifier.size(26.dp).clip(CircleShape).clickable(onClick = onClick).padding(2.dp))
+    // 44 dp touch area around the 24 dp heart; read out as a checkbox "Favourite, checked"
+    Box(
+        Modifier.size(44.dp).offset(x = 10.dp).clip(CircleShape)
+            .semantics { contentDescription = "Favourite" }
+            .toggleable(value = on, role = Role.Checkbox, onValueChange = { onClick() }),
+        contentAlignment = Alignment.Center,
+    ) { Icon(if (on) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null, tint = PlannerColors.ink, modifier = Modifier.size(24.dp)) }
 }
 
 private fun updatedText(f: Freshness) = when (f) { is Freshness.Live -> "updated ${f.minutesAgo} min ago"; else -> freshnessText(f).first }

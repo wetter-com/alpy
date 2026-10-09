@@ -1,5 +1,8 @@
 package com.wetter.ski.feature.planner.profile
 
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -10,13 +13,9 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -24,7 +23,6 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -42,7 +40,6 @@ import com.wetter.ski.feature.planner.designsystem.PlannerChip
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.SectionHeader
-import java.time.format.DateTimeFormatter
 
 /** Profile: trip, group, notifications, favourites, data sources and the demo clock. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -65,7 +62,7 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
             } else {
                 val resort = viewModel.resort(trip.resortId)
                 Text(resort?.name ?: trip.resortId, style = MaterialTheme.typography.titleMedium)
-                Text("${trip.startDate.format(DateTimeFormatter.ofPattern("EEE d MMM"))} · ${trip.days} ski day${if (trip.days > 1) "s" else ""}", style = MaterialTheme.typography.bodySmall)
+                Text("${trip.startDate.format(com.wetter.ski.feature.planner.ShortDateFormat)} · ${trip.days} ski day${if (trip.days > 1) "s" else ""}", style = MaterialTheme.typography.bodySmall)
             }
         }
 
@@ -131,11 +128,15 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
 
 @Composable
 private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    // the whole row is the switch, so TalkBack reads its title with the state
+    Row(
+        Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange).padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(subtitle, style = MaterialTheme.typography.bodySmall)
         }
-        Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.ink, checkedThumbColor = androidx.compose.ui.graphics.Color.White))
+        Switch(checked, null, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.ink, checkedThumbColor = androidx.compose.ui.graphics.Color.White))
     }
 }

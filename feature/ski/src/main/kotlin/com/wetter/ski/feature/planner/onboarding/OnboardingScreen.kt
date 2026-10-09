@@ -1,5 +1,11 @@
 package com.wetter.ski.feature.planner.onboarding
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.BackHandler
@@ -24,10 +30,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -40,12 +44,10 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,7 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.planner.PlannerViewModel
-import com.wetter.ski.feature.planner.brief.EveningBriefCard
+import com.wetter.ski.feature.planner.brief.SampleEveningBrief
 import com.wetter.ski.feature.planner.data.Group
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.SkillLevel
@@ -67,11 +69,12 @@ import com.wetter.ski.feature.planner.designsystem.PlannerCard
 import com.wetter.ski.feature.planner.designsystem.PlannerChip
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PrimaryButton
-import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
+import com.wetter.ski.feature.planner.LongDateFormat
+import com.wetter.ski.feature.planner.formatDrive
 import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 
 private enum class Step { WELCOME, TRIP, GROUP, SAMPLE, NOTIFY }
@@ -83,14 +86,19 @@ private enum class Step { WELCOME, TRIP, GROUP, SAMPLE, NOTIFY }
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
-    var step by rememberSaveable { mutableStateOf(Step.WELCOME) }
-    var resortId by rememberSaveable { mutableStateOf<String?>(viewModel.repository.resorts().first().id) }
-    var startOffset by rememberSaveable { mutableIntStateOf(1) }
-    var days by rememberSaveable { mutableIntStateOf(1) }
-    var groupSize by rememberSaveable { mutableIntStateOf(4) }
-    var skills by rememberSaveable { mutableStateOf(setOf(SkillLevel.BEGINNER, SkillLevel.INTERMEDIATE, SkillLevel.ADVANCED)) }
-    var evening by rememberSaveable { mutableStateOf(true) }
-    var morning by rememberSaveable { mutableStateOf(true) }
+    // "Change trip" / "Add trip" open the set-up again: start from what is saved, not from the defaults
+    val saved = remember { viewModel.settings.value }
+    val editing = saved.onboardingDone
+    var step by rememberSaveable { mutableStateOf(if (editing) Step.TRIP else Step.WELCOME) }
+    var resortId by rememberSaveable { mutableStateOf<String?>(saved.trip?.resortId ?: viewModel.repository.resorts().first().id) }
+    var startOffset by rememberSaveable {
+        mutableIntStateOf(saved.trip?.let { ChronoUnit.DAYS.between(LocalDate.now(), it.startDate).toInt().coerceAtLeast(0) } ?: 1)
+    }
+    var days by rememberSaveable { mutableIntStateOf(saved.trip?.days ?: 1) }
+    var groupSize by rememberSaveable { mutableIntStateOf(saved.group?.size ?: 4) }
+    var skills by rememberSaveable { mutableStateOf(saved.group?.skills ?: setOf(SkillLevel.BEGINNER, SkillLevel.INTERMEDIATE, SkillLevel.ADVANCED)) }
+    var evening by rememberSaveable { mutableStateOf(if (editing) saved.eveningBrief else true) }
+    var morning by rememberSaveable { mutableStateOf(if (editing) saved.morningUpdate else true) }
 
     fun finish(withTrip: Boolean) {
         val trip = if (withTrip && resortId != null) Trip(resortId!!, LocalDate.now().plusDays(startOffset.toLong()), days) else null
@@ -99,7 +107,9 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { finish(withTrip = true) }
-    BackHandler(enabled = step != Step.WELCOME) { step = Step.entries[step.ordinal - 1] }
+    val firstStep = if (editing) Step.TRIP else Step.WELCOME
+    // back from the first step of an edit leaves without changes
+    BackHandler(enabled = step != Step.WELCOME) { if (step == firstStep) onFinished() else step = Step.entries[step.ordinal - 1] }
 
     Box(Modifier.fillMaxSize().background(PlannerColors.page)) {
         AnimatedContent(targetState = step, label = "onboarding") { current ->
@@ -115,14 +125,16 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                         Spacer(Modifier.height(8.dp))
                     }
                     Text("When?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 10.dp, bottom = 8.dp))
-                    val weekend = LocalDate.now().with(TemporalAdjusters.next(DayOfWeek.SATURDAY)).toEpochDay() - LocalDate.now().toEpochDay()
+                    // on a Saturday or Sunday "this weekend" is today, not the next one
+                    val today = LocalDate.now()
+                    val weekend = if (today.dayOfWeek >= DayOfWeek.SATURDAY) 0L else ChronoUnit.DAYS.between(today, today.with(TemporalAdjusters.next(DayOfWeek.SATURDAY)))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf("Tomorrow" to 1, "This weekend" to weekend.toInt(), "In 10 days" to 10).distinctBy { it.second }.forEach { (label, offset) ->
                             PlannerChip(label, startOffset == offset, { startOffset = offset })
                         }
                     }
                     Text(
-                        "Starts ${LocalDate.now().plusDays(startOffset.toLong()).format(DateTimeFormatter.ofPattern("EEEE, d MMM"))}",
+                        "Starts ${LocalDate.now().plusDays(startOffset.toLong()).format(LongDateFormat)}",
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp),
                     )
                     Stepper(label = "Ski days", value = days, range = 1..14, onChange = { days = it })
@@ -143,7 +155,7 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     primary = "Continue", onPrimary = { step = Step.NOTIFY }, secondary = "Back", onSecondary = { step = Step.GROUP },
                 ) {
                     val sample = viewModel.resort(resortId) ?: viewModel.repository.resorts().first()
-                    EveningBriefCard(viewModel.repository.eveningBrief(sample.id), sample, compact = true, onSeeDayPlan = null)
+                    SampleEveningBrief(viewModel.repository.eveningBrief(sample.id), sample)
                     Spacer(Modifier.height(14.dp))
                     Explain("Where", "The resort and side of the mountain that fits tomorrow's weather and your group.")
                     Explain("When", "First lift, the best hours, and when to leave home.")
@@ -169,6 +181,7 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
 /** Moodboard version 3 onboarding: full-bleed skier photo, navy gradient, white text and buttons. */
 @Composable
 private fun Welcome(onStart: () -> Unit, onSkip: () -> Unit) {
+    com.wetter.ski.feature.planner.designsystem.StatusBarIcons(dark = false)
     Box(Modifier.fillMaxSize().background(PlannerColors.primary)) {
         androidx.compose.foundation.Image(
             androidx.compose.ui.res.painterResource(R.drawable.planner_bg_onboarding), contentDescription = null,
@@ -178,7 +191,7 @@ private fun Welcome(onStart: () -> Unit, onSkip: () -> Unit) {
         Box(
             Modifier.fillMaxSize().background(
                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to Color.Transparent, 0.42f to Color.Transparent, 0.62f to Color(0xB31C2840), 0.78f to Color(0xF01A253B), 1f to PlannerColors.primary,
+                    0f to Color(0x661A253B), 0.16f to Color.Transparent, 0.42f to Color.Transparent, 0.62f to Color(0xB31C2840), 0.78f to Color(0xF01A253B), 1f to PlannerColors.primary,
                 ),
             ),
         )
@@ -243,8 +256,8 @@ private fun StepScaffold(
         }
         Column(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(PlannerColors.page.copy(alpha = 0f), PlannerColors.page, PlannerColors.page)))
-                .navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 8.dp),
+                .background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to PlannerColors.page.copy(alpha = 0f), 0.35f to PlannerColors.page, 1f to PlannerColors.page))
+                .navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 40.dp, bottom = 8.dp),
         ) {
             PrimaryButton(primary, onPrimary)
             TextButton(onClick = onSecondary, modifier = Modifier.fillMaxWidth()) { Text(secondary, color = PlannerColors.ink, style = MaterialTheme.typography.titleSmall) }
@@ -255,7 +268,8 @@ private fun StepScaffold(
 @Composable
 private fun ResortOption(resort: Resort, selected: Boolean, onClick: () -> Unit) {
     PlannerCard(
-        onClick = onClick, border = if (selected) PlannerColors.ink else Color.White, contentPadding = 14.dp, modifier = Modifier.fillMaxWidth(),
+        onClick = onClick, border = if (selected) PlannerColors.ink else Color.White, contentPadding = 14.dp,
+        modifier = Modifier.fillMaxWidth().semantics { this.selected = selected },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             WeatherGlyph(resort.weather, Modifier.size(30.dp))
@@ -278,7 +292,8 @@ private fun SkillOption(level: SkillLevel, selected: Boolean, onClick: () -> Uni
         SkillLevel.EXPERT -> "Expert" to "Off-piste and steep terrain"
     }
     PlannerCard(
-        onClick = onClick, border = if (selected) PlannerColors.ink else Color.White, contentPadding = 14.dp, modifier = Modifier.fillMaxWidth(),
+        onClick = onClick, border = if (selected) PlannerColors.ink else Color.White, contentPadding = 14.dp,
+        modifier = Modifier.fillMaxWidth().semantics { this.selected = selected },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -298,19 +313,19 @@ private fun SkillOption(level: SkillLevel, selected: Boolean, onClick: () -> Uni
 private fun Stepper(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-        StepperButton(Icons.Filled.Remove, enabled = value > range.first) { onChange(value - 1) }
+        StepperButton(Icons.Filled.Remove, "Fewer: $label", enabled = value > range.first) { onChange(value - 1) }
         Text("$value", style = MaterialTheme.typography.titleLarge, modifier = Modifier.width(44.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        StepperButton(Icons.Filled.Add, enabled = value < range.last) { onChange(value + 1) }
+        StepperButton(Icons.Filled.Add, "More: $label", enabled = value < range.last) { onChange(value + 1) }
     }
 }
 
 @Composable
-private fun StepperButton(icon: androidx.compose.ui.graphics.vector.ImageVector, enabled: Boolean, onClick: () -> Unit) {
+private fun StepperButton(icon: androidx.compose.ui.graphics.vector.ImageVector, description: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.size(38.dp).clip(CircleShape).background(Color.White).border(1.dp, PlannerColors.outline, CircleShape)
+        Modifier.size(44.dp).clip(CircleShape).background(Color.White).border(1.dp, PlannerColors.outline, CircleShape)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, tint = if (enabled) PlannerColors.primary else PlannerColors.inkFaint) }
+    ) { Icon(icon, description, tint = if (enabled) PlannerColors.primary else PlannerColors.inkFaint) }
 }
 
 @Composable
@@ -329,7 +344,7 @@ private fun Explain(title: String, text: String) {
 
 @Composable
 private fun NotifyOption(title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    PlannerCard(modifier = Modifier.fillMaxWidth()) {
+    PlannerCard(modifier = Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Outlined.NotificationsActive, null, tint = PlannerColors.primary)
             Spacer(Modifier.width(12.dp))
@@ -337,9 +352,7 @@ private fun NotifyOption(title: String, subtitle: String, checked: Boolean, onCh
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall)
             }
-            Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.ink, checkedThumbColor = Color.White))
+            Switch(checked, null, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.ink, checkedThumbColor = Color.White))
         }
     }
 }
-
-fun formatDrive(minutes: Int): String = if (minutes < 60) "$minutes min" else "${minutes / 60} h ${"%02d".format(minutes % 60)}"

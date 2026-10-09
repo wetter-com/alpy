@@ -1,10 +1,10 @@
 package com.wetter.ski.feature.planner.home
 
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -68,10 +68,11 @@ fun FloatingNavBar(selected: PlannerTab, onSelect: (PlannerTab) -> Unit, modifie
             Column(
                 Modifier.weight(1f).fillMaxSize().clip(RoundedCornerShape(24.dp))
                     .background(if (isSelected) PlannerColors.ink.copy(alpha = 0.08f) else Color.Transparent)
-                    .clickable(remember { MutableInteractionSource() }, indication = null) { onSelect(item.tab) },
+                    // read as "Brief, tab, selected" (the label below names it, so the icon has no description)
+                    .selectable(isSelected, remember { MutableInteractionSource() }, indication = null, role = Role.Tab) { onSelect(item.tab) },
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
             ) {
-                Icon(if (isSelected) item.selectedIcon else item.icon, item.label, tint = if (isSelected) PlannerColors.ink else PlannerColors.inkMuted, modifier = Modifier.size(25.dp))
+                Icon(if (isSelected) item.selectedIcon else item.icon, null, tint = if (isSelected) PlannerColors.ink else PlannerColors.inkMuted, modifier = Modifier.size(25.dp))
                 Text(item.label, style = MaterialTheme.typography.labelMedium, fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
                     color = if (isSelected) PlannerColors.ink else PlannerColors.inkMuted, modifier = Modifier.padding(top = 3.dp))
             }

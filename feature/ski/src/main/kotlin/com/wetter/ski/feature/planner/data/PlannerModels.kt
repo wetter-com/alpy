@@ -131,7 +131,7 @@ data class MorningUpdate(
     val leaveBy: String,
 )
 
-data class DayForecast(val label: String, val state: WeatherState, val newSnowCm: Int)
+data class DayForecast(val date: java.time.LocalDate, val label: String, val state: WeatherState, val newSnowCm: Int)
 
 data class ZoneSun(val zone: String, /** one entry per hour of [Insights.hours]: true = sun */ val sun: List<Boolean>)
 

@@ -1,5 +1,7 @@
 package com.wetter.ski.feature.planner.map
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,13 +39,13 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +65,7 @@ import com.wetter.ski.feature.planner.designsystem.FreshnessChip
 import com.wetter.ski.feature.planner.designsystem.LiftIcon
 import com.wetter.ski.feature.planner.designsystem.PlannerChip
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
+import com.wetter.ski.feature.planner.designsystem.PlannerIcons
 import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
@@ -77,29 +80,41 @@ import kotlinx.coroutines.delay
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge, focusResortId: String?, onBack: (() -> Unit)? = null) {
+fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
+    com.wetter.ski.feature.planner.designsystem.StatusBarIcons(dark = false) // satellite imagery is dark
     val context = LocalContext.current
     val mapped = remember { viewModel.repository.resorts().filter { it.mapArea != null } }
-    var selectedId by rememberSaveable(focusResortId) { mutableStateOf(focusResortId ?: viewModel.settings.value.trip?.resortId ?: mapped.first().id) }
-    val selected = mapped.firstOrNull { it.id == selectedId } ?: mapped.first()
-    // the WebView is created once by the main screen and survives tab switches
+    val selected = mapped.firstOrNull { it.id == (bridge.selectedId ?: viewModel.settings.value.trip?.resortId) } ?: mapped.first()
+    // the WebView is created on the first visit and then kept by the main screen across tab switches
     val webView = remember(bridge) {
         (bridge.webView ?: MapBridge.createWebView(context, bridge)).also {
-            if (it.url == null) it.loadUrl(MapBridge.url(selected.mapArea!!, selected.longitude, selected.latitude, selected.mapZoom))
+            if (it.url == null) {
+                it.loadUrl(MapBridge.url(selected.mapArea!!, selected.longitude, selected.latitude, selected.mapZoom))
+                bridge.focusedId = selected.id
+            }
         }
+    }
+    // no map rendering while the tab is hidden or the app is in the background
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(webView, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) webView.onResume() else if (event == Lifecycle.Event.ON_STOP) webView.onPause()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); webView.onPause() }
     }
     val bottomInset = com.wetter.ski.feature.planner.designsystem.LocalBottomBarInset.current
 
     var layersOpen by rememberSaveable { mutableStateOf(false) }
     var liftsOpen by rememberSaveable { mutableStateOf(false) }
-    var is3d by rememberSaveable { mutableStateOf(true) }
-    val layers = remember { mutableStateMapOf("pistes" to true, "lifts" to true, "peaks" to true, "livecams" to true, "clouds" to true, "winter" to false) }
+    val layers = bridge.layers
 
-    // re-focus when another resort is picked (switches area if needed)
-    LaunchedEffect(selectedId, bridge.ready) {
-        if (!bridge.ready) return@LaunchedEffect
+    // move the camera only when another resort is picked or requested (switches area if needed)
+    LaunchedEffect(selected.id, bridge.ready, bridge.focusedId) {
+        if (!bridge.ready || bridge.focusedId == selected.id) return@LaunchedEffect
         if (bridge.area?.area != selected.mapArea) { bridge.call("setArea('${selected.mapArea}')"); delay(400) }
         bridge.call("focus(${selected.longitude}, ${selected.latitude}, ${selected.mapZoom})")
+        bridge.focusedId = selected.id
     }
 
     Box(Modifier.fillMaxSize().background(PlannerColors.skyTop)) {
@@ -107,7 +122,6 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge, focusResortId: String
 
         Column(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                onBack?.let { com.wetter.ski.feature.planner.designsystem.BackButton(it); Spacer(Modifier.width(8.dp)) }
                 Column(
                     Modifier.weight(1f).glass(RoundedCornerShape(22.dp), tint = Color.White.copy(alpha = 0.86f)).padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
@@ -119,15 +133,15 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge, focusResortId: String
                 }
             }
             LazyRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(mapped, key = { it.id }) { r -> PlannerChip(r.name, r.id == selectedId, { selectedId = r.id }) }
+                items(mapped, key = { it.id }) { r -> PlannerChip(r.name, r.id == selected.id, { bridge.selectedId = r.id }) }
             }
         }
 
         Column(Modifier.align(Alignment.CenterEnd).padding(end = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            MapFab(if (is3d) "3D" else "2D", active = is3d) { is3d = !is3d; bridge.call("set3d($is3d)") }
+            MapFab(if (bridge.is3d) "3D" else "2D", active = bridge.is3d) { bridge.is3d = !bridge.is3d; bridge.call("set3d(${bridge.is3d})") }
             CircleIconButton(Icons.Outlined.Explore, "North", { bridge.call("resetNorth()") }, tint = PlannerColors.bad)
             CircleIconButton(Icons.Outlined.Layers, "Layers", { layersOpen = true })
-            MapFabContent(onClick = { liftsOpen = true }) { LiftIcon(LiftKind.GONDOLA) }
+            CircleIconButton(PlannerIcons.Gondola, "Lift list", { liftsOpen = true })
         }
 
         if (bridge.riding) {

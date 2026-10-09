@@ -1,34 +1,32 @@
 package com.wetter.ski.feature.planner.insights
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,14 +44,11 @@ import com.wetter.ski.feature.planner.designsystem.DataAgeIcon
 import com.wetter.ski.feature.R
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.text.font.FontWeight
-import com.wetter.ski.feature.planner.designsystem.LineChart
-import com.wetter.ski.feature.planner.designsystem.LineSeries
+import com.wetter.ski.feature.planner.DayNameFormat
 import com.wetter.ski.feature.planner.designsystem.PlannerCard
 import com.wetter.ski.feature.planner.designsystem.PlannerChip
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
-import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SunShadeBars
-import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
 
 private enum class Topic(val label: String) { SNOW("Snow"), TEMPERATURE("Temperature"), WIND("Wind"), SUN("Sun") }
 
@@ -70,7 +65,9 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
         photo = R.drawable.planner_bg_insights,
         topBar = { BackButton(onBack); Spacer(Modifier.weight(1f)); FreshnessChip(data.freshness, glass = true) },
     ) {
-        Eyebrow("${data.days[2].label} · hour by hour")
+        // tabs: today, the next two days, the whole week (index into data.days, where 1 is today)
+        val dayIndex = when (day) { 0 -> 1; 1 -> 2; 2 -> 3; else -> null }
+        Eyebrow(dayIndex?.let { "${data.days[it].date.format(DayNameFormat)} · hour by hour" } ?: "Next 7 days · day by day")
         Text("Insights", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
         Text("${resort.name} · summit and valley", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
         Spacer(Modifier.height(16.dp))
@@ -78,12 +75,12 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
             listOf("Today", data.days[2].label, data.days[3].label, "7 days").forEachIndexed { i, label ->
                 Box(
                     Modifier.weight(1f).clip(RoundedCornerShape(21.dp)).background(if (i == day) PlannerColors.primary else Color.Transparent)
-                        .clickable { day = i }.padding(vertical = 11.dp),
+                        .selectable(i == day, role = Role.Tab) { day = i }.padding(vertical = 11.dp),
                     contentAlignment = Alignment.Center,
                 ) { Text(label, style = MaterialTheme.typography.titleSmall, color = if (i == day) Color.White else PlannerColors.ink) }
             }
         }
-        Row(Modifier.padding(vertical = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.padding(vertical = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Topic.entries.forEach { t ->
                 val on = t.name in topics
                 PlannerChip(t.label, on, { topics = if (on) topics - t.name else topics + t.name },
@@ -94,7 +91,10 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
             PlannerCard(Modifier.fillMaxWidth()) {
                 Row { Text("Next 7 days", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f)); Text("New snow, cm", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted) }
                 Spacer(Modifier.height(8.dp))
-                SnowWeekChart(data.days, selected = 2)
+                SnowWeekChart(
+                    data.days, selected = dayIndex ?: -1,
+                    Modifier.semantics { contentDescription = "New snow: " + data.days.joinToString { "${it.label} ${it.newSnowCm} cm" } },
+                )
             }
             Spacer(Modifier.height(12.dp))
         }
@@ -105,7 +105,13 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
                     Legend("Summit", PlannerColors.summit); Spacer(Modifier.width(10.dp)); Legend("Valley", PlannerColors.valley)
                 }
                 Spacer(Modifier.height(10.dp))
-                TemperatureBandChart(data.temperatureSummit, data.temperatureValley, data.hours)
+                TemperatureBandChart(
+                    data.temperatureSummit, data.temperatureValley, data.hours,
+                    Modifier.semantics {
+                        contentDescription = "Summit ${data.temperatureSummit.min()} to ${data.temperatureSummit.max()} degrees, " +
+                            "valley ${data.temperatureValley.min()} to ${data.temperatureValley.max()} degrees"
+                    },
+                )
             }
             Spacer(Modifier.height(12.dp))
         }
@@ -116,7 +122,12 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
                     Legend("km/h", PlannerColors.accent, square = true); Spacer(Modifier.width(10.dp)); Legend("Over limit", PlannerColors.overLimit, square = true)
                 }
                 Spacer(Modifier.height(10.dp))
-                BarChart(data.windSummit, hourLabels, limit = data.windLimit)
+                BarChart(
+                    data.windSummit, hourLabels, limit = data.windLimit,
+                    modifier = Modifier.semantics {
+                        contentDescription = "Summit wind up to ${data.windSummit.max()} km/h, lift limit ${data.windLimit} km/h"
+                    },
+                )
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                     DataAgeIcon(); Spacer(Modifier.width(6.dp))
                     Text(data.windNote, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = PlannerColors.warnInk)
@@ -131,7 +142,15 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
                     Legend("Sun", PlannerColors.sun, square = true); Spacer(Modifier.width(10.dp)); Legend("Shade", PlannerColors.valley, square = true)
                 }
                 Spacer(Modifier.height(12.dp))
-                SunShadeBars(data.sunAndShade.map { it.zone to it.sun }, data.hours)
+                SunShadeBars(
+                    data.sunAndShade.map { it.zone to it.sun }, data.hours,
+                    Modifier.semantics {
+                        contentDescription = data.sunAndShade.joinToString { z ->
+                            val sunny = data.hours.filterIndexed { i, _ -> z.sun.getOrElse(i) { false } }
+                            if (sunny.isEmpty()) "${z.zone} in shade" else "${z.zone} sunny ${sunny.first()} to ${sunny.last() + 1} h"
+                        }
+                    },
+                )
             }
         }
     }

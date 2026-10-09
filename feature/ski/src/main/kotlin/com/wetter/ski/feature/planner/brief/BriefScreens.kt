@@ -3,7 +3,6 @@ package com.wetter.ski.feature.planner.brief
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material3.MaterialTheme
@@ -17,7 +16,6 @@ import com.wetter.ski.feature.planner.designsystem.BackButton
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
 import com.wetter.ski.feature.planner.designsystem.FreshnessChip
 import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
-import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 
 /** Today's plan and live lifts (journey phase 7), opened from "See day plan". */

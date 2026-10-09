@@ -18,7 +18,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        deepLink = intent?.getStringExtra(BriefNotifications.EXTRA_DESTINATION)
+        // a tapped notification is applied once: not again after rotation, process death or a launch from Recents
+        val fromHistory = intent?.flags?.and(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
+        if (savedInstanceState == null && !fromHistory) deepLink = takeDeepLink(intent)
         if (BuildConfig.DEBUG && intent?.getBooleanExtra("noBlur", false) == true) {
             com.wetter.ski.feature.planner.designsystem.GlassConfig.blurEnabled = false
         }
@@ -29,6 +31,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        deepLink = intent.getStringExtra(BriefNotifications.EXTRA_DESTINATION)
+        setIntent(intent)
+        takeDeepLink(intent)?.let { deepLink = it }
     }
+
+    private fun takeDeepLink(intent: Intent?): String? =
+        intent?.getStringExtra(BriefNotifications.EXTRA_DESTINATION)?.also { intent.removeExtra(BriefNotifications.EXTRA_DESTINATION) }
 }

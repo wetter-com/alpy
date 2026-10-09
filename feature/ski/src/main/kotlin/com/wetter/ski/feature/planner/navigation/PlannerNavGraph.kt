@@ -1,16 +1,16 @@
 package com.wetter.ski.feature.planner.navigation
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -70,7 +70,9 @@ fun PlannerApp(
         NavHost(navController, startDestination = start) {
             composable<PlannerRoute.Onboarding> {
                 OnboardingScreen(viewModel, onFinished = {
-                    navController.navigate(PlannerRoute.Main) { popUpTo(0) { inclusive = true } }
+                    // opened from Main ("Change trip"): go back to it, keeping its tabs and the map
+                    if (navController.previousBackStackEntry != null) navController.popBackStack()
+                    else navController.navigate(PlannerRoute.Main) { popUpTo(0) { inclusive = true } }
                 })
             }
             composable<PlannerRoute.Main> {
@@ -90,7 +92,6 @@ private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLin
     DisposableEffect(Unit) { onDispose { mapBridge.webView?.destroy() } }
 
     var briefOverride by rememberSaveable { mutableStateOf<BriefPhase?>(null) }
-    var mapFocus by rememberSaveable { mutableStateOf<String?>(null) }
     val backStack by nav.currentBackStack.collectAsStateWithLifecycle()
     val selectedTab = backStack.asReversed().firstNotNullOfOrNull { e ->
         val d = e.destination
@@ -114,7 +115,7 @@ private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLin
             restoreState = true
         }
     }
-    fun openMap(resortId: String) { mapFocus = resortId; selectTab(PlannerTab.MAP) }
+    fun openMap(resortId: String) { mapBridge.requestFocus(resortId); selectTab(PlannerTab.MAP) }
 
     LaunchedEffect(deepLink) {
         when (deepLink) {
@@ -143,7 +144,7 @@ private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLin
                 composable<TabRoute.Resorts> {
                     ResortsTab(viewModel, onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) }, onOpenMap = { selectTab(PlannerTab.MAP) })
                 }
-                composable<TabRoute.Map> { MapTab(viewModel, mapBridge, focusResortId = mapFocus) }
+                composable<TabRoute.Map> { MapTab(viewModel, mapBridge) }
                 composable<TabRoute.Profile> {
                     ProfileTab(viewModel, onEditTrip = onEditTrip, onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) })
                 }

@@ -1,5 +1,7 @@
 package com.wetter.ski.feature.planner.detail
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,40 +9,33 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Map
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.planner.PlannerViewModel
-import com.wetter.ski.feature.planner.brief.LiftRow
+import com.wetter.ski.feature.planner.brief.LiftsNowCard
 import com.wetter.ski.feature.planner.data.BestMatch
 import com.wetter.ski.feature.planner.data.Freshness
-import com.wetter.ski.feature.planner.data.LiftState
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.designsystem.BackButton
 import com.wetter.ski.feature.planner.designsystem.CircleIconButton
@@ -48,9 +43,7 @@ import com.wetter.ski.feature.planner.designsystem.Eyebrow
 import com.wetter.ski.feature.planner.designsystem.FreshnessChip
 import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
 import com.wetter.ski.feature.R
-import androidx.compose.foundation.clickable
 import androidx.compose.ui.text.font.FontWeight
-import com.wetter.ski.feature.planner.designsystem.LiftIcon
 import com.wetter.ski.feature.planner.designsystem.PisteIcon
 import com.wetter.ski.feature.planner.designsystem.PlannerCard
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
@@ -59,11 +52,11 @@ import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.SectionHeader
-import com.wetter.ski.feature.planner.designsystem.SmallIcon
 import com.wetter.ski.feature.planner.designsystem.SnowDepthIcon
 import com.wetter.ski.feature.planner.designsystem.StatCard
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
-import com.wetter.ski.feature.planner.onboarding.formatDrive
+import com.wetter.ski.feature.planner.formatDrive
+import com.wetter.ski.feature.planner.formatMetres
 
 /** Resort detail (moodboard "Resort detail"). */
 @Composable
@@ -86,7 +79,10 @@ fun ResortDetailScreen(
         topBar = {
             BackButton(onBack)
             Spacer(Modifier.weight(1f))
-            CircleIconButton(if (favourite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, "Favourite", { viewModel.toggleFavourite(r.id) })
+            CircleIconButton(
+                if (favourite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                if (favourite) "Remove from favourites" else "Add to favourites", { viewModel.toggleFavourite(r.id) },
+            )
             Spacer(Modifier.width(8.dp))
             FreshnessChip(r.freshness, glass = true)
         },
@@ -97,20 +93,20 @@ fun ResortDetailScreen(
         if (!r.isLive) RiskNote("No live status: ${r.name} isn't one of our ${viewModel.repository.liveResortCount()} live resorts, so we only show basic data.", Modifier.padding(top = 12.dp))
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard({ LiftIcon(tint = PlannerColors.ink) }, "Lifts", if (r.isLive) "${r.liftsOpen}/${r.liftsTotal}" else "–", "open now", Modifier.weight(1f),
+            StatCard({ Icon(PlannerIcons.Gondola, null, tint = PlannerColors.ink, modifier = Modifier.size(20.dp)) }, "Lifts", if (r.isLive) "${r.liftsOpen}/${r.liftsTotal}" else "–", "open now", Modifier.weight(1f),
                 progress = if (r.isLive) r.liftsOpen / r.liftsTotal.toFloat() else null)
-            StatCard({ PisteIcon(tint = PlannerColors.ink) }, "Pistes", if (r.isLive) "${r.pistesOpenKm} km" else "${r.pistesTotalKm} km", if (r.isLive) "of ${r.pistesTotalKm} km open" else "in total", Modifier.weight(1f))
+            StatCard({ PisteIcon(tint = PlannerColors.ink, size = 20.sp) }, "Pistes", if (r.isLive) "${r.pistesOpenKm} km" else "${r.pistesTotalKm} km", if (r.isLive) "of ${r.pistesTotalKm} km open" else "in total", Modifier.weight(1f))
         }
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard({ SnowDepthIcon(tint = PlannerColors.ink) }, "Snow", "${r.snowSummitCm} cm", "summit · ${r.snowValleyCm} cm valley", Modifier.weight(1f))
+            StatCard({ SnowDepthIcon(tint = PlannerColors.ink, size = 20.sp) }, "Snow", "${r.snowSummitCm} cm", "summit · ${r.snowValleyCm} cm valley", Modifier.weight(1f))
             StatCard({ WeatherGlyph(com.wetter.ski.feature.planner.data.WeatherState.LIGHT_SNOW, Modifier.size(20.dp)) }, "Fresh", "${r.newSnowCm} cm", "last 24 hours", Modifier.weight(1f))
         }
         Spacer(Modifier.height(12.dp))
         PlannerCard(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Today at the summit", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                Text("${"%,d".format(r.topAltitude).replace(',', ' ')} m", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
+                Text(formatMetres(r.topAltitude), style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
             }
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -125,17 +121,7 @@ fun ResortDetailScreen(
         }
         if (r.lifts.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
-            PlannerCard(Modifier.fillMaxWidth()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Lifts right now", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                    Text(if (showAllLifts) "Show less" else "See all ${r.liftsTotal}", style = MaterialTheme.typography.titleSmall,
-                        modifier = Modifier.clickable { showAllLifts = !showAllLifts }.padding(4.dp))
-                }
-                (if (showAllLifts) r.lifts else r.lifts.sortedBy { if (it.state == LiftState.COULD_CLOSE) 1 else 0 }.take(2)).forEach { l ->
-                    HorizontalDivider(color = PlannerColors.outline)
-                    LiftRow(l)
-                }
-            }
+            LiftsNowCard(r, expanded = showAllLifts, onToggle = { showAllLifts = !showAllLifts })
         }
         Spacer(Modifier.height(14.dp))
         SourceLine(com.wetter.ski.feature.planner.data.Freshness.Live(4), "Lifts from the resort website, 4 min ago")
@@ -170,16 +156,17 @@ private fun SourceLine(f: com.wetter.ski.feature.planner.data.Freshness, text: S
 private fun DifficultyBar(r: Resort) {
     PlannerCard(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp))) {
-            Box(Modifier.weight(r.difficulty.easyPercent.toFloat()).fillMaxHeight().background(PlannerColors.easy))
-            Box(Modifier.weight(r.difficulty.intermediatePercent.toFloat()).fillMaxHeight().background(PlannerColors.intermediate))
-            Box(Modifier.weight(r.difficulty.difficultPercent.toFloat()).fillMaxHeight().background(PlannerColors.difficult))
+            // weight(0f) throws, so a resort without e.g. black runs simply has no segment for them
+            listOf(r.difficulty.easyPercent to PlannerColors.easy, r.difficulty.intermediatePercent to PlannerColors.intermediate, r.difficulty.difficultPercent to PlannerColors.difficult)
+                .filter { it.first > 0 }
+                .forEach { (percent, color) -> Box(Modifier.weight(percent.toFloat()).fillMaxHeight().background(color)) }
         }
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Text("${r.difficulty.easyPercent} % easy", style = MaterialTheme.typography.bodySmall, color = PlannerColors.easy)
             Text("${r.difficulty.intermediatePercent} % intermediate", style = MaterialTheme.typography.bodySmall, color = PlannerColors.intermediate)
             Text("${r.difficulty.difficultPercent} % difficult", style = MaterialTheme.typography.bodySmall, color = PlannerColors.difficult)
         }
-        Text("${r.baseAltitude} – ${r.topAltitude} m · ${r.sunNote}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
+        Text("${formatMetres(r.baseAltitude).removeSuffix(" m")} – ${formatMetres(r.topAltitude)} · ${r.sunNote}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
     }
 }
 

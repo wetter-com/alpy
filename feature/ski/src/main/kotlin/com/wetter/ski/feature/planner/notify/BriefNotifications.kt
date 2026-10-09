@@ -13,17 +13,18 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.Data
-import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.wetter.ski.feature.planner.data.ChangeVerdict
 import com.wetter.ski.feature.planner.data.MockPlannerRepository
+import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.PlannerStore
 import java.time.Duration
-import java.time.LocalDateTime
+import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
 
 /**
@@ -37,8 +38,21 @@ object BriefNotifications {
     private const val CHANNEL_EVENING = "evening_brief"
     private const val CHANNEL_MORNING = "morning_update"
 
+    /** Evening brief: only when tomorrow is a ski day of the trip. Morning update: only on ski days. */
+    fun isDue(s: PlannerSettings, evening: Boolean, today: LocalDate): Boolean {
+        val trip = s.trip ?: return false
+        val day = if (evening) today.plusDays(1) else today
+        return !day.isBefore(trip.startDate) && !day.isAfter(trip.startDate.plusDays(trip.days - 1L))
+    }
+
+    /** Time from [now] to the next [at] in the device's time zone (stays on the wall-clock time across DST). */
+    fun delayUntil(at: LocalTime, now: ZonedDateTime): Duration {
+        var next = now.with(at).withSecond(0).withNano(0)
+        if (!next.isAfter(now)) next = next.plusDays(1)
+        return Duration.between(now, next)
+    }
+
     fun createChannels(context: Context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CHANNEL_EVENING, "Evening brief", NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = "Where to ski tomorrow, when to start and why · every evening at 19:00"
@@ -73,7 +87,8 @@ object BriefNotifications {
         }
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
             putExtra(EXTRA_DESTINATION, if (evening) DESTINATION_EVENING else DESTINATION_MORNING)
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            // SINGLE_TOP: a running app gets onNewIntent and keeps its tabs and map instead of being recreated
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
         val pending = launch?.let { PendingIntent.getActivity(context, if (evening) 1 else 2, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
         val notification = NotificationCompat.Builder(context, if (evening) CHANNEL_EVENING else CHANNEL_MORNING)
@@ -94,37 +109,64 @@ object BriefNotifications {
 
 class BriefWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        BriefNotifications.post(applicationContext, evening = inputData.getBoolean(KEY_EVENING, true))
+        val evening = inputData.getBoolean(KEY_EVENING, true)
+        if (inputData.getBoolean(KEY_TEST, false)) {
+            BriefNotifications.post(applicationContext, evening)
+            return Result.success()
+        }
+        val settings = PlannerStore(applicationContext).settings.value
+        if (BriefNotifications.isDue(settings, evening, LocalDate.now())) BriefNotifications.post(applicationContext, evening)
+        // chain the next run at the exact time (a 24 h periodic job drifts and keeps stale enqueue times)
+        if (if (evening) settings.eveningBrief else settings.morningUpdate) BriefScheduler(applicationContext).scheduleNext(evening, afterCurrent = true)
         return Result.success()
     }
 
-    companion object { const val KEY_EVENING = "evening" }
+    companion object {
+        const val KEY_EVENING = "evening"
+        const val KEY_TEST = "test"
+    }
 }
 
 /** Schedules the daily notifications with WorkManager. */
 class BriefScheduler(private val context: Context) {
 
     fun apply(evening: Boolean, morning: Boolean) {
-        schedule("evening_brief", enabled = evening, at = LocalTime.of(19, 0), isEvening = true)
-        schedule("morning_update", enabled = morning, at = LocalTime.of(6, 30), isEvening = false)
+        val wm = WorkManager.getInstance(context)
+        if (evening) scheduleNext(evening = true, afterCurrent = false) else wm.cancelUniqueWork(EVENING)
+        if (morning) scheduleNext(evening = false, afterCurrent = false) else wm.cancelUniqueWork(MORNING)
     }
 
+    /** Test buttons in Profile: post right away, whatever the trip dates. */
     fun sendNow(evening: Boolean) {
         WorkManager.getInstance(context).enqueue(
-            OneTimeWorkRequestBuilder<BriefWorker>().setInputData(Data.Builder().putBoolean(BriefWorker.KEY_EVENING, evening).build()).build(),
+            OneTimeWorkRequestBuilder<BriefWorker>().setInputData(
+                Data.Builder().putBoolean(BriefWorker.KEY_EVENING, evening).putBoolean(BriefWorker.KEY_TEST, true).build(),
+            ).build(),
         )
     }
 
-    private fun schedule(name: String, enabled: Boolean, at: LocalTime, isEvening: Boolean) {
-        val wm = WorkManager.getInstance(context)
-        if (!enabled) { wm.cancelUniqueWork(name); return }
-        val now = LocalDateTime.now()
-        var next = now.toLocalDate().atTime(at)
-        if (!next.isAfter(now)) next = next.plusDays(1)
-        val request = PeriodicWorkRequestBuilder<BriefWorker>(1, TimeUnit.DAYS)
-            .setInitialDelay(Duration.between(now, next).toMinutes(), TimeUnit.MINUTES)
-            .setInputData(Data.Builder().putBoolean(BriefWorker.KEY_EVENING, isEvening).build())
+    /**
+     * One run at the next 19:00 / 06:30. [afterCurrent] is used by the running worker itself: the next run is
+     * appended behind it instead of replacing (and so cancelling) the work that is still finishing.
+     */
+    fun scheduleNext(evening: Boolean, afterCurrent: Boolean) {
+        val at = if (evening) LocalTime.of(19, 0) else LocalTime.of(6, 30)
+        val request = OneTimeWorkRequestBuilder<BriefWorker>()
+            .setInitialDelay(BriefNotifications.delayUntil(at, ZonedDateTime.now()).toMillis(), TimeUnit.MILLISECONDS)
+            .setInputData(Data.Builder().putBoolean(BriefWorker.KEY_EVENING, evening).build())
             .build()
-        wm.enqueueUniquePeriodicWork(name, ExistingPeriodicWorkPolicy.UPDATE, request)
+        val wm = WorkManager.getInstance(context)
+        LEGACY_PERIODIC.forEach(wm::cancelUniqueWork) // the old 24 h periodic jobs of earlier builds
+        wm.enqueueUniqueWork(
+            if (evening) EVENING else MORNING,
+            if (afterCurrent) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,
+            request,
+        )
+    }
+
+    private companion object {
+        const val EVENING = "brief_evening"
+        const val MORNING = "brief_morning"
+        val LEGACY_PERIODIC = listOf("evening_brief", "morning_update")
     }
 }

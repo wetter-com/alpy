@@ -1,10 +1,11 @@
 package com.wetter.ski.feature.planner.brief
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -25,10 +26,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.BriefPhase
 import com.wetter.ski.feature.planner.PlannerViewModel
+import com.wetter.ski.feature.planner.briefDay
 import com.wetter.ski.feature.planner.data.EveningBrief
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.data.Resort
@@ -55,8 +58,9 @@ import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.SectionHeader
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
-import com.wetter.ski.feature.planner.onboarding.formatDrive
+import com.wetter.ski.feature.planner.formatDrive
 import java.time.LocalDate
+import kotlinx.coroutines.delay
 import java.time.temporal.ChronoUnit
 
 /**
@@ -75,11 +79,23 @@ fun BriefTab(
     onClearOverride: () -> Unit,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val phase = phaseOverride?.takeIf { settings.trip != null } ?: viewModel.phase(settings)
+    // re-checked every minute: the tab moves on from countdown to the evening brief at 17:00 on its own
+    val autoPhase by produceState(viewModel.phase(settings), settings) {
+        while (true) {
+            value = viewModel.phase(settings)
+            delay(60_000L - System.currentTimeMillis() % 60_000L)
+        }
+    }
+    // a tapped notification's phase stays until the journey itself moves on
+    val autoPhaseAtOverride = remember(phaseOverride) { autoPhase }
+    LaunchedEffect(autoPhase) { if (phaseOverride != null && autoPhase != autoPhaseAtOverride) onClearOverride() }
+    val phase = phaseOverride?.takeIf { settings.trip != null } ?: autoPhase
     val resort = viewModel.tripResort()
     val repo = viewModel.repository
     val context = LocalContext.current
     var morningIntroSeen by rememberSaveable { mutableStateOf(false) }
+
+    val dayName = briefDay(settings, phase, LocalDate.now()).format(com.wetter.ski.feature.planner.DayNameFormat)
 
     val photo = when (phase) {
         BriefPhase.GENERAL -> R.drawable.planner_bg_resorts
@@ -115,8 +131,8 @@ fun BriefTab(
         when (phase) {
             BriefPhase.GENERAL -> GeneralContent(viewModel, onOpenResort, onSetUpTrip)
             BriefPhase.COUNTDOWN -> CountdownContent(resort, ChronoUnit.DAYS.between(LocalDate.now(), settings.trip!!.startDate).coerceAtLeast(0), onOpenResort, onOpenInsights)
-            BriefPhase.EVENING -> EveningContent(repo.eveningBrief(resort.id), resort, onOpenDayPlan, onOpenInsights, onOpenMap)
-            BriefPhase.MORNING -> MorningContent(viewModel, resort, morningIntroSeen, { morningIntroSeen = true }, onOpenDayPlan)
+            BriefPhase.EVENING -> EveningContent(repo.eveningBrief(resort.id), resort, dayName, onOpenDayPlan, onOpenInsights, onOpenMap)
+            BriefPhase.MORNING -> MorningContent(viewModel, resort, dayName, morningIntroSeen, { morningIntroSeen = true }, onOpenDayPlan)
             BriefPhase.SKI_DAY -> SkiDayContent(repo.eveningBrief(resort.id), resort, onOpenMap)
         }
     }
@@ -124,12 +140,15 @@ fun BriefTab(
 }
 
 @Composable
-private fun ColumnScope.EveningContent(brief: EveningBrief, resort: Resort, onOpenDayPlan: (String) -> Unit, onOpenInsights: (String) -> Unit, onOpenMap: (String) -> Unit) {
-    Eyebrow("Evening brief · tomorrow, ${tomorrowLabel()}")
+private fun ColumnScope.EveningContent(
+    brief: EveningBrief, resort: Resort, dayName: String, onOpenDayPlan: (String) -> Unit, onOpenInsights: (String) -> Unit, onOpenMap: (String) -> Unit,
+) {
+    Eyebrow("Evening brief · tomorrow, $dayName")
     Text(resort.name, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
     FirstLiftLine(brief.firstLift, brief.driveMinutes)
     Spacer(Modifier.height(16.dp))
-    BriefTimelineCard(brief)
+    // moodboard: three one-line steps; the details and the later steps are in the day plan
+    BriefTimelineCard(brief, compact = true)
     Spacer(Modifier.height(12.dp))
     BriefHighlightTiles(resort)
     brief.risks.filterIsInstance<Freshness.CouldChange>().forEach { RiskNote("Could change: ${it.reason}.", Modifier.padding(top = 12.dp)) }
@@ -145,9 +164,11 @@ private fun ColumnScope.EveningContent(brief: EveningBrief, resort: Resort, onOp
 }
 
 @Composable
-private fun ColumnScope.MorningContent(viewModel: PlannerViewModel, resort: Resort, introSeen: Boolean, onIntroSeen: () -> Unit, onOpenDayPlan: (String) -> Unit) {
+private fun ColumnScope.MorningContent(
+    viewModel: PlannerViewModel, resort: Resort, dayName: String, introSeen: Boolean, onIntroSeen: () -> Unit, onOpenDayPlan: (String) -> Unit,
+) {
     val update = viewModel.repository.morningUpdate(resort.id)
-    Eyebrow("Morning update · ${java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("EEEE"))}")
+    Eyebrow("Morning update · $dayName")
     Text("Overnight changes", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
     Text("${resort.name}, since last night's brief", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
     Spacer(Modifier.height(16.dp))
@@ -286,17 +307,7 @@ fun DayPlanContent(brief: EveningBrief, resort: Resort, nowIndex: Int) {
         brief.steps.forEachIndexed { i, s -> PlanStepRow(s, active = i == nowIndex, done = i < nowIndex) }
     }
     Spacer(Modifier.height(12.dp))
-    PlannerCard(Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Lifts right now", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            Text("${resort.liftsOpen}/${resort.liftsTotal} open", style = MaterialTheme.typography.titleSmall)
-        }
-        resort.lifts.forEachIndexed { i, l ->
-            if (i > 0) androidx.compose.material3.HorizontalDivider(color = PlannerColors.outline)
-            LiftRow(l)
-        }
-        if (resort.lifts.isEmpty()) Text("No live lift status for this resort.", style = MaterialTheme.typography.bodySmall)
-    }
+    LiftsNowCard(resort, expanded = true, onToggle = null)
 }
 
 fun shareBrief(context: android.content.Context, resort: Resort, brief: EveningBrief) {

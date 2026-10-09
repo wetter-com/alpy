@@ -7,15 +7,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -51,19 +51,13 @@ import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.planner.data.ChangeVerdict
 import com.wetter.ski.feature.planner.data.Freshness
 
-/** Plain page background (screens without a photo header, e.g. the map). */
-@Composable
-fun IllustratedBackground(modifier: Modifier = Modifier, @Suppress("UNUSED_PARAMETER") showMountains: Boolean = true, content: @Composable BoxScope.() -> Unit) {
-    Box(modifier.fillMaxSize().background(PlannerColors.page), content = content)
-}
-
 /** Small uppercase line above titles, e.g. "SATURDAY · 12 WITH FRESH SNOW". */
 @Composable
 fun Eyebrow(text: String, modifier: Modifier = Modifier, color: Color = PlannerColors.eyebrow) {
     Text(text.uppercase(), style = MaterialTheme.typography.labelSmall, color = color, modifier = modifier, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
-/** Version 3 card: white with a warm glow in the top-left corner, soft shadow, 24 dp corners. */
+/** Version 3 card: white with a warm glow top-left and a cool one bottom-right, soft shadow, 24 dp corners. */
 @Composable
 fun PlannerCard(
     modifier: Modifier = Modifier,
@@ -81,8 +75,12 @@ fun PlannerCard(
             .clip(shape)
             .background(background)
             .then(
-                if (warm && background == PlannerColors.surface) {
-                    Modifier.background(Brush.linearGradient(listOf(PlannerColors.warmTint, Color.White.copy(alpha = 0f)), start = Offset.Zero, end = Offset(520f, 520f)))
+                if (warm && background == PlannerColors.surface) Modifier.drawWithCache {
+                    val glow = Brush.linearGradient(
+                        0f to PlannerColors.warmTint, 0.45f to Color.White.copy(alpha = 0f), 1f to PlannerColors.coolTint,
+                        start = Offset.Zero, end = Offset(size.width, size.height),
+                    )
+                    onDrawBehind { drawRect(glow) }
                 } else Modifier,
             )
             .border(1.dp, border, shape)
@@ -155,28 +153,13 @@ fun PlannerChip(
         modifier.height(40.dp).clip(RoundedCornerShape(20.dp))
             .background(if (selected) PlannerColors.primary else Color.White)
             .border(1.dp, if (selected) PlannerColors.primary else PlannerColors.outline, RoundedCornerShape(20.dp))
-            .clickable(onClick = onClick).padding(horizontal = 16.dp),
+            .clickable(onClick = onClick).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         leading?.invoke()
         Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = if (selected) Color.White else PlannerColors.ink, maxLines = 1)
         if (selected && removable) Icon(Icons.Filled.Close, null, tint = Color.White, modifier = Modifier.size(15.dp))
         trailing?.invoke()
-    }
-}
-
-/** Amber info chip, e.g. "Sunny until 13:40"; white for "Shade from 14:00". */
-@Composable
-fun InfoChip(text: String, modifier: Modifier = Modifier, sunny: Boolean = true) {
-    Row(
-        modifier.clip(RoundedCornerShape(18.dp)).background(if (sunny) PlannerColors.sunSoft else Color.White)
-            .border(1.dp, if (sunny) Color(0xFFF1D08A) else PlannerColors.outline, RoundedCornerShape(18.dp))
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        WeatherGlyph(if (sunny) com.wetter.ski.feature.planner.data.WeatherState.SUNNY else com.wetter.ski.feature.planner.data.WeatherState.CLOUDY, Modifier.size(16.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = PlannerColors.ink)
     }
 }
 
@@ -190,7 +173,7 @@ fun DataAgeIcon(color: Color = PlannerColors.warn, size: Dp = 13.dp) {
 
 /** Data-freshness label used across the app (journey row "Data risk"). */
 @Composable
-fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, onDark: Boolean = false, glass: Boolean = false) {
+fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, glass: Boolean = false) {
     val (text, kind) = freshnessText(freshness)
     val fg = when (kind) {
         FreshnessKind.LIVE, FreshnessKind.INFO -> PlannerColors.ink
@@ -204,14 +187,17 @@ fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, onDark: B
         kind == FreshnessKind.BAD -> Modifier.clip(shape).background(PlannerColors.badSoft)
         else -> Modifier.clip(shape).background(Color.White).border(1.dp, PlannerColors.outline, shape)
     }
-    Row(modifier.then(container).padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+    // over a photo it is as tall as the glass buttons next to it (moodboard "Live · 4 min ago")
+    val size = if (glass) Modifier.heightIn(min = 48.dp).then(container).padding(horizontal = 16.dp) else container.padding(horizontal = 12.dp, vertical = 7.dp)
+    Row(modifier.then(size), verticalAlignment = Alignment.CenterVertically) {
         when (kind) {
             FreshnessKind.LIVE -> Box(Modifier.size(8.dp).clip(CircleShape).background(PlannerColors.ink))
             FreshnessKind.INFO -> Icon(Icons.Outlined.Update, null, tint = fg, modifier = Modifier.size(15.dp))
             FreshnessKind.WARN, FreshnessKind.BAD -> DataAgeIcon(fg)
         }
         Spacer(Modifier.width(7.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (onDark) Color.White else fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = if (glass) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+            color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -230,7 +216,8 @@ fun freshnessText(f: Freshness): Pair<String, FreshnessKind> = when (f) {
 @Composable
 fun RiskNote(text: String, modifier: Modifier = Modifier) {
     val prefix = text.substringBefore(":", missingDelimiterValue = "").takeIf { it.length in 1..20 }
-    Box(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PlannerColors.warnSoft).padding(horizontal = 16.dp, vertical = 12.dp)) {
+    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PlannerColors.warnSoft).padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Box(Modifier.padding(top = 3.dp, end = 10.dp)) { DataAgeIcon(size = 15.dp) }
         Text(
             buildAnnotatedString {
                 if (prefix != null) {
@@ -272,7 +259,7 @@ fun CircleIconButton(icon: ImageVector, contentDescription: String?, onClick: ()
 
 @Composable
 fun BackButton(onBack: () -> Unit, modifier: Modifier = Modifier) =
-    CircleIconButton(Icons.AutoMirrored.Filled.ArrowBackIos, "Back", onBack, modifier.then(Modifier))
+    CircleIconButton(Icons.AutoMirrored.Filled.ArrowBackIos, "Back", onBack, modifier)
 
 @Composable
 fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? = null, onAction: (() -> Unit)? = null) {

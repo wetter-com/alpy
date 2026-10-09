@@ -48,6 +48,15 @@ class PlannerLogicTest {
     @Test fun `demo clock overrides the real time`() =
         assertEquals(BriefPhase.MORNING, briefPhase(settings(day.plusDays(10), demo = DemoPhase.MORNING), day, LocalTime.of(19, 0)))
 
+    @Test fun `evening brief talks about the next ski day, never one outside the trip`() {
+        val s = settings(day, days = 2)
+        assertEquals(day, briefDay(s, BriefPhase.EVENING, day.minusDays(1))) // the evening before the trip
+        assertEquals(day.plusDays(1), briefDay(s, BriefPhase.EVENING, day)) // evening of ski day 1
+        // demo clock on the trip day: still the trip day, not the day after the trip
+        assertEquals(day, briefDay(settings(day, days = 1, demo = DemoPhase.EVENING), BriefPhase.EVENING, day))
+        assertEquals(day.plusDays(1), briefDay(s, BriefPhase.MORNING, day.plusDays(1)))
+    }
+
     @Test fun `mixed group gets the resort that suits everyone first`() {
         val ranked = BestMatch.rank(repo.resorts(), Group(4, setOf(SkillLevel.BEGINNER, SkillLevel.INTERMEDIATE, SkillLevel.ADVANCED)))
         assertEquals("hochzillertal", ranked.first().resort.id)

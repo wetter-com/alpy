@@ -199,10 +199,12 @@ object MockSkiData {
 
     fun insights(resort: Resort): Insights = Insights(
         resortId = resort.id,
-        days = listOf(
-            DayForecast("Thu", SUNNY, 0), DayForecast("Fri", PARTLY_CLOUDY, 2), DayForecast("Sat", LIGHT_SNOW, resort.newSnowCm),
-            DayForecast("Sun", SUNNY, 4), DayForecast("Mon", SUNNY, 0), DayForecast("Tue", CLOUDY, 0), DayForecast("Wed", HEAVY_SNOW, 6),
-        ),
+        // yesterday, today and the next five days (index 1 = today)
+        days = listOf(SUNNY to 0, PARTLY_CLOUDY to 2, LIGHT_SNOW to resort.newSnowCm, SUNNY to 4, SUNNY to 0, CLOUDY to 0, HEAVY_SNOW to 6)
+            .mapIndexed { i, (state, cm) ->
+                val date = java.time.LocalDate.now().plusDays(i - 1L)
+                DayForecast(date, date.format(java.time.format.DateTimeFormatter.ofPattern("EEE", java.util.Locale.ENGLISH)), state, cm)
+            },
         hours = (8..16).toList(),
         temperatureSummit = listOf(-9, -8, -7, -6, -5, -5, -6, -7, -8).map { it + resort.temperatureSummit + 3 },
         temperatureValley = listOf(-3, -2, 0, 1, 2, 3, 2, 1, 0).map { it + resort.temperatureValley - 2 },
