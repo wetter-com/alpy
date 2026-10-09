@@ -4,7 +4,8 @@ Source: UX team's *User Journey.pdf* (9 phases, problems P1–P20 / opportunitie
 *MoodBoard.pdf* (4 visual versions of Onboarding, Resorts, Resort detail, Evening brief,
 Morning update, Insights). Decisions taken on 2026-10-06 (user had no preference, defaults applied):
 
-- Visual direction: **MoodBoard version 2** (clean illustration, vibrant ski colours).
+- Visual direction: **MoodBoard version 3** ("real imagination": photo backgrounds, navy ink,
+  warm cards, frosted glass). Switched from version 2 on 2026-10-09 at the user's request.
 - Name and icon stay **Snowthority**; screens follow the alpy design.
 - **3D map**: the evaluated prototype (MapLibre GL JS, `prototypes/ski-3d-map`) runs bundled inside a
   native Compose screen (WebView + JS bridge). Native MapLibre has no stable 3D terrain on Android yet;
@@ -43,10 +44,12 @@ day stats, gear reminder, trip recap, first-snow alert (O17–O20), accommodatio
 ```
 :feature:ski
   planner/data        models, PlannerRepository (interface), MockSkiData, PlannerStore (prefs)
-  planner/designsystem  colours, type, cards, chips, FreshnessChip, WeatherGlyph, charts
+  planner/designsystem  colours, type, cards, chips, FreshnessChip, WeatherGlyph, charts,
+                      PlannerGlass (Haze backdrop blur, PhotoHeaderScreen, glass pills/circles)
   planner/onboarding  welcome → trip → group → sample brief → notifications
   planner/home        bottom navigation: Brief · Resorts · Map · Profile
-  planner/brief       brief tab (general mode, countdown, evening, morning), evening brief, morning update, day plan
+  planner/brief       brief tab (general, countdown, evening, morning, ski day; evening brief and
+                      morning update are shown inline in the tab), day plan
   planner/resorts     list with search, filters, best-match sort
   planner/detail      resort detail
   planner/insights    summit/valley temperature, snow, wind limit, sun and shade
@@ -84,3 +87,24 @@ Open items:
 - Real cloud-shadow source in `assets/map/clouds.js` (`CloudShadowProvider`), real livecam streams.
 - Licensed satellite imagery and self-hosted map fonts before release.
 - Lift open/closed on the map is matched by lift name to the mock data; needs stable IDs from the API.
+
+## Status (2026-10-09) – version 3 and flow
+
+Look:
+- Photo headers per screen (`res/drawable-nodpi/planner_bg_*.webp`) taken from MoodBoard.pdf page 3 by
+  `scripts/design/extract_backgrounds.py`. The baked-in UI was removed by inpainting, so a few soft
+  smudges remain; they sit under the glass elements. Replace with the original photos from the design
+  team (and confirm their licence) before release.
+- Frosted glass ("Apple blur") with Haze 1.7.3: floating tab bar, top bars, search, map panels, and a
+  frosted status strip that fades in on scroll. Blur needs Android 12+; older devices get a tinted scrim.
+- Navy ink, warm cards, ExtraBold titles, charts restyled to the moodboard.
+
+Flow:
+- Bottom tabs keep their own back stack (state saved and restored per tab).
+- Evening brief and morning update open inline in the Brief tab (notification deep links switch the
+  phase), instead of separate screens. Phase changes start at the top of the page.
+- One shared map WebView, created only when the Map tab is first opened (faster start).
+- Onboarding: system back steps back; duplicate date options removed.
+
+Emulator note: if the Pixel emulator hangs on start ("System UI isn't responding"), cold boot it with
+`emulator -avd Pixel_10_Pro_XL -no-snapshot-load`.

@@ -94,3 +94,5 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, 
 .embedded .topbar, .embedded .fabs, .embedded .legend, .embedded .clouds-bar, .embedded .sheet, .embedded .panel, .embedded .ride-hud { display: none !important; }
 .embedded .loading { display: none; }
 .embedded .maplibregl-ctrl-bottom-right { bottom: 0; }
+/* embedded: keep the attribution visible above the app's floating tab bar */
+.embedded .maplibregl-ctrl-bottom-right { bottom: auto; top: calc(178px + env(safe-area-inset-top, 0px)); }

@@ -88,6 +88,8 @@ fun BriefTab(
         BriefPhase.MORNING -> R.drawable.planner_bg_morning
         BriefPhase.SKI_DAY -> R.drawable.planner_bg_detail
     }
+    // each phase is its own page: a phase change starts at the top again
+    androidx.compose.runtime.key(phase) {
     PhotoHeaderScreen(
         photo = photo,
         topBar = {
@@ -117,6 +119,7 @@ fun BriefTab(
             BriefPhase.MORNING -> MorningContent(viewModel, resort, morningIntroSeen, { morningIntroSeen = true }, onOpenDayPlan)
             BriefPhase.SKI_DAY -> SkiDayContent(repo.eveningBrief(resort.id), resort, onOpenMap)
         }
+    }
     }
 }
 

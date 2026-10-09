@@ -86,7 +86,7 @@ import com.wetter.ski.feature.planner.onboarding.formatDrive
 
 private enum class Sort(val label: String) { BEST_MATCH("Best match"), WEATHER("Temperature"), NEW("Fresh snow"), DEPTH("Snow depth"), LIFTS("Lifts open"), PISTES("Pistes"), DRIVE("Drive time") }
 
-private val COLS: List<Pair<Sort, Dp>> = listOf(Sort.WEATHER to 72.dp, Sort.NEW to 56.dp, Sort.DEPTH to 74.dp, Sort.LIFTS to 64.dp, Sort.PISTES to 80.dp)
+private val COLS: List<Pair<Sort, Dp>> = listOf(Sort.WEATHER to 68.dp, Sort.NEW to 54.dp, Sort.DEPTH to 70.dp, Sort.LIFTS to 62.dp, Sort.PISTES to 96.dp)
 private fun Sort.header() = when (this) { Sort.WEATHER -> "Weather"; Sort.NEW -> "New"; Sort.DEPTH -> "Depth"; Sort.LIFTS -> "Lifts"; Sort.PISTES -> "Pistes"; else -> label }
 
 /** Resorts (moodboard "Resorts", journey phase 1 · O1). */

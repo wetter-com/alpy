@@ -50,10 +50,10 @@ private fun DrawScope.label(m: TextMeasurer, text: String, at: Offset, color: Co
 fun SnowWeekChart(days: List<DayForecast>, selected: Int, modifier: Modifier = Modifier) {
     val m = rememberTextMeasurer()
     Column(modifier.fillMaxWidth()) {
-        Box(Modifier.fillMaxWidth().height(170.dp)) {
-            Canvas(Modifier.fillMaxWidth().height(170.dp)) {
+        Box(Modifier.fillMaxWidth().height(184.dp)) {
+            Canvas(Modifier.fillMaxWidth().height(184.dp)) {
                 val n = days.size; val slot = size.width / n
-                val top = 46.dp.toPx(); val bottom = size.height - 26.dp.toPx()
+                val top = 72.dp.toPx(); val bottom = size.height - 26.dp.toPx()
                 val max = (days.maxOf { it.newSnowCm }).coerceAtLeast(1).toFloat()
                 fun x(i: Int) = slot * i + slot / 2
                 fun y(v: Int) = bottom - (bottom - top) * 0.85f * v / max

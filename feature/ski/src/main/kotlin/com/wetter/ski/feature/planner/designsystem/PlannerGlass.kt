@@ -125,11 +125,26 @@ fun PhotoHeaderScreen(
             Spacer(Modifier.height(bottomInset + 28.dp))
         }
         CompositionLocalProvider(LocalHazeState provides haze) {
+            // iOS-style: a frosted bar appears behind the status bar and buttons once content scrolls under them
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val fadeStart = with(density) { 60.dp.toPx() }
+            val fadeLength = with(density) { 80.dp.toPx() }
+            val barAlpha = ((scrollState.value - fadeStart) / fadeLength).coerceIn(0f, 1f)
+            if (barAlpha > 0f) {
+                Box(
+                    Modifier.fillMaxWidth().height(statusBarHeight() + 68.dp)
+                        .graphicsLayer { alpha = barAlpha }
+                        .glass(androidx.compose.ui.graphics.RectangleShape, tint = Color.White.copy(alpha = 0.55f), border = false),
+                )
+            }
             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, content = topBar)
             overlay()
         }
     }
 }
+
+@Composable
+private fun statusBarHeight(): Dp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
 /** Round glass button (back, favourite, map) as on the moodboard's photo headers. */
 @Composable

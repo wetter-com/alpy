@@ -117,7 +117,7 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     Text("When?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 10.dp, bottom = 8.dp))
                     val weekend = LocalDate.now().with(TemporalAdjusters.next(DayOfWeek.SATURDAY)).toEpochDay() - LocalDate.now().toEpochDay()
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf("Tomorrow" to 1, "This weekend" to weekend.toInt(), "In 10 days" to 10).forEach { (label, offset) ->
+                        listOf("Tomorrow" to 1, "This weekend" to weekend.toInt(), "In 10 days" to 10).distinctBy { it.second }.forEach { (label, offset) ->
                             PlannerChip(label, startOffset == offset, { startOffset = offset })
                         }
                     }
@@ -143,7 +143,6 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     primary = "Continue", onPrimary = { step = Step.NOTIFY }, secondary = "Back", onSecondary = { step = Step.GROUP },
                 ) {
                     val sample = viewModel.resort(resortId) ?: viewModel.repository.resorts().first()
-                    Eyebrow("Sample · ${sample.name}", Modifier.padding(bottom = 6.dp))
                     EveningBriefCard(viewModel.repository.eveningBrief(sample.id), sample, compact = true, onSeeDayPlan = null)
                     Spacer(Modifier.height(14.dp))
                     Explain("Where", "The resort and side of the mountain that fits tomorrow's weather and your group.")

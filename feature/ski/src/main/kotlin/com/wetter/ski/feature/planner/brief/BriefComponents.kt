@@ -100,7 +100,7 @@ fun BriefHighlightTiles(resort: Resort) {
 @Composable
 fun EveningBriefCard(brief: EveningBrief, resort: Resort, compact: Boolean, onSeeDayPlan: (() -> Unit)?, modifier: Modifier = Modifier) {
     Column(modifier) {
-        com.wetter.ski.feature.planner.designsystem.Eyebrow("Evening brief · tomorrow, ${tomorrowLabel()}")
+        com.wetter.ski.feature.planner.designsystem.Eyebrow(if (compact) "Sample evening brief · tomorrow, ${tomorrowLabel()}" else "Evening brief · tomorrow, ${tomorrowLabel()}")
         Text(resort.name, style = MaterialTheme.typography.headlineSmall)
         FirstLiftLine(brief.firstLift, brief.driveMinutes)
         Spacer(Modifier.height(12.dp))
