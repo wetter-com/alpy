@@ -47,6 +47,8 @@ data class MapLift(val id: Long, val name: String? = null, val liftType: String?
  * JS → Kotlin via this [JavascriptInterface] (exposed as `window.SkiNative`).
  */
 class MapBridge {
+    /** Area currently loaded in the page, so a re-focus can switch areas first. */
+    var loadedArea: String? = null
     var ready by mutableStateOf(false)
     var area by mutableStateOf<MapArea?>(null)
     var clouds by mutableStateOf<MapClouds?>(null)

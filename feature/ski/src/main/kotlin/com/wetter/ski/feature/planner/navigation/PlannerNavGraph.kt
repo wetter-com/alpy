@@ -1,43 +1,68 @@
 package com.wetter.ski.feature.planner.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.wetter.ski.feature.planner.BriefPhase
 import com.wetter.ski.feature.planner.PlannerViewModel
+import com.wetter.ski.feature.planner.brief.BriefTab
 import com.wetter.ski.feature.planner.brief.DayPlanScreen
-import com.wetter.ski.feature.planner.brief.EveningBriefScreen
-import com.wetter.ski.feature.planner.brief.MorningUpdateScreen
 import com.wetter.ski.feature.planner.data.Trip
+import com.wetter.ski.feature.planner.designsystem.LocalBottomBarInset
+import com.wetter.ski.feature.planner.designsystem.LocalHazeState
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import com.wetter.ski.feature.planner.designsystem.PlannerTheme
 import com.wetter.ski.feature.planner.detail.ResortDetailScreen
-import com.wetter.ski.feature.planner.home.PlannerHome
+import com.wetter.ski.feature.planner.home.FloatingNavBar
+import com.wetter.ski.feature.planner.home.bottomBarInset
 import com.wetter.ski.feature.planner.insights.InsightsScreen
+import com.wetter.ski.feature.planner.map.MapBridge
 import com.wetter.ski.feature.planner.map.MapTab
 import com.wetter.ski.feature.planner.notify.BriefNotifications
 import com.wetter.ski.feature.planner.onboarding.OnboardingScreen
+import com.wetter.ski.feature.planner.profile.ProfileTab
+import com.wetter.ski.feature.planner.resorts.ResortsTab
 import java.time.LocalDate
 import org.koin.androidx.compose.koinViewModel
 
 /**
- * Entry point of the ski planner. [deepLink] is [BriefNotifications.EXTRA_DESTINATION] from a tapped notification.
+ * Entry point of the ski planner. [deepLink] is [BriefNotifications.EXTRA_DESTINATION] from a tapped
+ * notification; [onDeepLinkHandled] clears it so it is applied once.
  */
 @Composable
-fun PlannerApp(navController: NavHostController, deepLink: String?, viewModel: PlannerViewModel = koinViewModel()) {
+fun PlannerApp(
+    navController: NavHostController,
+    deepLink: String?,
+    onDeepLinkHandled: () -> Unit = {},
+    viewModel: PlannerViewModel = koinViewModel(),
+) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val start: PlannerRoute = if (settings.onboardingDone) PlannerRoute.Home() else PlannerRoute.Onboarding
-    val go: (PlannerRoute) -> Unit = { navController.navigate(it) }
+    // decided once: later changes (e.g. "Restart set-up") navigate explicitly
+    val start: PlannerRoute = remember { if (settings.onboardingDone) PlannerRoute.Main else PlannerRoute.Onboarding }
 
-    LaunchedEffect(deepLink, settings.onboardingDone) {
-        if (!settings.onboardingDone || deepLink == null) return@LaunchedEffect
-        val resortId = viewModel.tripResort().id
-        when (deepLink) {
-            BriefNotifications.DESTINATION_EVENING -> go(PlannerRoute.EveningBrief(resortId))
-            BriefNotifications.DESTINATION_MORNING -> go(PlannerRoute.MorningUpdate(resortId))
+    LaunchedEffect(settings.onboardingDone) {
+        if (!settings.onboardingDone && navController.currentDestination?.hasRoute<PlannerRoute.Onboarding>() == false) {
+            navController.navigate(PlannerRoute.Onboarding) { popUpTo(0) { inclusive = true } }
         }
     }
 
@@ -45,38 +70,101 @@ fun PlannerApp(navController: NavHostController, deepLink: String?, viewModel: P
         NavHost(navController, startDestination = start) {
             composable<PlannerRoute.Onboarding> {
                 OnboardingScreen(viewModel, onFinished = {
-                    navController.navigate(PlannerRoute.Home()) { popUpTo(0) { inclusive = true } }
+                    navController.navigate(PlannerRoute.Main) { popUpTo(0) { inclusive = true } }
                 })
             }
-            composable<PlannerRoute.Home> { entry ->
-                PlannerHome(viewModel, entry.toRoute<PlannerRoute.Home>().tab, go)
+            composable<PlannerRoute.Main> {
+                MainScreen(viewModel, deepLink, onDeepLinkHandled, onEditTrip = { navController.navigate(PlannerRoute.Onboarding) })
             }
-            composable<PlannerRoute.ResortDetail> { entry ->
-                ResortDetailScreen(
-                    viewModel, entry.toRoute<PlannerRoute.ResortDetail>().resortId, onBack = { navController.popBackStack() },
-                    onOpenResort = { go(PlannerRoute.ResortDetail(it)) }, onOpenMap = { go(PlannerRoute.Map(it)) },
-                    onOpenInsights = { go(PlannerRoute.Insights(it)) },
-                    onPlanTrip = { viewModel.setTrip(Trip(it, LocalDate.now().plusDays(1), 1)); navController.navigate(PlannerRoute.Home()) { popUpTo(0) { inclusive = true } } },
-                )
+        }
+    }
+}
+
+/** Main screen: one back stack per tab, the floating glass tab bar, and the shared 3D map. */
+@Composable
+private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLinkHandled: () -> Unit, onEditTrip: () -> Unit) {
+    val nav = rememberNavController()
+    val context = LocalContext.current
+    // the map's WebView is created on first use of the Map tab and then kept across tab switches
+    val mapBridge = remember { MapBridge() }
+    DisposableEffect(Unit) { onDispose { mapBridge.webView?.destroy() } }
+
+    var briefOverride by rememberSaveable { mutableStateOf<BriefPhase?>(null) }
+    var mapFocus by rememberSaveable { mutableStateOf<String?>(null) }
+    val backStack by nav.currentBackStack.collectAsStateWithLifecycle()
+    val selectedTab = backStack.asReversed().firstNotNullOfOrNull { e ->
+        val d = e.destination
+        when {
+            d.hasRoute<TabRoute.Brief>() -> PlannerTab.BRIEF
+            d.hasRoute<TabRoute.Resorts>() -> PlannerTab.RESORTS
+            d.hasRoute<TabRoute.Map>() -> PlannerTab.MAP
+            d.hasRoute<TabRoute.Profile>() -> PlannerTab.PROFILE
+            else -> null
+        }
+    } ?: PlannerTab.BRIEF
+
+    fun selectTab(tab: PlannerTab) {
+        val route: TabRoute = when (tab) {
+            PlannerTab.BRIEF -> TabRoute.Brief; PlannerTab.RESORTS -> TabRoute.Resorts
+            PlannerTab.MAP -> TabRoute.Map; PlannerTab.PROFILE -> TabRoute.Profile
+        }
+        nav.navigate(route) {
+            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+    fun openMap(resortId: String) { mapFocus = resortId; selectTab(PlannerTab.MAP) }
+
+    LaunchedEffect(deepLink) {
+        when (deepLink) {
+            BriefNotifications.DESTINATION_EVENING -> { briefOverride = BriefPhase.EVENING; selectTab(PlannerTab.BRIEF) }
+            BriefNotifications.DESTINATION_MORNING -> { briefOverride = BriefPhase.MORNING; selectTab(PlannerTab.BRIEF) }
+            else -> return@LaunchedEffect
+        }
+        onDeepLinkHandled()
+    }
+
+    val mainHaze = rememberHazeState()
+    CompositionLocalProvider(LocalBottomBarInset provides bottomBarInset()) {
+        Box(Modifier.fillMaxSize()) {
+            NavHost(nav, startDestination = TabRoute.Brief, modifier = Modifier.fillMaxSize().hazeSource(mainHaze)) {
+                composable<TabRoute.Brief> {
+                    BriefTab(
+                        viewModel, phaseOverride = briefOverride,
+                        onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) },
+                        onOpenDayPlan = { nav.navigate(TabRoute.DayPlan(it)) },
+                        onOpenInsights = { nav.navigate(TabRoute.Insights(it)) },
+                        onOpenMap = ::openMap,
+                        onSetUpTrip = onEditTrip,
+                        onClearOverride = { briefOverride = null },
+                    )
+                }
+                composable<TabRoute.Resorts> {
+                    ResortsTab(viewModel, onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) }, onOpenMap = { selectTab(PlannerTab.MAP) })
+                }
+                composable<TabRoute.Map> { MapTab(viewModel, mapBridge, focusResortId = mapFocus) }
+                composable<TabRoute.Profile> {
+                    ProfileTab(viewModel, onEditTrip = onEditTrip, onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) })
+                }
+                composable<TabRoute.ResortDetail> { entry ->
+                    ResortDetailScreen(
+                        viewModel, entry.toRoute<TabRoute.ResortDetail>().resortId, onBack = { nav.popBackStack() },
+                        onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) }, onOpenMap = ::openMap,
+                        onOpenInsights = { nav.navigate(TabRoute.Insights(it)) },
+                        onPlanTrip = { viewModel.setTrip(Trip(it, LocalDate.now().plusDays(1), 1)); selectTab(PlannerTab.BRIEF) },
+                    )
+                }
+                composable<TabRoute.Insights> { entry ->
+                    InsightsScreen(viewModel, entry.toRoute<TabRoute.Insights>().resortId, onBack = { nav.popBackStack() })
+                }
+                composable<TabRoute.DayPlan> { entry ->
+                    val id = entry.toRoute<TabRoute.DayPlan>().resortId
+                    DayPlanScreen(viewModel, id, onBack = { nav.popBackStack() }, onOpenMap = { openMap(id) })
+                }
             }
-            composable<PlannerRoute.EveningBrief> { entry ->
-                val id = entry.toRoute<PlannerRoute.EveningBrief>().resortId
-                EveningBriefScreen(viewModel, id, onBack = { navController.popBackStack() }, onOpenDayPlan = { go(PlannerRoute.DayPlan(id)) },
-                    onOpenInsights = { go(PlannerRoute.Insights(id)) }, onOpenMap = { go(PlannerRoute.Map(id)) })
-            }
-            composable<PlannerRoute.MorningUpdate> { entry ->
-                val id = entry.toRoute<PlannerRoute.MorningUpdate>().resortId
-                MorningUpdateScreen(viewModel, id, onBack = { navController.popBackStack() }, onOpenDayPlan = { go(PlannerRoute.DayPlan(id)) })
-            }
-            composable<PlannerRoute.DayPlan> { entry ->
-                val id = entry.toRoute<PlannerRoute.DayPlan>().resortId
-                DayPlanScreen(viewModel, id, onBack = { navController.popBackStack() }, onOpenMap = { go(PlannerRoute.Map(id)) })
-            }
-            composable<PlannerRoute.Insights> { entry ->
-                InsightsScreen(viewModel, entry.toRoute<PlannerRoute.Insights>().resortId, onBack = { navController.popBackStack() })
-            }
-            composable<PlannerRoute.Map> { entry ->
-                MapTab(viewModel, focusResortId = entry.toRoute<PlannerRoute.Map>().resortId, onBack = { navController.popBackStack() })
+            CompositionLocalProvider(LocalHazeState provides mainHaze) {
+                FloatingNavBar(selectedTab, ::selectTab, Modifier.align(Alignment.BottomCenter))
             }
         }
     }

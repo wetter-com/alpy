@@ -39,7 +39,13 @@ import com.wetter.ski.feature.planner.designsystem.BackButton
 import com.wetter.ski.feature.planner.designsystem.BarChart
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
 import com.wetter.ski.feature.planner.designsystem.FreshnessChip
-import com.wetter.ski.feature.planner.designsystem.IllustratedBackground
+import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
+import com.wetter.ski.feature.planner.designsystem.SnowWeekChart
+import com.wetter.ski.feature.planner.designsystem.TemperatureBandChart
+import com.wetter.ski.feature.planner.designsystem.DataAgeIcon
+import com.wetter.ski.feature.R
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.text.font.FontWeight
 import com.wetter.ski.feature.planner.designsystem.LineChart
 import com.wetter.ski.feature.planner.designsystem.LineSeries
 import com.wetter.ski.feature.planner.designsystem.PlannerCard
@@ -60,87 +66,81 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
     var topics by rememberSaveable { mutableStateOf(Topic.entries.map { it.name }.toSet()) }
     val hourLabels = data.hours.map { "%02d".format(it) }
 
-    IllustratedBackground {
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                BackButton(onBack); Spacer(Modifier.weight(1f)); FreshnessChip(data.freshness)
+    PhotoHeaderScreen(
+        photo = R.drawable.planner_bg_insights,
+        topBar = { BackButton(onBack); Spacer(Modifier.weight(1f)); FreshnessChip(data.freshness, glass = true) },
+    ) {
+        Eyebrow("${data.days[2].label} · hour by hour")
+        Text("Insights", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+        Text("${resort.name} · summit and valley", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
+        Spacer(Modifier.height(16.dp))
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Color.White).padding(5.dp)) {
+            listOf("Today", data.days[2].label, data.days[3].label, "7 days").forEachIndexed { i, label ->
+                Box(
+                    Modifier.weight(1f).clip(RoundedCornerShape(21.dp)).background(if (i == day) PlannerColors.primary else Color.Transparent)
+                        .clickable { day = i }.padding(vertical = 11.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Text(label, style = MaterialTheme.typography.titleSmall, color = if (i == day) Color.White else PlannerColors.ink) }
             }
-            Eyebrow("${data.days[2].label} · hour by hour")
-            Text("Insights", style = MaterialTheme.typography.headlineMedium)
-            Text("${resort.name} · summit and valley", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
-            Spacer(Modifier.height(14.dp))
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color.White).padding(4.dp)) {
-                listOf("Today", data.days[2].label, data.days[3].label, "7 days").forEachIndexed { i, label ->
-                    Box(
-                        Modifier.weight(1f).clip(RoundedCornerShape(9.dp)).background(if (i == day) PlannerColors.primary else Color.Transparent)
-                            .clickable { day = i }.padding(vertical = 8.dp),
-                        contentAlignment = Alignment.Center,
-                    ) { Text(label, style = MaterialTheme.typography.labelMedium, color = if (i == day) Color.White else PlannerColors.ink) }
+        }
+        Row(Modifier.padding(vertical = 12.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Topic.entries.forEach { t ->
+                val on = t.name in topics
+                PlannerChip(t.label, on, { topics = if (on) topics - t.name else topics + t.name },
+                    leading = if (on) ({ Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(16.dp)) }) else null)
+            }
+        }
+        if (Topic.SNOW.name in topics) {
+            PlannerCard(Modifier.fillMaxWidth()) {
+                Row { Text("Next 7 days", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f)); Text("New snow, cm", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted) }
+                Spacer(Modifier.height(8.dp))
+                SnowWeekChart(data.days, selected = 2)
+            }
+            Spacer(Modifier.height(12.dp))
+        }
+        if (Topic.TEMPERATURE.name in topics) {
+            PlannerCard(Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Temperature", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Legend("Summit", PlannerColors.summit); Spacer(Modifier.width(10.dp)); Legend("Valley", PlannerColors.valley)
+                }
+                Spacer(Modifier.height(10.dp))
+                TemperatureBandChart(data.temperatureSummit, data.temperatureValley, data.hours)
+            }
+            Spacer(Modifier.height(12.dp))
+        }
+        if (Topic.WIND.name in topics) {
+            PlannerCard(Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Wind at summit", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Legend("km/h", PlannerColors.accent, square = true); Spacer(Modifier.width(10.dp)); Legend("Over limit", PlannerColors.overLimit, square = true)
+                }
+                Spacer(Modifier.height(10.dp))
+                BarChart(data.windSummit, hourLabels, limit = data.windLimit)
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                    DataAgeIcon(); Spacer(Modifier.width(6.dp))
+                    Text(data.windNote, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = PlannerColors.warnInk)
                 }
             }
-            Row(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Topic.entries.forEach { t ->
-                    PlannerChip(t.label, t.name in topics, { topics = if (t.name in topics) topics - t.name else topics + t.name },
-                        leading = if (t.name in topics) ({ Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(14.dp)) }) else null)
-                }
-            }
-            if (Topic.SNOW.name in topics) {
-                PlannerCard(Modifier.fillMaxWidth()) {
-                    Row { Text("Next 7 days", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f)); Text("New snow, cm", style = MaterialTheme.typography.bodySmall) }
-                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceAround) {
-                        data.days.forEach { WeatherGlyph(it.state, Modifier.size(26.dp)) }
-                    }
-                    BarChart(data.days.map { it.newSnowCm }, data.days.map { it.label }, highlightIndex = 2, unit = " cm")
+            Spacer(Modifier.height(12.dp))
+        }
+        if (Topic.SUN.name in topics) {
+            PlannerCard(Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Sun and shade by zone", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Legend("Sun", PlannerColors.sun, square = true); Spacer(Modifier.width(10.dp)); Legend("Shade", PlannerColors.valley, square = true)
                 }
                 Spacer(Modifier.height(12.dp))
+                SunShadeBars(data.sunAndShade.map { it.zone to it.sun }, data.hours)
             }
-            if (Topic.TEMPERATURE.name in topics) {
-                PlannerCard(Modifier.fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Temperature", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                        Legend("Summit", PlannerColors.summit); Spacer(Modifier.width(10.dp)); Legend("Valley", PlannerColors.valley)
-                    }
-                    LineChart(
-                        listOf(LineSeries("Summit", data.temperatureSummit, PlannerColors.summit), LineSeries("Valley", data.temperatureValley, PlannerColors.valley)),
-                        hourLabels,
-                    )
-                    Text(
-                        "Up to ${data.temperatureValley.max() - data.temperatureSummit.min()} °C between valley and summit",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-            }
-            if (Topic.WIND.name in topics) {
-                PlannerCard(Modifier.fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Wind at summit", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                        Legend("km/h", PlannerColors.valley); Spacer(Modifier.width(10.dp)); Legend("Over limit", PlannerColors.warn)
-                    }
-                    BarChart(data.windSummit, hourLabels, limit = data.windLimit)
-                    RiskNote(data.windNote)
-                }
-                Spacer(Modifier.height(12.dp))
-            }
-            if (Topic.SUN.name in topics) {
-                PlannerCard(Modifier.fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Sun and shade by zone", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                        Legend("Sun", PlannerColors.sun); Spacer(Modifier.width(10.dp)); Legend("Shade", PlannerColors.valley)
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    SunShadeBars(data.sunAndShade.map { it.zone to it.sun }, data.hours)
-                }
-            }
-            Spacer(Modifier.height(24.dp))
         }
     }
 }
 
 @Composable
-private fun Legend(label: String, color: Color) {
+private fun Legend(label: String, color: Color, square: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(8.dp).clip(CircleShape).background(color)); Spacer(Modifier.width(4.dp))
-        Text(label, style = MaterialTheme.typography.bodySmall)
+        Box(Modifier.size(10.dp).clip(if (square) RoundedCornerShape(2.dp) else CircleShape).background(color)); Spacer(Modifier.width(5.dp))
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
     }
 }

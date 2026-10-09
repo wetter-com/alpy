@@ -2,6 +2,7 @@ package com.wetter.ski.feature.planner.onboarding
 
 import android.Manifest
 import android.os.Build
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
@@ -58,7 +59,10 @@ import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.SkillLevel
 import com.wetter.ski.feature.planner.data.Trip
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
-import com.wetter.ski.feature.planner.designsystem.IllustratedBackground
+import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
+import com.wetter.ski.feature.planner.designsystem.glass
+import com.wetter.ski.feature.R
+import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.planner.designsystem.PlannerCard
 import com.wetter.ski.feature.planner.designsystem.PlannerChip
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
@@ -95,8 +99,9 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { finish(withTrip = true) }
+    BackHandler(enabled = step != Step.WELCOME) { step = Step.entries[step.ordinal - 1] }
 
-    IllustratedBackground(showMountains = step != Step.WELCOME) {
+    Box(Modifier.fillMaxSize().background(PlannerColors.page)) {
         AnimatedContent(targetState = step, label = "onboarding") { current ->
             when (current) {
                 Step.WELCOME -> Welcome(onStart = { step = Step.TRIP }, onSkip = { finish(withTrip = false) })
@@ -162,33 +167,58 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
     }
 }
 
+/** Moodboard version 3 onboarding: full-bleed skier photo, navy gradient, white text and buttons. */
 @Composable
 private fun Welcome(onStart: () -> Unit, onSkip: () -> Unit) {
-    Box(Modifier.fillMaxSize()) {
-        WelcomeIllustration(Modifier.fillMaxSize())
-        Row(Modifier.statusBarsPadding().padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(PlannerColors.primary), contentAlignment = Alignment.Center) {
-                WeatherGlyph(com.wetter.ski.feature.planner.data.WeatherState.SUNNY, Modifier.size(22.dp))
-            }
-            Spacer(Modifier.width(8.dp))
-            Text("Snowthority", style = MaterialTheme.typography.titleMedium)
+    Box(Modifier.fillMaxSize().background(PlannerColors.primary)) {
+        androidx.compose.foundation.Image(
+            androidx.compose.ui.res.painterResource(R.drawable.planner_bg_onboarding), contentDescription = null,
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop, alignment = Alignment.TopCenter,
+            modifier = Modifier.fillMaxWidth().fillMaxSize(0.78f),
+        )
+        Box(
+            Modifier.fillMaxSize().background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0f to Color.Transparent, 0.42f to Color.Transparent, 0.62f to Color(0xB31C2840), 0.78f to Color(0xF01A253B), 1f to PlannerColors.primary,
+                ),
+            ),
+        )
+        Row(Modifier.statusBarsPadding().padding(22.dp), verticalAlignment = Alignment.CenterVertically) {
+            AppMark(Modifier.size(42.dp))
+            Spacer(Modifier.width(10.dp))
+            Text("Snowthority", style = MaterialTheme.typography.headlineSmall, color = Color.White)
         }
-        Column(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                .background(Color.White).navigationBarsPadding().padding(24.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                Box(Modifier.size(18.dp, 5.dp).clip(CircleShape).background(PlannerColors.ink))
-                repeat(2) { Box(Modifier.size(5.dp).clip(CircleShape).background(PlannerColors.outline)) }
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Box(Modifier.size(28.dp, 6.dp).clip(CircleShape).background(Color.White))
+                repeat(2) { Box(Modifier.size(6.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.5f))) }
             }
-            Spacer(Modifier.height(16.dp))
-            Text("Know where to ski tomorrow.", style = MaterialTheme.typography.displaySmall)
-            Spacer(Modifier.height(10.dp))
-            Text("One clear plan every evening. What changed, every morning.", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
-            Spacer(Modifier.height(24.dp))
-            PrimaryButton("Get started", onStart)
-            TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) { Text("I already have an account", color = PlannerColors.primary) }
+            Spacer(Modifier.height(18.dp))
+            Text("Know where to ski tomorrow.", style = MaterialTheme.typography.displaySmall, color = Color.White, fontSize = 40.sp, lineHeight = 44.sp)
+            Spacer(Modifier.height(12.dp))
+            Text("One clear plan every evening. What changed, every morning.", style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.9f), fontSize = 18.sp, lineHeight = 25.sp)
+            Spacer(Modifier.height(28.dp))
+            Box(
+                Modifier.fillMaxWidth().height(58.dp).clip(RoundedCornerShape(29.dp)).background(Color.White).clickable(onClick = onStart),
+                contentAlignment = Alignment.Center,
+            ) { Text("Get started", style = MaterialTheme.typography.titleMedium, color = PlannerColors.ink, fontSize = 17.sp) }
+            TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+                Text("I already have an account", color = Color.White, style = MaterialTheme.typography.titleMedium)
+            }
         }
+    }
+}
+
+/** Small app mark (mountain and sun) used on the onboarding photo. */
+@Composable
+private fun AppMark(modifier: Modifier) {
+    androidx.compose.foundation.Canvas(modifier.clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFF3B5A8C), PlannerColors.primary)))) {
+        val w = size.width; val h = size.height
+        drawCircle(Color(0xFFF6C35B), w * 0.13f, androidx.compose.ui.geometry.Offset(w * 0.34f, h * 0.36f))
+        val m = androidx.compose.ui.graphics.Path().apply { moveTo(w * 0.18f, h * 0.8f); lineTo(w * 0.56f, h * 0.24f); lineTo(w * 0.86f, h * 0.8f); close() }
+        drawPath(m, Color(0xFFF2D49B))
+        val shade = androidx.compose.ui.graphics.Path().apply { moveTo(w * 0.56f, h * 0.24f); lineTo(w * 0.86f, h * 0.8f); lineTo(w * 0.6f, h * 0.8f); close() }
+        drawPath(shade, Color(0xFFC9DBF0))
     }
 }
 
@@ -197,22 +227,28 @@ private fun StepScaffold(
     index: Int, title: String, subtitle: String, primary: String, onPrimary: () -> Unit, secondary: String, onSecondary: () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-            Spacer(Modifier.height(20.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                (1..4).forEach { Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(if (it <= index) PlannerColors.primary else Color.White)) }
-            }
-            Spacer(Modifier.height(22.dp))
+    Box(Modifier.fillMaxSize()) {
+        PhotoHeaderScreen(
+            photo = R.drawable.planner_bg_resorts,
+            topBar = {
+                Row(Modifier.weight(1f).glass(RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    (1..4).forEach { Box(Modifier.weight(1f).height(5.dp).clip(CircleShape).background(if (it <= index) PlannerColors.ink else Color.White.copy(alpha = 0.7f))) }
+                }
+            },
+        ) {
             Eyebrow("Set up · step $index of 4")
             Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 4.dp))
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted, modifier = Modifier.padding(top = 4.dp, bottom = 18.dp))
+            Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted, modifier = Modifier.padding(top = 4.dp, bottom = 18.dp))
             content()
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(170.dp))
         }
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
+        Column(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(PlannerColors.page.copy(alpha = 0f), PlannerColors.page, PlannerColors.page)))
+                .navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 8.dp),
+        ) {
             PrimaryButton(primary, onPrimary)
-            TextButton(onClick = onSecondary, modifier = Modifier.fillMaxWidth()) { Text(secondary, color = PlannerColors.primary) }
+            TextButton(onClick = onSecondary, modifier = Modifier.fillMaxWidth()) { Text(secondary, color = PlannerColors.ink, style = MaterialTheme.typography.titleSmall) }
         }
     }
 }
@@ -220,8 +256,7 @@ private fun StepScaffold(
 @Composable
 private fun ResortOption(resort: Resort, selected: Boolean, onClick: () -> Unit) {
     PlannerCard(
-        onClick = onClick, background = if (selected) PlannerColors.primaryContainer else Color.White,
-        border = if (selected) PlannerColors.primary else PlannerColors.outline, contentPadding = 12.dp, modifier = Modifier.fillMaxWidth(),
+        onClick = onClick, border = if (selected) PlannerColors.ink else Color.White, contentPadding = 14.dp, modifier = Modifier.fillMaxWidth(),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             WeatherGlyph(resort.weather, Modifier.size(30.dp))
@@ -230,7 +265,7 @@ private fun ResortOption(resort: Resort, selected: Boolean, onClick: () -> Unit)
                 Text(resort.name, style = MaterialTheme.typography.titleSmall)
                 Text("${resort.countryCode} · ${resort.region} · ${formatDrive(resort.driveMinutes)}", style = MaterialTheme.typography.bodySmall)
             }
-            if (selected) Icon(Icons.Filled.Check, null, tint = PlannerColors.primary)
+            if (selected) Box(Modifier.size(26.dp).clip(CircleShape).background(PlannerColors.ink), contentAlignment = Alignment.Center) { Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(16.dp)) }
         }
     }
 }
@@ -244,8 +279,7 @@ private fun SkillOption(level: SkillLevel, selected: Boolean, onClick: () -> Uni
         SkillLevel.EXPERT -> "Expert" to "Off-piste and steep terrain"
     }
     PlannerCard(
-        onClick = onClick, background = if (selected) PlannerColors.primaryContainer else Color.White,
-        border = if (selected) PlannerColors.primary else PlannerColors.outline, contentPadding = 12.dp, modifier = Modifier.fillMaxWidth(),
+        onClick = onClick, border = if (selected) PlannerColors.ink else Color.White, contentPadding = 14.dp, modifier = Modifier.fillMaxWidth(),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -304,42 +338,9 @@ private fun NotifyOption(title: String, subtitle: String, checked: Boolean, onCh
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall)
             }
-            Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.primary))
+            Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.ink, checkedThumbColor = Color.White))
         }
     }
 }
 
 fun formatDrive(minutes: Int): String = if (minutes < 60) "$minutes min" else "${minutes / 60} h ${"%02d".format(minutes % 60)}"
-
-/** The moodboard's onboarding illustration: sun, snowy mountain, skier trail, fir trees. */
-@Composable
-private fun WelcomeIllustration(modifier: Modifier) {
-    val sky = remember { listOf(Color(0xFFBFD9F6), Color(0xFFE9F2FC)) }
-    androidx.compose.foundation.Canvas(modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(sky))) {
-        // the bottom sheet covers the lower part of the screen, so the scene uses the top 62 %
-        val w = size.width; val h = size.height * 0.62f
-        drawRect(Color(0xFFF4F8FD), androidx.compose.ui.geometry.Offset(0f, h - 1f), androidx.compose.ui.geometry.Size(w, size.height - h + 1f))
-        drawCircle(Color(0xFFFFD36B), 34.dp.toPx(), androidx.compose.ui.geometry.Offset(w * 0.68f, h * 0.22f))
-        drawCircle(Color(0x40FFF3C9), 70.dp.toPx(), androidx.compose.ui.geometry.Offset(w * 0.68f, h * 0.22f))
-        fun mountain(x0: Float, peakX: Float, peakY: Float, x1: Float, color: Color) {
-            val p = androidx.compose.ui.graphics.Path().apply { moveTo(x0, h); lineTo(peakX, peakY); lineTo(x1, h); close() }
-            drawPath(p, color)
-        }
-        mountain(-w * 0.2f, w * 0.25f, h * 0.38f, w * 0.75f, Color(0xFFD5E5F7))
-        mountain(w * 0.15f, w * 0.62f, h * 0.24f, w * 1.15f, Color(0xFFF4F8FD))
-        val snowCap = androidx.compose.ui.graphics.Path().apply {
-            moveTo(w * 0.62f, h * 0.24f); lineTo(w * 0.53f, h * 0.38f); lineTo(w * 0.58f, h * 0.36f); lineTo(w * 0.62f, h * 0.40f)
-            lineTo(w * 0.67f, h * 0.36f); lineTo(w * 0.72f, h * 0.38f); close()
-        }
-        drawPath(snowCap, Color.White)
-        val trail = androidx.compose.ui.graphics.Path().apply {
-            moveTo(w * 0.60f, h * 0.45f); cubicTo(w * 0.40f, h * 0.55f, w * 0.75f, h * 0.65f, w * 0.45f, h * 0.80f)
-        }
-        drawPath(trail, Color(0xFF9DBCE0), style = androidx.compose.ui.graphics.drawscope.Stroke(3.dp.toPx(), pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(14f, 10f))))
-        listOf(0.08f, 0.16f, 0.88f, 0.94f).forEachIndexed { i, fx ->
-            val base = h * (0.88f + (i % 2) * 0.04f); val tw = 16.dp.toPx(); val th = 46.dp.toPx()
-            val tree = androidx.compose.ui.graphics.Path().apply { moveTo(w * fx, base - th); lineTo(w * fx - tw, base); lineTo(w * fx + tw, base); close() }
-            drawPath(tree, Color(0xFF3E5C76))
-        }
-    }
-}

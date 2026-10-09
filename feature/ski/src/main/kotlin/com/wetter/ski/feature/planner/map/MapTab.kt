@@ -67,6 +67,7 @@ import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
+import com.wetter.ski.feature.planner.designsystem.glass
 import com.wetter.ski.feature.planner.data.WeatherState
 import kotlinx.coroutines.delay
 
@@ -76,14 +77,18 @@ import kotlinx.coroutines.delay
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MapTab(viewModel: PlannerViewModel, focusResortId: String?, onBack: (() -> Unit)? = null) {
+fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge, focusResortId: String?, onBack: (() -> Unit)? = null) {
     val context = LocalContext.current
     val mapped = remember { viewModel.repository.resorts().filter { it.mapArea != null } }
     var selectedId by rememberSaveable(focusResortId) { mutableStateOf(focusResortId ?: viewModel.settings.value.trip?.resortId ?: mapped.first().id) }
     val selected = mapped.firstOrNull { it.id == selectedId } ?: mapped.first()
-    val bridge = remember { MapBridge() }
-    val webView = remember { MapBridge.createWebView(context, bridge).also { it.loadUrl(MapBridge.url(selected.mapArea!!, selected.longitude, selected.latitude, selected.mapZoom)) } }
-    DisposableEffect(Unit) { onDispose { webView.destroy() } }
+    // the WebView is created once by the main screen and survives tab switches
+    val webView = remember(bridge) {
+        (bridge.webView ?: MapBridge.createWebView(context, bridge)).also {
+            if (it.url == null) it.loadUrl(MapBridge.url(selected.mapArea!!, selected.longitude, selected.latitude, selected.mapZoom))
+        }
+    }
+    val bottomInset = com.wetter.ski.feature.planner.designsystem.LocalBottomBarInset.current
 
     var layersOpen by rememberSaveable { mutableStateOf(false) }
     var liftsOpen by rememberSaveable { mutableStateOf(false) }
@@ -100,11 +105,11 @@ fun MapTab(viewModel: PlannerViewModel, focusResortId: String?, onBack: (() -> U
     Box(Modifier.fillMaxSize().background(PlannerColors.skyTop)) {
         AndroidView(factory = { (webView.parent as? ViewGroup)?.removeView(webView); webView }, modifier = Modifier.fillMaxSize())
 
-        Column(Modifier.statusBarsPadding().padding(12.dp)) {
+        Column(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 onBack?.let { com.wetter.ski.feature.planner.designsystem.BackButton(it); Spacer(Modifier.width(8.dp)) }
                 Column(
-                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(Color(0xF2FFFFFF)).padding(horizontal = 14.dp, vertical = 10.dp),
+                    Modifier.weight(1f).glass(RoundedCornerShape(22.dp), tint = Color.White.copy(alpha = 0.86f)).padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
                     Text(selected.name, style = MaterialTheme.typography.titleMedium)
                     Text(
@@ -118,7 +123,7 @@ fun MapTab(viewModel: PlannerViewModel, focusResortId: String?, onBack: (() -> U
             }
         }
 
-        Column(Modifier.align(Alignment.CenterEnd).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.align(Alignment.CenterEnd).padding(end = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             MapFab(if (is3d) "3D" else "2D", active = is3d) { is3d = !is3d; bridge.call("set3d($is3d)") }
             CircleIconButton(Icons.Outlined.Explore, "North", { bridge.call("resetNorth()") }, tint = PlannerColors.bad)
             CircleIconButton(Icons.Outlined.Layers, "Layers", { layersOpen = true })
@@ -140,8 +145,8 @@ fun MapTab(viewModel: PlannerViewModel, focusResortId: String?, onBack: (() -> U
         if (layers["clouds"] == true) {
             val c = bridge.clouds
             Column(
-                Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp))
-                    .background(Color(0xF7FFFFFF)).padding(horizontal = 16.dp, vertical = 10.dp),
+                Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = bottomInset + 4.dp).fillMaxWidth()
+                    .glass(RoundedCornerShape(24.dp), tint = Color.White.copy(alpha = 0.86f)).padding(horizontal = 18.dp, vertical = 12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WeatherGlyph(WeatherState.CLOUDY, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp))
@@ -276,14 +281,14 @@ private fun FeatureSheet(f: MapFeature, resort: Resort, onRide: () -> Unit) {
 
 @Composable
 private fun MapFab(text: String, active: Boolean, onClick: () -> Unit) =
-    MapFabContent(onClick, background = if (active) PlannerColors.primary else Color(0xE6FFFFFF)) {
+    MapFabContent(onClick, background = if (active) PlannerColors.primary else Color(0xF2FFFFFF)) {
         Text(text, color = if (active) Color.White else PlannerColors.primary, style = MaterialTheme.typography.labelLarge)
     }
 
 @Composable
-private fun MapFabContent(onClick: () -> Unit, background: Color = Color(0xE6FFFFFF), content: @Composable () -> Unit) {
+private fun MapFabContent(onClick: () -> Unit, background: Color = Color(0xF2FFFFFF), content: @Composable () -> Unit) {
     androidx.compose.material3.Surface(onClick = onClick, shape = androidx.compose.foundation.shape.CircleShape, color = background,
-        border = androidx.compose.foundation.BorderStroke(1.dp, PlannerColors.outline), modifier = Modifier.size(40.dp)) {
+        border = androidx.compose.foundation.BorderStroke(1.dp, PlannerColors.outline), modifier = Modifier.size(46.dp), shadowElevation = 4.dp) {
         Box(contentAlignment = Alignment.Center) { content() }
     }
 }

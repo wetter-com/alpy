@@ -19,8 +19,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         deepLink = intent?.getStringExtra(BriefNotifications.EXTRA_DESTINATION)
+        if (BuildConfig.DEBUG && intent?.getBooleanExtra("noBlur", false) == true) {
+            com.wetter.ski.feature.planner.designsystem.GlassConfig.blurEnabled = false
+        }
         setContent {
-            PlannerApp(rememberNavController(), deepLink)
+            PlannerApp(rememberNavController(), deepLink, onDeepLinkHandled = { deepLink = null })
         }
     }
 

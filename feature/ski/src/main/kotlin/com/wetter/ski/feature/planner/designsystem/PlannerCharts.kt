@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -19,91 +20,154 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wetter.ski.feature.planner.data.DayForecast
 
 data class LineSeries(val label: String, val values: List<Int>, val color: Color)
 
-/** Line chart with hour labels, e.g. summit vs valley temperature (journey O10). */
+private fun DrawScope.label(m: TextMeasurer, text: String, at: Offset, color: Color = PlannerColors.inkMuted, size: Float = 11f, bold: Boolean = false) {
+    drawText(m, text, at, style = TextStyle(fontSize = size.sp, color = color, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal))
+}
+
+/** "Next 7 days": weather icons, a smooth new-snow line and the selected day highlighted. */
+@Composable
+fun SnowWeekChart(days: List<DayForecast>, selected: Int, modifier: Modifier = Modifier) {
+    val m = rememberTextMeasurer()
+    Column(modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth().height(170.dp)) {
+            Canvas(Modifier.fillMaxWidth().height(170.dp)) {
+                val n = days.size; val slot = size.width / n
+                val top = 46.dp.toPx(); val bottom = size.height - 26.dp.toPx()
+                val max = (days.maxOf { it.newSnowCm }).coerceAtLeast(1).toFloat()
+                fun x(i: Int) = slot * i + slot / 2
+                fun y(v: Int) = bottom - (bottom - top) * 0.85f * v / max
+                drawRoundRect(
+                    Brush.verticalGradient(listOf(Color(0xFFE6F0FA), Color(0xFFD5E5F6))),
+                    Offset(slot * selected + slot * 0.1f, 0f), Size(slot * 0.8f, size.height), CornerRadius(18.dp.toPx()),
+                )
+                val path = Path().apply {
+                    moveTo(x(0), y(days[0].newSnowCm))
+                    for (i in 1 until n) {
+                        val cx = (x(i - 1) + x(i)) / 2
+                        cubicTo(cx, y(days[i - 1].newSnowCm), cx, y(days[i].newSnowCm), x(i), y(days[i].newSnowCm))
+                    }
+                }
+                val fill = Path().apply { addPath(path); lineTo(x(n - 1), bottom); lineTo(x(0), bottom); close() }
+                drawPath(fill, Brush.verticalGradient(listOf(PlannerColors.valley.copy(alpha = 0.22f), Color.Transparent), startY = top, endY = bottom))
+                drawPath(path, PlannerColors.valley, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
+                days.forEachIndexed { i, d ->
+                    val c = Offset(x(i), y(d.newSnowCm))
+                    val r = if (i == selected) 7.dp.toPx() else 4.5.dp.toPx()
+                    drawCircle(Color.White, r, c); drawCircle(PlannerColors.valley, r, c, style = Stroke(2.dp.toPx()))
+                    if (i == selected) label(m, "${d.newSnowCm} cm", Offset(c.x - 17.dp.toPx(), c.y - 26.dp.toPx()), PlannerColors.ink, 13f, bold = true)
+                    label(m, d.label, Offset(x(i) - 10.dp.toPx(), bottom + 6.dp.toPx()), if (i == selected) PlannerColors.ink else PlannerColors.inkMuted, 12f, bold = i == selected)
+                }
+            }
+            Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                days.forEach { d -> Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { WeatherGlyph(d.state, Modifier.size(28.dp)) } }
+            }
+        }
+    }
+}
+
+/** Summit and valley temperature with the band between them and end labels (journey O10). */
+@Composable
+fun TemperatureBandChart(summit: List<Int>, valley: List<Int>, hours: List<Int>, modifier: Modifier = Modifier) {
+    val m = rememberTextMeasurer()
+    Canvas(modifier.fillMaxWidth().height(150.dp)) {
+        val min = (summit + valley).min() - 2; val max = (summit + valley).max() + 2
+        val left = 34.dp.toPx(); val right = size.width - 92.dp.toPx(); val top = 10.dp.toPx(); val bottom = size.height - 22.dp.toPx()
+        fun x(i: Int) = left + (right - left) * i / (hours.size - 1)
+        fun y(v: Int) = bottom - (bottom - top) * (v - min) / (max - min).toFloat()
+        val ticks = listOf(max - 2, (max + min) / 2, min + 2)
+        ticks.forEach { t ->
+            drawLine(PlannerColors.outline, Offset(left, y(t)), Offset(right, y(t)), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
+            label(m, "$t°", Offset(0f, y(t) - 8.dp.toPx()), PlannerColors.inkMuted, 12f)
+        }
+        val band = Path().apply {
+            valley.forEachIndexed { i, v -> if (i == 0) moveTo(x(i), y(v)) else lineTo(x(i), y(v)) }
+            for (i in summit.indices.reversed()) lineTo(x(i), y(summit[i]))
+            close()
+        }
+        drawPath(band, PlannerColors.valley.copy(alpha = 0.16f))
+        listOf(valley to PlannerColors.valley, summit to PlannerColors.summit).forEach { (vals, color) ->
+            val p = Path().apply { vals.forEachIndexed { i, v -> if (i == 0) moveTo(x(i), y(v)) else lineTo(x(i), y(v)) } }
+            drawPath(p, color, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
+            val end = Offset(x(vals.lastIndex), y(vals.last()))
+            drawCircle(Color.White, 5.dp.toPx(), end); drawCircle(color, 4.dp.toPx(), end)
+        }
+        label(m, "Valley ${valley.last()}°", Offset(right + 10.dp.toPx(), y(valley.last()) - 9.dp.toPx()), PlannerColors.ink, 13f, bold = true)
+        label(m, "Summit ${summit.last()}°", Offset(right + 10.dp.toPx(), y(summit.last()) - 9.dp.toPx()), PlannerColors.ink, 13f, bold = true)
+        hours.forEachIndexed { i, h -> if (i % 2 == 0) label(m, "%02d".format(h), Offset(x(i) - 8.dp.toPx(), bottom + 5.dp.toPx()), PlannerColors.inkMuted, 12f) }
+    }
+}
+
+/** Kept for other callers: generic multi-line chart. */
 @Composable
 fun LineChart(series: List<LineSeries>, xLabels: List<String>, modifier: Modifier = Modifier, unit: String = "°") {
-    val measurer = rememberTextMeasurer()
-    Canvas(modifier.fillMaxWidth().height(150.dp)) {
-        val all = series.flatMap { it.values }
-        val min = (all.minOrNull() ?: 0) - 2; val max = (all.maxOrNull() ?: 0) + 2
-        val left = 28.dp.toPx(); val bottom = size.height - 18.dp.toPx(); val top = 8.dp.toPx(); val right = size.width - 6.dp.toPx()
-        fun x(i: Int, n: Int) = left + (right - left) * i / (n - 1).coerceAtLeast(1)
-        fun y(v: Int) = bottom - (bottom - top) * (v - min) / (max - min).coerceAtLeast(1).toFloat()
-        // grid + zero line
-        listOf(min + 2, (min + max) / 2, max - 2).forEach { v ->
-            drawLine(PlannerColors.outline, Offset(left, y(v)), Offset(right, y(v)), 1.dp.toPx())
-            label(measurer, "$v$unit", Offset(0f, y(v) - 7.dp.toPx()))
-        }
-        if (0 in min..max) drawLine(PlannerColors.inkFaint, Offset(left, y(0)), Offset(right, y(0)), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
-        series.forEach { s ->
-            val path = Path()
-            s.values.forEachIndexed { i, v -> if (i == 0) path.moveTo(x(i, s.values.size), y(v)) else path.lineTo(x(i, s.values.size), y(v)) }
-            drawPath(path, s.color, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
-            s.values.forEachIndexed { i, v -> drawCircle(s.color, 3.dp.toPx(), Offset(x(i, s.values.size), y(v))) }
-        }
-        xLabels.forEachIndexed { i, l -> if (i % 2 == 0) label(measurer, l, Offset(x(i, xLabels.size) - 7.dp.toPx(), bottom + 4.dp.toPx())) }
-    }
+    TemperatureBandChart(series.getOrNull(0)?.values ?: emptyList(), series.getOrNull(1)?.values ?: emptyList(), xLabels.map { it.toInt() }, modifier)
 }
 
-/** Bar chart with an optional limit line; bars above the limit turn orange (wind at summit). */
+/** Bars with an optional dashed limit; bars over the limit turn brown (wind at summit). */
 @Composable
 fun BarChart(values: List<Int>, xLabels: List<String>, modifier: Modifier = Modifier, limit: Int? = null, highlightIndex: Int? = null, unit: String = "") {
-    val measurer = rememberTextMeasurer()
-    Canvas(modifier.fillMaxWidth().height(140.dp)) {
-        val max = (values.maxOrNull() ?: 1).coerceAtLeast(limit ?: 0) * 1.15f
-        val left = 24.dp.toPx(); val bottom = size.height - 18.dp.toPx(); val top = 10.dp.toPx(); val right = size.width
-        val slot = (right - left) / values.size; val bw = slot * 0.5f
+    val m = rememberTextMeasurer()
+    Canvas(modifier.fillMaxWidth().height(150.dp)) {
+        val top = 22.dp.toPx(); val bottom = size.height - 22.dp.toPx(); val left = 30.dp.toPx(); val right = size.width
+        val max = maxOf(values.max(), limit ?: 0) * 1.2f
+        val slot = (right - left) / values.size; val bw = slot * 0.52f
         fun y(v: Float) = bottom - (bottom - top) * v / max
+        listOf(0f, max / 2, max).forEach { t ->
+            label(m, "${(t / 10).toInt() * 10}", Offset(0f, y(t) - 8.dp.toPx()), PlannerColors.inkMuted, 12f)
+            drawLine(PlannerColors.outline, Offset(left, y(t)), Offset(right, y(t)), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 6f)))
+        }
+        val peak = values.indices.maxBy { values[it] }
         values.forEachIndexed { i, v ->
             val over = limit != null && v > limit
-            val color = when { over -> PlannerColors.warn; i == highlightIndex -> PlannerColors.primary; else -> PlannerColors.valley }
+            val color = when { over -> PlannerColors.overLimit; highlightIndex != null && i != highlightIndex -> PlannerColors.valley; else -> PlannerColors.accent }
             val x = left + slot * i + (slot - bw) / 2
-            drawRoundRect(color, Offset(x, y(v.toFloat())), Size(bw, bottom - y(v.toFloat())), androidx.compose.ui.geometry.CornerRadius(3.dp.toPx()))
-            if (i == highlightIndex && v > 0) label(measurer, "$v$unit", Offset(x - 2.dp.toPx(), y(v.toFloat()) - 14.dp.toPx()), PlannerColors.primary)
+            drawRoundRect(color, Offset(x, y(v.toFloat())), Size(bw, bottom - y(v.toFloat())), CornerRadius(4.dp.toPx(), 4.dp.toPx()))
+            if (i == peak && (over || highlightIndex == null)) label(m, "$v$unit", Offset(x, y(v.toFloat()) - 17.dp.toPx()), PlannerColors.ink, 12f, bold = true)
+            if (i == highlightIndex && v > 0) label(m, "$v$unit", Offset(x - 4.dp.toPx(), y(v.toFloat()) - 17.dp.toPx()), PlannerColors.ink, 12f, bold = true)
         }
         limit?.let {
-            drawLine(PlannerColors.bad, Offset(left, y(it.toFloat())), Offset(right, y(it.toFloat())), 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f)))
-            label(measurer, "Lift limit $it", Offset(left + 2.dp.toPx(), y(it.toFloat()) - 14.dp.toPx()), PlannerColors.bad)
+            drawLine(PlannerColors.overLimit, Offset(left, y(it.toFloat())), Offset(right, y(it.toFloat())), 1.6.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 7f)))
+            label(m, "Lift limit $it", Offset(left + 4.dp.toPx(), y(it.toFloat()) - 18.dp.toPx()), PlannerColors.overLimit, 12f, bold = true)
         }
-        label(measurer, "0", Offset(0f, bottom - 8.dp.toPx()))
-        xLabels.forEachIndexed { i, l -> label(measurer, l, Offset(left + slot * i + slot / 2 - 8.dp.toPx(), bottom + 4.dp.toPx())) }
+        xLabels.forEachIndexed { i, l -> if (i % 2 == 0) label(m, l, Offset(left + slot * i + slot / 2 - 8.dp.toPx(), bottom + 5.dp.toPx()), PlannerColors.inkMuted, 12f) }
     }
-}
-
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.label(m: TextMeasurer, text: String, at: Offset, color: Color = PlannerColors.inkFaint) {
-    drawText(m, text, at, style = TextStyle(fontSize = 10.sp, color = color))
 }
 
 /** Sun (amber) and shade (blue) per hour and zone (journey O10). */
 @Composable
 fun SunShadeBars(zones: List<Pair<String, List<Boolean>>>, hours: List<Int>, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         zones.forEach { (zone, sun) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(zone, style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(76.dp))
-                Row(Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(7.dp))) {
-                    sun.forEach { s -> Box(Modifier.weight(1f).fillMaxHeight().background(if (s) PlannerColors.sun else PlannerColors.valley.copy(alpha = 0.55f))) }
+                Text(zone, style = MaterialTheme.typography.bodySmall, color = PlannerColors.ink, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(78.dp))
+                Row(Modifier.weight(1f).height(16.dp).clip(RoundedCornerShape(8.dp)), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    sun.forEach { s -> Box(Modifier.weight(1f).fillMaxHeight().background(if (s) PlannerColors.sun else PlannerColors.valley.copy(alpha = 0.7f))) }
                 }
             }
         }
         Row {
-            Spacer(Modifier.width(76.dp))
+            Spacer(Modifier.width(78.dp))
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.SpaceBetween) {
                 listOf(hours.first(), hours[hours.size / 2], hours.last()).forEach { Text("%02d".format(it), style = MaterialTheme.typography.bodySmall) }
             }
@@ -111,25 +175,24 @@ fun SunShadeBars(zones: List<Pair<String, List<Boolean>>>, hours: List<Int>, mod
     }
 }
 
-/** Day timeline with the "Best 9 to 12" window (evening brief). */
+/** Day timeline with the amber "Best 9 to 12" window and the current-time marker (evening brief). */
 @Composable
 fun BestWindowTimeline(from: Int, to: Int, bestFrom: Int, bestTo: Int, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth()) {
-        Box(Modifier.fillMaxWidth().height(30.dp).clip(RoundedCornerShape(8.dp)).background(PlannerColors.primaryContainer)) {
-            Row(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxWidth().height(40.dp)) {
+            Row(Modifier.fillMaxWidth().height(40.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFFE4EFF8)).padding(horizontal = 6.dp, vertical = 5.dp)) {
                 val total = (to - from).toFloat()
                 if (bestFrom > from) Spacer(Modifier.weight((bestFrom - from) / total))
-                Box(Modifier.weight((bestTo - bestFrom) / total).fillMaxHeight().background(PlannerColors.sun.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
-                    Text("Best $bestFrom to $bestTo", style = MaterialTheme.typography.labelMedium, color = PlannerColors.ink)
-                }
+                Box(
+                    Modifier.weight((bestTo - bestFrom) / total).fillMaxHeight().clip(RoundedCornerShape(9.dp)).background(PlannerColors.sun),
+                    contentAlignment = Alignment.Center,
+                ) { Text("Best $bestFrom to $bestTo", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.ExtraBold, color = PlannerColors.ink) }
                 if (to > bestTo) Spacer(Modifier.weight((to - bestTo) / total))
             }
-            Box(Modifier.padding(start = 4.dp).width(3.dp).fillMaxHeight().background(PlannerColors.primary))
+            Box(Modifier.padding(start = 3.dp, top = 0.dp).width(3.dp).height(40.dp).clip(RoundedCornerShape(2.dp)).background(PlannerColors.ink))
         }
-        Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            (from..to step 2).forEach { Text("%02d".format(it), style = MaterialTheme.typography.bodySmall) }
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            (from..to step 2).forEach { Text("%02d".format(it), style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted) }
         }
     }
 }
-
-private fun Modifier.fillMaxSize() = this.fillMaxWidth().fillMaxHeight()

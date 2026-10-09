@@ -2,21 +2,23 @@ package com.wetter.ski.feature.planner.brief
 
 import android.content.Intent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Icon
@@ -24,21 +26,28 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.BriefPhase
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.data.EveningBrief
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.data.Resort
+import com.wetter.ski.feature.planner.data.WeatherState
 import com.wetter.ski.feature.planner.designsystem.CircleIconButton
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
 import com.wetter.ski.feature.planner.designsystem.FreshnessChip
+import com.wetter.ski.feature.planner.designsystem.GlassPill
+import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
 import com.wetter.ski.feature.planner.designsystem.PlannerCard
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PrimaryButton
@@ -50,161 +59,198 @@ import com.wetter.ski.feature.planner.onboarding.formatDrive
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-/** Brief tab: shows the journey phase that matters right now. */
+/**
+ * Brief tab: shows the journey phase that matters right now, with the moodboard's photo header.
+ * Evening brief and morning update live here directly; a tapped notification can force a phase.
+ */
 @Composable
 fun BriefTab(
     viewModel: PlannerViewModel,
+    phaseOverride: BriefPhase?,
     onOpenResort: (String) -> Unit,
-    onOpenEveningBrief: (String) -> Unit,
-    onOpenMorningUpdate: (String) -> Unit,
     onOpenDayPlan: (String) -> Unit,
     onOpenInsights: (String) -> Unit,
+    onOpenMap: (String) -> Unit,
     onSetUpTrip: () -> Unit,
+    onClearOverride: () -> Unit,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val phase = viewModel.phase(settings)
+    val phase = phaseOverride?.takeIf { settings.trip != null } ?: viewModel.phase(settings)
     val resort = viewModel.tripResort()
     val repo = viewModel.repository
     val context = LocalContext.current
+    var morningIntroSeen by rememberSaveable { mutableStateOf(false) }
 
-    LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item {
-            Row(Modifier.statusBarsPadding().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Eyebrow(
-                        when (phase) {
-                            BriefPhase.GENERAL -> "General mode · no trip yet"
-                            BriefPhase.COUNTDOWN -> "Countdown · ${resort.name}"
-                            BriefPhase.EVENING -> "Evening · plan tomorrow"
-                            BriefPhase.MORNING -> "Morning · recheck and go"
-                            BriefPhase.SKI_DAY -> "Ski day · ${resort.name}"
-                        },
-                    )
-                    Text("Brief", style = MaterialTheme.typography.displaySmall)
-                }
-                if (phase == BriefPhase.EVENING) {
-                    CircleIconButton(Icons.Outlined.Share, "Share plan", { shareBrief(context, resort, repo.eveningBrief(resort.id)) })
+    val photo = when (phase) {
+        BriefPhase.GENERAL -> R.drawable.planner_bg_resorts
+        BriefPhase.COUNTDOWN -> R.drawable.planner_bg_insights
+        BriefPhase.EVENING -> R.drawable.planner_bg_evening
+        BriefPhase.MORNING -> R.drawable.planner_bg_morning
+        BriefPhase.SKI_DAY -> R.drawable.planner_bg_detail
+    }
+    PhotoHeaderScreen(
+        photo = photo,
+        topBar = {
+            if (phaseOverride != null) {
+                GlassPill(Modifier.clickable(onClick = onClearOverride)) {
+                    Text("From notification", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = PlannerColors.ink)
+                    Spacer(Modifier.width(6.dp)); Icon(Icons.Outlined.Close, "Back to now", tint = PlannerColors.ink, modifier = Modifier.size(15.dp))
                 }
             }
-        }
+            Spacer(Modifier.weight(1f))
+            when (phase) {
+                BriefPhase.EVENING -> {
+                    FreshnessChip(Freshness.Updated(repo.eveningBrief(resort.id).updatedAt), glass = true)
+                    Spacer(Modifier.width(8.dp))
+                    CircleIconButton(Icons.Outlined.Share, "Share plan with the group", { shareBrief(context, resort, repo.eveningBrief(resort.id)) })
+                }
+                BriefPhase.MORNING -> FreshnessChip(Freshness.Updated(repo.morningUpdate(resort.id).updatedAt), glass = true)
+                BriefPhase.SKI_DAY, BriefPhase.COUNTDOWN -> FreshnessChip(resort.freshness, glass = true)
+                BriefPhase.GENERAL -> Unit
+            }
+        },
+    ) {
         when (phase) {
-            BriefPhase.GENERAL -> {
-                item { GeneralModeHeader(onSetUpTrip) }
-                item { SectionHeader("Fresh snow near you") }
-                repo.nearbySnow().forEach { snow ->
-                    val r = repo.resort(snow.resortId) ?: return@forEach
-                    item(key = r.id) { NearbyResortCard(r) { onOpenResort(r.id) } }
-                }
-            }
-            BriefPhase.COUNTDOWN -> {
-                val days = ChronoUnit.DAYS.between(LocalDate.now(), settings.trip!!.startDate).coerceAtLeast(0)
-                item { CountdownCard(resort, days) { onOpenResort(resort.id) } }
-                item {
-                    PlannerCard(Modifier.fillMaxWidth()) {
-                        Text("Snow before your trip", style = MaterialTheme.typography.titleMedium)
-                        Text(if (days <= 2) "8 – 14 cm" else "10 – 25 cm", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(vertical = 4.dp))
-                        FreshnessChip(Freshness.CouldChange(if (days <= 2) "forecast still settling" else "$days days out, forecasts often miss"))
-                        Text(
-                            "We show a range and how sure we are, not one exact number. It narrows as the trip gets closer.",
-                            style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp),
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        SecondaryButton("Open insights", { onOpenInsights(resort.id) })
-                    }
-                }
-                item { FreshnessChip(Freshness.Updated("06:00 · forecast")) }
-            }
-            BriefPhase.EVENING -> {
-                val brief = repo.eveningBrief(resort.id)
-                item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { brief.sources.take(2).forEach { FreshnessChip(it) } } }
-                item { EveningBriefCard(brief, resort, compact = false, onSeeDayPlan = { onOpenEveningBrief(resort.id) }) }
-                item { LeaveByBanner(brief.leaveBy, brief.firstLift, brief.driveMinutes) }
-                item { SecondaryButton("Summit vs valley, hour by hour", { onOpenInsights(resort.id) }) }
-            }
-            BriefPhase.MORNING -> {
-                val update = repo.morningUpdate(resort.id)
-                item { FreshnessChip(Freshness.Updated(update.updatedAt)) }
-                item {
-                    Column {
-                        Eyebrow("Morning update · ${resort.name}")
-                        Text("Overnight changes", style = MaterialTheme.typography.headlineSmall)
-                        Text("Since last night's brief", style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                item { MorningUpdateCard(update) }
-                item { LeaveByBanner(update.leaveBy, viewModel.repository.eveningBrief(resort.id).firstLift, resort.driveMinutes) }
-                item { PrimaryButton("See today's plan", { onOpenDayPlan(resort.id) }) }
-                item { SecondaryButton("What is the morning update?", { onOpenMorningUpdate(resort.id) }) }
-            }
-            BriefPhase.SKI_DAY -> {
-                item { LastLiftBanner(resort) }
-                item { DayPlanContent(repo.eveningBrief(resort.id), resort, nowIndex = 2) }
-                item { PrimaryButton("Open today's plan", { onOpenDayPlan(resort.id) }) }
-            }
+            BriefPhase.GENERAL -> GeneralContent(viewModel, onOpenResort, onSetUpTrip)
+            BriefPhase.COUNTDOWN -> CountdownContent(resort, ChronoUnit.DAYS.between(LocalDate.now(), settings.trip!!.startDate).coerceAtLeast(0), onOpenResort, onOpenInsights)
+            BriefPhase.EVENING -> EveningContent(repo.eveningBrief(resort.id), resort, onOpenDayPlan, onOpenInsights, onOpenMap)
+            BriefPhase.MORNING -> MorningContent(viewModel, resort, morningIntroSeen, { morningIntroSeen = true }, onOpenDayPlan)
+            BriefPhase.SKI_DAY -> SkiDayContent(repo.eveningBrief(resort.id), resort, onOpenMap)
         }
     }
 }
 
 @Composable
-private fun GeneralModeHeader(onSetUpTrip: () -> Unit) {
-    PlannerCard(Modifier.fillMaxWidth(), background = PlannerColors.primaryContainer, border = Color(0xFFBFD5F7)) {
-        Text("Add your trip to get a daily brief", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "Until then we show snow and resorts near you. With a trip, you get one clear plan every evening and what changed every morning.",
-            style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
-        )
-        PrimaryButton("Add trip", onSetUpTrip)
+private fun ColumnScope.EveningContent(brief: EveningBrief, resort: Resort, onOpenDayPlan: (String) -> Unit, onOpenInsights: (String) -> Unit, onOpenMap: (String) -> Unit) {
+    Eyebrow("Evening brief · tomorrow, ${tomorrowLabel()}")
+    Text(resort.name, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+    FirstLiftLine(brief.firstLift, brief.driveMinutes)
+    Spacer(Modifier.height(16.dp))
+    BriefTimelineCard(brief)
+    Spacer(Modifier.height(12.dp))
+    BriefHighlightTiles(resort)
+    brief.risks.filterIsInstance<Freshness.CouldChange>().forEach { RiskNote("Could change: ${it.reason}.", Modifier.padding(top = 12.dp)) }
+    Spacer(Modifier.height(12.dp))
+    LeaveByBanner(brief.leaveBy, brief.firstLift, brief.driveMinutes)
+    Spacer(Modifier.height(18.dp))
+    PrimaryButton("See day plan", { onOpenDayPlan(resort.id) })
+    Spacer(Modifier.height(10.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        SecondaryButton("Insights", { onOpenInsights(resort.id) }, Modifier.weight(1f), leading = Icons.Outlined.Insights)
+        SecondaryButton("3D map", { onOpenMap(resort.id) }, Modifier.weight(1f), leading = Icons.Outlined.Map)
     }
+}
+
+@Composable
+private fun ColumnScope.MorningContent(viewModel: PlannerViewModel, resort: Resort, introSeen: Boolean, onIntroSeen: () -> Unit, onOpenDayPlan: (String) -> Unit) {
+    val update = viewModel.repository.morningUpdate(resort.id)
+    Eyebrow("Morning update · ${java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("EEEE"))}")
+    Text("Overnight changes", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+    Text("${resort.name}, since last night's brief", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
+    Spacer(Modifier.height(16.dp))
+    MorningUpdateCard(update)
+    Spacer(Modifier.height(12.dp))
+    LeaveByBanner(update.leaveBy, viewModel.repository.eveningBrief(resort.id).firstLift, resort.driveMinutes)
+    if (!introSeen) {
+        Spacer(Modifier.height(12.dp))
+        PlannerCard(Modifier.fillMaxWidth()) {
+            Row(verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f)) {
+                    Eyebrow("New · morning update")
+                    Text("Every ski morning at 06:30", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 4.dp))
+                }
+                WeatherGlyph(WeatherState.SUNNY, Modifier.size(56.dp))
+            }
+            Text("We check lifts, snow and wind before you leave, and only tell you what changed.",
+                style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted, modifier = Modifier.padding(top = 8.dp, bottom = 6.dp))
+            Text("Understood", style = MaterialTheme.typography.titleMedium, modifier = Modifier.align(Alignment.CenterHorizontally).clickable(onClick = onIntroSeen).padding(12.dp))
+        }
+    }
+    Spacer(Modifier.height(18.dp))
+    PrimaryButton("See today's plan", { onOpenDayPlan(resort.id) })
+}
+
+@Composable
+private fun ColumnScope.CountdownContent(resort: Resort, days: Long, onOpenResort: (String) -> Unit, onOpenInsights: (String) -> Unit) {
+    Eyebrow("Countdown · ${resort.name}")
+    Text(if (days == 1L) "1 day to go" else "$days days to go", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+    Text("${resort.countryName} · ${resort.region} · ${formatDrive(resort.driveMinutes)}", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
+    Spacer(Modifier.height(16.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        MiniStatCard("${resort.snowSummitCm} cm", "snow on top", Modifier.weight(1f))
+        MiniStatCard("${resort.liftsOpen}/${resort.liftsTotal}", "lifts open", Modifier.weight(1f))
+        MiniStatCard("${resort.newSnowCm} cm", "fresh", Modifier.weight(1f))
+    }
+    Spacer(Modifier.height(12.dp))
+    PlannerCard(Modifier.fillMaxWidth()) {
+        Text("Snow before your trip", style = MaterialTheme.typography.titleLarge)
+        Text(if (days <= 2) "8 – 14 cm" else "10 – 25 cm", style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(vertical = 4.dp))
+        FreshnessChip(Freshness.CouldChange(if (days <= 2) "forecast still settling" else "$days days out, forecasts often miss"))
+        Text("We show a range and how sure we are, not one exact number. It narrows as the trip gets closer.",
+            style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted, modifier = Modifier.padding(top = 10.dp))
+    }
+    RiskNote(
+        if (days <= 1) "Tonight: your first evening brief arrives at 19:00." else "Heads-up: the brief starts the evening before your first ski day.",
+        Modifier.padding(top = 12.dp),
+    )
+    Spacer(Modifier.height(18.dp))
+    PrimaryButton("See ${resort.name}", { onOpenResort(resort.id) })
+    Spacer(Modifier.height(10.dp))
+    SecondaryButton("Insights", { onOpenInsights(resort.id) }, leading = Icons.Outlined.Insights)
+}
+
+@Composable
+private fun MiniStatCard(value: String, label: String, modifier: Modifier) {
+    PlannerCard(modifier, contentPadding = 14.dp) {
+        Text(value, style = MaterialTheme.typography.titleLarge)
+        Text(label, style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted)
+    }
+}
+
+@Composable
+private fun ColumnScope.GeneralContent(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onSetUpTrip: () -> Unit) {
+    Eyebrow("General mode · no trip yet")
+    Text("Snow near you", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+    Text("Add a trip to get one clear plan every evening.", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
+    Spacer(Modifier.height(16.dp))
+    PrimaryButton("Add trip", onSetUpTrip)
+    SectionHeader("Fresh snow nearby")
+    viewModel.repository.nearbySnow().forEach { snow ->
+        val r = viewModel.repository.resort(snow.resortId) ?: return@forEach
+        NearbyResortCard(r) { onOpenResort(r.id) }
+        Spacer(Modifier.height(10.dp))
+    }
+}
+
+@Composable
+private fun ColumnScope.SkiDayContent(brief: EveningBrief, resort: Resort, onOpenMap: (String) -> Unit) {
+    Eyebrow("Today · ${resort.name}")
+    Text("Day plan", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+    Text("Open ${resort.openFrom} to ${resort.openTo}", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
+    Spacer(Modifier.height(16.dp))
+    LastLiftBanner(resort)
+    Spacer(Modifier.height(12.dp))
+    DayPlanContent(brief, resort, nowIndex = 2)
+    Spacer(Modifier.height(18.dp))
+    PrimaryButton("Open 3D map", { onOpenMap(resort.id) }, leading = Icons.Outlined.Map)
 }
 
 @Composable
 fun NearbyResortCard(resort: Resort, onClick: () -> Unit) {
     PlannerCard(Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            WeatherGlyph(resort.weather, Modifier.size(40.dp))
+            WeatherGlyph(resort.weather, Modifier.size(42.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(resort.name, style = MaterialTheme.typography.titleSmall)
-                Text("${resort.countryCode} · ${formatDrive(resort.driveMinutes)} · ${resort.temperatureSummit}° on top", style = MaterialTheme.typography.bodySmall)
+                Text(resort.name, style = MaterialTheme.typography.titleMedium)
+                Text("${resort.countryCode} · ${formatDrive(resort.driveMinutes)} · ${resort.temperatureSummit}° on top", style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("${resort.newSnowCm} cm", style = MaterialTheme.typography.titleLarge, color = PlannerColors.primary)
-                Text("fresh snow", style = MaterialTheme.typography.bodySmall)
+                Text("${resort.newSnowCm} cm", style = MaterialTheme.typography.titleLarge)
+                Text("fresh snow", style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted)
             }
         }
-        Spacer(Modifier.height(8.dp))
-        FreshnessChip(resort.freshness)
-    }
-}
-
-@Composable
-private fun CountdownCard(resort: Resort, days: Long, onOpen: () -> Unit) {
-    PlannerCard(Modifier.fillMaxWidth(), onClick = onOpen) {
-        Eyebrow("Your trip")
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text("$days", style = MaterialTheme.typography.displaySmall, color = PlannerColors.primary)
-            Text(if (days == 1L) " day to go" else " days to go", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 4.dp))
-        }
-        Text(resort.name, style = MaterialTheme.typography.headlineSmall)
-        Text("${resort.countryName} · ${resort.region} · ${formatDrive(resort.driveMinutes)}", style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            MiniStat("${resort.snowSummitCm} cm", "snow on top")
-            MiniStat("${resort.liftsOpen}/${resort.liftsTotal}", "lifts open")
-            MiniStat("${resort.newSnowCm} cm", "fresh")
-        }
-        RiskNote(
-            if (days <= 1) "Your first evening brief arrives tonight at 19:00." else "The trip forecast is still unsure. The brief starts the evening before your first ski day.",
-            Modifier.padding(top = 12.dp),
-        )
-    }
-}
-
-@Composable
-private fun MiniStat(value: String, label: String) {
-    Column {
-        Text(value, style = MaterialTheme.typography.titleMedium)
-        Text(label, style = MaterialTheme.typography.bodySmall)
+        if (resort.freshness !is Freshness.Live) { Spacer(Modifier.height(8.dp)); FreshnessChip(resort.freshness) }
     }
 }
 
@@ -213,14 +259,14 @@ private fun MiniStat(value: String, label: String) {
 fun LastLiftBanner(resort: Resort) {
     val home = resort.lifts.firstOrNull { it.lastLiftHome != null }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(PlannerColors.sunSoft).padding(14.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(PlannerColors.sunSoft).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Outlined.Timer, null, tint = PlannerColors.sunInk)
+        Icon(Icons.Outlined.Timer, null, tint = PlannerColors.sunInk, modifier = Modifier.size(26.dp))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text("3 h 20 min to the last lift home", style = MaterialTheme.typography.titleSmall, color = PlannerColors.sunInk)
-            Text("${home?.name ?: "Valley lift"} runs until ${home?.lastLiftHome ?: resort.openTo}", style = MaterialTheme.typography.bodySmall, color = PlannerColors.sunInk)
+            Text("3 h 20 min to the last lift home", style = MaterialTheme.typography.titleMedium, color = PlannerColors.sunInk)
+            Text("${home?.name ?: "Valley lift"} runs until ${home?.lastLiftHome ?: resort.openTo}", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.sunInk)
         }
     }
 }
@@ -230,19 +276,22 @@ fun LastLiftBanner(resort: Resort) {
 fun DayPlanContent(brief: EveningBrief, resort: Resort, nowIndex: Int) {
     PlannerCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Today's plan", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text("Today's plan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             FreshnessChip(resort.freshness)
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         brief.steps.forEachIndexed { i, s -> PlanStepRow(s, active = i == nowIndex, done = i < nowIndex) }
     }
     Spacer(Modifier.height(12.dp))
     PlannerCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Lifts right now", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            Text("${resort.liftsOpen}/${resort.liftsTotal} open", style = MaterialTheme.typography.bodySmall)
+            Text("Lifts right now", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Text("${resort.liftsOpen}/${resort.liftsTotal} open", style = MaterialTheme.typography.titleSmall)
         }
-        resort.lifts.forEach { LiftRow(it) }
+        resort.lifts.forEachIndexed { i, l ->
+            if (i > 0) androidx.compose.material3.HorizontalDivider(color = PlannerColors.outline)
+            LiftRow(l)
+        }
         if (resort.lifts.isEmpty()) Text("No live lift status for this resort.", style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -31,6 +31,7 @@ dependencies {
     implementation(libs.androidx.webkit)
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.haze)
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.compose)

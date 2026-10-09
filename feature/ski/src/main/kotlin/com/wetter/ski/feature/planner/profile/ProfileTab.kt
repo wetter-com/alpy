@@ -33,6 +33,8 @@ import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.data.DemoPhase
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
+import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
+import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.designsystem.FreshnessChip
 import com.wetter.ski.feature.planner.designsystem.KeyValueRow
 import com.wetter.ski.feature.planner.designsystem.PlannerCard
@@ -50,7 +52,7 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     fun ensurePermission() { if (Build.VERSION.SDK_INT >= 33) permission.launch(Manifest.permission.POST_NOTIFICATIONS) }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(16.dp)) {
+    PhotoHeaderScreen(photo = R.drawable.planner_bg_evening) {
         Eyebrow("Your set-up")
         Text("Profile", style = MaterialTheme.typography.displaySmall)
 
@@ -124,7 +126,6 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
 
         Spacer(Modifier.height(16.dp))
         TextButton(onClick = viewModel::restartOnboarding, modifier = Modifier.fillMaxWidth()) { Text("Restart set-up", color = PlannerColors.bad) }
-        Spacer(Modifier.height(24.dp))
     }
 }
 
@@ -135,6 +136,6 @@ private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChang
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(subtitle, style = MaterialTheme.typography.bodySmall)
         }
-        Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.primary))
+        Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.ink, checkedThumbColor = androidx.compose.ui.graphics.Color.White))
     }
 }

@@ -2,21 +2,21 @@ package com.wetter.ski.feature.planner.navigation
 
 import kotlinx.serialization.Serializable
 
-/** Type-safe routes of the ski planner. */
+/** Outer routes: onboarding, then the main screen with the floating tab bar. */
 sealed interface PlannerRoute {
     @Serializable data object Onboarding : PlannerRoute
-    @Serializable data class Home(val tab: String = TAB_BRIEF) : PlannerRoute
-    @Serializable data class ResortDetail(val resortId: String) : PlannerRoute
-    @Serializable data class EveningBrief(val resortId: String) : PlannerRoute
-    @Serializable data class MorningUpdate(val resortId: String) : PlannerRoute
-    @Serializable data class DayPlan(val resortId: String) : PlannerRoute
-    @Serializable data class Insights(val resortId: String) : PlannerRoute
-    @Serializable data class Map(val resortId: String) : PlannerRoute
-
-    companion object {
-        const val TAB_BRIEF = "brief"
-        const val TAB_RESORTS = "resorts"
-        const val TAB_MAP = "map"
-        const val TAB_PROFILE = "profile"
-    }
+    @Serializable data object Main : PlannerRoute
 }
+
+/** Routes inside the main screen. Each tab keeps its own back stack. */
+sealed interface TabRoute {
+    @Serializable data object Brief : TabRoute
+    @Serializable data object Resorts : TabRoute
+    @Serializable data object Map : TabRoute
+    @Serializable data object Profile : TabRoute
+    @Serializable data class ResortDetail(val resortId: String) : TabRoute
+    @Serializable data class Insights(val resortId: String) : TabRoute
+    @Serializable data class DayPlan(val resortId: String) : TabRoute
+}
+
+enum class PlannerTab { BRIEF, RESORTS, MAP, PROFILE }
