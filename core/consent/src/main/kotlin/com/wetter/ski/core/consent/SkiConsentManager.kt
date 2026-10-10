@@ -2,6 +2,7 @@ package com.wetter.ski.core.consent
 
 import android.app.Activity
 import android.util.Log
+import com.wetter.ski.core.host.ConsentDisplayReason
 import com.wetter.ski.core.host.ConsentFirstLayerEvent
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
@@ -11,6 +12,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,20 +20,29 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /**
- * The ski app's consent, with the wetter.com app's rules (`ConsentManager`, `ConsentResurfaceManager`, `PURManager`):
- * - pay or okay: a non-premium user who has not accepted every service sees the consent screen again
- *   ("Accept & continue" or "Subscribe to Premium"); declining in the Privacy Center leads back to it;
- * - premium users get the premium configuration with everything declined and never see the screen;
- *   they can switch services on in the privacy settings;
- * - ask again when the CMP says so (first start, new configuration version or services) or when the last
- *   decision is [MAX_AGE_MONTHS] months old (the TCF string's 13 months);
- * - re-checked when the app returns to the foreground (`ConsentLifecycleObserver`);
- * - nothing that needs consent runs before a decision.
+ * The ski app's consent with the wetter.com app's PUR logic (`ConsentManager`, `ConsentResurfaceManager`,
+ * `PURManager`, `ConsentLifecycleObserver`, `ShopScreenViewModel.finalizePurchase`).
+ *
+ * When the PUR screen is shown, checked in this order at every start:
+ * 1. no decision yet ([ConsentDisplayReason.APP_INSTALL]);
+ * 2. the screen was shown and the app closed without a choice ([ConsentDisplayReason.UNFINISHED_PUR]);
+ * 3. forced resurface: a configured resurface date after the last decision, or a decision 13 months old;
+ * 4. the CMP asks for it (new configuration or services, [ConsentDisplayReason.POLICY_UPDATE]);
+ * 5. requested earlier, e.g. "Deny all" in the privacy settings ([ConsentDisplayReason.REQUESTED]);
+ * 6. pay or okay: a free user without every (non-ignored) service accepted.
+ * Back in the foreground ([refresh]) only a forced resurface interrupts at once; other reasons wait for the next start.
+ *
+ * Decisions: "Accept & continue" lets the user in. In the privacy settings, "Deny all" or a partial choice by a free
+ * user brings the PUR screen back at once (and on the next start if the app is closed). Premium users never see it:
+ * after buying, the premium configuration is loaded, everything is declined, and one opt-in screen asks about
+ * pseudonymous analytics.
  */
 class SkiConsentManager(
     private val engine: ConsentEngine,
     private val scope: CoroutineScope,
     private val isPremium: StateFlow<Boolean>,
+    private val persistence: ConsentPersistence,
+    private val resurfaceAtMillis: Long? = null,
     private val now: () -> Long = System::currentTimeMillis,
 ) : ConsentProvider {
 
@@ -43,71 +54,158 @@ class SkiConsentManager(
     private var partners: Int? = null
 
     init {
-        // buying Premium (or ending it) switches to the other configuration, as `ShopScreenViewModel.finalizePurchase`
-        scope.launch { isPremium.drop(1).collect { load(showLoading = true) } }
+        // bought (or ended) Premium: other configuration, then the opt-in (wetter.com finalizePurchase)
+        scope.launch { isPremium.drop(1).collect { premium -> load(Mode.PREMIUM_CHANGED.takeIf { premium } ?: Mode.COLD_START) } }
     }
 
     /** Called once from Application.onCreate. */
-    fun start() = load(showLoading = true)
+    fun start() = load(Mode.COLD_START)
 
-    override fun retry() = load(showLoading = true)
+    override fun retry() = load(Mode.RETRY)
 
     override fun refresh() {
-        if (_state.value.status == Status.DECIDED) load(showLoading = false)
+        if (_state.value.status == Status.DECIDED) load(Mode.WARM_RESUME)
     }
 
-    private fun load(showLoading: Boolean) {
+    /** A validated connection is back: start the CMP again if it failed (AA-5640). */
+    fun onNetworkAvailable() {
+        if (_state.value.status == Status.UNAVAILABLE) load(Mode.RETRY)
+    }
+
+    private enum class Mode { COLD_START, WARM_RESUME, RETRY, PREMIUM_CHANGED }
+
+    private fun load(mode: Mode) {
         if (job?.isActive == true) return
-        if (showLoading) _state.value = ConsentState.Loading
+        if (mode != Mode.WARM_RESUME) _state.value = ConsentState.Loading
         job = scope.launch {
             val premium = isPremium.value
-            runCatching { engine.start(premium) }
-                .onFailure { Log.w(TAG, "Consent platform unavailable", it) }
-                .onSuccess { status ->
-                    partners = status.partners
-                    when {
-                        needsDecision(status) && premium -> apply(premium) { engine.denyAll() }
-                        else -> _state.value = evaluate(status, premium)
-                    }
+            val status = runCatching { engine.start(premium) }.onFailure { Log.w(TAG, "Consent platform unavailable", it) }.getOrNull()
+            if (status == null) {
+                if (mode == Mode.RETRY) delay(RETRY_FEEDBACK_MILLIS) // the retry should feel like work, not an instant error
+                if (mode != Mode.WARM_RESUME) _state.value = ConsentState(Status.UNAVAILABLE)
+                return@launch
+            }
+            partners = status.partners
+            if (mode == Mode.PREMIUM_CHANGED) {
+                decide(premium) { engine.denyAll() }
+                _state.value = ConsentState(Status.PREMIUM_OPT_IN, partners = partners)
+                return@launch
+            }
+            val reason = displayReason(status, premium)
+            _state.value = when {
+                reason == null -> ConsentState(Status.DECIDED, status.decision.granted, partners)
+                // Premium users get no PUR: everything declined unless they opt in (wetter.com: premium + requested = no screen)
+                premium -> premiumNeedsDecision(status)
+                mode == Mode.WARM_RESUME && reason !in IMMEDIATE_REASONS -> {
+                    persistence.consentRequested = true
+                    persistence.lastDisplayReason = reason
+                    _state.value // keep using the app; the screen comes on the next start
                 }
-                .onFailure { if (showLoading) _state.value = ConsentState(Status.UNAVAILABLE) }
+                else -> required(reason)
+            }
         }
     }
 
-    override fun acceptAll() = apply(isPremium.value) { engine.acceptAll() }
-    override fun denyAll() = apply(isPremium.value) { engine.denyAll() }
-    override fun save(granted: Set<ConsentPurpose>) = apply(isPremium.value) { engine.save(granted) }
+    internal fun displayReason(status: EngineStatus, premium: Boolean): ConsentDisplayReason? {
+        if (!persistence.userMadeConsentDecision) return ConsentDisplayReason.APP_INSTALL
+        if (persistence.purDisplayedButUnprocessed && !premium) return ConsentDisplayReason.UNFINISHED_PUR
+        forcedResurface()?.let { return it }
+        if (status.shouldCollect) return ConsentDisplayReason.POLICY_UPDATE
+        if (persistence.consentRequested && !premium) return ConsentDisplayReason.REQUESTED
+        if (!premium && !status.decision.allAccepted) return ConsentDisplayReason.PUR_REQUIRED
+        return null
+    }
+
+    /** wetter.com `ConsentResurfaceManager.shouldForceConsentResurface`. */
+    private fun forcedResurface(): ConsentDisplayReason? {
+        val last = persistence.lastConsentActionMillis
+        val expired = last != null &&
+            !Instant.ofEpochMilli(last).isAfter(Instant.ofEpochMilli(now()).atZone(ZoneOffset.UTC).minusMonths(MAX_AGE_MONTHS).toInstant())
+        val forced = last == null || (resurfaceAtMillis != null && resurfaceAtMillis > last) || expired
+        if (forced) persistence.resurfaceRequired = true
+        if (!forced && !persistence.resurfaceRequired) return null
+        return if (expired) ConsentDisplayReason.TC_STRING_EXPIRED else ConsentDisplayReason.FORCED_RESURFACE
+    }
+
+    private fun premiumNeedsDecision(status: EngineStatus): ConsentState {
+        if (!status.shouldCollect && persistence.userMadeConsentDecision) return ConsentState(Status.DECIDED, status.decision.granted, partners)
+        decide(premium = true) { engine.denyAll() }
+        return ConsentState(Status.PREMIUM_OPT_IN, partners = partners)
+    }
+
+    private fun required(reason: ConsentDisplayReason): ConsentState {
+        persistence.lastDisplayReason = reason
+        return ConsentState(Status.REQUIRED, partners = partners, reason = reason)
+    }
+
+    override fun onScreenShown() {
+        persistence.purDisplayedButUnprocessed = true // wetter.com setConsentDisplayed
+        engine.track(ConsentFirstLayerEvent.SHOWN)
+    }
+
+    override fun acceptAll() {
+        decide(isPremium.value) { engine.acceptAll() }?.let { _state.value = ConsentState(Status.DECIDED, it.granted, partners) }
+    }
+
+    /** From the in-app Privacy Center: a free user who declines gets the PUR screen again (and on the next start). */
+    override fun denyAll() {
+        val premium = isPremium.value
+        decide(premium) { engine.denyAll() }?.let {
+            if (!premium) persistence.consentRequested = true
+            _state.value = afterChoice(it, premium)
+        }
+    }
+
+    override fun save(granted: Set<ConsentPurpose>) {
+        val premium = isPremium.value
+        decide(premium) { engine.save(granted) }?.let { _state.value = afterChoice(it, premium) }
+    }
 
     override suspend fun openSettings(activity: Activity) {
-        engine.openSettings(activity)?.let { _state.value = afterDecision(it, isPremium.value) }
+        val premium = isPremium.value
+        val result = engine.openSettings(activity) ?: return // closed without a choice: nothing changes
+        recordDecision()
+        if (result.interaction == SettingsInteraction.DENY_ALL && !premium) persistence.consentRequested = true
+        _state.value = when (result.interaction) {
+            SettingsInteraction.ACCEPT_ALL -> ConsentState(Status.DECIDED, result.decision.granted, partners)
+            else -> afterChoice(result.decision, premium)
+        }
+    }
+
+    override fun completePremiumOptIn(analytics: Boolean) {
+        val decision = if (analytics) decide(true) { engine.save(setOf(ConsentPurpose.ANALYTICS)) } else decide(true) { engine.denyAll() }
+        _state.value = ConsentState(Status.DECIDED, decision?.granted.orEmpty(), partners)
     }
 
     override fun track(event: ConsentFirstLayerEvent) = engine.track(event)
 
-    internal fun evaluate(status: EngineStatus, premium: Boolean): ConsentState =
-        if (needsDecision(status)) ConsentState(Status.REQUIRED, partners = partners) else afterDecision(status.decision, premium)
-
-    /** Pay or okay: without Premium only "everything accepted" lets the user in. */
-    private fun afterDecision(decision: ConsentDecision, premium: Boolean): ConsentState =
-        if (!premium && !decision.allAccepted) ConsentState(Status.REQUIRED, partners = partners)
+    /** Pay or okay after a choice: a free user without everything accepted sees the PUR screen again. */
+    private fun afterChoice(decision: ConsentDecision, premium: Boolean): ConsentState =
+        if (!premium && !decision.allAccepted) required(ConsentDisplayReason.PUR_REQUIRED)
         else ConsentState(Status.DECIDED, decision.granted, partners)
 
-    private fun needsDecision(status: EngineStatus) = status.shouldCollect || isExpired(status.decision.decidedAtMillis)
-
-    private fun isExpired(decidedAt: Long?): Boolean {
-        decidedAt ?: return false // a decision without a date: trust the CMP's shouldCollect
-        val expiry = Instant.ofEpochMilli(decidedAt).atZone(ZoneOffset.UTC).plusMonths(MAX_AGE_MONTHS).toInstant()
-        return !Instant.ofEpochMilli(now()).isBefore(expiry)
-    }
-
-    private inline fun apply(premium: Boolean, action: () -> ConsentDecision) {
+    private inline fun decide(premium: Boolean, action: () -> ConsentDecision): ConsentDecision? =
         runCatching(action)
-            .onSuccess { _state.value = afterDecision(it, premium) }
-            .onFailure { Log.w(TAG, "Could not save the consent decision", it) }
+            .onSuccess { recordDecision() }
+            .onFailure { Log.w(TAG, "Could not save the consent decision (premium=$premium)", it) }
+            .getOrNull()
+
+    /** wetter.com `recordConsentAction` + `recordUserInteraction`. */
+    private fun recordDecision() {
+        val at = now()
+        persistence.lastConsentActionMillis = resurfaceAtMillis?.takeIf { it > at } ?: at
+        persistence.resurfaceRequired = false
+        persistence.userMadeConsentDecision = true
+        persistence.consentRequested = false
+        persistence.purDisplayedButUnprocessed = false
     }
 
     companion object {
         const val MAX_AGE_MONTHS = 13L
+        private const val RETRY_FEEDBACK_MILLIS = 1_000L
         private const val TAG = "SkiConsent"
+
+        /** Reasons that interrupt a running session (wetter.com IMMEDIATE_RESURFACE_REASONS). */
+        val IMMEDIATE_REASONS = setOf(ConsentDisplayReason.FORCED_RESURFACE)
     }
 }

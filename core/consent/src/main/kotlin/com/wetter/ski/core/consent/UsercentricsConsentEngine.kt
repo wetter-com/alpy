@@ -95,14 +95,20 @@ class UsercentricsConsentEngine(
         return decision(Usercentrics.instance.saveDecisions(decisions, UsercentricsConsentType.EXPLICIT))
     }
 
-    override suspend fun openSettings(activity: Activity): ConsentDecision? = suspendCancellableCoroutine { c ->
+    override suspend fun openSettings(activity: Activity): SettingsResult? = suspendCancellableCoroutine { c ->
         val settings = BannerSettings(
             generalStyleSettings = GeneralStyleSettings(logo = logoRes?.let { UsercentricsImage.ImageDrawableId(it) }),
             // opened from the app's settings: closing without a choice must be possible
             secondLayerStyleSettings = SecondLayerStyleSettings(showCloseButton = true),
         )
         UsercentricsBanner(activity, settings).showSecondLayer { response ->
-            val result = response?.takeIf { it.userInteraction != UsercentricsUserInteraction.NO_INTERACTION }?.let { decision(it.consents) }
+            val interaction = when (response?.userInteraction) {
+                UsercentricsUserInteraction.ACCEPT_ALL -> SettingsInteraction.ACCEPT_ALL
+                UsercentricsUserInteraction.DENY_ALL -> SettingsInteraction.DENY_ALL
+                UsercentricsUserInteraction.GRANULAR -> SettingsInteraction.GRANULAR
+                else -> null
+            }
+            val result = if (response != null && interaction != null) SettingsResult(interaction, decision(response.consents)) else null
             if (c.isActive) c.resume(result)
         }
     }

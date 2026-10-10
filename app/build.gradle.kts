@@ -31,6 +31,10 @@ android {
         // comma-separated Usercentrics template IDs per purpose; empty = match the services by name
         field("UC_MAP_SERVICES", "usercentrics.templateIds.mapServices")
         field("UC_ANALYTICS", "usercentrics.templateIds.analytics")
+        // template IDs that do not count for pay or okay (wetter.com: Remote Config pur.services_ignore_list)
+        field("UC_PUR_IGNORE", "usercentrics.purIgnoreTemplateIds")
+        // ask everyone again who decided before this moment, e.g. "2026-12-01 10:00 +01:00" (wetter.com: cmpResurfaceDate)
+        field("CONSENT_RESURFACE_DATE", "consent.resurfaceDate")
         field("BILLING_PREMIUM_PRODUCT_ID", "billing.premiumProductId")
         field("PRIVACY_POLICY_URL", "legal.privacyPolicyUrl")
         field("IMPRINT_URL", "legal.imprintUrl")

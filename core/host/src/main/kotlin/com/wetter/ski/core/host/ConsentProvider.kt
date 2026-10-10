@@ -15,11 +15,36 @@ enum class ConsentPurpose {
     ANALYTICS,
 }
 
+/** Why the consent screen is shown (wetter.com `ConsentDisplayReason`), for tracking and debugging. */
+enum class ConsentDisplayReason {
+    /** No decision yet: first start after the install. */
+    APP_INSTALL,
+
+    /** The screen was shown before and the app was closed without a choice. */
+    UNFINISHED_PUR,
+
+    /** A resurface date configured for a release is later than the user's last decision. */
+    FORCED_RESURFACE,
+
+    /** The last decision is 13 months old (TCF string expiry). */
+    TC_STRING_EXPIRED,
+
+    /** The CMP asks for it: new configuration version or services. */
+    POLICY_UPDATE,
+
+    /** Requested earlier (e.g. "Deny all" in the privacy settings) for the next start. */
+    REQUESTED,
+
+    /** A free user has not accepted every service (pay or okay). */
+    PUR_REQUIRED,
+}
+
 data class ConsentState(
     val status: Status,
     val granted: Set<ConsentPurpose> = emptySet(),
     /** "We and our up to N partners": vendors (TCF) or services of the CMP configuration; null while loading. */
     val partners: Int? = null,
+    val reason: ConsentDisplayReason? = null,
 ) {
     enum class Status {
         /** The CMP is starting; nothing that needs consent may run yet. */
@@ -36,6 +61,9 @@ data class ConsentState(
 
         /** The CMP could not load its configuration (e.g. offline on the very first start); see [ConsentProvider.retry]. */
         UNAVAILABLE,
+
+        /** Just became Premium: everything was declined; ask once whether pseudonymous analytics may stay on. */
+        PREMIUM_OPT_IN,
     }
 
     fun allows(purpose: ConsentPurpose) = status == Status.DECIDED && purpose in granted
@@ -65,8 +93,17 @@ interface ConsentProvider {
     /** Starts the CMP again after [ConsentState.Status.UNAVAILABLE]. */
     fun retry()
 
-    /** Re-checks when the app comes back to the foreground (expiry, new CMP version). */
+    /**
+     * The app came back to the foreground (wetter.com `ConsentLifecycleObserver`): a forced resurface shows the
+     * screen at once, any other reason schedules it for the next start.
+     */
     fun refresh() {}
+
+    /** The consent screen is visible: tracked, and remembered in case the app is closed without a choice. */
+    fun onScreenShown() {}
+
+    /** Premium opt-in screen: keep pseudonymous analytics on, or decline everything. */
+    fun completePremiumOptIn(analytics: Boolean) {}
 
     fun track(event: ConsentFirstLayerEvent) {}
 

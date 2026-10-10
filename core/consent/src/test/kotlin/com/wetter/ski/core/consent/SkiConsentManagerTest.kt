@@ -1,111 +1,182 @@
 package com.wetter.ski.core.consent
 
 import android.app.Activity
+import com.wetter.ski.core.host.ConsentDisplayReason
 import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.ConsentPurpose.ANALYTICS
 import com.wetter.ski.core.host.ConsentPurpose.MAP_SERVICES
 import com.wetter.ski.core.host.ConsentState.Status
+import io.mockk.mockk
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/** The wetter.com PUR rules, one test each (see SkiConsentManager). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SkiConsentManagerTest {
-    private val now = ZonedDateTime.of(2026, 10, 10, 12, 0, 0, 0, ZoneOffset.UTC)
+    private var now = ZonedDateTime.of(2026, 10, 10, 12, 0, 0, 0, ZoneOffset.UTC)
     private fun millis(t: ZonedDateTime) = t.toInstant().toEpochMilli()
     private val all = ConsentPurpose.entries.toSet()
+
+    private class MemoryPersistence : ConsentPersistence {
+        override var userMadeConsentDecision = false
+        override var consentRequested = false
+        override var purDisplayedButUnprocessed = false
+        override var lastConsentActionMillis: Long? = null
+        override var resurfaceRequired = false
+        override var lastDisplayReason: ConsentDisplayReason? = null
+    }
 
     private class FakeEngine(var status: EngineStatus? = null, var fail: Boolean = false) : ConsentEngine {
         override val hasSettingsScreen = true
         var startedPremium: Boolean? = null
-        var settingsResult: ConsentDecision? = null
+        var settingsResult: SettingsResult? = null
+        var saved: Set<ConsentPurpose>? = null
         override suspend fun start(premium: Boolean): EngineStatus { startedPremium = premium; return if (fail) error("offline") else status!! }
         override fun acceptAll() = ConsentDecision(ConsentPurpose.entries.toSet(), 1L, allAccepted = true)
         override fun denyAll() = ConsentDecision(emptySet(), 1L, allAccepted = false)
-        override fun save(granted: Set<ConsentPurpose>) = ConsentDecision(granted, 1L, allAccepted = granted == ConsentPurpose.entries.toSet())
-        override suspend fun openSettings(activity: Activity): ConsentDecision? = settingsResult
+        override fun save(granted: Set<ConsentPurpose>) =
+            ConsentDecision(granted, 1L, allAccepted = granted == ConsentPurpose.entries.toSet()).also { saved = granted }
+        override suspend fun openSettings(activity: Activity): SettingsResult? = settingsResult
     }
 
     private val premium = MutableStateFlow(false)
-    private fun manager(engine: ConsentEngine) =
-        SkiConsentManager(engine, CoroutineScope(UnconfinedTestDispatcher()), premium, now = { millis(now) }).also { it.start() }
+    private val persistence = MemoryPersistence()
 
-    private fun never() = EngineStatus(shouldCollect = true, ConsentDecision(emptySet(), null), partners = 4)
+    private fun manager(engine: ConsentEngine, resurfaceAt: Long? = null, scope: CoroutineScope = CoroutineScope(UnconfinedTestDispatcher())) =
+        SkiConsentManager(engine, scope, premium, persistence, resurfaceAt, now = { millis(now) }).also { it.start() }
 
-    @Test fun `first start asks for consent and allows nothing`() {
-        val m = manager(FakeEngine(never()))
+    private fun fresh() = EngineStatus(shouldCollect = true, ConsentDecision(emptySet(), null), partners = 4)
+    private fun accepted() = EngineStatus(shouldCollect = false, ConsentDecision(all, 1L, allAccepted = true), partners = 4)
+
+    /** A user who accepted everything at [at]. */
+    private fun decidedAt(at: ZonedDateTime) {
+        persistence.userMadeConsentDecision = true
+        persistence.lastConsentActionMillis = millis(at)
+    }
+
+    @Test fun `first start after install shows the PUR screen`() {
+        val m = manager(FakeEngine(fresh()))
         assertEquals(Status.REQUIRED, m.state.value.status)
+        assertEquals(ConsentDisplayReason.APP_INSTALL, m.state.value.reason)
         assertEquals(4, m.state.value.partners)
         assertFalse(m.state.value.allows(MAP_SERVICES))
     }
 
-    @Test fun `accept and continue lets a free user in`() {
-        val m = manager(FakeEngine(never()))
-        m.acceptAll()
+    @Test fun `accept and continue lets the user in and is remembered`() {
+        val m = manager(FakeEngine(fresh()))
+        m.onScreenShown(); m.acceptAll()
         assertEquals(Status.DECIDED, m.state.value.status)
         assertTrue(m.state.value.allows(MAP_SERVICES) && m.state.value.allows(ANALYTICS))
+        assertTrue(persistence.userMadeConsentDecision)
+        assertFalse(persistence.purDisplayedButUnprocessed)
+        assertEquals(Status.DECIDED, manager(FakeEngine(accepted())).state.value.status) // next start
     }
 
-    @Test fun `pay or okay - declining or a partial choice brings a free user back to the screen`() {
-        val m = manager(FakeEngine(never()))
-        m.denyAll(); assertEquals(Status.REQUIRED, m.state.value.status)
-        m.save(setOf(MAP_SERVICES)); assertEquals(Status.REQUIRED, m.state.value.status)
-        m.save(all); assertEquals(Status.DECIDED, m.state.value.status)
+    @Test fun `app closed on the PUR screen shows it again on the next start`() {
+        decidedAt(now.minusMonths(1)); persistence.purDisplayedButUnprocessed = true
+        assertEquals(ConsentDisplayReason.UNFINISHED_PUR, manager(FakeEngine(accepted())).state.value.reason)
     }
 
-    @Test fun `a stored partial decision of a free user is asked again on start`() {
-        val m = manager(FakeEngine(EngineStatus(false, ConsentDecision(setOf(MAP_SERVICES), millis(now.minusMonths(1)), allAccepted = false))))
-        assertEquals(Status.REQUIRED, m.state.value.status)
+    @Test fun `a resurface date after the last decision asks again`() {
+        decidedAt(now.minusDays(10))
+        val m = manager(FakeEngine(accepted()), resurfaceAt = millis(now.minusDays(1)))
+        assertEquals(ConsentDisplayReason.FORCED_RESURFACE, m.state.value.reason)
+        m.acceptAll()
+        assertEquals(Status.DECIDED, manager(FakeEngine(accepted()), resurfaceAt = millis(now.minusDays(1))).state.value.status)
     }
 
-    @Test fun `premium users skip the screen with everything declined, and may opt in`() {
-        premium.value = true
-        val engine = FakeEngine(never())
+    @Test fun `a decision 13 months old asks again`() {
+        decidedAt(now.minusMonths(12))
+        assertEquals(Status.DECIDED, manager(FakeEngine(accepted())).state.value.status)
+        decidedAt(now.minusMonths(13))
+        assertEquals(ConsentDisplayReason.TC_STRING_EXPIRED, manager(FakeEngine(accepted())).state.value.reason)
+    }
+
+    @Test fun `a new CMP configuration asks again`() {
+        decidedAt(now.minusMonths(1))
+        assertEquals(ConsentDisplayReason.POLICY_UPDATE, manager(FakeEngine(accepted().copy(shouldCollect = true))).state.value.reason)
+    }
+
+    @Test fun `deny all in the privacy settings brings PUR back now and on the next start`() = runTest {
+        decidedAt(now.minusMonths(1))
+        val engine = FakeEngine(accepted())
         val m = manager(engine)
+        engine.settingsResult = SettingsResult(SettingsInteraction.DENY_ALL, ConsentDecision(emptySet(), 2L, allAccepted = false))
+        m.openSettings(mockk())
+        assertEquals(Status.REQUIRED, m.state.value.status)
+        assertTrue(persistence.consentRequested)
+        assertEquals(ConsentDisplayReason.UNFINISHED_PUR.takeIf { persistence.purDisplayedButUnprocessed } ?: ConsentDisplayReason.REQUESTED,
+            manager(FakeEngine(accepted())).state.value.reason)
+    }
+
+    @Test fun `a partial choice brings PUR back, closing the settings changes nothing`() = runTest {
+        decidedAt(now.minusMonths(1))
+        val engine = FakeEngine(accepted())
+        val m = manager(engine)
+        engine.settingsResult = null
+        m.openSettings(mockk()); assertEquals(Status.DECIDED, m.state.value.status)
+        engine.settingsResult = SettingsResult(SettingsInteraction.GRANULAR, ConsentDecision(setOf(MAP_SERVICES), 2L, allAccepted = false))
+        m.openSettings(mockk()); assertEquals(ConsentDisplayReason.PUR_REQUIRED, m.state.value.reason)
+    }
+
+    @Test fun `back in the foreground only a forced resurface interrupts, other reasons wait for the next start`() {
+        decidedAt(now.minusMonths(1))
+        val engine = FakeEngine(accepted())
+        val m = manager(engine)
+        engine.status = accepted().copy(shouldCollect = true) // new configuration while the app runs
+        m.refresh()
+        assertEquals(Status.DECIDED, m.state.value.status)
+        assertTrue(persistence.consentRequested)
+
+        persistence.consentRequested = false
+        val forced = manager(FakeEngine(accepted()))
+        assertEquals(Status.DECIDED, forced.state.value.status)
+        persistence.resurfaceRequired = true // a forced resurface came due while the app was in the background
+        forced.refresh()
+        assertEquals(ConsentDisplayReason.FORCED_RESURFACE, forced.state.value.reason)
+    }
+
+    @Test fun `buying premium loads the premium configuration, declines everything and asks for the analytics opt-in`() {
+        val engine = FakeEngine(fresh())
+        val m = manager(engine)
+        premium.value = true
         assertEquals(true, engine.startedPremium)
+        assertEquals(Status.PREMIUM_OPT_IN, m.state.value.status)
+        m.completePremiumOptIn(analytics = true)
+        assertEquals(setOf(ANALYTICS), engine.saved)
         assertEquals(Status.DECIDED, m.state.value.status)
         assertFalse(m.state.value.allows(MAP_SERVICES))
-        m.save(setOf(MAP_SERVICES)); assertEquals(Status.DECIDED, m.state.value.status); assertTrue(m.state.value.allows(MAP_SERVICES))
     }
 
-    @Test fun `buying premium restarts with the premium configuration`() {
-        val engine = FakeEngine(never())
-        val m = manager(engine)
-        assertEquals(Status.REQUIRED, m.state.value.status)
+    @Test fun `premium users never get the PUR screen and may decline`() {
         premium.value = true
-        assertEquals(true, engine.startedPremium)
+        decidedAt(now.minusMonths(1))
+        val m = manager(FakeEngine(EngineStatus(false, ConsentDecision(emptySet(), 1L, allAccepted = false))))
         assertEquals(Status.DECIDED, m.state.value.status)
+        m.denyAll(); assertEquals(Status.DECIDED, m.state.value.status)
+        assertFalse(persistence.consentRequested)
     }
 
-    @Test fun `a decision 13 months old is asked again`() {
-        val recent = manager(FakeEngine(EngineStatus(false, ConsentDecision(all, millis(now.minusMonths(12)), allAccepted = true))))
-        assertEquals(Status.DECIDED, recent.state.value.status)
-        val old = manager(FakeEngine(EngineStatus(false, ConsentDecision(all, millis(now.minusMonths(13)), allAccepted = true))))
-        assertEquals(Status.REQUIRED, old.state.value.status)
-    }
-
-    @Test fun `declining in the privacy center leads back to the screen`() = kotlinx.coroutines.test.runTest {
-        val engine = FakeEngine(never())
-        val m = manager(engine)
-        m.acceptAll()
-        engine.settingsResult = ConsentDecision(emptySet(), 2L, allAccepted = false)
-        m.openSettings(io.mockk.mockk())
-        assertEquals(Status.REQUIRED, m.state.value.status)
-    }
-
-    @Test fun `offline on first start is unavailable until a retry works`() {
+    @Test fun `offline first start shows the error until a retry or the connection works`() = runTest {
         val engine = FakeEngine(fail = true)
-        val m = manager(engine)
+        val scope = TestScope(StandardTestDispatcher(testScheduler))
+        val m = manager(engine, scope = scope)
+        scope.advanceUntilIdle()
         assertEquals(Status.UNAVAILABLE, m.state.value.status)
-        engine.fail = false; engine.status = never()
-        m.retry()
+        engine.fail = false; engine.status = fresh()
+        m.onNetworkAvailable(); scope.advanceUntilIdle()
         assertEquals(Status.REQUIRED, m.state.value.status)
     }
 }

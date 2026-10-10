@@ -18,6 +18,16 @@ data class ConsentConfig(
     val country: String,
     /** Usercentrics template IDs per purpose, from the CMP configuration. Empty = match by service name. */
     val templateIds: Map<ConsentPurpose, Set<String>> = emptyMap(),
+    /**
+     * Services that do not count for pay or okay (wetter.com: Remote Config `pur.services_ignore_list`), e.g.
+     * essential services a user cannot really decline.
+     */
+    val purIgnoreTemplateIds: Set<String> = emptySet(),
+    /**
+     * Ask everyone who decided before this moment again (wetter.com: Remote Config `cmpResurfaceDate`), e.g. with a
+     * release that changes what is processed. Epoch millis; null = off.
+     */
+    val resurfaceAtMillis: Long? = null,
     val debug: Boolean = false,
 ) {
     fun settingsIdFor(premium: Boolean): String = when {

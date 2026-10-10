@@ -18,6 +18,11 @@ data class EngineStatus(
     val partners: Int? = null,
 )
 
+/** What the user did in the CMP's own settings screen (Usercentrics `UsercentricsUserInteraction`). */
+enum class SettingsInteraction { ACCEPT_ALL, DENY_ALL, GRANULAR }
+
+data class SettingsResult(val interaction: SettingsInteraction, val decision: ConsentDecision)
+
 /** One consent backend: Usercentrics, or the local fallback. Called on the main thread. */
 interface ConsentEngine {
     val hasSettingsScreen: Boolean
@@ -29,8 +34,8 @@ interface ConsentEngine {
     fun denyAll(): ConsentDecision
     fun save(granted: Set<ConsentPurpose>): ConsentDecision
 
-    /** Shows the CMP's settings; null when the user closed it without a decision. */
-    suspend fun openSettings(activity: Activity): ConsentDecision?
+    /** Shows the CMP's settings (second layer); null when the user closed it without a decision. */
+    suspend fun openSettings(activity: Activity): SettingsResult?
 
     fun track(event: ConsentFirstLayerEvent) {}
 }

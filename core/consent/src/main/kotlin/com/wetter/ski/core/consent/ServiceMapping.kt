@@ -14,6 +14,8 @@ data class CmpService(val templateId: String, val name: String, val accepted: Bo
 class ServiceMapping(
     private val templateIds: Map<ConsentPurpose, Set<String>> = emptyMap(),
     private val nameHints: Map<ConsentPurpose, List<String>> = DefaultNameHints,
+    /** Not counted by the pay-or-okay test ([ConsentDecision.allAccepted]). */
+    private val purIgnore: Set<String> = emptySet(),
 ) {
     fun servicesFor(purpose: ConsentPurpose, services: List<CmpService>): List<CmpService> {
         val ids = templateIds[purpose].orEmpty()
@@ -30,7 +32,8 @@ class ServiceMapping(
             servicesFor(p, services).let { it.isNotEmpty() && it.all(CmpService::accepted) }
         }
         val decidedAt = ConsentPurpose.entries.flatMap { servicesFor(it, services) }.mapNotNull { it.decidedAtMillis }.maxOrNull()
-        return ConsentDecision(granted, decidedAt, allAccepted = services.isNotEmpty() && services.all(CmpService::accepted))
+        val counted = services.filter { it.templateId !in purIgnore }
+        return ConsentDecision(granted, decidedAt, allAccepted = counted.all(CmpService::accepted))
     }
 
     companion object {

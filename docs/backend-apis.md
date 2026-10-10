@@ -54,21 +54,35 @@ the backend team; its values go into `snowthority.matlocq.*`. Ask at the same ti
 
 ## Consent (implemented)
 
-Same logic as the wetter.com app (`privacy` module): Usercentrics 2.28.2, the app's own first layer, the SDK's
-second layer, **pay or okay**. See `core/consent` and `feature/ski/.../planner/consent`.
+Same logic as the wetter.com app (`privacy` module, `ConsentScreenViewModel`, `ConsentLifecycleObserver`,
+`ShopScreenViewModel`): Usercentrics 2.28.2, the app's own PUR first layer, the SDK's second layer, **pay or okay**.
+Code: `core/consent` (`SkiConsentManager` documents the rules, `SkiConsentManagerTest` has one test per rule) and
+`feature/ski/.../planner/consent`.
 
-- First layer: "Free, with tracking → Accept & continue" or "Premium, without tracking → Subscribe", the partner
-  count from the CMP, Privacy Center, privacy policy and imprint links (links hidden until configured).
-- Declining or a partial choice in the Privacy Center brings a free user back to the first layer
-  (`PURManager.shouldDisplayPUR`: any service not accepted).
-- Premium: own settings ID, everything declined, no consent screen; services can be switched on in Profile → Privacy.
-- Asked again when Usercentrics says so (new configuration), after 13 months, and checked on every return to the app.
-- Settings ID per premium status and country (`UsercentricsSettingsId`): `snowthority.usercentrics.*`.
-  Empty = decision kept on the device (development, mock flavour).
-- Gated today: the 3D map (Esri imagery, AWS terrain, MapLibre fonts) and analytics. Livecam images come from
-  wetter.com's own CDN; the feratel video streams are not played yet and will need a service when they are.
-- Billing: `SubscriptionProvider`; the mock flavour has a demo Premium without payment, the live flavour waits for
-  the Play product (`snowthority.billing.premiumProductId`) and Play Billing.
+When the PUR screen appears (checked at every start, after the welcome and set-up):
+1. first start after the install;
+2. it was shown and the app was closed without a choice (unfinished PUR);
+3. forced resurface: `snowthority.consent.resurfaceDate` is later than the last decision, or the decision is 13 months old;
+4. Usercentrics asks for it (new configuration version or services);
+5. requested earlier (e.g. "Deny all" in the privacy settings);
+6. a free user has not accepted every service (minus `snowthority.usercentrics.purIgnoreTemplateIds`).
+
+Back in the foreground only a forced resurface interrupts at once; other reasons show the screen on the next start.
+
+The screen: "Free, with tracking → Accept & continue", "Premium, without tracking → Subscribe to Premium", Privacy
+Center (Usercentrics second layer), the partner details with "N partners" and "purposes" opening the Privacy Center,
+privacy policy and imprint links (hidden until configured), "Processing…" while a choice is saved. Back sends the app
+to the background; there is no way around the choice. In the Privacy Center, "Deny all" or a partial choice by a free
+user brings the PUR screen back at once; closing it without a choice changes nothing.
+
+Premium: after the purchase the premium settings ID is loaded, everything is declined, and one screen asks whether
+pseudonymous usage statistics may stay on. Premium users never get the PUR screen and can switch services on in
+Profile → Privacy. If the CMP cannot load (offline first start), an error with "Try again" is shown and the CMP is
+started again as soon as the connection is back.
+
+Gated today: the 3D map (Esri imagery, AWS terrain, MapLibre fonts) and analytics. Livecam images come from wetter.com's
+own CDN; the feratel video streams are not played yet and will need a service when they are. Billing: the mock flavour
+has a demo Premium without payment; the live flavour waits for the Play product (`snowthority.billing.premiumProductId`).
 
 Before release, the privacy team should confirm the texts, the price and the Usercentrics configurations: pay or
 okay is allowed in the EU under conditions (an equivalent paid option at a fair price), not required.

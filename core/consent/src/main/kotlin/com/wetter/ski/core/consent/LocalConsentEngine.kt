@@ -36,7 +36,7 @@ class LocalConsentEngine(
         return ConsentDecision(granted, at, allAccepted = granted.containsAll(ConsentPurpose.entries))
     }
 
-    override suspend fun openSettings(activity: Activity): ConsentDecision? = null
+    override suspend fun openSettings(activity: Activity): SettingsResult? = null
 
     companion object {
         const val VERSION = 1

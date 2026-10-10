@@ -3,7 +3,9 @@ package com.wetter.ski.feature.planner.navigation
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.ConsentState
+import com.wetter.ski.feature.planner.consent.ConsentLoading
 import com.wetter.ski.feature.planner.consent.ConsentScreen
+import com.wetter.ski.feature.planner.consent.PremiumOptInScreen
 import org.koin.compose.koinInject
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -73,14 +75,15 @@ fun PlannerApp(
 
     val consent: ConsentProvider = koinInject()
     val consentState by consent.state.collectAsStateWithLifecycle()
-    // as in the wetter.com app: set-up first, then the consent screen, then the app
-    val needsConsent = settings.onboardingDone &&
-        (consentState.status == ConsentState.Status.REQUIRED || consentState.status == ConsentState.Status.UNAVAILABLE)
-
     PlannerTheme {
-        if (needsConsent) {
-            ConsentScreen(consentState, consent)
-            return@PlannerTheme
+        // as in the wetter.com app: welcome and set-up first, then the PUR screen, then the app
+        if (settings.onboardingDone) {
+            when (consentState.status) {
+                ConsentState.Status.LOADING -> { ConsentLoading(); return@PlannerTheme }
+                ConsentState.Status.REQUIRED, ConsentState.Status.UNAVAILABLE -> { ConsentScreen(consentState, consent); return@PlannerTheme }
+                ConsentState.Status.PREMIUM_OPT_IN -> { PremiumOptInScreen(consent); return@PlannerTheme }
+                ConsentState.Status.DECIDED -> Unit
+            }
         }
         NavHost(navController, startDestination = start) {
             composable<PlannerRoute.Onboarding> {

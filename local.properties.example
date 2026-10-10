@@ -18,6 +18,12 @@ snowthority.usercentrics.settingsIdPremium=
 # optional, comma-separated template IDs; empty = services are matched by name (Esri, Amazon Web Services, ...)
 snowthority.usercentrics.templateIds.mapServices=
 snowthority.usercentrics.templateIds.analytics=
+# optional: template IDs that do not count for pay or okay (e.g. essential services)
+snowthority.usercentrics.purIgnoreTemplateIds=
+
+# optional: show the consent screen again to everyone who decided before this moment (with a release)
+# format "yyyy-MM-dd HH:mm XXX", e.g. 2026-12-01 10:00 +01:00
+snowthority.consent.resurfaceDate=
 
 # Google Play subscription for "pay or okay" (Premium); empty = subscribing is not available yet
 snowthority.billing.premiumProductId=

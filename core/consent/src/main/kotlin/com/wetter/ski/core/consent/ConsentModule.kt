@@ -15,10 +15,14 @@ fun consentModule(config: ConsentConfig, logoRes: Int? = null) = module {
     single {
         val context: Context = get()
         val engine = if (config.usesUsercentrics) {
-            UsercentricsConsentEngine(context, config, ServiceMapping(config.templateIds), logoRes)
+            UsercentricsConsentEngine(context, config, ServiceMapping(config.templateIds, purIgnore = config.purIgnoreTemplateIds), logoRes)
         } else {
             LocalConsentEngine(context.getSharedPreferences("ski_consent", Context.MODE_PRIVATE))
         }
-        SkiConsentManager(engine, MainScope(), get<SubscriptionProvider>().isPremium)
+        SkiConsentManager(
+            engine, MainScope(), get<SubscriptionProvider>().isPremium,
+            PrefsConsentPersistence(context.getSharedPreferences("ski_consent_flags", Context.MODE_PRIVATE)),
+            resurfaceAtMillis = config.resurfaceAtMillis,
+        ).also { NetworkReconnect.register(context, it) }
     } bind ConsentProvider::class
 }

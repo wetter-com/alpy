@@ -19,6 +19,8 @@ import com.wetter.ski.core.consent.consentModule
 import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.LegalLinks
 import org.koin.dsl.module
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
@@ -55,6 +57,12 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
                 ConsentPurpose.MAP_SERVICES to ids(BuildConfig.UC_MAP_SERVICES),
                 ConsentPurpose.ANALYTICS to ids(BuildConfig.UC_ANALYTICS),
             ),
+            purIgnoreTemplateIds = ids(BuildConfig.UC_PUR_IGNORE),
+            resurfaceAtMillis = BuildConfig.CONSENT_RESURFACE_DATE.takeIf { it.isNotBlank() }?.let {
+                runCatching {
+                    OffsetDateTime.parse(it, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm XXX")).toInstant().toEpochMilli()
+                }.getOrNull()
+            },
             debug = BuildConfig.DEBUG,
         )
     }
