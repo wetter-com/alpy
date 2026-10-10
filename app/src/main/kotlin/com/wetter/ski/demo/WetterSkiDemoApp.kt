@@ -11,7 +11,15 @@ import com.wetter.ski.demo.host.demoHostModule
 import com.wetter.ski.feature.di.skiFeatureModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
+import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
+import com.wetter.ski.core.consent.ConsentConfig
+import com.wetter.ski.core.consent.SkiConsentManager
+import com.wetter.ski.core.consent.consentModule
+import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.core.host.LegalLinks
+import org.koin.dsl.module
+import java.util.Locale
 
 class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
@@ -25,8 +33,30 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
                 flavorModule,
                 networkModule(MatlocqConfig.fromBuildConfig(), debugLogging = BuildConfig.DEBUG),
                 skiFeatureModule,
+                consentModule(consentConfig(), logoRes = R.mipmap.ic_launcher),
+                module { single { LegalLinks(BuildConfig.PRIVACY_POLICY_URL, BuildConfig.IMPRINT_URL) } },
             )
         }
+        // as in the wetter.com app the CMP starts with the process; screens wait for its state
+        GlobalContext.get().get<SkiConsentManager>().start()
+    }
+
+    private fun consentConfig(): ConsentConfig {
+        fun ids(csv: String) = csv.split(',').map(String::trim).filter(String::isNotEmpty).toSet()
+        val locale = Locale.getDefault()
+        return ConsentConfig(
+            // the mock flavour never talks to Usercentrics: the decision stays on the device
+            settingsId = if (BuildConfig.FLAVOR == "mock") "" else BuildConfig.UC_SETTINGS_ID,
+            nonGermanSettingsId = if (BuildConfig.FLAVOR == "mock") "" else BuildConfig.UC_SETTINGS_ID_NON_DE,
+            premiumSettingsId = if (BuildConfig.FLAVOR == "mock") "" else BuildConfig.UC_SETTINGS_ID_PREMIUM,
+            language = locale.language,
+            country = locale.country,
+            templateIds = mapOf(
+                ConsentPurpose.MAP_SERVICES to ids(BuildConfig.UC_MAP_SERVICES),
+                ConsentPurpose.ANALYTICS to ids(BuildConfig.UC_ANALYTICS),
+            ),
+            debug = BuildConfig.DEBUG,
+        )
     }
 
     /** Weather icons are SVG URLs, so the image loader needs the SVG decoder. */

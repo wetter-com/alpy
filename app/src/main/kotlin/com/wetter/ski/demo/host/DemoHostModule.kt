@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
-import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.HostDestination
 import com.wetter.ski.core.host.LocateResult
 import com.wetter.ski.core.host.LocationProvider
@@ -28,7 +27,6 @@ private const val TAG = "WetterSkiDemo"
  */
 val demoHostModule = module {
     single<SkiHostConfigProvider> { DemoHostConfigProvider() }
-    single<ConsentProvider> { DemoConsentProvider() }
     single<LocationProvider> { DemoLocationProvider() }
     single<SkiHostNavigator> { IntentHostNavigator(androidContext()) }
     single<SkiHostCallbacks> { LoggingHostCallbacks() }
@@ -40,10 +38,6 @@ class DemoHostConfigProvider : SkiHostConfigProvider {
     override val config: StateFlow<SkiHostConfig> = MutableStateFlow(
         SkiHostConfig(locale = Locale.GERMANY, country = "de"),
     )
-}
-
-class DemoConsentProvider : ConsentProvider {
-    override val hasFullConsent: StateFlow<Boolean> = MutableStateFlow(true)
 }
 
 /** Placeholder until the demo app wires a real LocationManager + runtime permission flow. */

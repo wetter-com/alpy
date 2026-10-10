@@ -66,6 +66,13 @@ class MapBridge {
     var is3d by mutableStateOf(true)
     val layers = mutableStateMapOf("pistes" to true, "lifts" to true, "peaks" to true, "livecams" to true, "clouds" to true, "winter" to false)
 
+    /** Destroys the page (consent withdrawn, or the main screen is gone); the next visit loads it again. */
+    fun release() {
+        webView?.destroy()
+        webView = null
+        ready = false; area = null; clouds = null; livecam = null; feature = null; riding = false; focusedId = null
+    }
+
     /** "Open 3D map" for a resort: always re-centres, even on the resort already selected. */
     fun requestFocus(resortId: String) { selectedId = resortId; focusedId = null }
 

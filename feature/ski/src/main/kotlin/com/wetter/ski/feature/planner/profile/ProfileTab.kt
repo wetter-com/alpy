@@ -1,5 +1,9 @@
 package com.wetter.ski.feature.planner.profile
 
+import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
+import com.wetter.ski.core.host.ConsentProvider
+import com.wetter.ski.feature.planner.consent.PrivacyCard
+import org.koin.compose.koinInject
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
@@ -19,7 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -48,6 +51,9 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
     val s by viewModel.settings.collectAsStateWithLifecycle()
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     fun ensurePermission() { if (Build.VERSION.SDK_INT >= 33) permission.launch(Manifest.permission.POST_NOTIFICATIONS) }
+
+    val consent: ConsentProvider = koinInject()
+    val consentState by consent.state.collectAsStateWithLifecycle()
 
     PhotoHeaderScreen(photo = R.drawable.planner_bg_evening) {
         Eyebrow("Your set-up")
@@ -99,6 +105,9 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
             }
         }
 
+        SectionHeader("Privacy")
+        PrivacyCard(consentState, consent)
+
         SectionHeader("Demo clock")
         PlannerCard(Modifier.fillMaxWidth()) {
             Text("Show the Brief tab as it looks at a given moment of the trip.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
@@ -137,6 +146,6 @@ private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChang
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(subtitle, style = MaterialTheme.typography.bodySmall)
         }
-        Switch(checked, null, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.ink, checkedThumbColor = androidx.compose.ui.graphics.Color.White))
+        Switch(checked, null, colors = plannerSwitchColors())
     }
 }

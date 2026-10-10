@@ -3,6 +3,7 @@ package com.wetter.ski.feature.list
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wetter.ski.core.common.SkiResult
+import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.LocateResult
 import com.wetter.ski.core.host.LocationProvider
@@ -162,7 +163,7 @@ class SkiAreaListViewModel(
     }
 
     private fun trackPageOnce() {
-        if (tracked || !consent.hasFullConsent.value) return
+        if (tracked || !consent.state.value.allows(ConsentPurpose.ANALYTICS)) return
         tracked = true
         analytics.trackPage(SkiPageTrack(pageTypeDetail = SkiPageTrack.PageTypeDetail.LIST, pageName = "skiAreas"))
     }

@@ -25,6 +25,7 @@ include(
     ":app",
     ":feature:ski",
     ":core:common",
+    ":core:consent",
     ":core:host",
     ":core:network",
     ":core:ui",

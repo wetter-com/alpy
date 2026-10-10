@@ -1,7 +1,27 @@
 # Copy to local.properties (git-ignored). The SDK path is added by Android Studio.
 # sdk.dir=/Users/<you>/Library/Android/sdk
 
-# wetter.com matlocq API (ask the backend team; the web app keeps them in .env.*)
-matlocq.baseUrl=https://qa.api.wttr.io/web-app/v2/
-matlocq.token=
-matlocq.appId=
+# Snowthority (ski app) credentials. These are the ski app's OWN values: do not put the wetter.com
+# app's matlocq keys or Usercentrics IDs here; the build does not read the wetter.com keys (matlocq.*).
+# CI: the same names in upper case with "SNOWTHORITY_" in front, e.g. SNOWTHORITY_MATLOCQ_TOKEN.
+
+# matlocq API (backend team registers the ski app as a new client)
+snowthority.matlocq.baseUrl=https://qa.api.wttr.io/web-app/v2/
+snowthority.matlocq.token=
+snowthority.matlocq.appId=
+
+# Usercentrics (privacy team creates the ski app's configurations: German, non-German, Premium).
+# Empty = the decision is only kept on the device (development).
+snowthority.usercentrics.settingsId=
+snowthority.usercentrics.settingsIdNonGermany=
+snowthority.usercentrics.settingsIdPremium=
+# optional, comma-separated template IDs; empty = services are matched by name (Esri, Amazon Web Services, ...)
+snowthority.usercentrics.templateIds.mapServices=
+snowthority.usercentrics.templateIds.analytics=
+
+# Google Play subscription for "pay or okay" (Premium); empty = subscribing is not available yet
+snowthority.billing.premiumProductId=
+
+# Legal pages linked from the consent screen; empty = links hidden
+snowthority.legal.privacyPolicyUrl=
+snowthority.legal.imprintUrl=

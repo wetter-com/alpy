@@ -28,9 +28,11 @@ Koin, Coil 3, Retrofit + OkHttp + kotlinx-serialization, Robolectric + Compose U
 
 ## Setup
 
-1. Copy `local.properties.example` to `local.properties` and fill in the matlocq API credentials
-   (`matlocq.token`, `matlocq.appId`; the web app keeps them in its `.env.*` files – ask the backend team).
-   CI uses the environment variables `MATLOCQ_BASE_URL`, `MATLOCQ_TOKEN`, `MATLOCQ_APP_ID` instead.
+1. Copy `local.properties.example` to `local.properties` and fill in the ski app's **own** credentials
+   (`snowthority.matlocq.*`, `snowthority.usercentrics.*`, `snowthority.billing.*`, `snowthority.legal.*`).
+   Do not use the wetter.com app's keys: the build does not read them. Until the ski app is registered the
+   values stay empty; the mock flavour works without any. CI uses the same names in upper case with
+   `SNOWTHORITY_` in front (e.g. `SNOWTHORITY_MATLOCQ_TOKEN`).
 2. Build and install the demo app:
 
 ```bash

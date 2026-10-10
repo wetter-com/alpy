@@ -1,5 +1,6 @@
 package com.wetter.ski.feature.planner.onboarding
 
+import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.selection.toggleable
@@ -40,7 +41,6 @@ import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -352,7 +352,7 @@ private fun NotifyOption(title: String, subtitle: String, checked: Boolean, onCh
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall)
             }
-            Switch(checked, null, colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.ink, checkedThumbColor = Color.White))
+            Switch(checked, null, colors = plannerSwitchColors())
         }
     }
 }

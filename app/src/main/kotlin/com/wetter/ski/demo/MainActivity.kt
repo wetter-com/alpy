@@ -9,7 +9,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.navigation.compose.rememberNavController
+import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.feature.planner.navigation.PlannerApp
+import org.koin.core.context.GlobalContext
 import com.wetter.ski.feature.planner.notify.BriefNotifications
 
 class MainActivity : ComponentActivity() {
@@ -27,6 +29,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             PlannerApp(rememberNavController(), deepLink, onDeepLinkHandled = { deepLink = null })
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // like the wetter.com app's ConsentLifecycleObserver: back in the foreground, check whether consent is due again
+        GlobalContext.get().get<ConsentProvider>().refresh()
     }
 
     override fun onNewIntent(intent: Intent) {

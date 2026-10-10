@@ -5,8 +5,8 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// API credentials come from local.properties (developer machine) or environment variables (CI).
-// They are never committed. See README.md.
+// API credentials of the ski app (Snowthority) from local.properties or CI environment variables; never committed.
+// These are the ski app's own credentials: the wetter.com apps' keys (matlocq.*) are deliberately not read.
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
@@ -25,10 +25,10 @@ android {
         buildConfigField(
             "String",
             "MATLOCQ_BASE_URL",
-            "\"${secret("matlocq.baseUrl", "MATLOCQ_BASE_URL", "https://qa.api.wttr.io/web-app/v2/")}\"",
+            "\"${secret("snowthority.matlocq.baseUrl", "SNOWTHORITY_MATLOCQ_BASE_URL", "https://qa.api.wttr.io/web-app/v2/")}\"",
         )
-        buildConfigField("String", "MATLOCQ_TOKEN", "\"${secret("matlocq.token", "MATLOCQ_TOKEN")}\"")
-        buildConfigField("String", "MATLOCQ_APP_ID", "\"${secret("matlocq.appId", "MATLOCQ_APP_ID")}\"")
+        buildConfigField("String", "MATLOCQ_TOKEN", "\"${secret("snowthority.matlocq.token", "SNOWTHORITY_MATLOCQ_TOKEN")}\"")
+        buildConfigField("String", "MATLOCQ_APP_ID", "\"${secret("snowthority.matlocq.appId", "SNOWTHORITY_MATLOCQ_APP_ID")}\"")
     }
     buildFeatures { buildConfig = true }
     compileOptions {

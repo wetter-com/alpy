@@ -279,3 +279,10 @@ fun KeyValueRow(label: String, value: String, modifier: Modifier = Modifier, lea
         Text(value, style = MaterialTheme.typography.bodyMedium, color = valueColor)
     }
 }
+
+/** Navy switch of the moodboard; off = light grey track (Material's default off state reads pink here). */
+@Composable
+fun plannerSwitchColors() = androidx.compose.material3.SwitchDefaults.colors(
+    checkedTrackColor = PlannerColors.ink, checkedThumbColor = Color.White, checkedBorderColor = PlannerColors.ink,
+    uncheckedTrackColor = PlannerColors.primaryContainer, uncheckedThumbColor = PlannerColors.inkFaint, uncheckedBorderColor = PlannerColors.outline,
+)

@@ -1,5 +1,11 @@
 package com.wetter.ski.feature.planner.map
 
+import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
+import com.wetter.ski.core.host.ConsentProvider
+import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.feature.planner.consent.MapConsentPlaceholder
+import org.koin.compose.koinInject
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.view.ViewGroup
@@ -35,7 +41,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -81,6 +86,13 @@ import kotlinx.coroutines.delay
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
+    // nothing is loaded from Esri, AWS or MapLibre before the user allowed it
+    val consent: ConsentProvider = koinInject()
+    val consentState by consent.state.collectAsStateWithLifecycle()
+    if (!consentState.allows(ConsentPurpose.MAP_SERVICES)) {
+        MapConsentPlaceholder(consentState, consent)
+        return
+    }
     com.wetter.ski.feature.planner.designsystem.StatusBarIcons(dark = false) // satellite imagery is dark
     val context = LocalContext.current
     val mapped = remember { viewModel.repository.resorts().filter { it.mapArea != null } }
@@ -191,7 +203,7 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                         Switch(layers[key] == true, { on -> layers[key] = on; bridge.call("setLayer('$key', $on)") },
-                            colors = SwitchDefaults.colors(checkedTrackColor = PlannerColors.primary))
+                            colors = plannerSwitchColors())
                     }
                 }
                 Text("Pistes and lifts © OpenStreetMap · imagery Esri · terrain AWS Terrain Tiles", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))

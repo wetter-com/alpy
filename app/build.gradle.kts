@@ -1,7 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
 }
+
+// The ski app's own consent, billing and legal settings from local.properties or CI environment variables
+// (never committed; see local.properties.example). Empty until Snowthority is registered.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+fun setting(propertyKey: String, envKey: String): String =
+    localProperties.getProperty(propertyKey)?.takeIf { it.isNotBlank() } ?: System.getenv(envKey).orEmpty()
 
 android {
     namespace = "com.wetter.ski.demo"
@@ -12,6 +23,17 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
+        fun field(name: String, key: String) =
+            buildConfigField("String", name, "\"${setting("snowthority.$key", "SNOWTHORITY_" + name)}\"")
+        field("UC_SETTINGS_ID", "usercentrics.settingsId")
+        field("UC_SETTINGS_ID_NON_DE", "usercentrics.settingsIdNonGermany")
+        field("UC_SETTINGS_ID_PREMIUM", "usercentrics.settingsIdPremium")
+        // comma-separated Usercentrics template IDs per purpose; empty = match the services by name
+        field("UC_MAP_SERVICES", "usercentrics.templateIds.mapServices")
+        field("UC_ANALYTICS", "usercentrics.templateIds.analytics")
+        field("BILLING_PREMIUM_PRODUCT_ID", "billing.premiumProductId")
+        field("PRIVACY_POLICY_URL", "legal.privacyPolicyUrl")
+        field("IMPRINT_URL", "legal.imprintUrl")
     }
 
     flavorDimensions += "api"
@@ -47,6 +69,7 @@ kotlin { jvmToolchain(17) }
 dependencies {
     implementation(projects.feature.ski)
     implementation(projects.core.host)
+    implementation(projects.core.consent)
     implementation(projects.core.network)
     implementation(projects.core.ui)
 
