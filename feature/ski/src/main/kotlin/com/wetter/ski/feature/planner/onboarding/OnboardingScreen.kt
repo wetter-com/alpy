@@ -13,6 +13,20 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -112,16 +126,29 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
     BackHandler(enabled = step != Step.WELCOME) { if (step == firstStep) onFinished() else step = Step.entries[step.ordinal - 1] }
 
     Box(Modifier.fillMaxSize().background(PlannerColors.page)) {
-        AnimatedContent(targetState = step, label = "onboarding") { current ->
+        // forward slides in from the right, back from the left; the welcome fades
+        AnimatedContent(
+            targetState = step,
+            transitionSpec = {
+                val forward = targetState.ordinal > initialState.ordinal
+                if (initialState == Step.WELCOME || targetState == Step.WELCOME) {
+                    fadeIn(tween(450)) togetherWith fadeOut(tween(300))
+                } else {
+                    (slideInHorizontally(tween(420, easing = FastOutSlowInEasing)) { if (forward) it / 2 else -it / 2 } + fadeIn(tween(360)))
+                        .togetherWith(slideOutHorizontally(tween(380)) { if (forward) -it / 3 else it / 3 } + fadeOut(tween(260)))
+                }
+            },
+            label = "onboarding",
+        ) { current ->
             when (current) {
-                Step.WELCOME -> Welcome(onStart = { step = Step.TRIP }, onSkip = { finish(withTrip = false) })
+                Step.WELCOME -> WelcomeCarousel(onStart = { step = Step.TRIP }, onSkip = { finish(withTrip = false) })
                 Step.TRIP -> StepScaffold(
                     index = 1, title = "Where are you going?", subtitle = "We plan each ski day around this resort.",
                     primary = "Continue", onPrimary = { step = Step.GROUP },
                     secondary = "No trip yet, just show me snow", onSecondary = { resortId = null; step = Step.GROUP },
                 ) {
-                    viewModel.repository.resorts().filter { it.isLive }.forEach { r ->
-                        ResortOption(r, selected = r.id == resortId) { resortId = r.id }
+                    viewModel.repository.resorts().filter { it.isLive }.forEachIndexed { i, r ->
+                        ResortOption(r, selected = r.id == resortId, modifier = Modifier.staggeredAppear(i)) { resortId = r.id }
                         Spacer(Modifier.height(8.dp))
                     }
                     Text("When?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 10.dp, bottom = 8.dp))
@@ -145,8 +172,8 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                 ) {
                     Stepper(label = "People in the group", value = groupSize, range = 1..12, onChange = { groupSize = it })
                     Text("Skill levels in the group", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
-                    SkillLevel.entries.forEach { level ->
-                        SkillOption(level, selected = level in skills) { skills = if (level in skills) skills - level else skills + level }
+                    SkillLevel.entries.forEachIndexed { i, level ->
+                        SkillOption(level, selected = level in skills, modifier = Modifier.staggeredAppear(i + 1)) { skills = if (level in skills) skills - level else skills + level }
                         Spacer(Modifier.height(8.dp))
                     }
                 }
@@ -155,11 +182,11 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     primary = "Continue", onPrimary = { step = Step.NOTIFY }, secondary = "Back", onSecondary = { step = Step.GROUP },
                 ) {
                     val sample = viewModel.resort(resortId) ?: viewModel.repository.resorts().first()
-                    SampleEveningBrief(viewModel.repository.eveningBrief(sample.id), sample)
+                    SampleEveningBrief(viewModel.repository.eveningBrief(sample.id), sample, Modifier.staggeredAppear(0))
                     Spacer(Modifier.height(14.dp))
-                    Explain("Where", "The resort and side of the mountain that fits tomorrow's weather and your group.")
-                    Explain("When", "First lift, the best hours, and when to leave home.")
-                    Explain("Why, and how sure", "What the plan is based on and how fresh the data is.")
+                    Column(Modifier.staggeredAppear(2)) { Explain("Where", "The resort and side of the mountain that fits tomorrow's weather and your group.") }
+                    Column(Modifier.staggeredAppear(3)) { Explain("When", "First lift, the best hours, and when to leave home.") }
+                    Column(Modifier.staggeredAppear(4)) { Explain("Why, and how sure", "What the plan is based on and how fresh the data is.") }
                 }
                 Step.NOTIFY -> StepScaffold(
                     index = 4, title = "Get it without opening the app", subtitle = "Two short notifications. You can change this any time.",
@@ -169,53 +196,10 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     },
                     secondary = "Not now", onSecondary = { evening = false; morning = false; finish(withTrip = true) },
                 ) {
-                    NotifyOption("Evening brief", "Every evening at 19:00 · where to ski tomorrow", evening) { evening = it }
+                    Column(Modifier.staggeredAppear(0)) { NotifyOption("Evening brief", "Every evening at 19:00 · where to ski tomorrow", evening) { evening = it } }
                     Spacer(Modifier.height(8.dp))
-                    NotifyOption("Morning update", "Every ski morning at 06:30 · only what changed overnight", morning) { morning = it }
+                    Column(Modifier.staggeredAppear(1)) { NotifyOption("Morning update", "Every ski morning at 06:30 · only what changed overnight", morning) { morning = it } }
                 }
-            }
-        }
-    }
-}
-
-/** Moodboard version 3 onboarding: full-bleed skier photo, navy gradient, white text and buttons. */
-@Composable
-private fun Welcome(onStart: () -> Unit, onSkip: () -> Unit) {
-    com.wetter.ski.feature.planner.designsystem.StatusBarIcons(dark = false)
-    Box(Modifier.fillMaxSize().background(PlannerColors.primary)) {
-        androidx.compose.foundation.Image(
-            androidx.compose.ui.res.painterResource(R.drawable.planner_bg_onboarding), contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop, alignment = Alignment.TopCenter,
-            modifier = Modifier.fillMaxWidth().fillMaxSize(0.78f),
-        )
-        Box(
-            Modifier.fillMaxSize().background(
-                androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to Color(0x661A253B), 0.16f to Color.Transparent, 0.42f to Color.Transparent, 0.62f to Color(0xB31C2840), 0.78f to Color(0xF01A253B), 1f to PlannerColors.primary,
-                ),
-            ),
-        )
-        Row(Modifier.statusBarsPadding().padding(22.dp), verticalAlignment = Alignment.CenterVertically) {
-            AppMark(Modifier.size(42.dp))
-            Spacer(Modifier.width(10.dp))
-            Text("Snowthority", style = MaterialTheme.typography.headlineSmall, color = Color.White)
-        }
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Box(Modifier.size(28.dp, 6.dp).clip(CircleShape).background(Color.White))
-                repeat(2) { Box(Modifier.size(6.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.5f))) }
-            }
-            Spacer(Modifier.height(18.dp))
-            Text("Know where to ski tomorrow.", style = MaterialTheme.typography.displaySmall, color = Color.White, fontSize = 40.sp, lineHeight = 44.sp)
-            Spacer(Modifier.height(12.dp))
-            Text("One clear plan every evening. What changed, every morning.", style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.9f), fontSize = 18.sp, lineHeight = 25.sp)
-            Spacer(Modifier.height(28.dp))
-            Box(
-                Modifier.fillMaxWidth().height(58.dp).clip(RoundedCornerShape(29.dp)).background(Color.White).clickable(onClick = onStart),
-                contentAlignment = Alignment.Center,
-            ) { Text("Get started", style = MaterialTheme.typography.titleMedium, color = PlannerColors.ink, fontSize = 17.sp) }
-            TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
-                Text("I already have an account", color = Color.White, style = MaterialTheme.typography.titleMedium)
             }
         }
     }
@@ -223,7 +207,7 @@ private fun Welcome(onStart: () -> Unit, onSkip: () -> Unit) {
 
 /** Small app mark (mountain and sun) used on the onboarding photo. */
 @Composable
-private fun AppMark(modifier: Modifier) {
+internal fun AppMark(modifier: Modifier) {
     androidx.compose.foundation.Canvas(modifier.clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFF3B5A8C), PlannerColors.primary)))) {
         val w = size.width; val h = size.height
         drawCircle(Color(0xFFF6C35B), w * 0.13f, androidx.compose.ui.geometry.Offset(w * 0.34f, h * 0.36f))
@@ -244,13 +228,20 @@ private fun StepScaffold(
             photo = R.drawable.planner_bg_resorts,
             topBar = {
                 Row(Modifier.weight(1f).glass(RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    (1..4).forEach { Box(Modifier.weight(1f).height(5.dp).clip(CircleShape).background(if (it <= index) PlannerColors.ink else Color.White.copy(alpha = 0.7f))) }
+                    (1..4).forEach {
+                        val fill = animatedFill(done = it <= index)
+                        Box(Modifier.weight(1f).height(5.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.7f))) {
+                            Box(Modifier.fillMaxWidth(fill).height(5.dp).clip(CircleShape).background(PlannerColors.ink))
+                        }
+                    }
                 }
             },
         ) {
-            Eyebrow("Set up · step $index of 4")
-            Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 4.dp))
-            Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted, modifier = Modifier.padding(top = 4.dp, bottom = 18.dp))
+            Column(Modifier.staggeredAppear(-2)) {
+                Eyebrow("Set up · step $index of 4")
+                Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 4.dp))
+                Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted, modifier = Modifier.padding(top = 4.dp, bottom = 18.dp))
+            }
             content()
             Spacer(Modifier.height(170.dp))
         }
@@ -266,10 +257,10 @@ private fun StepScaffold(
 }
 
 @Composable
-private fun ResortOption(resort: Resort, selected: Boolean, onClick: () -> Unit) {
+private fun ResortOption(resort: Resort, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     PlannerCard(
         onClick = onClick, border = if (selected) PlannerColors.ink else Color.White, contentPadding = 14.dp,
-        modifier = Modifier.fillMaxWidth().semantics { this.selected = selected },
+        modifier = modifier.selectionBounce(selected).fillMaxWidth().semantics { this.selected = selected },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             WeatherGlyph(resort.weather, Modifier.size(30.dp))
@@ -278,13 +269,17 @@ private fun ResortOption(resort: Resort, selected: Boolean, onClick: () -> Unit)
                 Text(resort.name, style = MaterialTheme.typography.titleSmall)
                 Text("${resort.countryCode} · ${resort.region} · ${formatDrive(resort.driveMinutes)}", style = MaterialTheme.typography.bodySmall)
             }
-            if (selected) Box(Modifier.size(26.dp).clip(CircleShape).background(PlannerColors.ink), contentAlignment = Alignment.Center) { Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(16.dp)) }
+            AnimatedVisibility(selected, enter = scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(), exit = scaleOut() + fadeOut()) {
+                Box(Modifier.size(26.dp).clip(CircleShape).background(PlannerColors.ink), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun SkillOption(level: SkillLevel, selected: Boolean, onClick: () -> Unit) {
+private fun SkillOption(level: SkillLevel, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val (title, sub) = when (level) {
         SkillLevel.BEGINNER -> "Beginner" to "Blue runs, wide and gentle"
         SkillLevel.INTERMEDIATE -> "Intermediate" to "Red runs with confidence"
@@ -293,7 +288,7 @@ private fun SkillOption(level: SkillLevel, selected: Boolean, onClick: () -> Uni
     }
     PlannerCard(
         onClick = onClick, border = if (selected) PlannerColors.ink else Color.White, contentPadding = 14.dp,
-        modifier = Modifier.fillMaxWidth().semantics { this.selected = selected },
+        modifier = modifier.selectionBounce(selected).fillMaxWidth().semantics { this.selected = selected },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -314,7 +309,15 @@ private fun Stepper(label: String, value: Int, range: IntRange, onChange: (Int) 
     Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         StepperButton(Icons.Filled.Remove, "Fewer: $label", enabled = value > range.first) { onChange(value - 1) }
-        Text("$value", style = MaterialTheme.typography.titleLarge, modifier = Modifier.width(44.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        // the number rolls up or down
+        AnimatedContent(
+            targetState = value,
+            transitionSpec = {
+                val up = targetState > initialState
+                (slideInVertically { if (up) it else -it } + fadeIn()).togetherWith(slideOutVertically { if (up) -it else it } + fadeOut())
+            },
+            label = "stepper",
+        ) { v -> Text("$v", style = MaterialTheme.typography.titleLarge, modifier = Modifier.width(44.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
         StepperButton(Icons.Filled.Add, "More: $label", enabled = value < range.last) { onChange(value + 1) }
     }
 }
@@ -346,7 +349,7 @@ private fun Explain(title: String, text: String) {
 private fun NotifyOption(title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     PlannerCard(modifier = Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.NotificationsActive, null, tint = PlannerColors.primary)
+            Icon(Icons.Outlined.NotificationsActive, null, tint = PlannerColors.primary, modifier = if (checked) Modifier.ringing() else Modifier)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
