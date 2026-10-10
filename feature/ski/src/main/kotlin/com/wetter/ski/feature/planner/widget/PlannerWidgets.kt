@@ -5,8 +5,10 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.os.Build
+import android.util.SizeF
+import android.widget.RemoteViews
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.asImageBitmap
@@ -16,7 +18,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.graphics.createBitmap
 import com.wetter.ski.feature.planner.data.WeatherState
 import com.wetter.ski.feature.planner.designsystem.DarkPalette
-import com.wetter.ski.feature.planner.designsystem.LightPalette
 import com.wetter.ski.feature.planner.designsystem.drawWeatherGlyph
 import com.wetter.ski.feature.planner.notify.BriefNotifications
 
@@ -60,19 +61,48 @@ object PlannerWidgets {
             )
         }
 
-    /** The app's weather icon as a bitmap, in the colours of the home screen's light or dark theme. */
+    /**
+     * The views for every size the widget can have: on Android 12+ the launcher picks the matching layout while the
+     * user resizes; before that the current size from the widget options decides.
+     */
+    internal fun responsive(
+        manager: AppWidgetManager,
+        appWidgetId: Int,
+        build: (WidgetSize) -> RemoteViews
+    ): RemoteViews =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            RemoteViews(WidgetSize.entries.associate { SizeF(it.minWidthDp, it.minHeightDp) to build(it) })
+        } else {
+            val options = manager.getAppWidgetOptions(appWidgetId)
+            // portrait: the width is the smallest, the height the largest of the reported values
+            val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).toFloat()
+            val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).toFloat()
+            val fits = WidgetSize.entries.lastOrNull { width >= it.minWidthDp && height >= it.minHeightDp }
+            build(fits ?: WidgetSize.MEDIUM)
+        }
+
+    /** The app's weather icon as a bitmap, in the night colours that suit the widgets' navy veil. */
     internal fun weatherBitmap(context: Context, state: WeatherState, sizeDp: Int): Bitmap {
-        val metrics = context.resources.displayMetrics
-        val px = (sizeDp * metrics.density).toInt()
-        val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
-            Configuration.UI_MODE_NIGHT_YES
+        val density = context.resources.displayMetrics.density
+        val px = (sizeDp * density).toInt()
         val bitmap = createBitmap(px, px)
         CanvasDrawScope().draw(
-            Density(metrics.density),
+            Density(density),
             LayoutDirection.Ltr,
             Canvas(bitmap.asImageBitmap()),
             Size(px.toFloat(), px.toFloat()),
-        ) { drawWeatherGlyph(state, if (night) DarkPalette else LightPalette) }
+        ) { drawWeatherGlyph(state, DarkPalette) }
         return bitmap
     }
 }
+
+/** Size classes of the widgets (2×2, 4×2, 4×3 and larger), smallest width and height in dp. */
+internal enum class WidgetSize(val minWidthDp: Float, val minHeightDp: Float) {
+    SMALL(0f, 0f),
+    MEDIUM(WIDE_DP, 0f),
+    LARGE(WIDE_DP, TALL_DP),
+}
+
+/** From about four cells wide the widgets show more columns, from three cells tall more rows. */
+private const val WIDE_DP = 220f
+private const val TALL_DP = 230f

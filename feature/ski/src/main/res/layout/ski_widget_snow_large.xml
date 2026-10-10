@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/ski_widget_bg">
+
+    <include layout="@layout/ski_widget_backdrop_snow" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/SkiWidgetPlace"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/ski_planner_widget_snow_name" />
+
+            <TextView
+                android:id="@+id/ski_widget_updated"
+                style="@style/SkiWidgetCaption" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ski_widget_row1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                style="@style/SkiWidgetHairline"
+                android:importantForAccessibility="no"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ski_widget_row1_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="10dp"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ski_widget_row1_name"
+                        style="@style/SkiWidgetValue" />
+
+                    <TextView
+                        android:id="@+id/ski_widget_row1_sub"
+                        style="@style/SkiWidgetCaption"
+                        android:layout_marginTop="1dp" />
+
+                    <ProgressBar
+                        android:id="@+id/ski_widget_row1_lifts"
+                        style="@style/SkiWidgetLiftBar"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="16dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ski_widget_row1_fresh"
+                        style="@style/SkiWidgetValue"
+                        android:textColor="@color/ski_widget_snow_accent"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/ski_widget_row1_depth"
+                        style="@style/SkiWidgetCaption"
+                        android:layout_marginTop="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ski_widget_row2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                style="@style/SkiWidgetHairline"
+                android:importantForAccessibility="no"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ski_widget_row2_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="10dp"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ski_widget_row2_name"
+                        style="@style/SkiWidgetValue" />
+
+                    <TextView
+                        android:id="@+id/ski_widget_row2_sub"
+                        style="@style/SkiWidgetCaption"
+                        android:layout_marginTop="1dp" />
+
+                    <ProgressBar
+                        android:id="@+id/ski_widget_row2_lifts"
+                        style="@style/SkiWidgetLiftBar"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="16dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ski_widget_row2_fresh"
+                        style="@style/SkiWidgetValue"
+                        android:textColor="@color/ski_widget_snow_accent"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/ski_widget_row2_depth"
+                        style="@style/SkiWidgetCaption"
+                        android:layout_marginTop="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ski_widget_row3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                style="@style/SkiWidgetHairline"
+                android:importantForAccessibility="no"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ski_widget_row3_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="10dp"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ski_widget_row3_name"
+                        style="@style/SkiWidgetValue" />
+
+                    <TextView
+                        android:id="@+id/ski_widget_row3_sub"
+                        style="@style/SkiWidgetCaption"
+                        android:layout_marginTop="1dp" />
+
+                    <ProgressBar
+                        android:id="@+id/ski_widget_row3_lifts"
+                        style="@style/SkiWidgetLiftBar"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="16dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ski_widget_row3_fresh"
+                        style="@style/SkiWidgetValue"
+                        android:textColor="@color/ski_widget_snow_accent"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/ski_widget_row3_depth"
+                        style="@style/SkiWidgetCaption"
+                        android:layout_marginTop="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ski_widget_row4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                style="@style/SkiWidgetHairline"
+                android:importantForAccessibility="no"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ski_widget_row4_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="10dp"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ski_widget_row4_name"
+                        style="@style/SkiWidgetValue" />
+
+                    <TextView
+                        android:id="@+id/ski_widget_row4_sub"
+                        style="@style/SkiWidgetCaption"
+                        android:layout_marginTop="1dp" />
+
+                    <ProgressBar
+                        android:id="@+id/ski_widget_row4_lifts"
+                        style="@style/SkiWidgetLiftBar"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="16dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/ski_widget_row4_fresh"
+                        style="@style/SkiWidgetValue"
+                        android:textColor="@color/ski_widget_snow_accent"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/ski_widget_row4_depth"
+                        style="@style/SkiWidgetCaption"
+                        android:layout_marginTop="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/ski_widget_empty"
+            style="@style/SkiWidgetSecondary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
+            android:maxLines="3"
+            android:text="@string/ski_planner_widget_snow_empty"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</FrameLayout>

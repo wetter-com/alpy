@@ -1,22 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ski_planner_widget_trip_name">Séjour au ski</string>
-    <string name="ski_planner_widget_trip_description">Le compte à rebours de votre séjour, la neige attendue et le plan de la journée.</string>
+    <string name="ski_planner_widget_trip_description">Le compte à rebours de votre séjour, la neige attendue, les heures du jour et l\'heure du départ.</string>
     <string name="ski_planner_widget_snow_name">Bulletin neige</string>
-    <string name="ski_planner_widget_snow_description">Neige fraîche, hauteur de neige et remontées ouvertes de vos stations favorites.</string>
+    <string name="ski_planner_widget_snow_description">Neige fraîche, hauteur de neige, température et remontées ouvertes de vos stations favorites.</string>
     <string name="ski_planner_widget_no_trip_title">Aucun séjour prévu</string>
     <string name="ski_planner_widget_no_trip_text">Planifiez une journée de ski, nous surveillons la neige pour vous.</string>
-    <string name="ski_planner_widget_countdown">Compte à rebours · %1$s</string>
-    <string name="ski_planner_widget_snow_before">Neige d\'ici votre séjour : %1$s</string>
-    <string name="ski_planner_widget_first_lift">Première remontée %1$s · %2$s de route</string>
-    <string name="ski_planner_widget_ski_day_today">Journée de ski aujourd\'hui</string>
-    <string name="ski_planner_widget_ski_day_of">Journée de ski %1$d sur %2$d</string>
-    <string name="ski_planner_widget_plan_holds">Votre plan tient toujours</string>
-    <string name="ski_planner_widget_plan_changed">Du nouveau cette nuit : consultez le briefing</string>
-    <string name="ski_planner_widget_leave_by">Départ avant %1$s · première remontée %2$s</string>
-    <string name="ski_planner_widget_updated">Mis à jour %1$s</string>
-    <string name="ski_planner_widget_col_new">Fraîche</string>
-    <string name="ski_planner_widget_col_depth">Hauteur</string>
-    <string name="ski_planner_widget_col_lifts">Remontées</string>
     <string name="ski_planner_widget_snow_empty">Ajoutez des stations favorites dans l\'app pour voir leur neige ici.</string>
+    <string name="ski_planner_widget_updated">Mis à jour %1$s</string>
+    <string name="ski_planner_widget_fresh_now">Neige fraîche</string>
+    <string name="ski_planner_widget_fresh_at">fraîche à %1$s</string>
+    <string name="ski_planner_widget_kicker_countdown">Compte à rebours</string>
+    <string name="ski_planner_widget_small_snow">%1$s de neige d\'ici votre séjour</string>
+    <string name="ski_planner_widget_chip_snow_before">neige d\'ici là</string>
+    <string name="ski_planner_widget_chip_on_top">au sommet</string>
+    <string name="ski_planner_widget_chip_fresh">neige fraîche</string>
+    <string name="ski_planner_widget_stat_on_top">Neige au sommet</string>
+    <string name="ski_planner_widget_stat_fresh">Neige fraîche</string>
+    <string name="ski_planner_widget_stat_lifts">Remontées ouvertes</string>
+    <string name="ski_planner_widget_stat_best">Meilleures heures</string>
+    <string name="ski_planner_widget_plan_holds">Plan maintenu</string>
+    <string name="ski_planner_widget_plan_changed">Plan modifié</string>
+    <string name="ski_planner_widget_day_of">Jour %1$d sur %2$d</string>
+    <string name="ski_planner_widget_day_leave">Jour %1$d sur %2$d · départ %3$s</string>
+    <string name="ski_planner_widget_leave_by">Départ avant %1$s · première remontée %2$s</string>
+    <string name="ski_planner_widget_footer">Première remontée %1$s · idéal %2$s · départ %3$s</string>
+    <string name="ski_planner_widget_row_sub">%1$s · %2$s remontées</string>
+    <string name="ski_planner_widget_row_depth">%1$d cm au sommet</string>
+    <string name="ski_planner_widget_small_detail">%1$d cm au sommet · %2$s</string>
+    <plurals name="ski_planner_widget_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
 </resources>

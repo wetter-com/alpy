@@ -1,22 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ski_planner_widget_trip_name">Viaggio sugli sci</string>
-    <string name="ski_planner_widget_trip_description">Il conto alla rovescia per il tuo viaggio, la neve prevista e il piano della giornata.</string>
+    <string name="ski_planner_widget_trip_description">Il conto alla rovescia, la neve prevista, le ore della giornata e quando partire.</string>
     <string name="ski_planner_widget_snow_name">Bollettino neve</string>
-    <string name="ski_planner_widget_snow_description">Neve fresca, altezza neve e impianti aperti dei tuoi comprensori preferiti.</string>
+    <string name="ski_planner_widget_snow_description">Neve fresca, altezza neve, temperatura e impianti aperti dei tuoi comprensori preferiti.</string>
     <string name="ski_planner_widget_no_trip_title">Nessun viaggio in programma</string>
     <string name="ski_planner_widget_no_trip_text">Pianifica una giornata sugli sci e noi teniamo d\'occhio la neve per te.</string>
-    <string name="ski_planner_widget_countdown">Conto alla rovescia · %1$s</string>
-    <string name="ski_planner_widget_snow_before">Neve prima del tuo viaggio: %1$s</string>
-    <string name="ski_planner_widget_first_lift">Primo impianto %1$s · %2$s di auto</string>
-    <string name="ski_planner_widget_ski_day_today">Oggi si scia</string>
-    <string name="ski_planner_widget_ski_day_of">Giornata sugli sci %1$d di %2$d</string>
-    <string name="ski_planner_widget_plan_holds">Il tuo piano regge</string>
-    <string name="ski_planner_widget_plan_changed">Stanotte è cambiato qualcosa: guarda il briefing</string>
-    <string name="ski_planner_widget_leave_by">Parti entro le %1$s · primo impianto %2$s</string>
-    <string name="ski_planner_widget_updated">Aggiornato %1$s</string>
-    <string name="ski_planner_widget_col_new">Nuova</string>
-    <string name="ski_planner_widget_col_depth">Altezza</string>
-    <string name="ski_planner_widget_col_lifts">Impianti</string>
     <string name="ski_planner_widget_snow_empty">Aggiungi comprensori preferiti nell\'app per vederne qui la neve.</string>
+    <string name="ski_planner_widget_updated">Aggiornato %1$s</string>
+    <string name="ski_planner_widget_fresh_now">Neve fresca ora</string>
+    <string name="ski_planner_widget_fresh_at">fresca a %1$s</string>
+    <string name="ski_planner_widget_kicker_countdown">Conto alla rovescia</string>
+    <string name="ski_planner_widget_small_snow">%1$s di neve prima del viaggio</string>
+    <string name="ski_planner_widget_chip_snow_before">neve prevista</string>
+    <string name="ski_planner_widget_chip_on_top">in vetta</string>
+    <string name="ski_planner_widget_chip_fresh">neve fresca</string>
+    <string name="ski_planner_widget_stat_on_top">Neve in vetta</string>
+    <string name="ski_planner_widget_stat_fresh">Neve fresca</string>
+    <string name="ski_planner_widget_stat_lifts">Impianti aperti</string>
+    <string name="ski_planner_widget_stat_best">Ore migliori</string>
+    <string name="ski_planner_widget_plan_holds">Piano confermato</string>
+    <string name="ski_planner_widget_plan_changed">Piano cambiato</string>
+    <string name="ski_planner_widget_day_of">Giorno %1$d di %2$d</string>
+    <string name="ski_planner_widget_day_leave">Giorno %1$d di %2$d · parti entro %3$s</string>
+    <string name="ski_planner_widget_leave_by">Parti entro le %1$s · primo impianto %2$s</string>
+    <string name="ski_planner_widget_footer">Primo impianto %1$s · meglio %2$s · parti entro %3$s</string>
+    <string name="ski_planner_widget_row_sub">%1$s · %2$s impianti</string>
+    <string name="ski_planner_widget_row_depth">%1$d cm in vetta</string>
+    <string name="ski_planner_widget_small_detail">%1$d cm in vetta · %2$s</string>
+    <plurals name="ski_planner_widget_days">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="many">%1$d giorni</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
 </resources>

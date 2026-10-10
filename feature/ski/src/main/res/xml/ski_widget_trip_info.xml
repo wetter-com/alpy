@@ -5,7 +5,7 @@
     android:initialLayout="@layout/ski_widget_trip"
     android:minWidth="250dp"
     android:minHeight="110dp"
-    android:minResizeWidth="180dp"
+    android:minResizeWidth="110dp"
     android:minResizeHeight="110dp"
     android:previewLayout="@layout/ski_widget_trip"
     android:resizeMode="horizontal|vertical"

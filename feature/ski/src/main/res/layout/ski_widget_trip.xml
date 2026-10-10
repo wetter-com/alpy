@@ -1,73 +1,206 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/ski_widget_root"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/ski_widget_bg"
-    android:padding="16dp">
+    android:background="@drawable/ski_widget_bg">
 
-    <!-- the weather icon sits in the top corner, next to the eyebrow and the title -->
-    <ImageView
-        android:id="@+id/ski_widget_weather"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:layout_gravity="top|end"
-        android:importantForAccessibility="no"
-        android:visibility="gone" />
+    <include layout="@layout/ski_widget_backdrop_trip" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center_vertical"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <TextView
-            android:id="@+id/ski_widget_eyebrow"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="52dp"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.08"
-            android:maxLines="1"
-            android:text="@string/ski_planner_widget_trip_name"
-            android:textAllCaps="true"
-            android:textColor="@color/ski_widget_eyebrow"
-            android:textSize="11sp" />
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+            <!-- the live dot is added after the name from code when the data is live -->
+            <TextView
+                android:id="@+id/ski_widget_place"
+                style="@style/SkiWidgetPlace"
+                android:drawablePadding="6dp"
+                android:text="@string/ski_planner_widget_trip_name" />
+
+                <TextView
+                    android:id="@+id/ski_widget_big"
+                    style="@style/SkiWidgetBig"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/ski_planner_widget_no_trip_title" />
+
+                <TextView
+                    android:id="@+id/ski_widget_detail"
+                    style="@style/SkiWidgetSecondary"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/ski_widget_weather"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_side_value"
+                    style="@style/SkiWidgetValue"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/ski_widget_snow_accent" />
+
+                <TextView
+                    android:id="@+id/ski_widget_side_label"
+                    style="@style/SkiWidgetCaption" />
+            </LinearLayout>
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/ski_widget_title"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="52dp"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-black"
-            android:maxLines="1"
-            android:text="@string/ski_planner_widget_no_trip_title"
-            android:textColor="@color/ski_widget_ink"
-            android:textSize="24sp" />
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
-        <TextView
-            android:id="@+id/ski_widget_line1"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:text="@string/ski_planner_widget_no_trip_text"
-            android:textColor="@color/ski_widget_ink_muted"
-            android:textSize="13sp" />
+            android:layout_marginTop="0dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/ski_widget_line2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
-            android:maxLines="1"
-            android:textColor="@color/ski_widget_ink"
-            android:textSize="13sp"
-            android:visibility="gone" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_hour1"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_hour1_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginVertical="4dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_hour1_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_hour2"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_hour2_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginVertical="4dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_hour2_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_hour3"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_hour3_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginVertical="4dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_hour3_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_hour4"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_hour4_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginVertical="4dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_hour4_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_hour5"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_hour5_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginVertical="4dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_hour5_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
     </LinearLayout>
 </FrameLayout>

@@ -13,10 +13,13 @@ class WidgetContentTest {
     private val today = LocalDate.of(2026, 12, 10)
     private val resortId = repository.resorts().first { it.isLive }.id
 
-    @Test fun `no trip invites to plan one`() {
+    @Test fun `no trip invites to plan one with where the fresh snow is`() {
         val content = TripWidgetContent.of(PlannerSettings(), repository, today)
 
-        assertEquals(TripWidgetContent.NoTrip, content)
+        assertTrue(content is TripWidgetContent.NoTrip)
+        val fresh = (content as TripWidgetContent.NoTrip).freshSnow
+        assertEquals(TripWidgetContent.FRESH_SNOW_CHIPS, fresh.size)
+        assertEquals(fresh.sortedByDescending { it.newSnowCm }, fresh)
     }
 
     @Test fun `before the trip it counts down with the snow range`() {
@@ -27,6 +30,7 @@ class WidgetContentTest {
         assertTrue(content is TripWidgetContent.Countdown)
         content as TripWidgetContent.Countdown
         assertEquals(5L, content.daysToGo)
+        assertEquals(2, content.tripDays)
         assertEquals(repository.snowBeforeTrip(resortId, 5), content.snowRange)
     }
 
@@ -46,11 +50,11 @@ class WidgetContentTest {
 
         val content = TripWidgetContent.of(settings, repository, today)
 
-        assertEquals(TripWidgetContent.NoTrip, content)
+        assertTrue(content is TripWidgetContent.NoTrip)
     }
 
     @Test fun `snow widget shows favourites with the most fresh snow first`() {
-        val favourites = repository.resorts().take(4).map { it.id }.toSet()
+        val favourites = repository.resorts().take(5).map { it.id }.toSet()
 
         val resorts = snowWidgetResorts(PlannerSettings(favourites = favourites), repository)
 
@@ -59,11 +63,22 @@ class WidgetContentTest {
         assertEquals(resorts.sortedByDescending { it.newSnowCm }, resorts)
     }
 
-    @Test fun `without favourites the snow widget shows the trip resort`() {
+    @Test fun `without favourites the snow widget starts with the trip resort and fills up with fresh snow`() {
         val settings = PlannerSettings(trip = Trip(resortId, today.plusDays(2), 1))
 
         val resorts = snowWidgetResorts(settings, repository)
 
-        assertEquals(listOf(resortId), resorts.map { it.id })
+        assertEquals(resortId, resorts.first().id)
+        assertEquals(SNOW_WIDGET_ROWS, resorts.size)
+        assertEquals(resorts.drop(1).sortedByDescending { it.newSnowCm }, resorts.drop(1))
+    }
+
+    @Test fun `one favourite comes first and the rest fill up`() {
+        val favourite = repository.resorts().last { it.isLive }.id
+
+        val resorts = snowWidgetResorts(PlannerSettings(favourites = setOf(favourite)), repository)
+
+        assertEquals(favourite, resorts.first().id)
+        assertEquals(SNOW_WIDGET_ROWS, resorts.map { it.id }.distinct().size)
     }
 }

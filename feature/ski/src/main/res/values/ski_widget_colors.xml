@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- home-screen widgets: the planner card look (warm glow top left, cool bottom right) -->
-    <color name="ski_widget_bg_start">#FFFFF4E6</color>
-    <color name="ski_widget_bg_end">#FFEAF1FA</color>
-    <color name="ski_widget_ink">#FF17233D</color>
-    <color name="ski_widget_ink_muted">#FF4A566A</color>
-    <color name="ski_widget_eyebrow">#FF7C4A07</color>
-    <color name="ski_widget_outline">#FFE2E7EF</color>
+    <!-- home-screen widgets, Apple-weather style: white type in two strengths over a snow photo, ice-blue snow -->
+    <color name="ski_widget_navy">#FF0E1522</color>
+    <color name="ski_widget_text">#FFFFFFFF</color>
+    <color name="ski_widget_text_secondary">#B8FFFFFF</color>
+    <color name="ski_widget_snow_accent">#FFB5DCFF</color>
+    <color name="ski_widget_hairline">#2EFFFFFF</color>
+    <color name="ski_widget_track">#33FFFFFF</color>
+    <color name="ski_widget_shadow">#40000000</color>
+    <color name="ski_widget_live">#FFFF453A</color>
 </resources>

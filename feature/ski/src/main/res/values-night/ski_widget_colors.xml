@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="ski_widget_bg_start">#FF262A33</color>
-    <color name="ski_widget_bg_end">#FF1A2436</color>
-    <color name="ski_widget_ink">#FFEEF2F8</color>
-    <color name="ski_widget_ink_muted">#FFA8B3C5</color>
-    <color name="ski_widget_eyebrow">#FFE8B56C</color>
-    <color name="ski_widget_outline">#FF2C3A52</color>
-</resources>
