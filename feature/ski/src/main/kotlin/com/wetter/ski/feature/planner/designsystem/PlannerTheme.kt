@@ -2,17 +2,33 @@
 
 package com.wetter.ski.feature.planner.designsystem
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 
 /** Planner type scale; text takes the palette's ink. */
 private fun plannerTypography(ink: Color, inkMuted: Color) = Typography(
@@ -100,4 +116,44 @@ fun PlannerTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composabl
         typography = remember(palette) { plannerTypography(palette.ink, palette.inkMuted) },
         content = content,
     )
+}
+
+@PreviewLightDark
+@Composable
+private fun PlannerThemePreview() {
+    PlannerPreview {
+        CompositionLocalProvider(LocalContentColor provides PlannerColors.ink) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val type = MaterialTheme.typography
+                listOf(
+                    "Display small" to type.displaySmall,
+                    "Headline medium" to type.headlineMedium,
+                    "Headline small" to type.headlineSmall,
+                    "Title large" to type.titleLarge,
+                    "Title medium" to type.titleMedium,
+                    "Title small" to type.titleSmall,
+                    "Body large" to type.bodyLarge,
+                    "Body medium" to type.bodyMedium,
+                    "Body small" to type.bodySmall,
+                    "Label large" to type.labelLarge,
+                    "Label medium" to type.labelMedium,
+                    "LABEL SMALL" to type.labelSmall,
+                ).forEach { (name, style) -> Text(name, style = style) }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(
+                        PlannerColors.primary,
+                        PlannerColors.accent,
+                        PlannerColors.sun,
+                        PlannerColors.warn,
+                        PlannerColors.bad,
+                        PlannerColors.valley,
+                        PlannerColors.summit,
+                        PlannerColors.easy,
+                        PlannerColors.intermediate,
+                        PlannerColors.difficult,
+                    ).forEach { Box(Modifier.size(24.dp).clip(CircleShape).background(it)) }
+                }
+            }
+        }
+    }
 }

@@ -34,6 +34,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.R
@@ -41,6 +42,7 @@ import com.wetter.ski.feature.planner.data.ChangeKind
 import com.wetter.ski.feature.planner.data.EveningBrief
 import com.wetter.ski.feature.planner.data.LiftState
 import com.wetter.ski.feature.planner.data.LiftStatus
+import com.wetter.ski.feature.planner.data.MockSkiData
 import com.wetter.ski.feature.planner.data.MorningUpdate
 import com.wetter.ski.feature.planner.data.PlanStep
 import com.wetter.ski.feature.planner.data.Resort
@@ -54,6 +56,7 @@ import com.wetter.ski.feature.planner.designsystem.VerdictBadge
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
 import com.wetter.ski.feature.planner.designsystem.countUpText
 import com.wetter.ski.feature.planner.formatDrive
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 import java.time.LocalDate
 
 fun tomorrowLabel(): String = LocalDate.now().plusDays(1).format(com.wetter.ski.feature.planner.DayNameFormat)
@@ -391,3 +394,66 @@ fun LeaveByBanner(leaveBy: String, firstLift: String, driveMinutes: Int, modifie
 
 /** The evening brief shows three one-line steps (moodboard); the day plan has the rest. */
 private const val COMPACT_STEPS = 3
+
+@PreviewLightDark
+@Composable
+private fun EveningBriefPiecesPreview() {
+    val resort = MockSkiData.resorts.first()
+    val brief = MockSkiData.eveningBrief(resort)
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            FirstLiftLine(brief.firstLift, brief.driveMinutes)
+            BriefTimelineCard(brief)
+            BriefHighlightTiles(resort)
+            LeaveByBanner(brief.leaveBy, brief.firstLift, brief.driveMinutes)
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SampleEveningBriefPreview() {
+    val resort = MockSkiData.resorts.first()
+    PlannerPreview {
+        SampleEveningBrief(MockSkiData.eveningBrief(resort), resort, Modifier.padding(16.dp))
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun PlanStepRowStatesPreview() {
+    val steps = MockSkiData.eveningBrief(MockSkiData.resorts.first()).steps
+    PlannerPreview {
+        Column(Modifier.padding(16.dp)) {
+            PlanStepRow(steps[0], done = true)
+            PlanStepRow(steps[1], active = true)
+            PlanStepRow(steps[2], showDetail = false)
+            PlanStepRow(steps.last())
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun MorningUpdateCardPreview() {
+    val update = MockSkiData.morningUpdate(MockSkiData.resorts.first())
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            MorningUpdateCard(update)
+            MorningUpdateCard(update.copy(planStillHolds = false))
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun LiftsNowCardPreview() {
+    val resort = MockSkiData.resorts.first()
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LiftsNowCard(resort, expanded = false, onToggle = {})
+            LiftsNowCard(resort, expanded = true, onToggle = null)
+            LiftsNowCard(resort.copy(lifts = emptyList()), expanded = true, onToggle = null)
+        }
+    }
+}

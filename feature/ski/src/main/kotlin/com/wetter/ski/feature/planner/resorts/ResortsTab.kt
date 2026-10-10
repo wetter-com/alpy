@@ -67,6 +67,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,6 +80,7 @@ import com.wetter.ski.feature.planner.brief.tomorrowLabel
 import com.wetter.ski.feature.planner.data.BestMatch
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.data.Group
+import com.wetter.ski.feature.planner.data.MockSkiData
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.ResortTag
 import com.wetter.ski.feature.planner.data.SkillLevel
@@ -100,6 +102,10 @@ import com.wetter.ski.feature.planner.designsystem.staggeredAppear
 import com.wetter.ski.feature.planner.dotted
 import com.wetter.ski.feature.planner.formatDrive
 import com.wetter.ski.feature.planner.formatDriveOrNull
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
+import com.wetter.ski.feature.planner.preview.PreviewSettings
+import com.wetter.ski.feature.planner.preview.rememberPreviewViewModel
 import com.wetter.ski.feature.planner.text
 
 private enum class Sort { BEST_MATCH, WEATHER, NEW, DEPTH, LIFTS, PISTES, DRIVE }
@@ -713,3 +719,59 @@ private const val FRESH_SNOW_CM = 5
 private const val RING_START_ANGLE = -90f
 private const val FULL_CIRCLE = 360f
 private const val RING_SEGMENT_GAP = 4f
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun ResortsTabPreview() {
+    PlannerPreview {
+        ResortsTab(rememberPreviewViewModel(), onOpenResort = {}, onOpenMap = {})
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun BestMatchCardPreview() {
+    PlannerPreview {
+        BestMatchCard(
+            BestMatch.score(previewResort("hochzillertal"), PreviewSettings.group),
+            favourite = true,
+            onFavourite = {},
+            modifier = Modifier.padding(16.dp),
+            onClick = {},
+        )
+    }
+}
+
+/** A live resort, one with fallback data and one without live status. */
+@PreviewLightDark
+@Composable
+private fun ResortRowPreview() {
+    PlannerPreview {
+        PlannerCard(Modifier.padding(16.dp), contentPadding = 0.dp) {
+            listOf("arena", "hintertux", "portes-du-soleil").forEachIndexed { i, id ->
+                if (i > 0) HorizontalDivider(color = PlannerColors.outline)
+                ResortRow(previewResort(id), favourite = i == 0, onFavourite = {}, onClick = {})
+            }
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ResortsSmallPartsPreview() {
+    PlannerPreview {
+        Row(
+            Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CountBadge(n = 3)
+            DifficultyRing(previewResort("hochzillertal"))
+            DifficultyRing(previewResort("zermatt"), size = 32.dp)
+            Heart(on = true, onClick = {})
+            Heart(on = false, onClick = {})
+        }
+    }
+}
+
+private fun previewResort(id: String): Resort = MockSkiData.resorts.first { it.id == id }

@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,6 +41,7 @@ import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.LiftsNowCard
 import com.wetter.ski.feature.planner.data.BestMatch
 import com.wetter.ski.feature.planner.data.Freshness
+import com.wetter.ski.feature.planner.data.MockSkiData
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.designsystem.BackButton
 import com.wetter.ski.feature.planner.designsystem.CircleIconButton
@@ -63,6 +65,9 @@ import com.wetter.ski.feature.planner.dotted
 import com.wetter.ski.feature.planner.formatDrive
 import com.wetter.ski.feature.planner.formatDriveOrNull
 import com.wetter.ski.feature.planner.formatMetres
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
+import com.wetter.ski.feature.planner.preview.rememberPreviewViewModel
 import com.wetter.ski.feature.planner.text
 
 /** Resort detail (moodboard "Resort detail"). */
@@ -326,6 +331,53 @@ private fun SimilarResorts(viewModel: PlannerViewModel, r: Resort, onOpenResort:
                     modifier = Modifier.padding(top = 4.dp)
                 )
             }
+        }
+    }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun ResortDetailScreenPreview() {
+    PlannerPreview {
+        ResortDetailScreen(
+            rememberPreviewViewModel(),
+            resortId = "hochzillertal",
+            onBack = {},
+            onOpenResort = {},
+            onOpenMap = {},
+            onOpenInsights = {},
+            onPlanTrip = {},
+        )
+    }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun ResortDetailScreenNotLivePreview() {
+    PlannerPreview {
+        ResortDetailScreen(
+            rememberPreviewViewModel(),
+            resortId = "portes-du-soleil",
+            onBack = {},
+            onOpenResort = {},
+            onOpenMap = {},
+            onOpenInsights = {},
+            onPlanTrip = {},
+        )
+    }
+}
+
+/** The lower part of the detail screen: data sources, difficulty mix and similar resorts. */
+@PreviewLightDark
+@Composable
+private fun ResortDetailPartsPreview() {
+    PlannerPreview {
+        val resort = MockSkiData.resorts.first { it.id == "hochzillertal" }
+        Column(Modifier.padding(16.dp)) {
+            SourceLine(Freshness.Live(minutesAgo = 4), "Liftstatus live vom Skigebiet")
+            SourceLine(Freshness.Fallback("Schneebericht", "2 h alt", "TouriSpo"), "Schneebericht von TouriSpo")
+            DifficultyBar(resort)
+            SimilarResorts(rememberPreviewViewModel(), resort, onOpenResort = {})
         }
     }
 }

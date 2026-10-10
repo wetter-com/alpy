@@ -2,6 +2,10 @@
 
 package com.wetter.ski.feature.planner.designsystem
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Air
@@ -11,19 +15,24 @@ import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Thermostat
 import androidx.compose.material.icons.outlined.Update
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wetter.ski.core.ui.icons.SkiGlyph
 import com.wetter.ski.core.ui.icons.SkiIcon
 import com.wetter.ski.feature.planner.data.LiftKind
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 
 /**
  * System icons from the moodboard: Brief, Resorts, Map, Profile, Lift, Piste, Snow depth, Temperature, Wind,
@@ -92,3 +101,31 @@ fun SnowDepthIcon(tint: Color = PlannerColors.primary, size: TextUnit = 16.sp) =
     tint = tint,
     size = size
 )
+
+@PreviewLightDark
+@Composable
+private fun PlannerIconsPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                listOf(
+                    PlannerIcons.Brief,
+                    PlannerIcons.Resorts,
+                    PlannerIcons.Map,
+                    PlannerIcons.Profile,
+                    PlannerIcons.Temperature,
+                    PlannerIcons.Wind,
+                    PlannerIcons.Updated,
+                    PlannerIcons.Gondola,
+                ).forEach { icon ->
+                    Icon(icon, contentDescription = null, tint = PlannerColors.ink, modifier = Modifier.size(24.dp))
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                LiftKind.entries.forEach { LiftIcon(it, size = 24.sp) }
+                PisteIcon(size = 24.sp)
+                SnowDepthIcon(size = 24.sp)
+            }
+        }
+    }
+}

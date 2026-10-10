@@ -27,10 +27,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
@@ -50,10 +56,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import com.wetter.ski.feature.R
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
@@ -237,3 +245,34 @@ private const val DEFAULT_PHOTO_ASPECT = 2.8f
 private const val PHOTO_FADE_START = 0.55f
 private const val PHOTO_FADE_MIDDLE = 0.82f
 private const val PHOTO_FADE_MIDDLE_ALPHA = 0.75f
+
+@PreviewLightDark
+@Composable
+private fun PhotoHeaderScreenPreview() {
+    PlannerPreview {
+        PhotoHeaderScreen(
+            photo = R.drawable.ski_planner_bg_detail,
+            modifier = Modifier.height(640.dp),
+            topBar = {
+                BackButton(onBack = {})
+                Spacer(Modifier.weight(1f))
+                GlassPill {
+                    LiveDot(PlannerColors.ink)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Live · vor 4 Min.", style = MaterialTheme.typography.titleSmall)
+                }
+                Spacer(Modifier.width(8.dp))
+                GlassCircle(onClick = {}) {
+                    Icon(Icons.Filled.FavoriteBorder, contentDescription = null, tint = PlannerColors.ink)
+                }
+            },
+        ) {
+            Text("Hochzillertal", style = MaterialTheme.typography.headlineMedium)
+            Spacer(Modifier.height(12.dp))
+            PlannerCard(Modifier.fillMaxWidth()) {
+                Eyebrow("Zillertal · Tirol")
+                Text("38 von 41 Liften offen", style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    }
+}

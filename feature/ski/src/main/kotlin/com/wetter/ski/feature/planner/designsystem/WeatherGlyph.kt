@@ -8,7 +8,16 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -16,7 +25,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.planner.data.WeatherState
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -186,4 +199,31 @@ private fun DrawScope.moon(p: PlannerPalette) {
     drawCircle(Color(0xFF6E86B8), r, c)
     // the crescent is cut out with the card colour behind the icon
     drawCircle(p.surface, r * 0.85f, Offset(c.x + r * 0.45f, c.y - r * 0.3f))
+}
+
+@PreviewLightDark
+@Composable
+private fun WeatherGlyphsPreview() {
+    PlannerPreview {
+        PlannerCard(Modifier.padding(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                WeatherState.entries.chunked(5).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        row.forEach { state ->
+                            Column(Modifier.width(60.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                WeatherGlyph(state, Modifier.size(44.dp))
+                                Text(
+                                    state.name.lowercase(),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = PlannerColors.inkMuted,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

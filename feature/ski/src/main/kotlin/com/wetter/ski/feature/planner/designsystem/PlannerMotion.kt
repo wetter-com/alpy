@@ -1,4 +1,4 @@
-@file:Suppress("MagicNumber")
+@file:Suppress("MagicNumber", "TooManyFunctions")
 
 package com.wetter.ski.feature.planner.designsystem
 
@@ -14,13 +14,27 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -33,12 +47,16 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
+import com.wetter.ski.feature.planner.data.WeatherState
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
@@ -46,9 +64,14 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
+/** Entrance animations start finished in previews and screenshots, where no frames are played. */
+@Composable
+private fun initialProgress(): Float = if (LocalInspectionMode.current) 1f else 0f
+
 /** Items of a list float in one after another (slide up and fade); [index] sets the delay. */
 fun Modifier.staggeredAppear(index: Int): Modifier = composed {
-    val progress = remember { Animatable(0f) }
+    val start = initialProgress()
+    val progress = remember { Animatable(start) }
     LaunchedEffect(Unit) {
         delay(120L + index.coerceIn(-2, 10) * 55L)
         launch { progress.animateTo(1f, tween(480, easing = FastOutSlowInEasing)) }
@@ -148,7 +171,8 @@ fun Modifier.shimmerSweep(): Modifier = composed {
 
 /** Reveals the content from left to right the first time it is shown (charts, timelines). */
 fun Modifier.revealFromStart(durationMillis: Int = 900, delayMillis: Int = 150): Modifier = composed {
-    val progress = remember { Animatable(0f) }
+    val start = initialProgress()
+    val progress = remember { Animatable(start) }
     LaunchedEffect(Unit) {
         delay(delayMillis.toLong())
         progress.animateTo(1f, tween(durationMillis, easing = FastOutSlowInEasing))
@@ -158,7 +182,8 @@ fun Modifier.revealFromStart(durationMillis: Int = 900, delayMillis: Int = 150):
 
 /** Grows horizontally from its start edge the first time it is shown (progress bars, the best-hours pill). */
 fun Modifier.growFromStart(durationMillis: Int = 800, delayMillis: Int = 200): Modifier = composed {
-    val progress = remember { Animatable(0f) }
+    val start = initialProgress()
+    val progress = remember { Animatable(start) }
     LaunchedEffect(Unit) {
         delay(delayMillis.toLong())
         progress.animateTo(1f, tween(durationMillis, easing = FastOutSlowInEasing))
@@ -174,7 +199,8 @@ fun Modifier.growFromStart(durationMillis: Int = 800, delayMillis: Int = 200): M
 fun countUpText(text: String, durationMillis: Int = 900): String {
     val match = remember(text) { Regex("""\d+""").find(text) }
     val target = match?.value?.toIntOrNull() ?: return text
-    val value = remember { Animatable(0f) }
+    val start = if (LocalInspectionMode.current) target.toFloat() else 0f
+    val value = remember { Animatable(start) }
     LaunchedEffect(target) { value.animateTo(target.toFloat(), tween(durationMillis, easing = FastOutSlowInEasing)) }
     return text.replaceRange(match.range, value.value.roundToInt().toString())
 }
@@ -244,5 +270,51 @@ fun LiveDot(color: Color, modifier: Modifier = Modifier) {
         val r = size.minDimension / 2
         drawCircle(color.copy(alpha = 0.4f * (1f - ping)), r * (1f + 1.5f * ping))
         drawCircle(color, r)
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun LoadingAndLivePreview() {
+    PlannerPreview {
+        Row(
+            Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            GondolaLoader()
+            LiveDot(PlannerColors.ink)
+            WeatherGlyph(WeatherState.SUNNY, Modifier.size(48.dp).breathing())
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun MotionModifiersPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(
+                Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(16.dp))
+                    .background(PlannerColors.primary).snowfall(),
+            )
+            listOf("Hochzillertal", "Hintertux", "Zillertal Arena").forEachIndexed { i, name ->
+                Text(
+                    name,
+                    Modifier.staggeredAppear(i).selectionBounce(selected = i == 0),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+            Text(countUpText("38/41 Lifte offen"), style = MaterialTheme.typography.headlineSmall)
+            Box(
+                Modifier.fillMaxWidth(0.7f).height(6.dp).growFromStart()
+                    .clip(CircleShape).background(PlannerColors.accent),
+            )
+            Box(Modifier.fillMaxWidth().height(24.dp).revealFromStart().background(PlannerColors.valley))
+            Box(
+                Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(24.dp))
+                    .background(PlannerColors.primary).shimmerSweep(),
+            )
+        }
     }
 }

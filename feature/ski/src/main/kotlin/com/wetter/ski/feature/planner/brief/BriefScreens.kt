@@ -18,6 +18,9 @@ import com.wetter.ski.feature.planner.designsystem.Eyebrow
 import com.wetter.ski.feature.planner.designsystem.FreshnessChip
 import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
 import com.wetter.ski.feature.planner.designsystem.PrimaryButton
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
+import com.wetter.ski.feature.planner.preview.rememberPreviewViewModel
 
 /** Today's plan and live lifts (journey phase 7), opened from "See day plan". */
 @Composable
@@ -44,5 +47,13 @@ fun DayPlanScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> U
         DayPlanContent(viewModel.repository.eveningBrief(resortId), resort, nowIndex = 2)
         Spacer(Modifier.height(18.dp))
         PrimaryButton(stringResource(R.string.ski_planner_brief_open_3d_map), onOpenMap, leading = Icons.Outlined.Map)
+    }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun DayPlanScreenPreview() {
+    PlannerPreview {
+        DayPlanScreen(rememberPreviewViewModel(), resortId = "hochzillertal", onBack = {}, onOpenMap = {})
     }
 }

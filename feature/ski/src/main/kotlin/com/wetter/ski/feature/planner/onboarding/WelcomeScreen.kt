@@ -64,6 +64,8 @@ import com.wetter.ski.feature.planner.designsystem.LightPalette
 import com.wetter.ski.feature.planner.designsystem.StatusBarIcons
 import com.wetter.ski.feature.planner.designsystem.shimmerSweep
 import com.wetter.ski.feature.planner.designsystem.snowfall
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import kotlinx.coroutines.delay
 import kotlin.math.absoluteValue
 
@@ -267,4 +269,10 @@ private fun PageDots(count: Int, current: Int) {
             Box(Modifier.size(width, 6.dp).clip(CircleShape).background(Color.White.copy(alpha = alpha)))
         }
     }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun WelcomeCarouselPreview() {
+    PlannerPreview { WelcomeCarousel(onStart = {}, onSkip = {}) }
 }

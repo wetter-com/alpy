@@ -25,12 +25,15 @@ data class PlannerSettings(
     val pickedSkiAreas: Map<String, PickedSkiArea> = emptyMap(),
 )
 
-/** Local persistence of the planner set-up (SharedPreferences). */
-class PlannerStore(context: Context) {
+/**
+ * Local persistence of the planner set-up (SharedPreferences). [initial] replaces what is stored, for previews and
+ * tests.
+ */
+class PlannerStore(context: Context, initial: PlannerSettings? = null) {
     private val appContext = context.applicationContext
     private val prefs = context.getSharedPreferences("ski_planner", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
-    private val _settings = MutableStateFlow(read())
+    private val _settings = MutableStateFlow(initial ?: read())
     val settings: StateFlow<PlannerSettings> = _settings.asStateFlow()
 
     fun update(transform: (PlannerSettings) -> PlannerSettings) {

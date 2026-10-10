@@ -59,6 +59,9 @@ import com.wetter.ski.feature.planner.map.MapBridge
 import com.wetter.ski.feature.planner.map.MapTab
 import com.wetter.ski.feature.planner.notify.BriefNotifications
 import com.wetter.ski.feature.planner.onboarding.OnboardingScreen
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
+import com.wetter.ski.feature.planner.preview.rememberPreviewViewModel
 import com.wetter.ski.feature.planner.profile.ProfileTab
 import com.wetter.ski.feature.planner.resorts.ResortsTab
 import com.wetter.ski.feature.planner.widget.PlannerWidgets
@@ -325,4 +328,12 @@ private val pushEnter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> E
 private val pushPopExit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition = {
     slideOutHorizontally(tween(PUSH_MILLIS, easing = FastOutSlowInEasing)) { it / PUSH_OFFSET_DIVISOR } +
         fadeOut(tween(PUSH_MILLIS))
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun PlannerAppPreview() {
+    PlannerPreview {
+        PlannerApp(rememberNavController(), deepLink = null, viewModel = rememberPreviewViewModel())
+    }
 }

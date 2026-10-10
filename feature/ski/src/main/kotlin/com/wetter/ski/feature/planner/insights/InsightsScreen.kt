@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.DayNameFormat
@@ -53,6 +54,9 @@ import com.wetter.ski.feature.planner.designsystem.SnowWeekChart
 import com.wetter.ski.feature.planner.designsystem.SunShadeBars
 import com.wetter.ski.feature.planner.designsystem.TemperatureBandChart
 import com.wetter.ski.feature.planner.designsystem.staggeredAppear
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
+import com.wetter.ski.feature.planner.preview.rememberPreviewViewModel
 
 private enum class Topic(val label: Int) {
     SNOW(R.string.ski_planner_insights_topic_snow),
@@ -325,3 +329,24 @@ private fun Legend(label: String, color: Color, square: Boolean = false) {
 private const val TODAY_INDEX = 1
 private const val DAY_TABS = 3
 private val TabDayIndex = List(DAY_TABS) { TODAY_INDEX + it }
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun InsightsScreenPreview() {
+    PlannerPreview {
+        InsightsScreen(rememberPreviewViewModel(), resortId = "hochzillertal", onBack = {})
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun LegendPreview() {
+    PlannerPreview {
+        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Legend("Gipfel", PlannerColors.summit)
+            Legend("Tal", PlannerColors.valley)
+            Legend("km/h", PlannerColors.accent, square = true)
+            Legend("Über Limit", PlannerColors.overLimit, square = true)
+        }
+    }
+}

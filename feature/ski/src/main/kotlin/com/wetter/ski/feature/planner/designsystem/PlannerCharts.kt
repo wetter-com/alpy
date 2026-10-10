@@ -38,10 +38,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.data.DayForecast
+import com.wetter.ski.feature.planner.data.MockSkiData
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 
 @Suppress("LongParameterList")
 private fun DrawScope.label(
@@ -404,6 +407,33 @@ fun BestWindowTimeline(from: Int, to: Int, bestFrom: Int, bestTo: Int, modifier:
             for (hour in from..to step 2) {
                 Text("%02d".format(hour), style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted)
             }
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ForecastChartsPreview() {
+    val insights = MockSkiData.insights(MockSkiData.resorts.first())
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            SnowWeekChart(insights.days, selected = 2)
+            TemperatureBandChart(insights.temperatureSummit, insights.temperatureValley, insights.hours)
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun DayChartsPreview() {
+    val insights = MockSkiData.insights(MockSkiData.resorts.first())
+    val hourLabels = insights.hours.map { "%02d".format(it) }
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            BarChart(insights.windSummit, hourLabels, limit = insights.windLimit, unit = " km/h")
+            BarChart(listOf(0, 1, 3, 5, 2, 1, 0, 0, 0), hourLabels, highlightIndex = 3, unit = " cm")
+            SunShadeBars(insights.sunAndShade.map { it.zone to it.sun }, insights.hours)
+            BestWindowTimeline(from = 8, to = 16, bestFrom = 9, bestTo = 12)
         }
     }
 }

@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
@@ -54,6 +55,7 @@ import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PlannerIcons
 import com.wetter.ski.feature.planner.designsystem.glass
 import com.wetter.ski.feature.planner.navigation.PlannerTab
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 
 private data class TabItem(
     val tab: PlannerTab,
@@ -149,3 +151,14 @@ private const val SELECTED_ICON_SCALE = 1.12f
 
 @Composable
 fun bottomBarInset() = FloatingBarHeight + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
+@PreviewLightDark
+@Composable
+private fun FloatingNavBarPreview() {
+    PlannerPreview {
+        Column {
+            FloatingNavBar(selected = PlannerTab.BRIEF, onSelect = {})
+            FloatingNavBar(selected = PlannerTab.MAP, onSelect = {})
+        }
+    }
+}

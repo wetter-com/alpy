@@ -39,6 +39,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,6 +51,7 @@ import com.wetter.ski.core.ui.theme.SkiTheme
 import com.wetter.ski.core.ui.theme.SlopeColors
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.data.SkiAreaListParams
+import com.wetter.ski.feature.data.SkiAssets
 import org.koin.androidx.compose.koinViewModel
 
 /** Ski-area list (`app/(dach)/skiAreas/(index)/page.tsx` + `components/SkiAreaList`). */
@@ -745,3 +747,200 @@ private const val SLOPE_BAR_WIDTH = 0.6f
 /** European avalanche danger scale: 3 considerable, 4 high. */
 private const val AVALANCHE_CONSIDERABLE = 3
 private const val AVALANCHE_HIGH = 4
+
+private val PreviewCards = listOf(
+    SkiAreaCardUi(
+        id = "4105",
+        name = "Portes du Soleil",
+        region = "Portes du Soleil - Chablais",
+        imageUrl = SkiAssets.listThumbnail(skiAreaId = "4105"),
+        isSponsored = false,
+        isOpen = false,
+        avalancheLevel = 3,
+        distanceLabel = "125 km",
+        seasonStart = "17.12.",
+        seasonEnd = "22.04.",
+        elevationLabel = "2466 m",
+        slopes = SlopeShareUi(blue = 0.26f, red = 0.58f, black = 0.16f, totalLabel = "650 km", showBar = true),
+        reviews = SkiAreaCardMapper.REVIEW_ORDER,
+        latitude = 46.19,
+        longitude = 6.82,
+    ),
+    SkiAreaCardUi(
+        id = "4316",
+        name = "Via Lattea",
+        region = "Turin",
+        imageUrl = SkiAssets.listThumbnail(skiAreaId = "4316"),
+        isSponsored = false,
+        isOpen = true,
+        avalancheLevel = 2,
+        distanceLabel = null,
+        seasonStart = "07.12.",
+        seasonEnd = "09.04.",
+        elevationLabel = "2823 m",
+        slopes = SlopeShareUi(blue = 0.24f, red = 0.55f, black = 0.21f, totalLabel = "400 km", showBar = true),
+        reviews = listOf(SkiAreaReviewType.FAMILIES, SkiAreaReviewType.SNOW),
+        latitude = 44.95,
+        longitude = 6.92,
+    ),
+    SkiAreaCardUi(
+        id = "4590",
+        name = "Hochzillertal - Hochfügen",
+        region = null,
+        imageUrl = SkiAssets.listThumbnail(skiAreaId = "4590"),
+        isSponsored = false,
+        isOpen = null,
+        avalancheLevel = null,
+        distanceLabel = "8 km",
+        seasonStart = null,
+        seasonEnd = null,
+        elevationLabel = "2500 m",
+        slopes = null,
+        reviews = emptyList(),
+        latitude = null,
+        longitude = null,
+    ),
+)
+
+private val PreviewWeather: Map<String, CardWeatherState> = mapOf(
+    "4105" to CardWeatherState.Loaded(iconUrl = null, description = "Leichter Schneefall", max = "-2°", min = "-9°"),
+    "4316" to CardWeatherState.Loading,
+    "4590" to CardWeatherState.Unavailable,
+)
+
+private val PreviewContentState = SkiAreaListUiState.Content(
+    items = PreviewCards,
+    page = 1,
+    totalPages = 6,
+    totalResults = 78,
+    weather = PreviewWeather,
+)
+
+@Composable
+private fun SkiAreaListContentForPreview(
+    state: SkiAreaListUiState,
+    params: SkiAreaListParams = SkiAreaListParams(),
+) {
+    SkiTheme {
+        SkiAreaListContent(
+            state = state,
+            params = params,
+            location = LocationUiState.Idle,
+            onOpenSkiArea = { _, _ -> },
+            onCardVisible = {},
+            onPage = {},
+            onToggleOnlyOpen = {},
+            onSortBySlopes = {},
+            onSortByDistance = {},
+            onOpenFilter = {},
+            onClearFilters = {},
+            onRetry = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SkiAreaListContentPreview() {
+    SkiAreaListContentForPreview(state = PreviewContentState)
+}
+
+@PreviewLightDark
+@Composable
+private fun SkiAreaListContentLoadingPreview() {
+    SkiAreaListContentForPreview(
+        state = SkiAreaListUiState.Loading,
+        params = SkiAreaListParams(
+            sortType = SkiAreaListParams.SortType.DISTANCE,
+            sortDirection = SkiAreaListParams.SortDirection.ASCENDING,
+            reviews = listOf(SkiAreaReviewType.FAMILIES, SkiAreaReviewType.SNOW),
+            onlyOpen = true,
+        ),
+    )
+}
+
+@PreviewLightDark
+@Composable
+private fun SkiAreaListContentEmptyPreview() {
+    SkiAreaListContentForPreview(
+        state = PreviewContentState.copy(items = emptyList(), totalPages = 0, totalResults = 0),
+        params = SkiAreaListParams(onlyOpen = true, country = "AT"),
+    )
+}
+
+@PreviewLightDark
+@Composable
+private fun SkiAreaListContentErrorPreview() {
+    SkiAreaListContentForPreview(state = SkiAreaListUiState.Error(cause = IllegalStateException("Preview")))
+}
+
+@PreviewLightDark
+@Composable
+private fun SkiAreaCardPreview() {
+    SkiTheme {
+        Column(
+            modifier = Modifier.background(SkiTheme.colors.featureBlue).padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            PreviewCards.forEach { card ->
+                SkiAreaCard(card = card, weather = PreviewWeather[card.id], onClick = {})
+            }
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SkiAreaBadgesPreview() {
+    SkiTheme {
+        Column(
+            modifier = Modifier.background(SkiTheme.colors.surface).padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OpeningBadge(isOpen = true)
+                OpeningBadge(isOpen = false)
+            }
+            AvalancheBadge(level = 1)
+            AvalancheBadge(level = 2)
+            AvalancheBadge(level = 3)
+            AvalancheBadge(level = 4)
+            AvalancheBadge(level = 5)
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SkiAreaListControlsPreview() {
+    SkiTheme {
+        val colors = SkiTheme.colors
+        Column(
+            modifier = Modifier.background(colors.featureBlue),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            SkiAreaHeading(title = stringResource(R.string.ski_page_skiArea_home_heading))
+            Row(modifier = Modifier.padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    text = stringResource(R.string.ski_component_skiAreaList_nowOpen),
+                    active = false,
+                    onClick = {},
+                )
+                FilterChip(
+                    text = stringResource(R.string.ski_component_skiAreaList_snow),
+                    active = true,
+                    onClick = {},
+                ) {
+                    SkiIcon(glyph = SkiAreaReviewType.SNOW.glyph, size = 16.sp, tint = colors.primary)
+                }
+            }
+            SnowPrimaryButton(
+                text = stringResource(R.string.ski_component_skiAreaList_showSkiAreas),
+                onClick = {},
+                modifier = Modifier.padding(horizontal = 10.dp),
+            )
+            PaginationBar(totalCount = 78, pageSize = SkiAreaListParams.ITEMS_PER_PAGE, currentPage = 1, onPage = {})
+            PaginationBar(totalCount = 300, pageSize = SkiAreaListParams.ITEMS_PER_PAGE, currentPage = 10, onPage = {})
+        }
+    }
+}

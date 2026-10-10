@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
@@ -51,8 +52,11 @@ import com.wetter.ski.feature.planner.BriefPhase
 import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.briefDay
+import com.wetter.ski.feature.planner.data.DemoPhase
 import com.wetter.ski.feature.planner.data.EveningBrief
 import com.wetter.ski.feature.planner.data.Freshness
+import com.wetter.ski.feature.planner.data.MockSkiData
+import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.WeatherState
 import com.wetter.ski.feature.planner.designsystem.CircleIconButton
@@ -72,6 +76,10 @@ import com.wetter.ski.feature.planner.designsystem.countUpText
 import com.wetter.ski.feature.planner.designsystem.staggeredAppear
 import com.wetter.ski.feature.planner.dotted
 import com.wetter.ski.feature.planner.formatDriveOrNull
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
+import com.wetter.ski.feature.planner.preview.PreviewSettings
+import com.wetter.ski.feature.planner.preview.rememberPreviewViewModel
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -551,3 +559,78 @@ private val BriefPhaseNames = mapOf(
     BriefPhase.MORNING to "morning",
     BriefPhase.SKI_DAY to "trip_day",
 )
+
+@Composable
+private fun BriefTabPreviewContent(settings: PlannerSettings, phaseOverride: BriefPhase? = null) {
+    BriefTab(
+        viewModel = rememberPreviewViewModel(settings),
+        phaseOverride = phaseOverride,
+        onOpenResort = {},
+        onOpenDayPlan = {},
+        onOpenInsights = {},
+        onOpenMap = {},
+        onSetUpTrip = {},
+        onClearOverride = {},
+    )
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun BriefTabGeneralPreview() {
+    PlannerPreview { BriefTabPreviewContent(PreviewSettings.copy(trip = null)) }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun BriefTabCountdownPreview() {
+    PlannerPreview { BriefTabPreviewContent(PreviewSettings.copy(demoPhase = DemoPhase.COUNTDOWN)) }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun BriefTabEveningPreview() {
+    PlannerPreview { BriefTabPreviewContent(PreviewSettings.copy(demoPhase = DemoPhase.EVENING)) }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun BriefTabMorningPreview() {
+    PlannerPreview { BriefTabPreviewContent(PreviewSettings.copy(demoPhase = DemoPhase.MORNING)) }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun BriefTabSkiDayPreview() {
+    PlannerPreview { BriefTabPreviewContent(PreviewSettings.copy(demoPhase = DemoPhase.SKI_DAY)) }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun BriefTabFromNotificationPreview() {
+    PlannerPreview {
+        BriefTabPreviewContent(PreviewSettings.copy(demoPhase = DemoPhase.EVENING), phaseOverride = BriefPhase.EVENING)
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun NearbyResortCardAndLastLiftBannerPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            NearbyResortCard(MockSkiData.resorts.first(), onClick = {})
+            NearbyResortCard(MockSkiData.resorts.first { it.id == "hintertux" }, onClick = {})
+            LastLiftBanner(MockSkiData.resorts.first())
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun DayPlanContentPreview() {
+    val resort = MockSkiData.resorts.first()
+    PlannerPreview {
+        Column(Modifier.padding(16.dp)) {
+            DayPlanContent(MockSkiData.eveningBrief(resort), resort, nowIndex = 2)
+        }
+    }
+}

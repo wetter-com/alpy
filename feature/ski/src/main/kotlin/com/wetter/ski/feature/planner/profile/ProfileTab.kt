@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.core.host.ConsentProvider
@@ -47,6 +48,10 @@ import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.SectionHeader
 import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
 import com.wetter.ski.feature.planner.designsystem.staggeredAppear
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
+import com.wetter.ski.feature.planner.preview.PreviewSettings
+import com.wetter.ski.feature.planner.preview.rememberPreviewViewModel
 import org.koin.compose.koinInject
 
 /** Profile: trip, group, notifications, favourites, data sources and the demo clock. */
@@ -248,4 +253,35 @@ private fun SkillLevel.labelRes(): Int = when (this) {
     SkillLevel.INTERMEDIATE -> R.string.ski_planner_profile_skill_intermediate
     SkillLevel.ADVANCED -> R.string.ski_planner_profile_skill_advanced
     SkillLevel.EXPERT -> R.string.ski_planner_profile_skill_expert
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun ProfileTabPreview() {
+    PlannerPreview {
+        ProfileTab(rememberPreviewViewModel(), onEditTrip = {}, onOpenResort = {})
+    }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun ProfileTabWithoutTripPreview() {
+    PlannerPreview {
+        ProfileTab(
+            rememberPreviewViewModel(PreviewSettings.copy(trip = null, group = null, favourites = emptySet())),
+            onEditTrip = {},
+            onOpenResort = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ToggleRowPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp)) {
+            ToggleRow("Abend-Briefing", "Schnee, Lifte und Wetter für morgen", checked = true, onChange = {})
+            ToggleRow("Morgen-Update", "Was sich über Nacht geändert hat", checked = false, onChange = {})
+        }
+    }
 }

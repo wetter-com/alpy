@@ -57,10 +57,14 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.wetter.ski.core.host.ConsentDisplayReason
 import com.wetter.ski.core.host.ConsentFirstLayerEvent
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
@@ -77,6 +81,10 @@ import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewConsentProvider
+import com.wetter.ski.feature.planner.preview.PreviewConsentState
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
@@ -455,41 +463,61 @@ fun PrivacySettingsLauncher(
 private fun ConsentSettingsSheet(consent: ConsentProvider, onDismiss: () -> Unit) {
     var granted by remember { mutableStateOf(consent.state.value.granted) }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = PlannerColors.surface) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-            Text(
-                stringResource(R.string.ski_planner_consent_privacy_center),
-                style = MaterialTheme.typography.headlineSmall
-            )
-            Text(
-                stringResource(R.string.ski_planner_consent_sheet_hint),
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(top = 2.dp, bottom = 8.dp)
-            )
-            ConsentPurpose.entries.forEach { p ->
-                val on = p in granted
-                Box(Modifier.toggleable(on, role = Role.Switch) { granted = if (it) granted + p else granted - p }) {
-                    PurposeRow(p) {
-                        Switch(on, null, colors = plannerSwitchColors())
-                    }
+        ConsentSettingsContent(
+            consent = consent,
+            granted = granted,
+            onGrantedChange = { granted = it },
+            onDismiss = onDismiss,
+        )
+    }
+}
+
+/** The app's own privacy settings: a switch per purpose and the three choices of the CMP's second layer. */
+@Composable
+private fun ConsentSettingsContent(
+    consent: ConsentProvider,
+    granted: Set<ConsentPurpose>,
+    onGrantedChange: (Set<ConsentPurpose>) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+        Text(
+            stringResource(R.string.ski_planner_consent_privacy_center),
+            style = MaterialTheme.typography.headlineSmall
+        )
+        Text(
+            stringResource(R.string.ski_planner_consent_sheet_hint),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 2.dp, bottom = 8.dp)
+        )
+        ConsentPurpose.entries.forEach { p ->
+            val on = p in granted
+            Box(
+                Modifier.toggleable(on, role = Role.Switch) {
+                    onGrantedChange(if (it) granted + p else granted - p)
+                }
+            ) {
+                PurposeRow(p) {
+                    Switch(on, null, colors = plannerSwitchColors())
                 }
             }
-            Spacer(Modifier.height(12.dp))
-            // the same three choices as the Usercentrics second layer
-            PrimaryButton(stringResource(R.string.ski_planner_consent_accept_all), {
-                consent.acceptAll()
+        }
+        Spacer(Modifier.height(12.dp))
+        // the same three choices as the Usercentrics second layer
+        PrimaryButton(stringResource(R.string.ski_planner_consent_accept_all), {
+            consent.acceptAll()
+            onDismiss()
+        })
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryButton(stringResource(R.string.ski_planner_consent_deny_all), {
+                consent.denyAll()
                 onDismiss()
-            })
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SecondaryButton(stringResource(R.string.ski_planner_consent_deny_all), {
-                    consent.denyAll()
-                    onDismiss()
-                }, Modifier.weight(1f))
-                SecondaryButton(stringResource(R.string.ski_planner_consent_save_choices), {
-                    consent.save(granted)
-                    onDismiss()
-                }, Modifier.weight(1f))
-            }
+            }, Modifier.weight(1f))
+            SecondaryButton(stringResource(R.string.ski_planner_consent_save_choices), {
+                consent.save(granted)
+                onDismiss()
+            }, Modifier.weight(1f))
         }
     }
 }
@@ -595,3 +623,87 @@ fun MapConsentPlaceholder(state: ConsentState, consent: ConsentProvider) {
 /** Stand-ins for the two links in the partner text, replaced by the clickable link texts. */
 private const val PARTNERS_MARK = "\u0001"
 private const val PURPOSES_MARK = "\u0002"
+
+/** The first layer as shown to a free user, while the CMP starts, and when it could not load. */
+private class ConsentScreenStateProvider : PreviewParameterProvider<ConsentState> {
+    override val values = sequenceOf(
+        ConsentState(ConsentState.Status.REQUIRED, partners = 42, reason = ConsentDisplayReason.PUR_REQUIRED),
+        ConsentState.Loading,
+        ConsentState(ConsentState.Status.UNAVAILABLE),
+    )
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun ConsentScreenPreview(@PreviewParameter(ConsentScreenStateProvider::class) state: ConsentState) {
+    PlannerPreview { ConsentScreen(state, PreviewConsentProvider(state)) }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun PremiumOptInScreenPreview() {
+    PlannerPreview {
+        PremiumOptInScreen(PreviewConsentProvider(ConsentState(ConsentState.Status.PREMIUM_OPT_IN)))
+    }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun ConsentLoadingPreview() {
+    PlannerPreview { ConsentLoading() }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun MapConsentPlaceholderPreview() {
+    val state = PreviewConsentState.copy(granted = PreviewConsentState.granted - ConsentPurpose.MAP_SERVICES)
+    PlannerPreview { MapConsentPlaceholder(state, PreviewConsentProvider(state)) }
+}
+
+@PreviewLightDark
+@Composable
+private fun PrivacyCardPreview() {
+    val state = PreviewConsentState.copy(granted = setOf(ConsentPurpose.CRASH_REPORTS))
+    PlannerPreview {
+        Column(Modifier.padding(16.dp)) { PrivacyCard(state, PreviewConsentProvider(state)) }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ConsentSettingsContentPreview() {
+    PlannerPreview {
+        Box(Modifier.background(PlannerColors.surface).padding(top = 16.dp)) {
+            ConsentSettingsContent(
+                consent = PreviewConsentProvider(),
+                granted = setOf(ConsentPurpose.MAP_SERVICES, ConsentPurpose.CRASH_REPORTS),
+                onGrantedChange = {},
+                onDismiss = {},
+            )
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ConsentChoicesPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            ChoiceCard(
+                title = stringResource(R.string.ski_planner_consent_free_title),
+                text = stringResource(R.string.ski_planner_consent_free_text),
+                button = stringResource(R.string.ski_planner_consent_accept_continue),
+                onClick = {},
+                shimmer = true,
+            )
+            ChoiceCard(
+                title = stringResource(R.string.ski_planner_consent_premium_title),
+                text = stringResource(R.string.ski_planner_consent_premium_text),
+                button = stringResource(R.string.ski_planner_consent_processing),
+                onClick = {},
+                enabled = false,
+            )
+            Box(Modifier.fillMaxWidth().height(160.dp)) { ProcessingOverlay() }
+        }
+    }
+}

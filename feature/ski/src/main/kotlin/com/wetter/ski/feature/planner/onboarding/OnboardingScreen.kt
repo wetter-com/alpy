@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions") // the set-up: one composable per step and option, plus previews
+
 package com.wetter.ski.feature.planner.onboarding
 
 import android.Manifest
@@ -69,7 +71,9 @@ import com.wetter.ski.feature.planner.LongDateFormat
 import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.SampleEveningBrief
+import com.wetter.ski.feature.planner.data.EveningBrief
 import com.wetter.ski.feature.planner.data.Group
+import com.wetter.ski.feature.planner.data.MockSkiData
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.SkillLevel
 import com.wetter.ski.feature.planner.data.Trip
@@ -87,6 +91,10 @@ import com.wetter.ski.feature.planner.designsystem.selectionBounce
 import com.wetter.ski.feature.planner.designsystem.staggeredAppear
 import com.wetter.ski.feature.planner.dotted
 import com.wetter.ski.feature.planner.formatDriveOrNull
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
+import com.wetter.ski.feature.planner.preview.PreviewSettings
+import com.wetter.ski.feature.planner.preview.rememberPreviewViewModel
 import com.wetter.ski.feature.planner.search.SkiAreaSearchScreen
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -269,25 +277,12 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     secondary = stringResource(R.string.ski_planner_onboarding_back),
                     onSecondary = { step = Step.TRIP },
                 ) {
-                    Stepper(
-                        label = stringResource(R.string.ski_planner_onboarding_group_size),
-                        value = groupSize,
-                        range = 1..12,
-                        onChange = { groupSize = it }
+                    GroupStepContent(
+                        groupSize = groupSize,
+                        onGroupSizeChange = { groupSize = it },
+                        skills = skills,
+                        onSkillsChange = { skills = it },
                     )
-                    Text(
-                        stringResource(R.string.ski_planner_onboarding_skill_levels),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
-                    )
-                    SkillLevel.entries.forEachIndexed { i, level ->
-                        SkillOption(
-                            level,
-                            selected = level in skills,
-                            modifier = Modifier.staggeredAppear(i + 1)
-                        ) { skills = if (level in skills) skills - level else skills + level }
-                        Spacer(Modifier.height(8.dp))
-                    }
                 }
                 Step.SAMPLE -> StepScaffold(
                     index = 3,
@@ -299,30 +294,7 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     onSecondary = { step = Step.GROUP },
                 ) {
                     val sample = viewModel.resort(resortId) ?: viewModel.repository.resorts().first()
-                    SampleEveningBrief(
-                        viewModel.repository.eveningBrief(sample.id),
-                        sample,
-                        Modifier.staggeredAppear(0)
-                    )
-                    Spacer(Modifier.height(14.dp))
-                    Column(Modifier.staggeredAppear(index = 2)) {
-                        Explain(
-                            stringResource(R.string.ski_planner_onboarding_explain_where),
-                            stringResource(R.string.ski_planner_onboarding_explain_where_text)
-                        )
-                    }
-                    Column(Modifier.staggeredAppear(index = 3)) {
-                        Explain(
-                            stringResource(R.string.ski_planner_onboarding_explain_when),
-                            stringResource(R.string.ski_planner_onboarding_explain_when_text)
-                        )
-                    }
-                    Column(Modifier.staggeredAppear(index = 4)) {
-                        Explain(
-                            stringResource(R.string.ski_planner_onboarding_explain_why),
-                            stringResource(R.string.ski_planner_onboarding_explain_why_text)
-                        )
-                    }
+                    SampleStepContent(viewModel.repository.eveningBrief(sample.id), sample)
                 }
                 Step.NOTIFY -> StepScaffold(
                     index = 4,
@@ -343,21 +315,12 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                         finish(withTrip = true)
                     },
                 ) {
-                    Column(Modifier.staggeredAppear(0)) {
-                        NotifyOption(
-                            stringResource(R.string.ski_planner_onboarding_evening_brief),
-                            stringResource(R.string.ski_planner_onboarding_evening_brief_text),
-                            evening
-                        ) { evening = it }
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Column(Modifier.staggeredAppear(1)) {
-                        NotifyOption(
-                            stringResource(R.string.ski_planner_onboarding_morning_update),
-                            stringResource(R.string.ski_planner_onboarding_morning_update_text),
-                            morning
-                        ) { morning = it }
-                    }
+                    NotifyStepContent(
+                        evening = evening,
+                        onEveningChange = { evening = it },
+                        morning = morning,
+                        onMorningChange = { morning = it },
+                    )
                 }
             }
         }
@@ -376,6 +339,87 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                 onClose = { searching = false },
             )
         }
+    }
+}
+
+/** Step 2: group size and skill levels. */
+@Composable
+private fun GroupStepContent(
+    groupSize: Int,
+    onGroupSizeChange: (Int) -> Unit,
+    skills: Set<SkillLevel>,
+    onSkillsChange: (Set<SkillLevel>) -> Unit,
+) {
+    Stepper(
+        label = stringResource(R.string.ski_planner_onboarding_group_size),
+        value = groupSize,
+        range = 1..12,
+        onChange = onGroupSizeChange
+    )
+    Text(
+        stringResource(R.string.ski_planner_onboarding_skill_levels),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+    )
+    SkillLevel.entries.forEachIndexed { i, level ->
+        SkillOption(
+            level,
+            selected = level in skills,
+            modifier = Modifier.staggeredAppear(i + 1)
+        ) { onSkillsChange(if (level in skills) skills - level else skills + level) }
+        Spacer(Modifier.height(8.dp))
+    }
+}
+
+/** Step 3: a sample evening brief for [resort] and what it tells the user. */
+@Composable
+private fun SampleStepContent(brief: EveningBrief, resort: Resort) {
+    SampleEveningBrief(brief, resort, Modifier.staggeredAppear(0))
+    Spacer(Modifier.height(14.dp))
+    Column(Modifier.staggeredAppear(index = 2)) {
+        Explain(
+            stringResource(R.string.ski_planner_onboarding_explain_where),
+            stringResource(R.string.ski_planner_onboarding_explain_where_text)
+        )
+    }
+    Column(Modifier.staggeredAppear(index = 3)) {
+        Explain(
+            stringResource(R.string.ski_planner_onboarding_explain_when),
+            stringResource(R.string.ski_planner_onboarding_explain_when_text)
+        )
+    }
+    Column(Modifier.staggeredAppear(index = 4)) {
+        Explain(
+            stringResource(R.string.ski_planner_onboarding_explain_why),
+            stringResource(R.string.ski_planner_onboarding_explain_why_text)
+        )
+    }
+}
+
+/** Step 4: the evening brief and morning update switches. */
+@Composable
+private fun NotifyStepContent(
+    evening: Boolean,
+    onEveningChange: (Boolean) -> Unit,
+    morning: Boolean,
+    onMorningChange: (Boolean) -> Unit,
+) {
+    Column(Modifier.staggeredAppear(0)) {
+        NotifyOption(
+            stringResource(R.string.ski_planner_onboarding_evening_brief),
+            stringResource(R.string.ski_planner_onboarding_evening_brief_text),
+            checked = evening,
+            onChange = onEveningChange
+        )
+    }
+    Spacer(Modifier.height(8.dp))
+    Column(Modifier.staggeredAppear(1)) {
+        NotifyOption(
+            stringResource(R.string.ski_planner_onboarding_morning_update),
+            stringResource(R.string.ski_planner_onboarding_morning_update_text),
+            checked = morning,
+            onChange = onMorningChange
+        )
     }
 }
 
@@ -639,5 +683,71 @@ private fun StartDateLine(date: LocalDate) {
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 8.dp),
         )
+    }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun OnboardingTripStepPreview() {
+    PlannerPreview { OnboardingScreen(rememberPreviewViewModel(), onFinished = {}) }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun OnboardingGroupStepPreview() {
+    PlannerPreview {
+        StepScaffold(
+            index = 2,
+            title = stringResource(R.string.ski_planner_onboarding_group_title),
+            subtitle = stringResource(R.string.ski_planner_onboarding_group_subtitle),
+            primary = stringResource(R.string.ski_planner_onboarding_continue),
+            onPrimary = {},
+            secondary = stringResource(R.string.ski_planner_onboarding_back),
+            onSecondary = {},
+        ) {
+            GroupStepContent(
+                groupSize = PreviewSettings.group?.size ?: DEFAULT_GROUP_SIZE,
+                onGroupSizeChange = {},
+                skills = PreviewSettings.group?.skills.orEmpty(),
+                onSkillsChange = {},
+            )
+        }
+    }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun OnboardingSampleStepPreview() {
+    val resort = MockSkiData.resorts.first()
+    PlannerPreview {
+        StepScaffold(
+            index = 3,
+            title = stringResource(R.string.ski_planner_onboarding_sample_title),
+            subtitle = stringResource(R.string.ski_planner_onboarding_sample_subtitle),
+            primary = stringResource(R.string.ski_planner_onboarding_continue),
+            onPrimary = {},
+            secondary = stringResource(R.string.ski_planner_onboarding_back),
+            onSecondary = {},
+        ) {
+            SampleStepContent(MockSkiData.eveningBrief(resort), resort)
+        }
+    }
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun OnboardingNotifyStepPreview() {
+    PlannerPreview {
+        StepScaffold(
+            index = STEP_COUNT,
+            title = stringResource(R.string.ski_planner_onboarding_notify_title),
+            subtitle = stringResource(R.string.ski_planner_onboarding_notify_subtitle),
+            primary = stringResource(R.string.ski_planner_onboarding_notify_turn_on),
+            onPrimary = {},
+            secondary = stringResource(R.string.ski_planner_onboarding_not_now),
+            onSecondary = {},
+        ) {
+            NotifyStepContent(evening = true, onEveningChange = {}, morning = false, onMorningChange = {})
+        }
     }
 }

@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions") // the map screen: one small composable per overlay or sheet, plus previews
+
 package com.wetter.ski.feature.planner.map
 
 import android.view.ViewGroup
@@ -56,6 +58,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -72,6 +75,7 @@ import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.consent.MapConsentPlaceholder
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.data.LiftKind
+import com.wetter.ski.feature.planner.data.MockSkiData
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.WeatherState
 import com.wetter.ski.feature.planner.designsystem.CircleIconButton
@@ -88,6 +92,8 @@ import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
 import com.wetter.ski.feature.planner.designsystem.glass
 import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
 import com.wetter.ski.feature.planner.designsystem.snowfall
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 
@@ -180,199 +186,39 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
             GondolaLoader(color = Color.White)
         }
 
-        Column(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(
-                    Modifier.weight(1f).glass(
-                        RoundedCornerShape(22.dp),
-                        tint = PlannerColors.glass.copy(alpha = 0.86f)
-                    ).padding(horizontal = 16.dp, vertical = 10.dp),
-                ) {
-                    Text(selected.name, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        bridge.area?.let {
-                            stringResource(
-                                R.string.ski_planner_map_area_summary,
-                                pluralStringResource(R.plurals.ski_planner_map_pistes_count, it.pistes, it.pistes),
-                                pluralStringResource(R.plurals.ski_planner_map_lifts_count, it.lifts, it.lifts),
-                                pluralStringResource(
-                                    R.plurals.ski_planner_map_livecams_count,
-                                    it.livecams,
-                                    it.livecams,
-                                ),
-                                it.name,
-                            )
-                        } ?: stringResource(R.string.ski_planner_map_loading_terrain),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            }
-            LazyRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(
-                    mapped,
-                    key = { it.id }
-                ) { r -> PlannerChip(r.name, r.id == selected.id, { bridge.selectedId = r.id }) }
-            }
-        }
+        MapHeader(selected, bridge.area, mapped, onSelect = { bridge.selectedId = it })
 
-        Column(
-            Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            MapFab(if (bridge.is3d) "3D" else "2D", active = bridge.is3d) {
+        MapControls(
+            is3d = bridge.is3d,
+            onToggle3d = {
                 bridge.is3d = !bridge.is3d
                 bridge.call("set3d(${bridge.is3d})")
-            }
-            CircleIconButton(
-                Icons.Outlined.Explore,
-                stringResource(R.string.ski_planner_map_north),
-                { bridge.call("resetNorth()") },
-                tint = PlannerColors.bad
-            )
-            CircleIconButton(
-                Icons.Outlined.Layers,
-                stringResource(R.string.ski_planner_map_layers),
-                { layersOpen = true }
-            )
-            CircleIconButton(
-                PlannerIcons.Gondola,
-                stringResource(R.string.ski_planner_map_lift_list),
-                { liftsOpen = true }
-            )
-        }
+            },
+            onNorth = { bridge.call("resetNorth()") },
+            onLayers = { layersOpen = true },
+            onLifts = { liftsOpen = true },
+            modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
+        )
 
-        if (bridge.riding) {
-            Row(
-                Modifier.align(
-                    Alignment.TopCenter
-                ).padding(top = 150.dp).clip(RoundedCornerShape(14.dp)).background(PlannerColors.primary)
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(R.string.ski_planner_map_riding_along),
-                    color = PlannerColors.onPrimary,
-                    style = MaterialTheme.typography.labelMedium
-                )
-                Spacer(Modifier.width(8.dp))
-                Icon(
-                    Icons.Outlined.Stop,
-                    stringResource(R.string.ski_planner_map_stop),
-                    tint = PlannerColors.onPrimary,
-                    modifier = Modifier.size(18.dp)
-                )
-            }
-        }
+        if (bridge.riding) RidingBadge(Modifier.align(Alignment.TopCenter).padding(top = 150.dp))
 
         if (layers["clouds"] == true) {
-            val c = bridge.clouds
-            Column(
-                Modifier.align(
+            CloudPanel(
+                bridge.clouds,
+                onHour = { bridge.call("setCloudHour($it)") },
+                modifier = Modifier.align(
                     Alignment.BottomCenter
-                ).padding(start = 16.dp, end = 16.dp, bottom = bottomInset + 4.dp).fillMaxWidth()
-                    .glass(
-                        RoundedCornerShape(24.dp),
-                        tint = PlannerColors.glass.copy(alpha = 0.86f)
-                    ).padding(horizontal = 18.dp, vertical = 12.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    WeatherGlyph(WeatherState.CLOUDY, Modifier.size(20.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        stringResource(R.string.ski_planner_map_cloud_shadows),
-                        style = MaterialTheme.typography.titleSmall,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        c?.let {
-                            if (it.hour == 0) {
-                                stringResource(R.string.ski_planner_map_cloud_now, it.clock)
-                            } else {
-                                "+${it.hour} h · ${it.clock}"
-                            }
-                        } ?: "",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = PlannerColors.primary
-                    )
-                }
-                Slider(
-                    value = (c?.hour ?: 0).toFloat(),
-                    onValueChange = { bridge.call("setCloudHour(${it.toInt()})") },
-                    valueRange = 0f..(c?.maxHour ?: 12).toFloat(),
-                    steps = ((c?.maxHour ?: 12) - 1).coerceAtLeast(0),
-                    colors = SliderDefaults.colors(
-                        thumbColor = PlannerColors.primary,
-                        activeTrackColor = PlannerColors.primary,
-                        inactiveTrackColor = PlannerColors.primaryContainer,
-                        activeTickColor = Color.Transparent,
-                        inactiveTickColor = Color.Transparent,
-                    ),
-                )
-                Text(
-                    c?.let {
-                        val dir = windDirection(it.windDir)
-                        if (it.text == null) {
-                            stringResource(
-                                R.string.ski_planner_map_cloud_meta,
-                                it.eighths,
-                                dir,
-                                it.windSpeed,
-                                it.windUnit,
-                            )
-                        } else {
-                            stringResource(
-                                R.string.ski_planner_map_cloud_meta_text,
-                                it.eighths,
-                                dir,
-                                it.windSpeed,
-                                it.windUnit,
-                                it.text,
-                            )
-                        }
-                    } ?: "",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
+                ).padding(start = 16.dp, end = 16.dp, bottom = bottomInset + 4.dp),
+            )
         }
     }
 
     if (layersOpen) {
         ModalBottomSheet(onDismissRequest = { layersOpen = false }, containerColor = PlannerColors.surface) {
-            Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-                Text(
-                    stringResource(R.string.ski_planner_map_layers),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                listOf(
-                    "pistes" to stringResource(R.string.ski_planner_map_layer_pistes),
-                    "lifts" to stringResource(R.string.ski_planner_map_layer_lifts),
-                    "peaks" to stringResource(R.string.ski_planner_map_layer_peaks),
-                    "livecams" to stringResource(R.string.ski_planner_map_layer_livecams),
-                    "clouds" to stringResource(R.string.ski_planner_map_cloud_shadows),
-                    "winter" to stringResource(R.string.ski_planner_map_layer_winter)
-                ).forEach { (key, label) ->
-                    Row(
-                        Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                        Switch(
-                            layers[key] == true,
-                            { on ->
-                                layers[key] = on
-                                bridge.call("setLayer('$key', $on)")
-                                viewModel.track(PlannerEvents.mapLayerChanged(key, on))
-                            },
-                            colors = plannerSwitchColors()
-                        )
-                    }
-                }
-                Text(
-                    stringResource(R.string.ski_planner_map_attribution),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
+            LayerSheetContent(layers) { key, on ->
+                layers[key] = on
+                bridge.call("setLayer('$key', $on)")
+                viewModel.track(PlannerEvents.mapLayerChanged(key, on))
             }
         }
     }
@@ -381,53 +227,9 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
         var lifts by remember { mutableStateOf<List<MapLift>>(emptyList()) }
         LaunchedEffect(Unit) { bridge.lifts { lifts = it } }
         ModalBottomSheet(onDismissRequest = { liftsOpen = false }, containerColor = PlannerColors.surface) {
-            Text(
-                stringResource(R.string.ski_planner_map_lifts_title),
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(horizontal = 20.dp)
-            )
-            Text(
-                pluralStringResource(
-                    R.plurals.ski_planner_map_lifts_in_area,
-                    lifts.size,
-                    lifts.size,
-                    bridge.area?.name.orEmpty()
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(horizontal = 20.dp)
-            )
-            LazyColumn(Modifier.padding(horizontal = 12.dp).height(460.dp)) {
-                val grouped = lifts.filter { it.name != null }
-                    .sortedBy { it.name }
-                    .groupBy { it.liftType.orEmpty() }
-                grouped.forEach { (type, list) ->
-                    item(key = "h-$type") {
-                        Text(
-                            liftTypeName(type, list.first().liftTypeLabel).uppercase(),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = PlannerColors.inkMuted,
-                            modifier = Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp)
-                        )
-                    }
-                    items(list, key = { it.id }) { lift ->
-                        Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
-                                liftsOpen = false
-                                bridge.call("showFeature(${lift.id})")
-                            }.padding(10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            LiftIcon(liftKind(lift.liftType))
-                            Spacer(Modifier.width(10.dp))
-                            Text(
-                                lift.name.orEmpty(),
-                                style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Text(km(lift.length), style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-                }
+            LiftListContent(lifts, bridge.area?.name.orEmpty()) { lift ->
+                liftsOpen = false
+                bridge.call("showFeature(${lift.id})")
             }
         }
     }
@@ -451,6 +253,260 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                 bridge.call("ride(${f.id})")
                 viewModel.track(PlannerEvents.rideStarted(f.kind))
             })
+        }
+    }
+}
+
+/** The resort and its area summary in a glass card, with a chip per resort on the map. */
+@Composable
+private fun MapHeader(selected: Resort, area: MapArea?, resorts: List<Resort>, onSelect: (String) -> Unit) {
+    Column(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(
+                Modifier.weight(1f).glass(
+                    RoundedCornerShape(22.dp),
+                    tint = PlannerColors.glass.copy(alpha = 0.86f)
+                ).padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Text(selected.name, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    area?.let {
+                        stringResource(
+                            R.string.ski_planner_map_area_summary,
+                            pluralStringResource(R.plurals.ski_planner_map_pistes_count, it.pistes, it.pistes),
+                            pluralStringResource(R.plurals.ski_planner_map_lifts_count, it.lifts, it.lifts),
+                            pluralStringResource(
+                                R.plurals.ski_planner_map_livecams_count,
+                                it.livecams,
+                                it.livecams,
+                            ),
+                            it.name,
+                        )
+                    } ?: stringResource(R.string.ski_planner_map_loading_terrain),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
+        LazyRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(
+                resorts,
+                key = { it.id }
+            ) { r -> PlannerChip(r.name, r.id == selected.id, { onSelect(r.id) }) }
+        }
+    }
+}
+
+/** The buttons on the right edge: 3D/2D, north up, layers and the lift list. */
+@Suppress("LongParameterList") // one action per button
+@Composable
+private fun MapControls(
+    is3d: Boolean,
+    onToggle3d: () -> Unit,
+    onNorth: () -> Unit,
+    onLayers: () -> Unit,
+    onLifts: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        MapFab(if (is3d) "3D" else "2D", active = is3d, onClick = onToggle3d)
+        CircleIconButton(
+            Icons.Outlined.Explore,
+            stringResource(R.string.ski_planner_map_north),
+            onNorth,
+            tint = PlannerColors.bad
+        )
+        CircleIconButton(
+            Icons.Outlined.Layers,
+            stringResource(R.string.ski_planner_map_layers),
+            onLayers
+        )
+        CircleIconButton(
+            PlannerIcons.Gondola,
+            stringResource(R.string.ski_planner_map_lift_list),
+            onLifts
+        )
+    }
+}
+
+@Composable
+private fun RidingBadge(modifier: Modifier = Modifier) {
+    Row(
+        modifier.clip(RoundedCornerShape(14.dp)).background(PlannerColors.primary)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.ski_planner_map_riding_along),
+            color = PlannerColors.onPrimary,
+            style = MaterialTheme.typography.labelMedium
+        )
+        Spacer(Modifier.width(8.dp))
+        Icon(
+            Icons.Outlined.Stop,
+            stringResource(R.string.ski_planner_map_stop),
+            tint = PlannerColors.onPrimary,
+            modifier = Modifier.size(18.dp)
+        )
+    }
+}
+
+/** Cloud shadows layer: the forecast hour on a slider, with cloud cover and wind for that hour. */
+@Suppress("LongMethod") // one glass panel: header, slider and the hour's cloud and wind line
+@Composable
+private fun CloudPanel(clouds: MapClouds?, onHour: (Int) -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier.fillMaxWidth()
+            .glass(
+                RoundedCornerShape(24.dp),
+                tint = PlannerColors.glass.copy(alpha = 0.86f)
+            ).padding(horizontal = 18.dp, vertical = 12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            WeatherGlyph(WeatherState.CLOUDY, Modifier.size(20.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(
+                stringResource(R.string.ski_planner_map_cloud_shadows),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                clouds?.let {
+                    if (it.hour == 0) {
+                        stringResource(R.string.ski_planner_map_cloud_now, it.clock)
+                    } else {
+                        "+${it.hour} h · ${it.clock}"
+                    }
+                } ?: "",
+                style = MaterialTheme.typography.labelMedium,
+                color = PlannerColors.primary
+            )
+        }
+        Slider(
+            value = (clouds?.hour ?: 0).toFloat(),
+            onValueChange = { onHour(it.toInt()) },
+            valueRange = 0f..(clouds?.maxHour ?: 12).toFloat(),
+            steps = ((clouds?.maxHour ?: 12) - 1).coerceAtLeast(0),
+            colors = SliderDefaults.colors(
+                thumbColor = PlannerColors.primary,
+                activeTrackColor = PlannerColors.primary,
+                inactiveTrackColor = PlannerColors.primaryContainer,
+                activeTickColor = Color.Transparent,
+                inactiveTickColor = Color.Transparent,
+            ),
+        )
+        Text(
+            clouds?.let {
+                val dir = windDirection(it.windDir)
+                if (it.text == null) {
+                    stringResource(
+                        R.string.ski_planner_map_cloud_meta,
+                        it.eighths,
+                        dir,
+                        it.windSpeed,
+                        it.windUnit,
+                    )
+                } else {
+                    stringResource(
+                        R.string.ski_planner_map_cloud_meta_text,
+                        it.eighths,
+                        dir,
+                        it.windSpeed,
+                        it.windUnit,
+                        it.text,
+                    )
+                }
+            } ?: "",
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+/** Content of the layers sheet: a switch per map layer (keys as in the page's `setLayer`). */
+@Composable
+private fun LayerSheetContent(layers: Map<String, Boolean>, onToggle: (key: String, on: Boolean) -> Unit) {
+    Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+        Text(
+            stringResource(R.string.ski_planner_map_layers),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
+        listOf(
+            "pistes" to stringResource(R.string.ski_planner_map_layer_pistes),
+            "lifts" to stringResource(R.string.ski_planner_map_layer_lifts),
+            "peaks" to stringResource(R.string.ski_planner_map_layer_peaks),
+            "livecams" to stringResource(R.string.ski_planner_map_layer_livecams),
+            "clouds" to stringResource(R.string.ski_planner_map_cloud_shadows),
+            "winter" to stringResource(R.string.ski_planner_map_layer_winter)
+        ).forEach { (key, label) ->
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                Switch(
+                    layers[key] == true,
+                    { on -> onToggle(key, on) },
+                    colors = plannerSwitchColors()
+                )
+            }
+        }
+        Text(
+            stringResource(R.string.ski_planner_map_attribution),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+    }
+}
+
+/** Content of the lift list sheet: the named lifts of [areaName], grouped by lift type. */
+@Composable
+private fun LiftListContent(lifts: List<MapLift>, areaName: String, onPick: (MapLift) -> Unit) {
+    Column {
+        Text(
+            stringResource(R.string.ski_planner_map_lifts_title),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.padding(horizontal = 20.dp)
+        )
+        Text(
+            pluralStringResource(
+                R.plurals.ski_planner_map_lifts_in_area,
+                lifts.size,
+                lifts.size,
+                areaName
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(horizontal = 20.dp)
+        )
+        LazyColumn(Modifier.padding(horizontal = 12.dp).height(460.dp)) {
+            val grouped = lifts.filter { it.name != null }
+                .sortedBy { it.name }
+                .groupBy { it.liftType.orEmpty() }
+            grouped.forEach { (type, list) ->
+                item(key = "h-$type") {
+                    Text(
+                        liftTypeName(type, list.first().liftTypeLabel).uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = PlannerColors.inkMuted,
+                        modifier = Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp)
+                    )
+                }
+                items(list, key = { it.id }) { lift ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { onPick(lift) }
+                            .padding(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        LiftIcon(liftKind(lift.liftType))
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            lift.name.orEmpty(),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(km(lift.length), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
         }
     }
 }
@@ -683,3 +739,120 @@ private const val LIVECAM_REFRESH_MILLIS = 60_000L
 
 /** Time the page needs to load another area before the camera can move there. */
 private const val AREA_SWITCH_MILLIS = 400L
+
+private val PreviewMapArea = MapArea(area = "zillertal", name = "Hochzillertal", pistes = 42, lifts = 21, livecams = 6)
+
+private val PreviewLifts = listOf(
+    MapLift(id = 1L, name = "Hochzillertal I", liftType = "gondola", length = 2_350),
+    MapLift(id = 2L, name = "Hochzillertal II", liftType = "gondola", length = 1_870),
+    MapLift(id = 3L, name = "8er Kristall-Express", liftType = "chair_lift", length = 1_620),
+    MapLift(id = 4L, name = "Pfaffenbühel II", liftType = "chair_lift", length = 980),
+    MapLift(id = 5L, name = "Kinderland", liftType = "magic_carpet", length = 120),
+)
+
+private val PreviewMapLayers = mapOf(
+    "pistes" to true,
+    "lifts" to true,
+    "peaks" to false,
+    "livecams" to true,
+    "clouds" to false,
+    "winter" to true,
+)
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun MapOverlaysPreview() {
+    val resorts = MockSkiData.resorts.filter { it.mapArea != null }
+    PlannerPreview {
+        Box(Modifier.fillMaxSize().background(PlannerColors.skyTop)) {
+            MapHeader(resorts.first(), PreviewMapArea, resorts, onSelect = {})
+            MapControls(
+                is3d = true,
+                onToggle3d = {},
+                onNorth = {},
+                onLayers = {},
+                onLifts = {},
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
+            )
+            RidingBadge(Modifier.align(Alignment.TopCenter).padding(top = 150.dp))
+            CloudPanel(
+                MapClouds(hour = 3, clock = "13:00", eighths = 5, windDir = "SW", windSpeed = 25),
+                onHour = {},
+                modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
+            )
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun MapSheetsPreview() {
+    PlannerPreview {
+        Column(Modifier.background(PlannerColors.surface).padding(top = 16.dp)) {
+            LayerSheetContent(PreviewMapLayers, onToggle = { _, _ -> })
+            HorizontalDivider(color = PlannerColors.outline)
+            LiftListContent(PreviewLifts, PreviewMapArea.name, onPick = {})
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun FeatureSheetPreview() {
+    val resort = MockSkiData.resorts.first()
+    PlannerPreview {
+        Column(Modifier.background(PlannerColors.surface).padding(top = 16.dp)) {
+            FeatureSheet(
+                MapFeature(
+                    kind = "lift",
+                    id = 1L,
+                    name = resort.lifts.first().name,
+                    liftType = "gondola",
+                    length = 2_350,
+                    drop = 780,
+                    top = 1_870,
+                    capacity = 2_400,
+                ),
+                resort,
+                onRide = {},
+            )
+            FeatureSheet(
+                MapFeature(
+                    kind = "piste",
+                    id = 2L,
+                    name = "Talabfahrt",
+                    difficulty = "intermediate",
+                    length = 5_400,
+                    drop = 1_050,
+                    top = 2_380,
+                    bottom = 1_330,
+                ),
+                resort,
+                onRide = {},
+            )
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun LivecamSheetPreview() {
+    PlannerPreview {
+        Column(Modifier.background(PlannerColors.surface).padding(top = 16.dp)) {
+            LivecamSheet(
+                MapLivecam(
+                    id = "kristallhuette",
+                    title = "Kristallhütte",
+                    lat = 47.27,
+                    lng = 11.92,
+                    elevation = 2_147,
+                    image = "https://example.com/livecam.jpg",
+                    preview = "https://example.com/livecam-preview.jpg",
+                    demo = true,
+                    imageFrom = "Hintertux",
+                ),
+                onShowInMap = {},
+            )
+        }
+    }
+}

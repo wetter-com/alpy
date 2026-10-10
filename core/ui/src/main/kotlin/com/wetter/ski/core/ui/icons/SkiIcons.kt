@@ -1,6 +1,11 @@
 package com.wetter.ski.core.ui.icons
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -11,9 +16,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wetter.ski.core.ui.R
+import com.wetter.ski.core.ui.theme.SkiTheme
 
 /**
  * The web app's two icon fonts (`app/common/fonts/snowIcons.woff2`, `wcomIcons.woff2`), converted to
@@ -93,4 +101,28 @@ fun SkiIcon(
         },
         style = TextStyle(fontFamily = glyph.font, fontSize = size, lineHeight = size, color = tint),
     )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@PreviewLightDark
+@Composable
+private fun SkiIconPreview() {
+    SkiTheme {
+        Surface {
+            FlowRow(
+                modifier = Modifier.padding(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                SkiGlyph.entries.forEach { glyph ->
+                    SkiIcon(
+                        glyph = glyph,
+                        size = 24.sp,
+                        tint = SkiTheme.colors.primary,
+                        contentDescription = glyph.name,
+                    )
+                }
+            }
+        }
+    }
 }

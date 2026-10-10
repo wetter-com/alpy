@@ -1,16 +1,29 @@
 package com.wetter.ski.core.ui.theme
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
@@ -86,3 +99,46 @@ val SkiTypography = Typography(
     labelMedium = TextStyle(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
     labelSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 14.sp),
 )
+
+@PreviewLightDark
+@Composable
+private fun SkiThemePreview() {
+    SkiTheme {
+        Surface {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val colors = SkiTheme.colors
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(
+                        colors.primary,
+                        colors.primaryContainer,
+                        colors.secondary,
+                        colors.tertiary,
+                        colors.surfaceVariant,
+                        colors.featureBlue,
+                        colors.outline,
+                        colors.error,
+                        colors.success,
+                    ).forEach { color ->
+                        Box(modifier = Modifier.size(24.dp).background(color))
+                    }
+                }
+                val typography = MaterialTheme.typography
+                listOf(
+                    "headlineSmall" to typography.headlineSmall,
+                    "titleLarge" to typography.titleLarge,
+                    "titleMedium" to typography.titleMedium,
+                    "titleSmall" to typography.titleSmall,
+                    "bodyLarge" to typography.bodyLarge,
+                    "bodyMedium" to typography.bodyMedium,
+                    "bodySmall" to typography.bodySmall,
+                    "labelLarge" to typography.labelLarge,
+                    "labelMedium" to typography.labelMedium,
+                    "labelSmall" to typography.labelSmall,
+                ).forEach { (name, style) ->
+                    Text(text = name, style = style)
+                }
+                Button(onClick = {}) { Text(text = "Material button") }
+            }
+        }
+    }
+}

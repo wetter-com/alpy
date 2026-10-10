@@ -42,6 +42,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -59,6 +61,8 @@ import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.glass
 import com.wetter.ski.feature.planner.designsystem.staggeredAppear
+import com.wetter.ski.feature.planner.preview.PlannerPreview
+import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import org.koin.androidx.compose.koinViewModel
 
 /**
@@ -93,12 +97,33 @@ fun SkiAreaSearchScreen(
         }
     }
 
+    SkiAreaSearchContent(
+        state = state,
+        onQueryChange = viewModel::onQueryChange,
+        onPick = { hit -> viewModel.pick(hit, onPicked) },
+        onAllowLocation = { permission.launch(LocationPermissions) },
+        onClose = onClose,
+        searchFocus = focus,
+    )
+}
+
+/** The search screen for [state]; the ViewModel and the location permission stay in [SkiAreaSearchScreen]. */
+@Suppress("LongParameterList") // the screen's state and its five actions, all used together
+@Composable
+private fun SkiAreaSearchContent(
+    state: SkiAreaSearchUiState,
+    onQueryChange: (String) -> Unit,
+    onPick: (SkiAreaHit) -> Unit,
+    onAllowLocation: () -> Unit,
+    onClose: () -> Unit,
+    searchFocus: FocusRequester = remember { FocusRequester() },
+) {
     PhotoHeaderScreen(
         photo = R.drawable.ski_planner_bg_resorts,
         topBar = {
             BackButton(onClose)
             Spacer(Modifier.width(10.dp))
-            SearchField(state.query, viewModel::onQueryChange, Modifier.weight(1f).focusRequester(focus))
+            SearchField(state.query, onQueryChange, Modifier.weight(1f).focusRequester(searchFocus))
         },
     ) {
         Eyebrow(stringResource(R.string.ski_planner_search_eyebrow))
@@ -113,14 +138,13 @@ fun SkiAreaSearchScreen(
             color = PlannerColors.inkMuted,
             modifier = Modifier.padding(top = 4.dp, bottom = 16.dp),
         )
-        val pick = { hit: SkiAreaHit -> viewModel.pick(hit, onPicked) }
         if (state.query.trim().length >= 2) {
-            Results(state, pick)
+            Results(state, onPick)
         } else {
             Nearby(
                 state,
-                onAllowLocation = { permission.launch(LocationPermissions) },
-                onPick = pick
+                onAllowLocation = onAllowLocation,
+                onPick = onPick
             )
         }
     }
@@ -253,3 +277,31 @@ private val LocationPermissions = arrayOf(
     Manifest.permission.ACCESS_FINE_LOCATION,
     Manifest.permission.ACCESS_COARSE_LOCATION,
 )
+
+private val PreviewHits = listOf(
+    SkiAreaHit(id = "hochzillertal", name = "Hochzillertal", country = "Österreich", live = true),
+    SkiAreaHit(id = "zillertal-arena", name = "Zillertal Arena", country = "Österreich", distanceKm = 12),
+    SkiAreaHit(id = "hintertux", name = "Hintertuxer Gletscher", country = "Österreich", distanceKm = 38),
+    SkiAreaHit(id = "kitzbuehel", name = "KitzSki", country = "Österreich", distanceKm = 54),
+)
+
+/** Results while typing, then the "near you" states: locating, found, denied and unavailable. */
+private class SearchStateProvider : PreviewParameterProvider<SkiAreaSearchUiState> {
+    override val values = sequenceOf(
+        SkiAreaSearchUiState(query = "Ziller", results = PreviewHits, pickingId = "zillertal-arena"),
+        SkiAreaSearchUiState(query = "Ziller", searching = true),
+        SkiAreaSearchUiState(query = "Xyz"),
+        SkiAreaSearchUiState(nearbyState = NearbyState.LOCATING),
+        SkiAreaSearchUiState(nearby = PreviewHits.drop(1), nearbyState = NearbyState.FOUND),
+        SkiAreaSearchUiState(nearbyState = NearbyState.DENIED),
+        SkiAreaSearchUiState(nearbyState = NearbyState.UNAVAILABLE),
+    )
+}
+
+@PreviewLightDarkGermanLocale
+@Composable
+private fun SkiAreaSearchPreview(@PreviewParameter(SearchStateProvider::class) state: SkiAreaSearchUiState) {
+    PlannerPreview {
+        SkiAreaSearchContent(state = state, onQueryChange = {}, onPick = {}, onAllowLocation = {}, onClose = {})
+    }
+}

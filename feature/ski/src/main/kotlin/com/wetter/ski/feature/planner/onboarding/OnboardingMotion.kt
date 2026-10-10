@@ -2,6 +2,7 @@
 
 package com.wetter.ski.feature.planner.onboarding
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -16,11 +17,31 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
+import com.wetter.ski.feature.planner.designsystem.PlannerColors
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 
 /** The bell of the notification step rings now and then. */
 fun Modifier.ringing(): Modifier = composed {
@@ -70,3 +91,42 @@ fun stepTransition(forward: Boolean, fromOrToWelcome: Boolean): ContentTransform
 fun dateChange(forward: Boolean): ContentTransform =
     (slideInHorizontally(tween(320)) { if (forward) it / 4 else -it / 4 } + fadeIn(tween(240)))
         .togetherWith(slideOutHorizontally(tween(260)) { if (forward) -it / 4 else it / 4 } + fadeOut(tween(160)))
+
+@PreviewLightDark
+@Composable
+private fun OnboardingMotionPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Icon(
+                Icons.Outlined.NotificationsActive,
+                contentDescription = null,
+                tint = PlannerColors.ink,
+                modifier = Modifier.size(40.dp).ringing(),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                repeat(4) { step ->
+                    Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(PlannerColors.primaryContainer)) {
+                        Box(
+                            Modifier.fillMaxWidth(animatedFill(done = step < 2)).height(4.dp)
+                                .background(PlannerColors.primary),
+                        )
+                    }
+                }
+            }
+            AnimatedContent(
+                targetState = 2,
+                transitionSpec = { stepTransition(forward = true, fromOrToWelcome = false) },
+                label = "step",
+            ) { step ->
+                Text("Schritt $step von 4", style = MaterialTheme.typography.titleMedium)
+            }
+            AnimatedContent(
+                targetState = "Sa, 14. Dez.",
+                transitionSpec = { dateChange(forward = true) },
+                label = "date",
+            ) { date ->
+                Text(date, style = MaterialTheme.typography.headlineSmall)
+            }
+        }
+    }
+}

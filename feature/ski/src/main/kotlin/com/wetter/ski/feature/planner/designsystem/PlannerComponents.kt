@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -48,12 +49,15 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.data.ChangeVerdict
 import com.wetter.ski.feature.planner.data.Freshness
+import com.wetter.ski.feature.planner.data.WeatherState
+import com.wetter.ski.feature.planner.preview.PlannerPreview
 
 /** Small uppercase line above titles, e.g. "SATURDAY · 12 WITH FRESH SNOW". */
 @Composable
@@ -469,3 +473,105 @@ private const val DASH_LENGTH = 3f
 
 /** "Could change: …" gets a bold prefix only when the part before the colon is short. */
 private const val MAX_RISK_PREFIX_LENGTH = 20
+
+@PreviewLightDark
+@Composable
+private fun ButtonsPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            PrimaryButton("Tagesplan ansehen", onClick = {}, leading = PlannerIcons.Brief, shimmer = true)
+            PrimaryButton("Weiter", onClick = {})
+            SecondaryButton("Skigebiete vergleichen", onClick = {}, leading = PlannerIcons.Resorts)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                BackButton(onBack = {})
+                CircleIconButton(PlannerIcons.Map, contentDescription = null, onClick = {})
+                Switch(checked = true, onCheckedChange = {}, colors = plannerSwitchColors())
+                Switch(checked = false, onCheckedChange = {}, colors = plannerSwitchColors())
+            }
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun CardsPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            PlannerCard(Modifier.fillMaxWidth()) {
+                Eyebrow("Samstag · 12 mit Neuschnee")
+                SectionHeader("Hochzillertal", action = "Alle", onAction = {})
+                KeyValueRow(
+                    "Erster Lift",
+                    "08:30",
+                    leading = {
+                        LiftIcon()
+                        Spacer(Modifier.width(8.dp))
+                    },
+                )
+                KeyValueRow("Losfahren bis", "07:45", valueColor = PlannerColors.warnInk)
+            }
+            PlannerCard(Modifier.fillMaxWidth(), onClick = {}, warm = false) {
+                Text("Karte ohne Farbverlauf", style = MaterialTheme.typography.titleMedium)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                StatCard(
+                    icon = { LiftIcon() },
+                    label = "Lifte",
+                    value = "38/41",
+                    sub = "jetzt offen",
+                    modifier = Modifier.weight(1f),
+                    progress = 0.92f,
+                )
+                StatCard(
+                    icon = { SnowDepthIcon() },
+                    label = "Schnee",
+                    value = "145 cm",
+                    sub = null,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ChipsAndBadgesPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                PlannerChip("Familie", selected = true, onClick = {}, removable = true)
+                PlannerChip(
+                    "Sonnig",
+                    selected = false,
+                    onClick = {},
+                    leading = { WeatherGlyph(WeatherState.SUNNY, Modifier.size(18.dp), animated = false) },
+                )
+                PlannerChip("Gletscher", selected = false, onClick = {}, trailing = { DataAgeIcon() })
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ChangeVerdict.entries.forEach { VerdictBadge(it) }
+            }
+            RiskNote("Kann sich ändern: Gipfelwind könnte die Gipfelbahn schließen")
+            RiskNote("Die Lifte melden heute keinen Live-Status.")
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun FreshnessChipsPreview() {
+    PlannerPreview {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(
+                Freshness.Live(minutesAgo = 4),
+                Freshness.Updated(time = "18:05"),
+                Freshness.Fallback(what = "Lifte", age = "3 h", source = "TouriSpo"),
+                Freshness.NoLiveStatus(source = "OpenStreetMap"),
+                Freshness.CouldChange(reason = "Gipfelwind"),
+                Freshness.Degraded(reason = "Quelle offline", age = "6 h"),
+            ).forEach { FreshnessChip(it) }
+            FreshnessChip(Freshness.Live(minutesAgo = 4), glass = true)
+        }
+    }
+}
