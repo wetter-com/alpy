@@ -306,6 +306,9 @@ object MockSkiData {
 
     private fun hours(vararg v: Pair<WeatherState, Int>) = v.mapIndexed { i, (s, t) -> HourWeather(8 + i * 2, s, t) }
 
+    /** The forecast range narrows as the trip gets closer. */
+    fun snowBeforeTrip(daysOut: Long) = if (daysOut <= 2) "8 – 14 cm" else "10 – 25 cm"
+
     fun eveningBrief(resort: Resort): EveningBrief {
         val start = resort.lifts.firstOrNull()?.name ?: "the valley station"
         val risky = resort.lifts.firstOrNull { it.state == LiftState.COULD_CLOSE }

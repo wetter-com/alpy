@@ -12,6 +12,9 @@ interface PlannerRepository {
     fun morningUpdate(resortId: String): MorningUpdate
     fun insights(resortId: String): Insights
     fun nearbySnow(): List<NearbySnow>
+
+    /** Expected new snow until a trip [daysOut] days away, as a range ("8 – 14 cm"). */
+    fun snowBeforeTrip(resortId: String, daysOut: Long): String
 }
 
 /**
@@ -36,6 +39,8 @@ class MockPlannerRepository(
         NEARBY_SNOW_RESORTS
     )
         .map { NearbySnow(it.id, it.newSnowCm, it.weather, it.driveMinutes) }
+
+    override fun snowBeforeTrip(resortId: String, daysOut: Long) = MockSkiData.snowBeforeTrip(daysOut)
 }
 
 private const val NEARBY_SNOW_RESORTS = 4

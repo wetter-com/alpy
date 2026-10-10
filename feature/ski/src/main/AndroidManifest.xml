@@ -2,4 +2,30 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application android:supportsRtl="true">
+        <!-- home-screen widgets; the system's widget host reaches them without exporting -->
+        <receiver
+            android:name="com.wetter.ski.feature.planner.widget.TripWidgetProvider"
+            android:exported="false"
+            android:label="@string/ski_planner_widget_trip_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ski_widget_trip_info" />
+        </receiver>
+        <receiver
+            android:name="com.wetter.ski.feature.planner.widget.SnowWidgetProvider"
+            android:exported="false"
+            android:label="@string/ski_planner_widget_snow_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ski_widget_snow_info" />
+        </receiver>
+    </application>
 </manifest>

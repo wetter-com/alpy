@@ -61,6 +61,7 @@ import com.wetter.ski.feature.planner.notify.BriefNotifications
 import com.wetter.ski.feature.planner.onboarding.OnboardingScreen
 import com.wetter.ski.feature.planner.profile.ProfileTab
 import com.wetter.ski.feature.planner.resorts.ResortsTab
+import com.wetter.ski.feature.planner.widget.PlannerWidgets
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import org.koin.androidx.compose.koinViewModel
@@ -192,18 +193,24 @@ private fun MainScreen(
     }
 
     LaunchedEffect(deepLink) {
-        when (deepLink) {
-            BriefNotifications.DESTINATION_EVENING -> {
-                briefOverride = BriefPhase.EVENING
+        val link = deepLink ?: return@LaunchedEffect
+        val widgetResort = PlannerWidgets.resortId(link)
+        when {
+            link == BriefNotifications.DESTINATION_EVENING || link == BriefNotifications.DESTINATION_MORNING -> {
+                val evening = link == BriefNotifications.DESTINATION_EVENING
+                briefOverride = if (evening) BriefPhase.EVENING else BriefPhase.MORNING
                 selectTab(PlannerTab.BRIEF)
+                viewModel.track(
+                    PlannerEvents.briefOpened(if (evening) "evening" else "morning", fromNotification = true)
+                )
             }
-            BriefNotifications.DESTINATION_MORNING -> {
-                briefOverride = BriefPhase.MORNING
-                selectTab(PlannerTab.BRIEF)
+            link == PlannerWidgets.DESTINATION_BRIEF -> selectTab(PlannerTab.BRIEF)
+            widgetResort != null -> {
+                selectTab(PlannerTab.RESORTS)
+                openResort(widgetResort, source = "widget")
             }
             else -> return@LaunchedEffect
         }
-        viewModel.track(PlannerEvents.briefOpened(deepLink.removePrefix("brief_"), fromNotification = true))
         onDeepLinkHandled()
     }
 

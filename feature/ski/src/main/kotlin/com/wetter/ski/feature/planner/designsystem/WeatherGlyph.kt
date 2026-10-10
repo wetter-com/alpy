@@ -37,71 +37,68 @@ fun WeatherGlyph(state: WeatherState, modifier: Modifier = Modifier, animated: B
     } else {
         null
     }
+    val palette = PlannerColors.palette
     Canvas(modifier) {
-        // 0..1 through the 6 s cycle, and a -1..1 side-to-side drift
-        val phase = time?.value ?: 0f
-        val drift = sin(phase * 2 * PI).toFloat()
-        when (state) {
-            WeatherState.SUNNY -> sun(
-                Offset(size.width / 2, size.height / 2),
-                size.minDimension * 0.24f,
-                rays = true,
-                phase = phase
-            )
-            WeatherState.CLEAR_NIGHT -> moon()
-            WeatherState.PARTLY_CLOUDY -> {
-                sun(
-                    Offset(size.width * 0.38f, size.height * 0.36f),
-                    size.minDimension * 0.18f,
-                    rays = true,
-                    phase = phase
-                )
-                cloud(0.12f, drift = drift)
-            }
-            WeatherState.CLOUDY -> cloud(0f, color = Color(0xFFB9C7D8), drift = drift)
-            WeatherState.FOG -> fog()
-            WeatherState.LIGHT_SNOW -> {
-                cloud(-0.08f, drift = drift)
-                flakes(2, phase = phase)
-            }
-            WeatherState.HEAVY_SNOW -> {
-                cloud(-0.08f, color = Color(0xFFAFC0D4), drift = drift)
-                flakes(4, phase = phase)
-            }
-            WeatherState.RAIN -> {
-                cloud(-0.08f, color = Color(0xFFAFC0D4), drift = drift)
-                drops(3, phase = phase)
-            }
-            WeatherState.SLEET -> {
-                cloud(-0.08f, drift = drift)
-                drops(1, phase = phase)
-                flakes(1, startIndex = 2, phase = phase)
-            }
-            WeatherState.THUNDER -> {
-                cloud(-0.08f, color = Color(0xFF9DAFC5), drift = drift)
-                bolt()
-            }
+        // 0..1 through the 6 s cycle
+        drawWeatherGlyph(state, palette, phase = time?.value ?: 0f)
+    }
+}
+
+/**
+ * Draws a weather icon in the current size, e.g. into a bitmap for the home-screen widgets. [phase] (0..1) is the
+ * position in the 6 s animation cycle; 0 is the still icon.
+ */
+fun DrawScope.drawWeatherGlyph(state: WeatherState, palette: PlannerPalette, phase: Float = 0f) {
+    val drift = sin(phase * 2 * PI).toFloat()
+    val p = palette
+    when (state) {
+        WeatherState.SUNNY -> sun(p, Offset(size.width / 2, size.height / 2), size.minDimension * 0.24f, phase)
+        WeatherState.CLEAR_NIGHT -> moon(p)
+        WeatherState.PARTLY_CLOUDY -> {
+            sun(p, Offset(size.width * 0.38f, size.height * 0.36f), size.minDimension * 0.18f, phase)
+            cloud(0.12f, p.cloud, drift)
+        }
+        WeatherState.CLOUDY -> cloud(0f, Color(0xFFB9C7D8), drift)
+        WeatherState.FOG -> fog()
+        WeatherState.LIGHT_SNOW -> {
+            cloud(-0.08f, p.cloud, drift)
+            flakes(p, 2, phase = phase)
+        }
+        WeatherState.HEAVY_SNOW -> {
+            cloud(-0.08f, Color(0xFFAFC0D4), drift)
+            flakes(p, 4, phase = phase)
+        }
+        WeatherState.RAIN -> {
+            cloud(-0.08f, Color(0xFFAFC0D4), drift)
+            drops(3, phase)
+        }
+        WeatherState.SLEET -> {
+            cloud(-0.08f, p.cloud, drift)
+            drops(1, phase)
+            flakes(p, 1, startIndex = 2, phase = phase)
+        }
+        WeatherState.THUNDER -> {
+            cloud(-0.08f, Color(0xFF9DAFC5), drift)
+            bolt(p)
         }
     }
 }
 
-private fun DrawScope.sun(center: Offset, r: Float, rays: Boolean, phase: Float = 0f) {
-    if (rays) {
-        for (i in 0 until 8) {
-            val a = Math.toRadians(i * 45.0 + phase * 45.0)
-            drawLine(
-                PlannerColors.sun,
-                Offset(center.x + cos(a).toFloat() * r * 1.35f, center.y + sin(a).toFloat() * r * 1.35f),
-                Offset(center.x + cos(a).toFloat() * r * 1.8f, center.y + sin(a).toFloat() * r * 1.8f),
-                strokeWidth = r * 0.22f,
-                cap = StrokeCap.Round
-            )
-        }
+private fun DrawScope.sun(p: PlannerPalette, center: Offset, r: Float, phase: Float) {
+    for (i in 0 until 8) {
+        val a = Math.toRadians(i * 45.0 + phase * 45.0)
+        drawLine(
+            p.sun,
+            Offset(center.x + cos(a).toFloat() * r * 1.35f, center.y + sin(a).toFloat() * r * 1.35f),
+            Offset(center.x + cos(a).toFloat() * r * 1.8f, center.y + sin(a).toFloat() * r * 1.8f),
+            strokeWidth = r * 0.22f,
+            cap = StrokeCap.Round
+        )
     }
-    drawCircle(PlannerColors.sun, r, center)
+    drawCircle(p.sun, r, center)
 }
 
-private fun DrawScope.cloud(dy: Float, color: Color = PlannerColors.cloud, drift: Float = 0f) {
+private fun DrawScope.cloud(dy: Float, color: Color, drift: Float) {
     val w = size.width
     val h = size.height
     val y = h * (0.58f + dy)
@@ -117,7 +114,7 @@ private fun DrawScope.cloud(dy: Float, color: Color = PlannerColors.cloud, drift
     )
 }
 
-private fun DrawScope.flakes(n: Int, startIndex: Int = 0, phase: Float = 0f) {
+private fun DrawScope.flakes(p: PlannerPalette, n: Int, startIndex: Int = 0, phase: Float) {
     val w = size.width
     val h = size.height
     for (i in startIndex until startIndex + n) {
@@ -127,7 +124,7 @@ private fun DrawScope.flakes(n: Int, startIndex: Int = 0, phase: Float = 0f) {
         for (k in 0 until 3) {
             val a = Math.toRadians(k * 60.0)
             drawLine(
-                PlannerColors.snow.copy(alpha = 1f - fall * fall),
+                p.snow.copy(alpha = 1f - fall * fall),
                 Offset(c.x - cos(a).toFloat() * r, c.y - sin(a).toFloat() * r),
                 Offset(c.x + cos(a).toFloat() * r, c.y + sin(a).toFloat() * r),
                 strokeWidth = w * 0.03f,
@@ -137,7 +134,7 @@ private fun DrawScope.flakes(n: Int, startIndex: Int = 0, phase: Float = 0f) {
     }
 }
 
-private fun DrawScope.drops(n: Int, phase: Float = 0f) {
+private fun DrawScope.drops(n: Int, phase: Float) {
     val w = size.width
     val h = size.height
     for (i in 0 until n) {
@@ -154,10 +151,10 @@ private fun DrawScope.drops(n: Int, phase: Float = 0f) {
     }
 }
 
-private fun DrawScope.bolt() {
+private fun DrawScope.bolt(p: PlannerPalette) {
     val w = size.width
     val h = size.height
-    val p = Path().apply {
+    val path = Path().apply {
         moveTo(w * 0.55f, h * 0.66f)
         lineTo(w * 0.44f, h * 0.84f)
         lineTo(w * 0.53f, h * 0.84f)
@@ -166,7 +163,7 @@ private fun DrawScope.bolt() {
         lineTo(w * 0.55f, h * 0.78f)
         close()
     }
-    drawPath(p, PlannerColors.sun)
+    drawPath(path, p.sun)
 }
 
 private fun DrawScope.fog() {
@@ -183,10 +180,10 @@ private fun DrawScope.fog() {
     }
 }
 
-private fun DrawScope.moon() {
+private fun DrawScope.moon(p: PlannerPalette) {
     val c = Offset(size.width / 2, size.height / 2)
     val r = size.minDimension * 0.3f
     drawCircle(Color(0xFF6E86B8), r, c)
     // the crescent is cut out with the card colour behind the icon
-    drawCircle(PlannerColors.surface, r * 0.85f, Offset(c.x + r * 0.45f, c.y - r * 0.3f))
+    drawCircle(p.surface, r * 0.85f, Offset(c.x + r * 0.45f, c.y - r * 0.3f))
 }

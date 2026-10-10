@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- home-screen widgets: the planner card look (warm glow top left, cool bottom right) -->
+    <color name="ski_widget_bg_start">#FFFFF4E6</color>
+    <color name="ski_widget_bg_end">#FFEAF1FA</color>
+    <color name="ski_widget_ink">#FF17233D</color>
+    <color name="ski_widget_ink_muted">#FF4A566A</color>
+    <color name="ski_widget_eyebrow">#FF7C4A07</color>
+    <color name="ski_widget_outline">#FFE2E7EF</color>
+</resources>

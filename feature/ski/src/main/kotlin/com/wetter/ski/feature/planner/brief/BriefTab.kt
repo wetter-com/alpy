@@ -171,12 +171,10 @@ fun BriefTab(
         ) {
             when (phase) {
                 BriefPhase.GENERAL -> GeneralContent(viewModel, onOpenResort, onSetUpTrip)
-                BriefPhase.COUNTDOWN -> CountdownContent(
-                    resort,
-                    ChronoUnit.DAYS.between(LocalDate.now(), settings.trip!!.startDate).coerceAtLeast(0),
-                    onOpenResort,
-                    onOpenInsights
-                )
+                BriefPhase.COUNTDOWN -> {
+                    val days = ChronoUnit.DAYS.between(LocalDate.now(), settings.trip!!.startDate).coerceAtLeast(0)
+                    CountdownContent(resort, days, repo.snowBeforeTrip(resort.id, days), onOpenResort, onOpenInsights)
+                }
                 BriefPhase.EVENING -> EveningContent(
                     repo.eveningBrief(resort.id),
                     resort,
@@ -315,6 +313,7 @@ private fun ColumnScope.MorningContent(
 private fun ColumnScope.CountdownContent(
     resort: Resort,
     days: Long,
+    snowRange: String,
     onOpenResort: (String) -> Unit,
     onOpenInsights: (String) -> Unit
 ) {
@@ -347,7 +346,7 @@ private fun ColumnScope.CountdownContent(
     PlannerCard(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.ski_planner_brief_snow_before_trip), style = MaterialTheme.typography.titleLarge)
         Text(
-            if (days <= 2) "8 – 14 cm" else "10 – 25 cm",
+            snowRange,
             style = MaterialTheme.typography.displaySmall,
             modifier = Modifier.padding(vertical = 4.dp)
         )

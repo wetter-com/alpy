@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ski_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/ski_widget_bg"
+    android:padding="16dp">
+
+    <!-- the weather icon sits in the top corner, next to the eyebrow and the title -->
+    <ImageView
+        android:id="@+id/ski_widget_weather"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|end"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/ski_widget_eyebrow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="52dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.08"
+            android:maxLines="1"
+            android:text="@string/ski_planner_widget_trip_name"
+            android:textAllCaps="true"
+            android:textColor="@color/ski_widget_eyebrow"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/ski_widget_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="52dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-black"
+            android:maxLines="1"
+            android:text="@string/ski_planner_widget_no_trip_title"
+            android:textColor="@color/ski_widget_ink"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/ski_widget_line1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="@string/ski_planner_widget_no_trip_text"
+            android:textColor="@color/ski_widget_ink_muted"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/ski_widget_line2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:textColor="@color/ski_widget_ink"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

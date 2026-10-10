@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ski_planner_widget_trip_name">Skitrip</string>
+    <string name="ski_planner_widget_trip_description">Countdown bis zum Trip, der erwartete Schnee und der Plan für den Tag.</string>
+    <string name="ski_planner_widget_snow_name">Schneebericht</string>
+    <string name="ski_planner_widget_snow_description">Neuschnee, Schneehöhe und offene Lifte deiner Lieblings-Skigebiete.</string>
+    <string name="ski_planner_widget_no_trip_title">Kein Trip geplant</string>
+    <string name="ski_planner_widget_no_trip_text">Plane einen Skitag und wir behalten den Schnee für dich im Blick.</string>
+    <string name="ski_planner_widget_countdown">Countdown · %1$s</string>
+    <string name="ski_planner_widget_snow_before">Schnee bis zu deinem Trip: %1$s</string>
+    <string name="ski_planner_widget_first_lift">Erster Lift %1$s · %2$s Fahrt</string>
+    <string name="ski_planner_widget_ski_day_today">Heute ist Skitag</string>
+    <string name="ski_planner_widget_ski_day_of">Skitag %1$d von %2$d</string>
+    <string name="ski_planner_widget_plan_holds">Dein Plan steht</string>
+    <string name="ski_planner_widget_plan_changed">Über Nacht hat sich etwas geändert: sieh ins Briefing</string>
+    <string name="ski_planner_widget_leave_by">Losfahren bis %1$s · erster Lift %2$s</string>
+    <string name="ski_planner_widget_updated">Aktualisiert %1$s</string>
+    <string name="ski_planner_widget_col_new">Neu</string>
+    <string name="ski_planner_widget_col_depth">Höhe</string>
+    <string name="ski_planner_widget_col_lifts">Lifte</string>
+    <string name="ski_planner_widget_snow_empty">Füge in der App Lieblings-Skigebiete hinzu, um hier ihren Schnee zu sehen.</string>
+</resources>

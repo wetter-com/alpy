@@ -57,7 +57,7 @@ import com.wetter.ski.feature.planner.navigation.PlannerTab
 
 private data class TabItem(
     val tab: PlannerTab,
-    @StringRes val label: Int,
+    @param:StringRes val label: Int,
     val icon: ImageVector,
     val selectedIcon: ImageVector,
 )

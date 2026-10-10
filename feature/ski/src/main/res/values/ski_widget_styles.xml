@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- snow widget columns: new snow, depth, lifts -->
+    <style name="SkiWidgetValue">
+        <item name="android:layout_width">60dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/ski_widget_ink_muted</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="SkiWidgetLabel" parent="SkiWidgetValue">
+        <item name="android:textSize">10sp</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+</resources>

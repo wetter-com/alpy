@@ -81,7 +81,7 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 /** How each purpose is explained to the user: who gets which data, for what. */
-private data class PurposeText(val icon: ImageVector, @StringRes val title: Int, @StringRes val text: Int)
+private data class PurposeText(val icon: ImageVector, @param:StringRes val title: Int, @param:StringRes val text: Int)
 
 private val PurposeTexts = mapOf(
     ConsentPurpose.MAP_SERVICES to PurposeText(

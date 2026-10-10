@@ -2,6 +2,7 @@ package com.wetter.ski.feature.planner.data
 
 import android.content.Context
 import androidx.core.content.edit
+import com.wetter.ski.feature.planner.widget.PlannerWidgets
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,6 +27,7 @@ data class PlannerSettings(
 
 /** Local persistence of the planner set-up (SharedPreferences). */
 class PlannerStore(context: Context) {
+    private val appContext = context.applicationContext
     private val prefs = context.getSharedPreferences("ski_planner", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
     private val _settings = MutableStateFlow(read())
@@ -34,6 +36,7 @@ class PlannerStore(context: Context) {
     fun update(transform: (PlannerSettings) -> PlannerSettings) {
         _settings.update(transform)
         write(_settings.value)
+        PlannerWidgets.refresh(appContext)
     }
 
     fun toggleFavourite(resortId: String) = update {
@@ -43,6 +46,7 @@ class PlannerStore(context: Context) {
     fun reset() {
         prefs.edit { clear() }
         _settings.value = PlannerSettings()
+        PlannerWidgets.refresh(appContext)
     }
 
     private fun read(): PlannerSettings {

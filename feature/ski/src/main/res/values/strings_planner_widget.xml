@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ski_planner_widget_trip_name">Ski trip</string>
+    <string name="ski_planner_widget_trip_description">Countdown to your trip, the snow to expect and the plan for the day.</string>
+    <string name="ski_planner_widget_snow_name">Snow report</string>
+    <string name="ski_planner_widget_snow_description">Fresh snow, snow depth and open lifts of your favourite resorts.</string>
+    <string name="ski_planner_widget_no_trip_title">No trip planned</string>
+    <string name="ski_planner_widget_no_trip_text">Plan a ski day and we keep an eye on the snow for you.</string>
+    <string name="ski_planner_widget_countdown">Countdown · %1$s</string>
+    <string name="ski_planner_widget_snow_before">Snow before your trip: %1$s</string>
+    <string name="ski_planner_widget_first_lift">First lift %1$s · %2$s drive</string>
+    <string name="ski_planner_widget_ski_day_today">Ski day today</string>
+    <string name="ski_planner_widget_ski_day_of">Ski day %1$d of %2$d</string>
+    <string name="ski_planner_widget_plan_holds">Your plan still holds</string>
+    <string name="ski_planner_widget_plan_changed">Something changed overnight: check the brief</string>
+    <string name="ski_planner_widget_leave_by">Leave by %1$s · first lift %2$s</string>
+    <string name="ski_planner_widget_updated">Updated %1$s</string>
+    <string name="ski_planner_widget_col_new">New</string>
+    <string name="ski_planner_widget_col_depth">Depth</string>
+    <string name="ski_planner_widget_col_lifts">Lifts</string>
+    <string name="ski_planner_widget_snow_empty">Add favourite resorts in the app to see their snow here.</string>
+</resources>
