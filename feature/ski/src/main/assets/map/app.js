@@ -49,7 +49,7 @@ const LIFT_TYPE = {
 };
 const LIFT_ORDER = ["cable_car", "funicular", "gondola", "mixed_lift", "chair_lift", "t-bar", "j-bar", "drag_lift", "platter", "rope_tow", "magic_carpet"];
 
-const state = { area: "portes-du-soleil", data: {}, cams: [], markers: [], selected: null, is3d: true, ride: null, cloudHour: 0,
+const state = { area: "portes-du-soleil", data: {}, cams: [], selected: null, is3d: true, ride: null, cloudHour: 0,
   winter: true, theme: "light", cabins: true, flyToken: 0 };
 const $ = (id) => document.getElementById(id);
 
@@ -146,7 +146,41 @@ function addAreaLayers() {
       "text-font": ["Noto Sans Bold"], "text-size": size, "text-anchor": "bottom", "symbol-sort-key": ["-", 0, ["get", "ele"]], "text-padding": 14 });
   const peakPaint = { "text-color": THEMES.light.ink, "text-halo-color": THEMES.light.halo, "text-halo-width": 1.8 };
   map.addLayer({ id: "peaks", type: "symbol", source: "area", minzoom: 10.5, filter: ["all", ["==", ["get", "kind"], "peak"], [">=", ["get", "ele"], 2200]], layout: peakLayout(12), paint: peakPaint });
+  map.addSource("livecams", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addImage("livecam-pin", livecamPin(), { pixelRatio: PIN_RATIO });
   map.addLayer({ id: "peaks-minor", type: "symbol", source: "area", minzoom: 13.2, filter: ["all", ["==", ["get", "kind"], "peak"], ["<", ["get", "ele"], 2200]], layout: peakLayout(11), paint: peakPaint });
+}
+
+/*
+ * Livecams are a symbol layer inside the map, not HTML markers: HTML markers are moved by script after each map frame
+ * and composited separately by the WebView, so on 3D terrain they lagged a frame and hopped whenever terrain tiles
+ * of another detail level loaded (the flicker and vibration). Symbols are drawn with the terrain in the same frame.
+ */
+function addLivecamLayer() {
+  map.addLayer({ id: "livecams", type: "symbol", source: "livecams",
+    layout: { "icon-image": "livecam-pin", "icon-anchor": "bottom", "icon-allow-overlap": true, "icon-ignore-placement": true,
+      "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.7, 14, 1] } });
+}
+const PIN_RATIO = 2;
+/** The livecam pin: a white rounded tile with a navy camera, a red live dot and a pointer, like the app's glass tiles. */
+function livecamPin() {
+  const s = PIN_RATIO, w = 40 * s, h = 48 * s, c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d"), ink = "#14213a", tile = 34 * s, x = (w - tile) / 2, y = 4 * s, r = 11 * s;
+  g.shadowColor = "rgba(20,33,58,0.35)"; g.shadowBlur = 6 * s; g.shadowOffsetY = 2 * s;
+  g.fillStyle = "#ffffff";
+  g.beginPath(); g.roundRect(x, y, tile, tile, r); g.fill();
+  g.beginPath(); g.moveTo(w / 2 - 6 * s, y + tile - 1); g.lineTo(w / 2, h - 2 * s); g.lineTo(w / 2 + 6 * s, y + tile - 1); g.fill();
+  g.shadowColor = "transparent";
+  // camera body and lens
+  g.fillStyle = ink;
+  g.beginPath(); g.roundRect(x + 8 * s, y + 11 * s, 14 * s, 12 * s, 3 * s); g.fill();
+  g.beginPath(); g.moveTo(x + 22 * s, y + 15 * s); g.lineTo(x + 27 * s, y + 12 * s); g.lineTo(x + 27 * s, y + 22 * s); g.lineTo(x + 22 * s, y + 19 * s); g.fill();
+  g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x + 15 * s, y + 17 * s, 3 * s, 0, Math.PI * 2); g.fill();
+  // live dot
+  g.fillStyle = "#e0343b"; g.strokeStyle = "#ffffff"; g.lineWidth = 2 * s;
+  g.beginPath(); g.arc(x + tile - 3 * s, y + 3 * s, 5 * s, 0, Math.PI * 2); g.fill(); g.stroke();
+  return g.getImageData(0, 0, w, h);
 }
 
 // ---------- cloud shadows ----------
@@ -173,21 +207,9 @@ function applyCloudHour(i) {
 // ---------- livecams ----------
 const camImage = (pattern, w, h) => pattern.replace("<<WIDTH>>", w).replace("<<HEIGHT>>", h);
 function renderCams() {
-  state.markers.forEach((m) => m.remove()); state.markers = [];
-  const show = document.querySelector('[data-layer="livecams"]').checked;
-  for (const cam of state.cams.filter((c) => c.area === state.area)) {
-    const el = document.createElement("div");
-    el.className = "cam-marker"; el.title = cam.title;
-    el.style.backgroundImage = `url(${camImage(cam.thumbnail, 200, 200)})`;
-    el.innerHTML = '<span class="dot"></span>';
-    el.style.display = show ? "block" : "none";
-    el.addEventListener("click", (e) => { e.stopPropagation(); openCam(cam); });
-    // fully visible even when a ridge covers the spot (the occlusion test flips near ridges and made the tiles flicker),
-    // and positioned to the subpixel so they glide with the camera instead of jumping between pixels
-    const marker = new maplibregl.Marker({ element: el, anchor: "bottom", opacity: "1", opacityWhenCovered: "1", subpixelPositioning: true })
-      .setLngLat([cam.lng, cam.lat]).addTo(map);
-    state.markers.push(marker);
-  }
+  const cams = state.cams.filter((c) => c.area === state.area);
+  map.getSource("livecams")?.setData({ type: "FeatureCollection",
+    features: cams.map((c) => ({ type: "Feature", geometry: { type: "Point", coordinates: [c.lng, c.lat] }, properties: { id: c.id } })) });
 }
 let camTimer;
 function openCam(cam) {
@@ -272,13 +294,15 @@ function showFeature(f) {
 map.on("click", (e) => {
   if (state.ride) return stopRide();
   const box = [[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]];
+  const cam = map.getLayer("livecams") && map.queryRenderedFeatures(e.point, { layers: ["livecams"] })[0];
+  if (cam) return openCam(state.cams.find((c) => c.id === cam.properties.id));
   const hits = map.queryRenderedFeatures(box, { layers: ["lifts", "pistes"] });
   const f = hits.find((h) => h.layer.id === "lifts") || hits[0];
   if (f) showFeature(f);
   else if (EMBEDDED) { select(null); notify("onDismiss", {}); }
   else if ($("sheet").classList.contains("open")) closeSheet();
 });
-map.on("mousemove", (e) => { const h = map.queryRenderedFeatures(e.point, { layers: ["lifts", "pistes"] }); map.getCanvas().style.cursor = h.length ? "pointer" : ""; });
+map.on("mousemove", (e) => { const h = map.queryRenderedFeatures(e.point, { layers: ["lifts", "pistes", "livecams"] }); map.getCanvas().style.cursor = h.length ? "pointer" : ""; });
 
 // ---------- ride along (camera follows a lift or piste) ----------
 function densify(coords) {
@@ -447,7 +471,7 @@ document.querySelectorAll("[data-layer]").forEach((cb) => cb.onchange = () => {
   const on = cb.checked, vis = on ? "visible" : "none";
   const groups = { pistes: ["piste-glow", "piste-casing", "pistes", "piste-labels"], lifts: ["lift-casing", "lifts", "stations", "cabins", "lift-labels"], peaks: ["peaks", "peaks-minor"], clouds: ["clouds"] };
   switch (cb.dataset.layer) {
-    case "livecams": state.markers.forEach((m) => m.getElement().style.display = on ? "block" : "none"); break;
+    case "livecams": map.setLayoutProperty("livecams", "visibility", vis); break;
     case "clouds": clouds.visible = on; $("cloudsBar").classList.toggle("hidden", !on); map.setLayoutProperty("clouds", "visibility", vis); break;
     case "winter": state.winter = on; applyLook(); break;
     default: groups[cb.dataset.layer].forEach((id) => map.setLayoutProperty(id, "visibility", vis));
@@ -464,6 +488,7 @@ map.on("load", async () => {
   cloudProvider = new CloudShadowProvider(cloudSample);
   $("cloudsTime").max = Math.min(12, cloudSample.hours.length - 1);
   addCloudLayer();
+  addLivecamLayer();
   const initial = PARAMS.get("area");
   await setArea(AREAS[initial] ? initial : state.area, !PARAMS.get("focus"));
   if (PARAMS.get("focus")) { const [lng, lat, zoom] = PARAMS.get("focus").split(",").map(Number); skiMap.focus(lng, lat, zoom || 13.2); }

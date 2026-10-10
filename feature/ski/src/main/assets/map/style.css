@@ -64,12 +64,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, 
 .cam-time { position: absolute; right: 10px; bottom: 8px; color: #fff; font-size: 12px; text-shadow: 0 1px 3px #000; }
 .note { font-size: 12px; background: #fff7e0; border-radius: 8px; padding: 8px 10px; color: #6b5200; margin-top: 8px; }
 
-.cam-marker { width: 46px; height: 46px; border-radius: 14px; border: 2.5px solid #fff; background: #c9d6e6 center/cover no-repeat;
-  box-shadow: 0 6px 18px rgba(20,33,58,.35); cursor: pointer; position: relative; }
-.cam-marker::after { content: ""; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #fff; }
-.cam-marker .dot { position: absolute; right: -5px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: #e0343b; border: 2px solid #fff;
-  animation: live-pulse 2s ease-out infinite; }
-@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(224,52,59,.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(224,52,59,0); } }
 
 .panel { position: absolute; right: 62px; top: calc(128px + var(--safe-top)); z-index: 6; background: var(--surface); border-radius: 14px; padding: 12px 14px;
   box-shadow: 0 4px 20px rgba(0,0,0,.25); display: none; width: 220px; }
