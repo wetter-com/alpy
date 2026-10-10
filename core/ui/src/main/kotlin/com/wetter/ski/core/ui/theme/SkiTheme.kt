@@ -22,7 +22,8 @@ import androidx.compose.ui.unit.sp
  */
 object SkiTheme {
     val colors: SkiColors
-        @Composable @ReadOnlyComposable get() = LocalSkiColors.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSkiColors.current
 }
 
 @Composable

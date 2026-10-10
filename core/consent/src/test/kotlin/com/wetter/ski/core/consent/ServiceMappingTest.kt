@@ -31,5 +31,8 @@ class ServiceMappingTest {
     @Test fun `ignored services do not count for pay or okay`() =
         assertEquals(true, ServiceMapping(purIgnore = setOf("t-ga")).decision(listOf(esri, aws, ga)).allAccepted)
 
-    @Test fun `decision date is the latest choice`() = assertEquals(30L, ServiceMapping().decision(listOf(esri, aws, ga)).decidedAtMillis)
+    @Test fun `decision date is the latest choice`() = assertEquals(
+        30L,
+        ServiceMapping().decision(listOf(esri, aws, ga)).decidedAtMillis
+    )
 }

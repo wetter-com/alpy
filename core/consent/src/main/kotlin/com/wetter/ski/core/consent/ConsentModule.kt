@@ -15,7 +15,8 @@ fun consentModule(config: ConsentConfig, logoRes: Int? = null) = module {
     single {
         val context: Context = get()
         val engine = if (config.usesUsercentrics) {
-            UsercentricsConsentEngine(context, config, ServiceMapping(config.templateIds, purIgnore = config.purIgnoreTemplateIds), logoRes)
+            val mapping = ServiceMapping(config.templateIds, purIgnore = config.purIgnoreTemplateIds)
+            UsercentricsConsentEngine(context, config, mapping, logoRes)
         } else {
             LocalConsentEngine(context.getSharedPreferences("ski_consent", Context.MODE_PRIVATE))
         }

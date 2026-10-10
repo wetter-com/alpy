@@ -3,15 +3,15 @@ package com.wetter.ski.feature.planner
 import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.Trip
 import com.wetter.ski.feature.planner.notify.BriefNotifications
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
 
 class NotificationTimingTest {
     private val berlin = ZoneId.of("Europe/Berlin")

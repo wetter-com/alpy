@@ -5,6 +5,11 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.svg.SvgDecoder
+import com.wetter.ski.core.consent.ConsentConfig
+import com.wetter.ski.core.consent.SkiConsentManager
+import com.wetter.ski.core.consent.consentModule
+import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.core.host.LegalLinks
 import com.wetter.ski.core.network.MatlocqConfig
 import com.wetter.ski.core.network.networkModule
 import com.wetter.ski.demo.host.demoHostModule
@@ -13,11 +18,6 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
-import com.wetter.ski.core.consent.ConsentConfig
-import com.wetter.ski.core.consent.SkiConsentManager
-import com.wetter.ski.core.consent.consentModule
-import com.wetter.ski.core.host.ConsentPurpose
-import com.wetter.ski.core.host.LegalLinks
 import org.koin.dsl.module
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
@@ -35,7 +35,7 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
                 flavorModule,
                 networkModule(MatlocqConfig.fromBuildConfig(), debugLogging = BuildConfig.DEBUG),
                 skiFeatureModule,
-                consentModule(consentConfig(), logoRes = R.mipmap.ic_launcher),
+                consentModule(consentConfig(), logoRes = R.drawable.launcher_artwork),
                 module { single { LegalLinks(BuildConfig.PRIVACY_POLICY_URL, BuildConfig.IMPRINT_URL) } },
             )
         }
@@ -60,7 +60,10 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
             purIgnoreTemplateIds = ids(BuildConfig.UC_PUR_IGNORE),
             resurfaceAtMillis = BuildConfig.CONSENT_RESURFACE_DATE.takeIf { it.isNotBlank() }?.let {
                 runCatching {
-                    OffsetDateTime.parse(it, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm XXX")).toInstant().toEpochMilli()
+                    OffsetDateTime.parse(
+                        it,
+                        DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm XXX")
+                    ).toInstant().toEpochMilli()
                 }.getOrNull()
             },
             debug = BuildConfig.DEBUG,

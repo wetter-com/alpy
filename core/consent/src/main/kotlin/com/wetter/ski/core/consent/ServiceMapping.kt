@@ -31,7 +31,9 @@ class ServiceMapping(
         val granted = ConsentPurpose.entries.filterTo(mutableSetOf()) { p ->
             servicesFor(p, services).let { it.isNotEmpty() && it.all(CmpService::accepted) }
         }
-        val decidedAt = ConsentPurpose.entries.flatMap { servicesFor(it, services) }.mapNotNull { it.decidedAtMillis }.maxOrNull()
+        val decidedAt = ConsentPurpose.entries.flatMap {
+            servicesFor(it, services)
+        }.mapNotNull { it.decidedAtMillis }.maxOrNull()
         val counted = services.filter { it.templateId !in purIgnore }
         return ConsentDecision(granted, decidedAt, allAccepted = counted.all(CmpService::accepted))
     }

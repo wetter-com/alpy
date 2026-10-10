@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package com.wetter.ski.feature.planner.brief
 
 import androidx.compose.foundation.background
@@ -63,17 +65,23 @@ fun FirstLiftLine(firstLift: String, driveMinutes: Int) {
             withStyle(SpanStyle(fontWeight = FontWeight.ExtraBold)) { append(firstLift) }
             append(" · ${formatDrive(driveMinutes)} drive")
         },
-        style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted, fontSize = 17.sp,
+        style = MaterialTheme.typography.bodyLarge,
+        color = PlannerColors.inkMuted,
+        fontSize = 17.sp,
     )
 }
 
 /** Timeline card of the evening brief: best window and the plan steps. */
 @Composable
-fun BriefTimelineCard(brief: EveningBrief, compact: Boolean = false, modifier: Modifier = Modifier) {
+fun BriefTimelineCard(brief: EveningBrief, modifier: Modifier = Modifier, compact: Boolean = false) {
     PlannerCard(modifier.fillMaxWidth()) {
         BestWindowTimeline(brief.timelineFrom, brief.timelineTo, brief.bestFrom, brief.bestTo)
         Spacer(Modifier.height(8.dp))
-        if (compact) brief.steps.take(3).forEach { PlanStepRow(it, showDetail = false) } else brief.steps.forEach { PlanStepRow(it) }
+        if (compact) {
+            brief.steps.take(COMPACT_STEPS).forEach { PlanStepRow(it, showDetail = false) }
+        } else {
+            brief.steps.forEach { PlanStepRow(it) }
+        }
     }
 }
 
@@ -84,13 +92,25 @@ fun BriefHighlightTiles(resort: Resort) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         PlannerCard(Modifier.weight(1f)) {
             WeatherGlyph(WeatherState.LIGHT_SNOW, Modifier.size(32.dp))
-            Text("${resort.newSnowCm} cm", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 6.dp))
+            Text(
+                "${resort.newSnowCm} cm",
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(top = 6.dp)
+            )
             Text("fresh snow overnight", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
         }
         PlannerCard(Modifier.weight(1f)) {
             WeatherGlyph(WeatherState.SUNNY, Modifier.size(32.dp))
-            Text(sunTime ?: "Sun", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 6.dp))
-            Text(resort.sunNote.replace(sunTime ?: "", "").trim().lowercase(), style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
+            Text(
+                sunTime ?: "Sun",
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+            Text(
+                resort.sunNote.replace(sunTime ?: "", "").trim().lowercase(),
+                style = MaterialTheme.typography.bodyMedium,
+                color = PlannerColors.inkMuted
+            )
         }
     }
 }
@@ -110,33 +130,78 @@ fun SampleEveningBrief(brief: EveningBrief, resort: Resort, modifier: Modifier =
 @Composable
 fun PlanStepRow(step: PlanStep, active: Boolean = false, done: Boolean = false, showDetail: Boolean = true) {
     Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), verticalAlignment = Alignment.Top) {
-        Text(step.time, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold,
-            color = if (done) PlannerColors.inkFaint else PlannerColors.ink, modifier = Modifier.width(62.dp))
+        Text(
+            step.time,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = if (done) PlannerColors.inkFaint else PlannerColors.ink,
+            modifier = Modifier.width(62.dp)
+        )
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (active) { Box(Modifier.size(8.dp).clip(CircleShape).background(PlannerColors.ink)); Spacer(Modifier.width(6.dp)) }
-                Text(step.title, style = MaterialTheme.typography.bodyLarge, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
-                    color = if (done) PlannerColors.inkFaint else PlannerColors.ink)
+                if (active) {
+                    Box(
+                        Modifier.size(8.dp).clip(CircleShape).background(PlannerColors.ink)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                }
+                Text(
+                    step.title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+                    color = if (done) PlannerColors.inkFaint else PlannerColors.ink
+                )
             }
-            if (showDetail) step.detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted) }
-            if (showDetail && step.couldChange) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
-                DataAgeIcon(); Spacer(Modifier.width(5.dp)); Text("Could change", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = PlannerColors.warnInk)
+            if (showDetail) {
+                step.detail?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = PlannerColors.inkMuted
+                    )
+                }
+            }
+            if (showDetail && step.couldChange) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+                    DataAgeIcon()
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        "Could change",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = PlannerColors.warnInk
+                    )
+                }
             }
         }
     }
 }
 
 /** Morning update (moodboard): "Your plan still holds" and only the overnight changes. */
+@Suppress("LongMethod")
 @Composable
 fun MorningUpdateCard(update: MorningUpdate, modifier: Modifier = Modifier) {
     PlannerCard(modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(38.dp).clip(CircleShape).background(if (update.planStillHolds) PlannerColors.ink else PlannerColors.warn), contentAlignment = Alignment.Center) {
-                Icon(if (update.planStillHolds) Icons.Filled.Check else Icons.Filled.PriorityHigh, null, tint = Color.White, modifier = Modifier.size(22.dp))
+            Box(
+                Modifier.size(
+                    38.dp
+                ).clip(CircleShape).background(if (update.planStillHolds) PlannerColors.ink else PlannerColors.warn),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    if (update.planStillHolds) Icons.Filled.Check else Icons.Filled.PriorityHigh,
+                    null,
+                    tint = Color.White,
+                    modifier = Modifier.size(22.dp)
+                )
             }
             Spacer(Modifier.width(14.dp))
             Column {
-                Text(if (update.planStillHolds) "Your plan still holds" else "Your plan changed", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    if (update.planStillHolds) "Your plan still holds" else "Your plan changed",
+                    style = MaterialTheme.typography.titleLarge
+                )
                 Text(update.summary, style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
             }
         }
@@ -148,16 +213,32 @@ fun MorningUpdateCard(update: MorningUpdate, modifier: Modifier = Modifier) {
                     when {
                         c.from.isEmpty() -> DataAgeIcon(size = 18.dp)
                         c.kind == ChangeKind.SNOW -> WeatherGlyph(WeatherState.LIGHT_SNOW, Modifier.size(34.dp))
-                        c.kind == ChangeKind.LIFT -> Icon(PlannerIcons.Gondola, null, tint = PlannerColors.ink, modifier = Modifier.size(26.dp))
-                        c.kind == ChangeKind.WIND -> Icon(PlannerIcons.Wind, null, tint = PlannerColors.ink, modifier = Modifier.size(26.dp))
-                        else -> Icon(PlannerIcons.Temperature, null, tint = PlannerColors.ink, modifier = Modifier.size(26.dp))
+                        c.kind == ChangeKind.LIFT -> Icon(
+                            PlannerIcons.Gondola,
+                            null,
+                            tint = PlannerColors.ink,
+                            modifier = Modifier.size(26.dp)
+                        )
+                        c.kind == ChangeKind.WIND -> Icon(
+                            PlannerIcons.Wind,
+                            null,
+                            tint = PlannerColors.ink,
+                            modifier = Modifier.size(26.dp)
+                        )
+                        else -> Icon(
+                            PlannerIcons.Temperature,
+                            null,
+                            tint = PlannerColors.ink,
+                            modifier = Modifier.size(26.dp)
+                        )
                     }
                 }
                 Column(Modifier.weight(1f)) {
                     Text(c.title, style = MaterialTheme.typography.titleMedium)
                     Text(
                         if (c.from.isNotEmpty()) changeText(c.from, c.to) else AnnotatedString(c.note.orEmpty()),
-                        style = MaterialTheme.typography.bodyMedium, fontWeight = if (c.from.isEmpty()) FontWeight.Bold else FontWeight.Normal,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (c.from.isEmpty()) FontWeight.Bold else FontWeight.Normal,
                         color = if (c.from.isEmpty()) PlannerColors.warnInk else PlannerColors.inkMuted,
                     )
                 }
@@ -189,20 +270,34 @@ fun LiftsNowCard(resort: Resort, expanded: Boolean, onToggle: (() -> Unit)?) {
             Text("Lifts right now", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             if (onToggle != null) {
                 Text(
-                    if (expanded) "Show less" else "See all ${resort.liftsTotal}", style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onToggle).padding(horizontal = 8.dp, vertical = 12.dp),
+                    if (expanded) "Show less" else "See all ${resort.liftsTotal}",
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.clip(
+                        RoundedCornerShape(12.dp)
+                    ).clickable(onClick = onToggle).padding(horizontal = 8.dp, vertical = 12.dp),
                 )
             } else {
                 Text("${resort.liftsOpen}/${resort.liftsTotal} open", style = MaterialTheme.typography.titleSmall)
             }
         }
         val atRisk = resort.lifts.firstOrNull { it.state == LiftState.COULD_CLOSE || it.state == LiftState.CLOSED }
-        val shown = if (expanded) resort.lifts else resort.lifts.filter { it != atRisk }.take(if (atRisk != null) 1 else 2) + listOfNotNull(atRisk)
+        val shown = if (expanded) {
+            resort.lifts
+        } else {
+            resort.lifts.filter {
+                it != atRisk
+            }.take(if (atRisk != null) 1 else 2) + listOfNotNull(atRisk)
+        }
         shown.forEach { lift ->
             HorizontalDivider(color = PlannerColors.outline)
             LiftRow(lift)
         }
-        if (resort.lifts.isEmpty()) Text("No live lift status for this resort.", style = MaterialTheme.typography.bodySmall)
+        if (resort.lifts.isEmpty()) {
+            Text(
+                "No live lift status for this resort.",
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
     }
 }
 
@@ -225,8 +320,16 @@ fun LiftRow(lift: LiftStatus) {
             }
         }
         Text(lift.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-        Text(lift.note, style = MaterialTheme.typography.bodyMedium, color = noteColor,
-            fontWeight = if (lift.state == LiftState.COULD_CLOSE || lift.state == LiftState.CLOSED) FontWeight.Bold else FontWeight.Normal)
+        Text(
+            lift.note,
+            style = MaterialTheme.typography.bodyMedium,
+            color = noteColor,
+            fontWeight = if (lift.state == LiftState.COULD_CLOSE || lift.state == LiftState.CLOSED) {
+                FontWeight.Bold
+            } else {
+                FontWeight.Normal
+            }
+        )
     }
 }
 
@@ -235,14 +338,24 @@ fun LiftRow(lift: LiftStatus) {
 fun LeaveByBanner(leaveBy: String, firstLift: String, driveMinutes: Int, modifier: Modifier = Modifier) {
     PlannerCard(modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(PlannerColors.primaryContainer), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(PlannerColors.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
                 Icon(Icons.Outlined.DirectionsCar, null, tint = PlannerColors.ink)
             }
             Spacer(Modifier.width(14.dp))
             Column {
                 Text("Leave by $leaveBy", style = MaterialTheme.typography.titleLarge)
-                Text("${formatDrive(driveMinutes)} drive · first lift $firstLift", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
+                Text(
+                    "${formatDrive(driveMinutes)} drive · first lift $firstLift",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = PlannerColors.inkMuted
+                )
             }
         }
     }
 }
+
+/** The evening brief shows three one-line steps (moodboard); the day plan has the rest. */
+private const val COMPACT_STEPS = 3

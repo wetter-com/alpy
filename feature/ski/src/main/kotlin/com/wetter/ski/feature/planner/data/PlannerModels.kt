@@ -14,14 +14,19 @@ enum class WeatherState { SUNNY, PARTLY_CLOUDY, CLOUDY, FOG, LIGHT_SNOW, HEAVY_S
 sealed interface Freshness {
     /** Live source, e.g. "Live · 4 min ago". */
     data class Live(val minutesAgo: Int) : Freshness
+
     /** Timestamped forecast or brief, e.g. "Updated 18:05". */
     data class Updated(val time: String) : Freshness
+
     /** Backup source with its age, e.g. "Lifts 3 h old · via TouriSpo". */
     data class Fallback(val what: String, val age: String, val source: String) : Freshness
+
     /** Not one of the live resorts: only basic static data. */
     data class NoLiveStatus(val source: String) : Freshness
+
     /** Forecast still uncertain, e.g. "Could change: summit wind may close the Gipfelbahn". */
     data class CouldChange(val reason: String) : Freshness
+
     /** Source down, last known data shown. */
     data class Degraded(val reason: String, val age: String) : Freshness
 }
@@ -133,7 +138,8 @@ data class MorningUpdate(
 
 data class DayForecast(val date: java.time.LocalDate, val label: String, val state: WeatherState, val newSnowCm: Int)
 
-data class ZoneSun(val zone: String, /** one entry per hour of [Insights.hours]: true = sun */ val sun: List<Boolean>)
+/** Sun or shade in a zone, with one entry per hour of [Insights.hours] in [sun] (true = sun). */
+data class ZoneSun(val zone: String, val sun: List<Boolean>)
 
 data class Insights(
     val resortId: String,

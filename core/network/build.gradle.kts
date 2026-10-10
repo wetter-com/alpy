@@ -25,10 +25,22 @@ android {
         buildConfigField(
             "String",
             "MATLOCQ_BASE_URL",
-            "\"${secret("snowthority.matlocq.baseUrl", "SNOWTHORITY_MATLOCQ_BASE_URL", "https://qa.api.wttr.io/web-app/v2/")}\"",
+            "\"${secret(
+                "snowthority.matlocq.baseUrl",
+                "SNOWTHORITY_MATLOCQ_BASE_URL",
+                "https://qa.api.wttr.io/web-app/v2/"
+            )}\"",
         )
-        buildConfigField("String", "MATLOCQ_TOKEN", "\"${secret("snowthority.matlocq.token", "SNOWTHORITY_MATLOCQ_TOKEN")}\"")
-        buildConfigField("String", "MATLOCQ_APP_ID", "\"${secret("snowthority.matlocq.appId", "SNOWTHORITY_MATLOCQ_APP_ID")}\"")
+        buildConfigField(
+            "String",
+            "MATLOCQ_TOKEN",
+            "\"${secret("snowthority.matlocq.token", "SNOWTHORITY_MATLOCQ_TOKEN")}\""
+        )
+        buildConfigField(
+            "String",
+            "MATLOCQ_APP_ID",
+            "\"${secret("snowthority.matlocq.appId", "SNOWTHORITY_MATLOCQ_APP_ID")}\""
+        )
     }
     buildFeatures { buildConfig = true }
     compileOptions {

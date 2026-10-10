@@ -57,5 +57,10 @@ data class SlopeShareUi(
 sealed interface CardWeatherState {
     data object Loading : CardWeatherState
     data object Unavailable : CardWeatherState
-    data class Loaded(val iconUrl: String?, val description: String?, val max: String, val min: String) : CardWeatherState
+    data class Loaded(
+        val iconUrl: String?,
+        val description: String?,
+        val max: String,
+        val min: String
+    ) : CardWeatherState
 }

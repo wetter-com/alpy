@@ -18,7 +18,10 @@ internal object NetworkReconnect {
         runCatching {
             connectivity.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
                 override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
-                    if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) main.post { manager.onNetworkAvailable() }
+                    if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                    ) {
+                        main.post { manager.onNetworkAvailable() }
+                    }
                 }
             })
         }

@@ -32,7 +32,10 @@ class LocalConsentEngine(
 
     override fun save(granted: Set<ConsentPurpose>): ConsentDecision {
         val at = now()
-        prefs.edit().putStringSet(KEY_GRANTED, granted.map { it.name }.toSet()).putLong(KEY_DECIDED_AT, at).putInt(KEY_VERSION, version).apply()
+        prefs.edit().putStringSet(
+            KEY_GRANTED,
+            granted.map { it.name }.toSet()
+        ).putLong(KEY_DECIDED_AT, at).putInt(KEY_VERSION, version).apply()
         return ConsentDecision(granted, at, allAccepted = granted.containsAll(ConsentPurpose.entries))
     }
 

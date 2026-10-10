@@ -18,9 +18,9 @@ import com.usercentrics.sdk.models.settings.UsercentricsConsentType
 import com.usercentrics.sdk.services.tcf.TCFDecisionUILayer
 import com.wetter.ski.core.host.ConsentFirstLayerEvent
 import com.wetter.ski.core.host.ConsentPurpose
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
-import kotlinx.coroutines.suspendCancellableCoroutine
 
 /**
  * Usercentrics, set up like the wetter.com app (`privacy/UsercentricsConsentService`): settings ID per country,
@@ -40,9 +40,17 @@ class UsercentricsConsentEngine(
 
     override suspend fun start(premium: Boolean): EngineStatus {
         val id = config.settingsIdFor(premium)
-        // another configuration (became premium): end the old session first, as `ConsentRepository.checkForUpdatedParameters`
+        // another configuration (became premium): end the old session first, as
+        // `ConsentRepository.checkForUpdatedParameters`
         if (settingsId != null && settingsId != id) {
-            runCatching { suspendCancellableCoroutine { c -> Usercentrics.instance.clearUserSession({ c.resume(Unit) }, { c.resume(Unit) }) } }
+            runCatching {
+                suspendCancellableCoroutine { c ->
+                    Usercentrics.instance.clearUserSession(
+                        { c.resume(Unit) },
+                        { c.resume(Unit) }
+                    )
+                }
+            }
         }
         settingsId = id
         // initialize() again after a failure is how the wetter.com app retries (reinitializeIfNot)
@@ -60,7 +68,15 @@ class UsercentricsConsentEngine(
         val cmp = Usercentrics.instance.getCMPData()
         tcf = cmp.settings.tcf2Enabled
         // wetter.com counts the TCF vendors; without TCF the services of the configuration
-        val partners = if (tcf) suspendCancellableCoroutine { c -> Usercentrics.instance.getTCFData { c.resume(it.vendors.size) } } else cmp.services.size
+        val partners = if (tcf) {
+            suspendCancellableCoroutine { c ->
+                Usercentrics.instance.getTCFData {
+                    c.resume(it.vendors.size)
+                }
+            }
+        } else {
+            cmp.services.size
+        }
         return EngineStatus(ready.shouldCollectConsent, decision(ready.consents), partners)
     }
 
@@ -78,13 +94,19 @@ class UsercentricsConsentEngine(
     }
 
     override fun acceptAll(): ConsentDecision = decision(
-        if (tcf) Usercentrics.instance.acceptAllForTCF(TCFDecisionUILayer.FIRST_LAYER, UsercentricsConsentType.EXPLICIT)
-        else Usercentrics.instance.acceptAll(UsercentricsConsentType.EXPLICIT),
+        if (tcf) {
+            Usercentrics.instance.acceptAllForTCF(TCFDecisionUILayer.FIRST_LAYER, UsercentricsConsentType.EXPLICIT)
+        } else {
+            Usercentrics.instance.acceptAll(UsercentricsConsentType.EXPLICIT)
+        },
     )
 
     override fun denyAll(): ConsentDecision = decision(
-        if (tcf) Usercentrics.instance.denyAllForTCF(TCFDecisionUILayer.FIRST_LAYER, UsercentricsConsentType.EXPLICIT)
-        else Usercentrics.instance.denyAll(UsercentricsConsentType.EXPLICIT),
+        if (tcf) {
+            Usercentrics.instance.denyAllForTCF(TCFDecisionUILayer.FIRST_LAYER, UsercentricsConsentType.EXPLICIT)
+        } else {
+            Usercentrics.instance.denyAll(UsercentricsConsentType.EXPLICIT)
+        },
     )
 
     override fun save(granted: Set<ConsentPurpose>): ConsentDecision {
@@ -108,12 +130,21 @@ class UsercentricsConsentEngine(
                 UsercentricsUserInteraction.GRANULAR -> SettingsInteraction.GRANULAR
                 else -> null
             }
-            val result = if (response != null && interaction != null) SettingsResult(interaction, decision(response.consents)) else null
+            val result = if (response != null && interaction != null) {
+                SettingsResult(
+                    interaction,
+                    decision(response.consents)
+                )
+            } else {
+                null
+            }
             if (c.isActive) c.resume(result)
         }
     }
 
-    private fun decision(consents: List<UsercentricsServiceConsent>) = mapping.decision(consents.map { it.toCmpService() })
+    private fun decision(consents: List<UsercentricsServiceConsent>) = mapping.decision(
+        consents.map { it.toCmpService() }
+    )
 
     private fun UsercentricsServiceConsent.toCmpService() =
         CmpService(templateId, dataProcessor, status, history.maxOfOrNull { it.timestampInMillis })

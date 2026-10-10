@@ -33,7 +33,8 @@ android {
         field("UC_ANALYTICS", "usercentrics.templateIds.analytics")
         // template IDs that do not count for pay or okay (wetter.com: Remote Config pur.services_ignore_list)
         field("UC_PUR_IGNORE", "usercentrics.purIgnoreTemplateIds")
-        // ask everyone again who decided before this moment, e.g. "2026-12-01 10:00 +01:00" (wetter.com: cmpResurfaceDate)
+        // ask everyone again who decided before this moment, e.g. "2026-12-01 10:00 +01:00" (wetter.com:
+        // cmpResurfaceDate)
         field("CONSENT_RESURFACE_DATE", "consent.resurfaceDate")
         field("BILLING_PREMIUM_PRODUCT_ID", "billing.premiumProductId")
         field("PRIVACY_POLICY_URL", "legal.privacyPolicyUrl")
@@ -58,6 +59,13 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+    // Android lint as in the wetter.com app (app.gradle.kts), without a baseline: any warning fails the build
+    lint {
+        checkDependencies = true
+        lintConfig = file("$rootDir/lint.xml")
+        warningsAsErrors = true
+        abortOnError = true
     }
     buildFeatures {
         compose = true
@@ -88,6 +96,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.bundles.unit.test)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

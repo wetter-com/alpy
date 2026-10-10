@@ -1,7 +1,5 @@
 package com.wetter.ski.feature.planner.home
 
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +14,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Description
@@ -33,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
@@ -58,7 +58,12 @@ fun FloatingNavBar(selected: PlannerTab, onSelect: (PlannerTab) -> Unit, modifie
     val shape = RoundedCornerShape(30.dp)
     Row(
         modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp).fillMaxWidth().height(76.dp)
-            .shadow(18.dp, shape, ambientColor = Color(0x22223A66), spotColor = Color(0x2A223A66))
+            .shadow(
+                18.dp,
+                shape,
+                ambientColor = PlannerColors.barShadowAmbient,
+                spotColor = PlannerColors.barShadowSpot
+            )
             .glass(shape, tint = Color.White.copy(alpha = 0.62f))
             .padding(6.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -69,12 +74,30 @@ fun FloatingNavBar(selected: PlannerTab, onSelect: (PlannerTab) -> Unit, modifie
                 Modifier.weight(1f).fillMaxSize().clip(RoundedCornerShape(24.dp))
                     .background(if (isSelected) PlannerColors.ink.copy(alpha = 0.08f) else Color.Transparent)
                     // read as "Brief, tab, selected" (the label below names it, so the icon has no description)
-                    .selectable(isSelected, remember { MutableInteractionSource() }, indication = null, role = Role.Tab) { onSelect(item.tab) },
-                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                    .selectable(
+                        isSelected,
+                        remember {
+                            MutableInteractionSource()
+                        },
+                        indication = null,
+                        role = Role.Tab
+                    ) { onSelect(item.tab) },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
             ) {
-                Icon(if (isSelected) item.selectedIcon else item.icon, null, tint = if (isSelected) PlannerColors.ink else PlannerColors.inkMuted, modifier = Modifier.size(25.dp))
-                Text(item.label, style = MaterialTheme.typography.labelMedium, fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
-                    color = if (isSelected) PlannerColors.ink else PlannerColors.inkMuted, modifier = Modifier.padding(top = 3.dp))
+                Icon(
+                    if (isSelected) item.selectedIcon else item.icon,
+                    null,
+                    tint = if (isSelected) PlannerColors.ink else PlannerColors.inkMuted,
+                    modifier = Modifier.size(25.dp)
+                )
+                Text(
+                    item.label,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
+                    color = if (isSelected) PlannerColors.ink else PlannerColors.inkMuted,
+                    modifier = Modifier.padding(top = 3.dp)
+                )
             }
         }
     }
@@ -82,4 +105,3 @@ fun FloatingNavBar(selected: PlannerTab, onSelect: (PlannerTab) -> Unit, modifie
 
 @Composable
 fun bottomBarInset() = FloatingBarHeight + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-

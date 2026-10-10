@@ -5,6 +5,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -51,6 +54,7 @@ enum class SkiGlyph(val codepoint: Char, val font: FontFamily) {
     WIND('', SnowIconFont),
     DROP('', SnowIconFont),
     SUN('', SnowIconFont),
+
     // sunrise / sunset are three stacked glyphs on the web (path1..3); rendered as one string
     SUNSET_1('', SnowIconFont),
     SUNSET_2('', SnowIconFont),
@@ -82,7 +86,11 @@ fun SkiIcon(
 ) {
     Text(
         text = glyph.codepoint.toString(),
-        modifier = modifier,
+        modifier = if (contentDescription != null) {
+            modifier.semantics { this.contentDescription = contentDescription }
+        } else {
+            modifier.clearAndSetSemantics { }
+        },
         style = TextStyle(fontFamily = glyph.font, fontSize = size, lineHeight = size, color = tint),
     )
 }

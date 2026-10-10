@@ -1,5 +1,6 @@
 # Bitbucket Pipelines for wetter-ski-android.
-# Repository variables required: MATLOCQ_BASE_URL, MATLOCQ_TOKEN, MATLOCQ_APP_ID (secured).
+# Repository variables (secured, the ski app's own values): SNOWTHORITY_MATLOCQ_BASE_URL, SNOWTHORITY_MATLOCQ_TOKEN,
+# SNOWTHORITY_MATLOCQ_APP_ID, and the SNOWTHORITY_* consent/billing keys from local.properties.example.
 image: mingc/android-build-box:latest
 
 definitions:
@@ -8,12 +9,14 @@ definitions:
     gradle-caches: ~/.gradle/caches
   steps:
     - step: &verify
-        name: Lint, detekt and unit tests
+        name: Detekt, lint and unit tests
         size: 2x
         caches: [gradle-wrapper, gradle-caches]
         script:
           - export GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g"
-          - ./gradlew --no-daemon lintLiveDebug testLiveDebugUnitTest
+          # same quality gate as the wetter.com app: detekt and lint must pass with zero findings
+          - ./gradlew --no-daemon detekt :app:lintLiveDebug :app:lintMockDebug
+          - ./gradlew --no-daemon testDebugUnitTest
         artifacts:
           - "**/build/reports/**"
           - "**/build/test-results/**"

@@ -30,11 +30,11 @@ data class ConsentConfig(
     val resurfaceAtMillis: Long? = null,
     val debug: Boolean = false,
 ) {
+    val usesUsercentrics: Boolean get() = settingsId.isNotBlank()
+
     fun settingsIdFor(premium: Boolean): String = when {
         premium && premiumSettingsId.isNotBlank() -> premiumSettingsId
         country.equals("DE", ignoreCase = true) || nonGermanSettingsId.isBlank() -> settingsId
         else -> nonGermanSettingsId
     }
-
-    val usesUsercentrics: Boolean get() = settingsId.isNotBlank()
 }

@@ -1,3 +1,5 @@
+@file:Suppress("MagicNumber")
+
 package com.wetter.ski.core.ui.theme
 
 import androidx.compose.runtime.Immutable

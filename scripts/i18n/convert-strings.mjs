@@ -63,6 +63,33 @@ const INCLUDE = [
 
 const INT_ARGS = new Set(["count"]);
 
+/**
+ * Plural quantities Android (and lint's MissingQuantity / UnusedQuantity) expects per language.
+ * Forms the web translation does not have are filled from "other"; "zero" is never emitted
+ * (the =0 form is exposed as a separate `<key>_zero` string).
+ */
+const QUANTITIES = {
+    values: ["one", "other"], "values-da": ["one", "other"], "values-de": ["one", "other"], "values-nl": ["one", "other"],
+    "values-sv": ["one", "other"], "values-es": ["one", "many", "other"], "values-fr": ["one", "many", "other"],
+    "values-it": ["one", "many", "other"], "values-ro": ["one", "few", "other"], "values-cs": ["one", "few", "many", "other"],
+    "values-pl": ["one", "few", "many", "other"], "values-sk": ["one", "few", "many", "other"],
+};
+/** Languages whose "one" also matches numbers other than 1 (French: 0 and 1): the text must show the number. */
+const ONE_IS_NOT_ONLY_ONE = new Set(["values-fr"]);
+
+/** Only keys the Kotlin code uses are generated (lint UnusedResources); scanned from :feature:ski. */
+function usedResourceNames(dir, out = new Set()) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = resolve(dir, entry.name);
+        if (entry.isDirectory()) usedResourceNames(path, out);
+        else if (entry.name.endsWith(".kt")) {
+            for (const m of readFileSync(path, "utf8").matchAll(/R\.(?:string|plurals)\.(ski_\w+)/g)) out.add(m[1]);
+        }
+    }
+    return out;
+}
+const USED = usedResourceNames(resolve(projectRoot, "feature/ski/src/main/kotlin"));
+
 // ---------- ICU mini parser ----------
 function parseMessage(str) {
     let i = 0;
@@ -217,6 +244,7 @@ for (const locale of locales) {
         const raw = messages[locale][key];
         if (raw === undefined) { missing++; continue; }
         const name = androidName(key);
+        const isUsed = (n) => USED.has(n);
         let nodes;
         try { nodes = parseMessage(raw); } catch (e) { problems++; console.error(`✘ ${locale} ${key}: ${e.message}`); continue; }
         const order = orders[key].length ? orders[key] : argOrder(nodes);
@@ -230,28 +258,35 @@ for (const locale of locales) {
         if (plural && select) { problems++; console.error(`✘ ${locale} ${key}: plural and select in one message is not supported`); continue; }
 
         if (plural) {
-            const variants = expand(nodes);
-            const items = [];
+            const forms = {};
             let zeroString = null;
-            const seen = new Set();
-            for (const v of variants) {
+            for (const v of expand(nodes)) {
                 const sel = v.selectors[plural.name];
                 const quantity = PLURAL_QUANTITY[sel];
                 if (!quantity) { console.warn(`! ${locale} ${key}: plural selector "${sel}" not representable, skipped`); continue; }
                 const rendered = render(v.nodes, order);
-                if (sel === "=0") zeroString = rendered;
-                if (seen.has(quantity)) continue;
-                seen.add(quantity);
-                items.push(`        <item quantity="${quantity}">${rendered}</item>`);
+                // the =0 form is used without arguments: its count is 0
+                if (sel === "=0") { zeroString = rendered.replaceAll(`%${order.indexOf(plural.name) + 1}$d`, "0"); continue; }
+                if (!(quantity in forms)) forms[quantity] = rendered;
             }
-            lines.push(`    <plurals name="${name}">`, ...items, "    </plurals>");
-            // Android ignores the "zero" quantity for most languages; expose the =0 form separately.
-            if (zeroString !== null) lines.push(`    <string name="${name}_zero">${zeroString}</string>`);
+            if (isUsed(name)) {
+                const placeholder = `%${order.indexOf(plural.name) + 1}$d`;
+                const items = (QUANTITIES[valuesDir] ?? ["one", "other"]).map((quantity) => {
+                    let text = forms[quantity] ?? forms.other ?? forms.one;
+                    if (quantity === "one" && ONE_IS_NOT_ONLY_ONE.has(valuesDir) && !text.includes(placeholder)) {
+                        text = /\b1\b/.test(text) ? text.replace(/\b1\b/, placeholder) : (forms.other ?? text);
+                    }
+                    return `        <item quantity="${quantity}">${text}</item>`;
+                });
+                lines.push(`    <plurals name="${name}">`, ...items, "    </plurals>");
+            }
+            if (zeroString !== null && isUsed(`${name}_zero`)) lines.push(`    <string name="${name}_zero">${zeroString}</string>`);
         } else if (select) {
             for (const v of expand(nodes)) {
-                lines.push(`    <string name="${name}_${v.selectors[select.name]}">${render(v.nodes, order)}</string>`);
+                const option = `${name}_${v.selectors[select.name]}`;
+                if (isUsed(option)) lines.push(`    <string name="${option}">${render(v.nodes, order)}</string>`);
             }
-        } else {
+        } else if (isUsed(name)) {
             lines.push(`    <string name="${name}">${render(nodes, order)}</string>`);
         }
     }

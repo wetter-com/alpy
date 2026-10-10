@@ -192,11 +192,24 @@ data class SkiAreaReviewDto(
 /** Order matters: it is the display order (`app/common/skiAreaReviewIconMapping.ts`). */
 @Serializable
 enum class SkiAreaReviewType {
-    @SerialName("freestyle") FREESTYLE,
-    @SerialName("snow") SNOW,
-    @SerialName("families") FAMILIES,
-    @SerialName("onMountainDining") ON_MOUNTAIN_DINING,
-    @SerialName("beginner") BEGINNER,
-    @SerialName("freeride") FREERIDE,
-    @SerialName("apres") APRES,
+    @SerialName("freestyle")
+    FREESTYLE,
+
+    @SerialName("snow")
+    SNOW,
+
+    @SerialName("families")
+    FAMILIES,
+
+    @SerialName("onMountainDining")
+    ON_MOUNTAIN_DINING,
+
+    @SerialName("beginner")
+    BEGINNER,
+
+    @SerialName("freeride")
+    FREERIDE,
+
+    @SerialName("apres")
+    APRES,
 }

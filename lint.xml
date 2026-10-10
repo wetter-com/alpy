@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Same rules as the wetter.com app (lint.xml) -->
+    <!-- Needed for Crowding translations -->
+    <issue id="MissingTranslation" severity="ignore" />
+    <issue id="WrongTimberUsage" severity="ignore" />
+    <issue id="WrongTimberUsageDetector" severity="ignore" />
+    <issue id="NewApi" severity="ignore" />
+
+    <!-- Ski app only: Kotlin, Gradle, Haze and Usercentrics stay on the wetter.com app's versions so the
+         modules can move into it unchanged; "a newer version is available" is not an error here.
+         The wetter.com app keeps these findings in its lint-baseline.xml. -->
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+</lint>

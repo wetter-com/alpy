@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package com.wetter.ski.feature.planner.designsystem
 
 import androidx.compose.foundation.BorderStroke
@@ -54,10 +56,18 @@ import com.wetter.ski.feature.planner.data.Freshness
 /** Small uppercase line above titles, e.g. "SATURDAY · 12 WITH FRESH SNOW". */
 @Composable
 fun Eyebrow(text: String, modifier: Modifier = Modifier, color: Color = PlannerColors.eyebrow) {
-    Text(text.uppercase(), style = MaterialTheme.typography.labelSmall, color = color, modifier = modifier, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(
+        text.uppercase(),
+        style = MaterialTheme.typography.labelSmall,
+        color = color,
+        modifier = modifier,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
 }
 
 /** Version 3 card: white with a warm glow top-left and a cool one bottom-right, soft shadow, 24 dp corners. */
+@Suppress("LongParameterList")
 @Composable
 fun PlannerCard(
     modifier: Modifier = Modifier,
@@ -71,17 +81,24 @@ fun PlannerCard(
     val shape = RoundedCornerShape(24.dp)
     Column(
         modifier
-            .shadow(10.dp, shape, ambientColor = Color(0x14223A66), spotColor = Color(0x1A223A66))
+            .shadow(10.dp, shape, ambientColor = PlannerColors.shadowAmbient, spotColor = PlannerColors.shadowSpot)
             .clip(shape)
             .background(background)
             .then(
-                if (warm && background == PlannerColors.surface) Modifier.drawWithCache {
-                    val glow = Brush.linearGradient(
-                        0f to PlannerColors.warmTint, 0.45f to Color.White.copy(alpha = 0f), 1f to PlannerColors.coolTint,
-                        start = Offset.Zero, end = Offset(size.width, size.height),
-                    )
-                    onDrawBehind { drawRect(glow) }
-                } else Modifier,
+                if (warm && background == PlannerColors.surface) {
+                    Modifier.drawWithCache {
+                        val glow = Brush.linearGradient(
+                            0f to PlannerColors.warmTint,
+                            CARD_GLOW_MIDDLE to Color.White.copy(alpha = 0f),
+                            1f to PlannerColors.coolTint,
+                            start = Offset.Zero,
+                            end = Offset(size.width, size.height),
+                        )
+                        onDrawBehind { drawRect(glow) }
+                    }
+                } else {
+                    Modifier
+                },
             )
             .border(1.dp, border, shape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
@@ -91,11 +108,21 @@ fun PlannerCard(
 }
 
 /** Stat card: icon + label, big value, small sub line ("38/41 · open now"), optional progress. */
+@Suppress("LongParameterList")
 @Composable
-fun StatCard(icon: @Composable () -> Unit, label: String, value: String, sub: String?, modifier: Modifier = Modifier, progress: Float? = null, progressColor: Color = PlannerColors.accent) {
+fun StatCard(
+    icon: @Composable () -> Unit,
+    label: String,
+    value: String,
+    sub: String?,
+    modifier: Modifier = Modifier,
+    progress: Float? = null,
+    progressColor: Color = PlannerColors.accent
+) {
     PlannerCard(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            icon(); Spacer(Modifier.width(6.dp))
+            icon()
+            Spacer(Modifier.width(6.dp))
             Text(label, style = MaterialTheme.typography.titleSmall, color = PlannerColors.inkMuted)
         }
         Spacer(Modifier.height(4.dp))
@@ -115,12 +142,27 @@ fun StatCard(icon: @Composable () -> Unit, label: String, value: String, sub: St
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, leading: ImageVector? = null) {
     Row(
         modifier.fillMaxWidth().height(56.dp)
-            .shadow(8.dp, RoundedCornerShape(28.dp), spotColor = Color(0x33223A66))
+            .shadow(8.dp, RoundedCornerShape(28.dp), spotColor = PlannerColors.buttonShadow)
             .clip(RoundedCornerShape(28.dp)).background(PlannerColors.primary).clickable(onClick = onClick),
-        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        leading?.let { Icon(it, null, tint = Color.White, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)) }
-        Text(text, style = MaterialTheme.typography.labelLarge, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        leading?.let {
+            Icon(
+                it,
+                null,
+                tint = Color.White,
+                modifier = Modifier.size(18.dp)
+            )
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            color = Color.White,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
@@ -129,16 +171,34 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, leading: ImageVector? = null) {
     Row(
         modifier.fillMaxWidth().height(56.dp)
-            .shadow(4.dp, RoundedCornerShape(28.dp), spotColor = Color(0x1A223A66))
-            .clip(RoundedCornerShape(28.dp)).background(Color.White).border(1.dp, Color.White, RoundedCornerShape(28.dp)).clickable(onClick = onClick),
-        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+            .shadow(4.dp, RoundedCornerShape(28.dp), spotColor = PlannerColors.shadowSpot)
+            .clip(
+                RoundedCornerShape(28.dp)
+            ).background(Color.White).border(1.dp, Color.White, RoundedCornerShape(28.dp)).clickable(onClick = onClick),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        leading?.let { Icon(it, null, tint = PlannerColors.ink, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)) }
-        Text(text, style = MaterialTheme.typography.labelLarge, color = PlannerColors.ink, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        leading?.let {
+            Icon(
+                it,
+                null,
+                tint = PlannerColors.ink,
+                modifier = Modifier.size(18.dp)
+            )
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            color = PlannerColors.ink,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
 /** Filter chip: selected = navy with ×, unselected = white. */
+@Suppress("LongParameterList")
 @Composable
 fun PlannerChip(
     text: String,
@@ -154,10 +214,17 @@ fun PlannerChip(
             .background(if (selected) PlannerColors.primary else Color.White)
             .border(1.dp, if (selected) PlannerColors.primary else PlannerColors.outline, RoundedCornerShape(20.dp))
             .clickable(onClick = onClick).padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         leading?.invoke()
-        Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = if (selected) Color.White else PlannerColors.ink, maxLines = 1)
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = if (selected) Color.White else PlannerColors.ink,
+            maxLines = 1
+        )
         if (selected && removable) Icon(Icons.Filled.Close, null, tint = Color.White, modifier = Modifier.size(15.dp))
         trailing?.invoke()
     }
@@ -167,7 +234,14 @@ fun PlannerChip(
 @Composable
 fun DataAgeIcon(color: Color = PlannerColors.warn, size: Dp = 13.dp) {
     Canvas(Modifier.size(size)) {
-        drawCircle(color, radius = this.size.minDimension / 2 - 1.dp.toPx(), style = Stroke(1.6.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f, 3f))))
+        drawCircle(
+            color,
+            radius = this.size.minDimension / 2 - 1.dp.toPx(),
+            style = Stroke(
+                1.6.dp.toPx(),
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH_LENGTH, DASH_LENGTH))
+            )
+        )
     }
 }
 
@@ -183,12 +257,18 @@ fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, glass: Bo
     val shape = RoundedCornerShape(20.dp)
     val container = when {
         glass -> Modifier.glass(shape)
-        kind == FreshnessKind.WARN -> Modifier.clip(shape).background(Color.White).border(1.dp, Color(0xFFEBC9A9), shape)
+        kind == FreshnessKind.WARN -> Modifier.clip(
+            shape
+        ).background(Color.White).border(1.dp, PlannerColors.warnBorder, shape)
         kind == FreshnessKind.BAD -> Modifier.clip(shape).background(PlannerColors.badSoft)
         else -> Modifier.clip(shape).background(Color.White).border(1.dp, PlannerColors.outline, shape)
     }
     // over a photo it is as tall as the glass buttons next to it (moodboard "Live · 4 min ago")
-    val size = if (glass) Modifier.heightIn(min = 48.dp).then(container).padding(horizontal = 16.dp) else container.padding(horizontal = 12.dp, vertical = 7.dp)
+    val size = if (glass) {
+        Modifier.heightIn(min = 48.dp).then(container).padding(horizontal = 16.dp)
+    } else {
+        container.padding(horizontal = 12.dp, vertical = 7.dp)
+    }
     Row(modifier.then(size), verticalAlignment = Alignment.CenterVertically) {
         when (kind) {
             FreshnessKind.LIVE -> Box(Modifier.size(8.dp).clip(CircleShape).background(PlannerColors.ink))
@@ -196,8 +276,14 @@ fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, glass: Bo
             FreshnessKind.WARN, FreshnessKind.BAD -> DataAgeIcon(fg)
         }
         Spacer(Modifier.width(7.dp))
-        Text(text, style = if (glass) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
-            color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            text,
+            style = if (glass) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            color = fg,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -215,15 +301,23 @@ fun freshnessText(f: Freshness): Pair<String, FreshnessKind> = when (f) {
 /** Warm warning box: "Could change: summit wind may close the …" with a bold prefix. */
 @Composable
 fun RiskNote(text: String, modifier: Modifier = Modifier) {
-    val prefix = text.substringBefore(":", missingDelimiterValue = "").takeIf { it.length in 1..20 }
-    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PlannerColors.warnSoft).padding(horizontal = 16.dp, vertical = 12.dp)) {
+    val prefix = text.substringBefore(":", missingDelimiterValue = "").takeIf { it.length in 1..MAX_RISK_PREFIX_LENGTH }
+    Row(
+        modifier.fillMaxWidth().clip(
+            RoundedCornerShape(20.dp)
+        ).background(PlannerColors.warnSoft).padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
         Box(Modifier.padding(top = 3.dp, end = 10.dp)) { DataAgeIcon(size = 15.dp) }
         Text(
             buildAnnotatedString {
                 if (prefix != null) {
-                    withStyle(SpanStyle(fontWeight = FontWeight.ExtraBold, color = PlannerColors.warnInk)) { append("$prefix:") }
+                    withStyle(
+                        SpanStyle(fontWeight = FontWeight.ExtraBold, color = PlannerColors.warnInk)
+                    ) { append("$prefix:") }
                     withStyle(SpanStyle(color = PlannerColors.ink)) { append(text.substringAfter(":")) }
-                } else withStyle(SpanStyle(color = PlannerColors.ink)) { append(text) }
+                } else {
+                    withStyle(SpanStyle(color = PlannerColors.ink)) { append(text) }
+                }
             },
             style = MaterialTheme.typography.bodyMedium,
         )
@@ -233,10 +327,15 @@ fun RiskNote(text: String, modifier: Modifier = Modifier) {
 /** "Better" / "Later" gray pills, "Watch" outlined in brown. */
 @Composable
 fun VerdictBadge(verdict: ChangeVerdict, modifier: Modifier = Modifier) {
-    val text = when (verdict) { ChangeVerdict.BETTER -> "Better"; ChangeVerdict.LATER -> "Later"; ChangeVerdict.WORSE -> "Worse"; ChangeVerdict.WATCH -> "Watch" }
+    val text = when (verdict) { ChangeVerdict.BETTER -> "Better"
+        ChangeVerdict.LATER -> "Later"
+        ChangeVerdict.WORSE -> "Worse"
+        ChangeVerdict.WATCH -> "Watch" }
     val outlined = verdict == ChangeVerdict.WATCH
     Text(
-        text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+        text,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.Bold,
         color = if (outlined || verdict == ChangeVerdict.WORSE) PlannerColors.warnInk else PlannerColors.ink,
         modifier = modifier.clip(RoundedCornerShape(16.dp))
             .background(if (outlined) Color.White else PlannerColors.primaryContainer)
@@ -247,12 +346,27 @@ fun VerdictBadge(verdict: ChangeVerdict, modifier: Modifier = Modifier) {
 
 /** Round icon button; glass when shown over a photo header. */
 @Composable
-fun CircleIconButton(icon: ImageVector, contentDescription: String?, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color = PlannerColors.ink) {
+fun CircleIconButton(
+    icon: ImageVector,
+    contentDescription: String?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = PlannerColors.ink
+) {
     if (LocalHazeState.current != null) {
         GlassCircle(onClick, modifier) { Icon(icon, contentDescription, tint = tint, modifier = Modifier.size(20.dp)) }
     } else {
-        Surface(onClick = onClick, shape = CircleShape, color = Color.White, border = BorderStroke(1.dp, PlannerColors.outline), modifier = modifier.size(44.dp), shadowElevation = 2.dp) {
-            Box(contentAlignment = Alignment.Center) { Icon(icon, contentDescription, tint = tint, modifier = Modifier.size(20.dp)) }
+        Surface(
+            onClick = onClick,
+            shape = CircleShape,
+            color = Color.White,
+            border = BorderStroke(1.dp, PlannerColors.outline),
+            modifier = modifier.size(44.dp),
+            shadowElevation = 2.dp
+        ) {
+            Box(
+                contentAlignment = Alignment.Center
+            ) { Icon(icon, contentDescription, tint = tint, modifier = Modifier.size(20.dp)) }
         }
     }
 }
@@ -262,20 +376,43 @@ fun BackButton(onBack: () -> Unit, modifier: Modifier = Modifier) =
     CircleIconButton(Icons.AutoMirrored.Filled.ArrowBackIos, "Back", onBack, modifier)
 
 @Composable
-fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? = null, onAction: (() -> Unit)? = null) {
+fun SectionHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    action: String? = null,
+    onAction: (() -> Unit)? = null
+) {
     Row(modifier.fillMaxWidth().padding(top = 20.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
         if (action != null && onAction != null) {
-            Text(action, style = MaterialTheme.typography.titleSmall, color = PlannerColors.ink, modifier = Modifier.clickable(onClick = onAction).padding(4.dp))
+            Text(
+                action,
+                style = MaterialTheme.typography.titleSmall,
+                color = PlannerColors.ink,
+                modifier = Modifier.clickable(onClick = onAction).padding(4.dp)
+            )
         }
     }
 }
 
 @Composable
-fun KeyValueRow(label: String, value: String, modifier: Modifier = Modifier, leading: (@Composable RowScope.() -> Unit)? = null, valueColor: Color = PlannerColors.ink) {
+fun KeyValueRow(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    leading: (@Composable RowScope.() -> Unit)? = null,
+    valueColor: Color = PlannerColors.ink
+) {
     Row(modifier.fillMaxWidth().padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
         leading?.invoke(this)
-        Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
         Text(value, style = MaterialTheme.typography.bodyMedium, color = valueColor)
     }
 }
@@ -283,6 +420,17 @@ fun KeyValueRow(label: String, value: String, modifier: Modifier = Modifier, lea
 /** Navy switch of the moodboard; off = light grey track (Material's default off state reads pink here). */
 @Composable
 fun plannerSwitchColors() = androidx.compose.material3.SwitchDefaults.colors(
-    checkedTrackColor = PlannerColors.ink, checkedThumbColor = Color.White, checkedBorderColor = PlannerColors.ink,
-    uncheckedTrackColor = PlannerColors.primaryContainer, uncheckedThumbColor = PlannerColors.inkFaint, uncheckedBorderColor = PlannerColors.outline,
+    checkedTrackColor = PlannerColors.ink,
+    checkedThumbColor = Color.White,
+    checkedBorderColor = PlannerColors.ink,
+    uncheckedTrackColor = PlannerColors.primaryContainer,
+    uncheckedThumbColor = PlannerColors.inkFaint,
+    uncheckedBorderColor = PlannerColors.outline,
 )
+
+/** Where the warm top-left glow of a card has faded out. */
+private const val CARD_GLOW_MIDDLE = 0.45f
+private const val DASH_LENGTH = 3f
+
+/** "Could change: …" gets a bold prefix only when the part before the colon is short. */
+private const val MAX_RISK_PREFIX_LENGTH = 20

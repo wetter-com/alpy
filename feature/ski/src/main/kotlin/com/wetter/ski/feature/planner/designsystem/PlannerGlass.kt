@@ -1,6 +1,5 @@
 package com.wetter.ski.feature.planner.designsystem
 
-import androidx.compose.runtime.getValue
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -10,7 +9,6 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -19,23 +17,25 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -60,11 +60,6 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
-
-/** Global switch for the backdrop blur (debug builds can turn it off with `--ez noBlur true`). */
-object GlassConfig {
-    @Volatile var blurEnabled: Boolean = true
-}
 
 /** Haze state of the screen content behind the glass controls. */
 val LocalHazeState = staticCompositionLocalOf<HazeState?> { null }
@@ -101,6 +96,7 @@ fun Modifier.glass(shape: Shape, tint: Color = Color.White.copy(alpha = 0.42f), 
  * Screen with a photo header that fades into the page (moodboard version 3), scrolling content that
  * starts on the fade, and fixed glass controls on top ([topBar]) that blur what scrolls beneath them.
  */
+@Suppress("LongMethod", "LongParameterList")
 @Composable
 fun PhotoHeaderScreen(
     @DrawableRes photo: Int,
@@ -115,24 +111,34 @@ fun PhotoHeaderScreen(
     val haze = rememberHazeState()
     val bottomInset = LocalBottomBarInset.current
     val painter = painterResource(photo)
-    val aspect = painter.intrinsicSize.let { if (it.height > 0f) it.width / it.height else 2.8f }
+    val aspect = painter.intrinsicSize.let { if (it.height > 0f) it.width / it.height else DEFAULT_PHOTO_ASPECT }
     Box(modifier.fillMaxSize().background(PlannerColors.page)) {
         Column(Modifier.fillMaxSize().hazeSource(haze).verticalScroll(scrollState)) {
             Box(Modifier.fillMaxWidth()) {
                 // the photo keeps its own proportions (full width, like the moodboard) and fades into the page
-                Box(Modifier.fillMaxWidth().aspectRatio(aspect / 1.18f)) {
+                Box(Modifier.fillMaxWidth().aspectRatio(aspect / PHOTO_STRETCH)) {
                     Image(
-                        painter, contentDescription = null, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter,
-                        modifier = Modifier.fillMaxSize().graphicsLayer { translationY = scrollState.value * 0.35f },
+                        painter,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        alignment = Alignment.TopCenter,
+                        modifier = Modifier.fillMaxSize().graphicsLayer {
+                            translationY = scrollState.value * PHOTO_PARALLAX
+                        },
                     )
                     Box(
                         Modifier.fillMaxSize().background(
-                            Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Transparent, 0.82f to PlannerColors.page.copy(alpha = 0.75f), 1f to PlannerColors.page),
+                            Brush.verticalGradient(
+                                0f to Color.Transparent,
+                                PHOTO_FADE_START to Color.Transparent,
+                                PHOTO_FADE_MIDDLE to PlannerColors.page.copy(alpha = PHOTO_FADE_MIDDLE_ALPHA),
+                                1f to PlannerColors.page
+                            ),
                         ),
                     )
                 }
                 Column(Modifier.fillMaxWidth()) {
-                    Spacer(Modifier.fillMaxWidth().aspectRatio(aspect / 1.18f))
+                    Spacer(Modifier.fillMaxWidth().aspectRatio(aspect / PHOTO_STRETCH))
                     Column(Modifier.padding(top = contentTop).padding(horizontal = 18.dp), content = content)
                 }
             }
@@ -145,7 +151,9 @@ fun PhotoHeaderScreen(
             val fadeStart = with(density) { 60.dp.toPx() }
             val fadeLength = with(density) { 80.dp.toPx() }
             val stripShown by remember(scrollState, fadeStart) { derivedStateOf { scrollState.value > fadeStart } }
-            val stripSolid by remember(scrollState, fadeStart, fadeLength) { derivedStateOf { scrollState.value > fadeStart + fadeLength / 2 } }
+            val stripSolid by remember(scrollState, fadeStart, fadeLength) {
+                derivedStateOf { scrollState.value > fadeStart + fadeLength / 2 }
+            }
             StatusBarIcons(dark = photo in LightTopPhotos || stripSolid)
             if (stripShown) {
                 Box(
@@ -154,14 +162,18 @@ fun PhotoHeaderScreen(
                         .glass(RectangleShape, tint = Color.White.copy(alpha = 0.55f), border = false),
                 )
             }
-            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, content = topBar)
+            Row(
+                Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                content = topBar
+            )
             overlay()
         }
     }
 }
 
 /** Photos whose top edge is bright: white status bar icons would vanish on them (mean luminance > 200). */
-private val LightTopPhotos = setOf(R.drawable.planner_bg_resorts, R.drawable.planner_bg_detail)
+private val LightTopPhotos = setOf(R.drawable.ski_planner_bg_resorts, R.drawable.ski_planner_bg_detail)
 
 /** Dark or light status bar icons for the screen on show (the screen composed last wins). */
 @Composable
@@ -186,7 +198,11 @@ private fun statusBarHeight(): Dp = WindowInsets.statusBars.asPaddingValues().ca
 /** Round glass button (back, favourite, map) as on the moodboard's photo headers. */
 @Composable
 fun GlassCircle(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    Box(modifier.size(48.dp).glass(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center, content = content)
+    Box(
+        modifier.size(48.dp).glass(CircleShape).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+        content = content
+    )
 }
 
 /** Pill on glass, e.g. "Live · 4 min ago" or "Updated 18:05" over a photo. */
@@ -194,6 +210,15 @@ fun GlassCircle(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Co
 fun GlassPill(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Row(
         modifier.heightIn(min = 48.dp).glass(RoundedCornerShape(24.dp)).padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically, content = content,
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
     )
 }
+
+/** Header photos are shown a little taller than their own proportions, scroll at a third of the speed and fade out. */
+private const val PHOTO_STRETCH = 1.18f
+private const val PHOTO_PARALLAX = 0.35f
+private const val DEFAULT_PHOTO_ASPECT = 2.8f
+private const val PHOTO_FADE_START = 0.55f
+private const val PHOTO_FADE_MIDDLE = 0.82f
+private const val PHOTO_FADE_MIDDLE_ALPHA = 0.75f

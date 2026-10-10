@@ -1,6 +1,5 @@
 package com.wetter.ski.core.network
 
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -12,6 +11,7 @@ import org.junit.Before
 import org.junit.Test
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import java.util.concurrent.TimeUnit
 
 /** Retrofit + interceptor wiring against a MockWebServer, mirroring `network/matlocq/index.ts`. */
 class MatlocqApiTest {

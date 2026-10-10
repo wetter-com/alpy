@@ -23,8 +23,12 @@ import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 fun DayPlanScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> Unit, onOpenMap: () -> Unit) {
     val resort = viewModel.resort(resortId) ?: return
     PhotoHeaderScreen(
-        photo = R.drawable.planner_bg_detail,
-        topBar = { BackButton(onBack); Spacer(Modifier.weight(1f)); FreshnessChip(resort.freshness, glass = true) },
+        photo = R.drawable.ski_planner_bg_detail,
+        topBar = {
+            BackButton(onBack)
+            Spacer(Modifier.weight(1f))
+            FreshnessChip(resort.freshness, glass = true)
+        },
     ) {
         Eyebrow("Day plan · ${resort.name}")
         Text("Your day", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
@@ -37,4 +41,3 @@ fun DayPlanScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> U
         PrimaryButton("Open 3D map", onOpenMap, leading = Icons.Outlined.Map)
     }
 }
-

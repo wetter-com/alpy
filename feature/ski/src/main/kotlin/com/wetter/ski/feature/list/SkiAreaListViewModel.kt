@@ -3,8 +3,8 @@ package com.wetter.ski.feature.list
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wetter.ski.core.common.SkiResult
-import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.ConsentProvider
+import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.LocateResult
 import com.wetter.ski.core.host.LocationProvider
 import com.wetter.ski.core.host.SkiAnalytics
@@ -16,14 +16,15 @@ import com.wetter.ski.feature.data.SkiAreaListParams
 import com.wetter.ski.feature.data.SkiAreaListParams.SortDirection
 import com.wetter.ski.feature.data.SkiAreaListParams.SortType
 import com.wetter.ski.feature.data.SkiAreaRepository
-import kotlin.math.ceil
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.math.ceil
 
+@Suppress("TooManyFunctions")
 class SkiAreaListViewModel(
     private val repository: SkiAreaRepository,
     private val mapper: SkiAreaCardMapper,
@@ -67,7 +68,15 @@ class SkiAreaListViewModel(
     /** `sort.tsx` `selectSorting("slopes", …)`: drops any coordinates. */
     fun sortBySlopes(direction: SortDirection) {
         _location.value = LocationUiState.Idle
-        update { it.copy(sortType = SortType.SLOPES, sortDirection = direction, latitude = null, longitude = null, page = 1) }
+        update {
+            it.copy(
+                sortType = SortType.SLOPES,
+                sortDirection = direction,
+                latitude = null,
+                longitude = null,
+                page = 1
+            )
+        }
     }
 
     /** `sort.tsx` `selectSorting("distance", …)`: needs the user's position first. */
@@ -79,7 +88,13 @@ class SkiAreaListViewModel(
                 is LocateResult.Success -> {
                     _location.value = LocationUiState.Idle
                     update {
-                        it.copy(sortType = SortType.DISTANCE, sortDirection = direction, latitude = result.lat, longitude = result.lng, page = 1)
+                        it.copy(
+                            sortType = SortType.DISTANCE,
+                            sortDirection = direction,
+                            latitude = result.lat,
+                            longitude = result.lng,
+                            page = 1
+                        )
                     }
                 }
                 LocateResult.PermissionDenied -> _location.value = LocationUiState.PermissionDenied
@@ -106,17 +121,18 @@ class SkiAreaListViewModel(
     /** Replaces the web's IntersectionObserver: weather is fetched once a card scrolls into view. */
     fun onCardVisible(card: SkiAreaCardUi) {
         val content = _uiState.value as? SkiAreaListUiState.Content ?: return
-        if (content.weather.containsKey(card.id)) return
         val lat = card.latitude
         val lng = card.longitude
-        if (lat == null || lng == null) {
-            setWeather(card.id, CardWeatherState.Unavailable)
-            return
-        }
-        setWeather(card.id, CardWeatherState.Loading)
-        viewModelScope.launch {
-            val weather = repository.getCombinedWeather(lat, lng, hostConfig.config.value.country)
-            setWeather(card.id, mapper.mapWeather(weather))
+        when {
+            content.weather.containsKey(card.id) -> Unit
+            lat == null || lng == null -> setWeather(card.id, CardWeatherState.Unavailable)
+            else -> {
+                setWeather(card.id, CardWeatherState.Loading)
+                viewModelScope.launch {
+                    val weather = repository.getCombinedWeather(lat, lng, hostConfig.config.value.country)
+                    setWeather(card.id, mapper.mapWeather(weather))
+                }
+            }
         }
     }
 
@@ -129,7 +145,11 @@ class SkiAreaListViewModel(
 
     private fun setWeather(id: String, state: CardWeatherState) {
         _uiState.update { current ->
-            if (current is SkiAreaListUiState.Content) current.copy(weather = current.weather + (id to state)) else current
+            if (current is SkiAreaListUiState.Content) {
+                current.copy(weather = current.weather + (id to state))
+            } else {
+                current
+            }
         }
     }
 
@@ -143,7 +163,9 @@ class SkiAreaListViewModel(
                 is SkiResult.Success -> SkiAreaListUiState.Content(
                     items = result.value.items.map { mapper.map(it, country) },
                     page = params.page,
-                    totalPages = ceil(result.value.meta.total / SkiAreaListParams.ITEMS_PER_PAGE.toDouble()).toInt().coerceAtLeast(1),
+                    totalPages = ceil(result.value.meta.total / SkiAreaListParams.ITEMS_PER_PAGE.toDouble())
+                        .toInt()
+                        .coerceAtLeast(1),
                     totalResults = result.value.meta.total,
                     weather = emptyMap(),
                 )

@@ -21,11 +21,17 @@ class SkiAreaCardMapper {
             id = dto.id,
             name = dto.name,
             region = dto.locationInformation.region?.name,
-            imageUrl = dto.sponsoring.headerImageUrl?.takeIf { dto.sponsoring.isSponsored } ?: SkiAssets.listThumbnail(dto.id),
+            imageUrl = dto.sponsoring.headerImageUrl?.takeIf { dto.sponsoring.isSponsored }
+                ?: SkiAssets.listThumbnail(dto.id),
             isSponsored = dto.sponsoring.isSponsored,
             isOpen = dto.season.open,
             avalancheLevel = dto.avalancheInformation.warningLevel?.takeIf { it >= MIN_AVALANCHE_LEVEL },
-            distanceLabel = dto.meta?.distance?.let { SkiFormatters.distance(it * 1000, SkiFormatters.DistanceUnit.KM) },
+            distanceLabel = dto.meta?.distance?.let {
+                SkiFormatters.distance(
+                    it * METERS_PER_KM,
+                    SkiFormatters.DistanceUnit.KM
+                )
+            },
             seasonStart = dto.season.start?.let { formatSeasonDate(it, timezone) },
             seasonEnd = dto.season.end?.let { formatSeasonDate(it, timezone) },
             elevationLabel = "${dto.coordinates.mountain.elevation?.let(SkiFormatters::jsNumber) ?: ""} m",
@@ -34,11 +40,13 @@ class SkiAreaCardMapper {
                     blue = share(dto.slopeMeters.blue, it),
                     red = share(dto.slopeMeters.red, it),
                     black = share(dto.slopeMeters.black, it),
-                    totalLabel = "${SkiFormatters.jsNumber(it / 1000)} km",
+                    totalLabel = "${SkiFormatters.jsNumber(it / METERS_PER_KM)} km",
                     showBar = it > 0,
                 )
             },
-            reviews = dto.reviews.filter { it.tags != null && it.type != null }.map { it.type!! }.sortedBy { REVIEW_ORDER.indexOf(it) },
+            reviews = dto.reviews.filter {
+                it.tags != null && it.type != null
+            }.map { it.type!! }.sortedBy { REVIEW_ORDER.indexOf(it) },
             latitude = dto.coordinates.mountain.latitude,
             longitude = dto.coordinates.mountain.longitude,
         )
@@ -75,3 +83,5 @@ class SkiAreaCardMapper {
         )
     }
 }
+
+private const val METERS_PER_KM = 1000.0

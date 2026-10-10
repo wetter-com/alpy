@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package com.wetter.ski.feature.list
 
 import androidx.compose.foundation.background
@@ -45,6 +47,7 @@ import com.wetter.ski.core.network.model.SkiAreaReviewType
 import com.wetter.ski.core.ui.icons.SkiGlyph
 import com.wetter.ski.core.ui.icons.SkiIcon
 import com.wetter.ski.core.ui.theme.SkiTheme
+import com.wetter.ski.core.ui.theme.SlopeColors
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.data.SkiAreaListParams
 import org.koin.androidx.compose.koinViewModel
@@ -72,7 +75,10 @@ fun SkiAreaListScreen(
         onToggleOnlyOpen = viewModel::toggleOnlyOpen,
         onSortBySlopes = viewModel::sortBySlopes,
         onSortByDistance = viewModel::sortByDistance,
-        onOpenFilter = { filterOpen = true; viewModel.onFilterOverlay(true) },
+        onOpenFilter = {
+            filterOpen = true
+            viewModel.onFilterOverlay(true)
+        },
         onClearFilters = viewModel::clearFilters,
         onRetry = viewModel::retry,
         modifier = modifier,
@@ -87,11 +93,15 @@ fun SkiAreaListScreen(
                 filterOpen = false
                 viewModel.onFilterOverlay(false)
             },
-            onDismiss = { filterOpen = false; viewModel.onFilterOverlay(false) },
+            onDismiss = {
+                filterOpen = false
+                viewModel.onFilterOverlay(false)
+            },
         )
     }
 }
 
+@Suppress("LongMethod", "LongParameterList")
 @Composable
 fun SkiAreaListContent(
     state: SkiAreaListUiState,
@@ -115,7 +125,10 @@ fun SkiAreaListContent(
             item(key = "count") {
                 val total = (state as? SkiAreaListUiState.Content)?.totalResults
                 // `.h3`: padding 10px, height 40px, 18px
-                Box(modifier = Modifier.fillMaxWidth().height(40.dp).padding(10.dp), contentAlignment = Alignment.CenterStart) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(40.dp).padding(10.dp),
+                    contentAlignment = Alignment.CenterStart
+                ) {
                     if (total != null) {
                         Text(
                             text = pluralStringResource(R.plurals.ski_component_skiAreaList_resultsCount, total, total),
@@ -137,11 +150,17 @@ fun SkiAreaListContent(
             }
             when (state) {
                 SkiAreaListUiState.Loading -> item(key = "loading") {
-                    Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                    Box(
+                        Modifier.fillMaxWidth().padding(40.dp),
+                        contentAlignment = Alignment.Center
+                    ) { CircularProgressIndicator() }
                 }
                 is SkiAreaListUiState.Error -> item(key = "error") {
                     Column(Modifier.padding(horizontal = 10.dp, vertical = 30.dp)) {
-                        Text(stringResource(R.string.ski_component_skiAreaList_locationError), color = colors.onSurfaceContainer)
+                        Text(
+                            stringResource(R.string.ski_component_skiAreaList_locationError),
+                            color = colors.onSurfaceContainer
+                        )
                         SnowPrimaryButton(text = "Retry", onClick = onRetry, modifier = Modifier.padding(top = 10.dp))
                     }
                 }
@@ -150,7 +169,11 @@ fun SkiAreaListContent(
                         item(key = "empty") {
                             // `.noResultsContainer`: padding 30px 10px
                             Column(Modifier.padding(horizontal = 10.dp, vertical = 30.dp)) {
-                                Text(stringResource(R.string.ski_component_skiAreaList_noResults), color = colors.onSurfaceContainer, fontSize = 15.sp)
+                                Text(
+                                    stringResource(R.string.ski_component_skiAreaList_noResults),
+                                    color = colors.onSurfaceContainer,
+                                    fontSize = 15.sp
+                                )
                                 SnowPrimaryButton(
                                     text = stringResource(R.string.ski_component_skiAreaList_clearFilters),
                                     onClick = onClearFilters,
@@ -200,11 +223,18 @@ fun SkiAreaHeading(title: String, modifier: Modifier = Modifier) {
                 .border(2.dp, colors.primaryContainer, RoundedCornerShape(12.dp)),
         )
         Spacer(Modifier.width(10.dp))
-        Text(text = title, fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Normal, color = colors.onSurfaceContainer)
+        Text(
+            text = title,
+            fontSize = 24.sp,
+            lineHeight = 32.sp,
+            fontWeight = FontWeight.Normal,
+            color = colors.onSurfaceContainer
+        )
     }
 }
 
 /** `filterAndSortBar.tsx`: "now open" toggle plus the sort and filter triggers. */
+@Suppress("LongMethod", "LongParameterList")
 @Composable
 private fun FilterAndSortBar(
     params: SkiAreaListParams,
@@ -219,23 +249,40 @@ private fun FilterAndSortBar(
     val filterCount = params.reviews.size + params.seasonMonths.size + (if (params.country != null) 1 else 0)
 
     // `.bar`: column, gap 10, margin 10px 10px 8px
-    Column(modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        FilterChip(text = stringResource(R.string.ski_component_skiAreaList_nowOpen), active = params.onlyOpen, onClick = onToggleOnlyOpen)
+    Column(
+        modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        FilterChip(
+            text = stringResource(R.string.ski_component_skiAreaList_nowOpen),
+            active = params.onlyOpen,
+            onClick = onToggleOnlyOpen
+        )
         Box {
             Row {
                 OverlayTrigger(
-                    glyph = if (params.sortDirection == SkiAreaListParams.SortDirection.DESCENDING) SkiGlyph.WCOM_SORT_DESC else SkiGlyph.WCOM_SORT_ASC,
+                    glyph = if (params.sortDirection == SkiAreaListParams.SortDirection.DESCENDING) {
+                        SkiGlyph.WCOM_SORT_DESC
+                    } else {
+                        SkiGlyph.WCOM_SORT_ASC
+                    },
                     text = stringResource(
-                        if (params.sortType == SkiAreaListParams.SortType.SLOPES) R.string.ski_component_skiAreaList_sortBy_slopes
-                        else R.string.ski_component_skiAreaList_sortBy_distance,
+                        if (params.sortType == SkiAreaListParams.SortType.SLOPES) {
+                            R.string.ski_component_skiAreaList_sortBy_slopes
+                        } else {
+                            R.string.ski_component_skiAreaList_sortBy_distance
+                        },
                     ),
                     open = sortOpen,
                     onClick = { sortOpen = !sortOpen },
                 )
                 OverlayTrigger(
                     glyph = SkiGlyph.WCOM_FILTER,
-                    text = if (filterCount == 0) stringResource(R.string.ski_component_skiAreaList_filter_zero)
-                    else pluralStringResource(R.plurals.ski_component_skiAreaList_filter, filterCount, filterCount),
+                    text = if (filterCount == 0) {
+                        stringResource(R.string.ski_component_skiAreaList_filter_zero)
+                    } else {
+                        pluralStringResource(R.plurals.ski_component_skiAreaList_filter, filterCount, filterCount)
+                    },
                     open = false,
                     badge = filterCount > 0,
                     onClick = onOpenFilter,
@@ -246,14 +293,18 @@ private fun FilterAndSortBar(
                 params = params,
                 location = location,
                 onDismiss = { sortOpen = false },
-                onSortBySlopes = { sortOpen = false; onSortBySlopes(it) },
+                onSortBySlopes = {
+                    sortOpen = false
+                    onSortBySlopes(it)
+                },
                 onSortByDistance = onSortByDistance,
             )
         }
     }
     if (location is LocationUiState.Idle && params.sortType == SkiAreaListParams.SortType.DISTANCE) Unit
     Spacer(Modifier.height(0.dp))
-    @Suppress("UNUSED_EXPRESSION") colors
+    @Suppress("UNUSED_EXPRESSION")
+    colors
 }
 
 /** `.overlayTrigger`: primary, 600, 15px, padding 5, gap 4. */
@@ -262,7 +313,17 @@ private fun OverlayTrigger(glyph: SkiGlyph, text: String, open: Boolean, onClick
     val colors = SkiTheme.colors
     Row(
         modifier = Modifier
-            .then(if (open) Modifier.border(1.dp, colors.outlineVariant, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)) else Modifier)
+            .then(
+                if (open) {
+                    Modifier.border(
+                        1.dp,
+                        colors.outlineVariant,
+                        RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)
+                    )
+                } else {
+                    Modifier
+                }
+            )
             .clickable(onClick = onClick)
             .padding(5.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -270,7 +331,13 @@ private fun OverlayTrigger(glyph: SkiGlyph, text: String, open: Boolean, onClick
     ) {
         Box {
             SkiIcon(glyph, size = 15.sp, tint = colors.primary)
-            if (badge) Box(Modifier.align(Alignment.TopEnd).size(8.dp).clip(RoundedCornerShape(4.dp)).background(colors.primary))
+            if (badge) {
+                Box(
+                    Modifier.align(
+                        Alignment.TopEnd
+                    ).size(8.dp).clip(RoundedCornerShape(4.dp)).background(colors.primary)
+                )
+            }
         }
         Text(text, color = colors.primary, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
     }
@@ -278,7 +345,13 @@ private fun OverlayTrigger(glyph: SkiGlyph, text: String, open: Boolean, onClick
 
 /** `.item` / `.itemActive` chip: 48px high, radius 8, 1px outline, primary container when active. */
 @Composable
-fun FilterChip(text: String, active: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, leading: (@Composable () -> Unit)? = null) {
+fun FilterChip(
+    text: String,
+    active: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    leading: (@Composable () -> Unit)? = null
+) {
     val colors = SkiTheme.colors
     Row(
         modifier = modifier
@@ -314,6 +387,7 @@ fun SnowPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Mo
 }
 
 /** `components/SkiAreaList/item.tsx` + `item.module.scss`. */
+@Suppress("LongMethod")
 @Composable
 fun SkiAreaCard(card: SkiAreaCardUi, weather: CardWeatherState?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = SkiTheme.colors
@@ -353,25 +427,49 @@ fun SkiAreaCard(card: SkiAreaCardUi, weather: CardWeatherState?, onClick: () -> 
             // `.container`: space-between, margin-bottom 10; `.left` flex 4, `.right` flex 1
             Row(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
                 Column(Modifier.weight(1f)) {
-                    Text(card.name, fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceContainer, modifier = Modifier.padding(bottom = 5.dp))
-                    Text(card.region ?: "", fontSize = 12.sp, lineHeight = 16.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(bottom = 10.dp))
+                    Text(
+                        card.name,
+                        fontSize = 18.sp,
+                        lineHeight = 22.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.onSurfaceContainer,
+                        modifier = Modifier.padding(bottom = 5.dp)
+                    )
+                    Text(
+                        card.region ?: "",
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        color = colors.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 10.dp)
+                    )
                     card.isOpen?.let { OpeningBadge(isOpen = it) }
                 }
-                Row(Modifier.padding(start = 8.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.Top) { CardWeather(weather) }
+                Row(
+                    Modifier.padding(start = 8.dp),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.Top
+                ) { CardWeather(weather) }
             }
             InfoRow(glyph = SkiGlyph.CALENDAR, label = stringResource(R.string.ski_component_skiAreaList_season)) {
                 val unavailable = stringResource(R.string.ski_component_skiAreaList_unavailable)
                 BoldValue("${card.seasonStart ?: unavailable} - ${card.seasonEnd ?: unavailable}")
             }
-            InfoRow(glyph = SkiGlyph.MOUNTAIN_HEIGHT, label = stringResource(R.string.ski_component_skiAreaList_heightMountain)) {
+            InfoRow(
+                glyph = SkiGlyph.MOUNTAIN_HEIGHT,
+                label = stringResource(R.string.ski_component_skiAreaList_heightMountain)
+            ) {
                 BoldValue(card.elevationLabel)
             }
             card.slopes?.let { slopes ->
                 InfoRow(glyph = SkiGlyph.SKIAREA, label = stringResource(R.string.ski_component_skiAreaList_slopes)) {
                     // `.slopes`: width 100%, justify right; bar 60% with margin-right 5
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         if (slopes.showBar) {
-                            SlopeBar(slopes, Modifier.fillMaxWidth(0.6f))
+                            SlopeBar(slopes, Modifier.fillMaxWidth(SLOPE_BAR_WIDTH))
                             Spacer(Modifier.width(5.dp))
                         }
                         BoldValue(slopes.totalLabel)
@@ -381,13 +479,23 @@ fun SkiAreaCard(card: SkiAreaCardUi, weather: CardWeatherState?, onClick: () -> 
         }
         // `.reviewContainer`: gap 8, padding 0 10px 10px; `.reviewItem` 40x40 radius 4
         if (card.reviews.isNotEmpty()) {
-            Row(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 card.reviews.forEach { review ->
                     Box(
-                        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)).background(colors.surfaceVariant),
+                        modifier = Modifier.size(
+                            40.dp
+                        ).clip(RoundedCornerShape(4.dp)).background(colors.surfaceVariant),
                         contentAlignment = Alignment.Center,
                     ) {
-                        SkiIcon(review.glyph, size = 24.sp, tint = colors.onSurfaceVariant, contentDescription = review.name)
+                        SkiIcon(
+                            review.glyph,
+                            size = 24.sp,
+                            tint = colors.onSurfaceVariant,
+                            contentDescription = review.name
+                        )
                     }
                 }
             }
@@ -412,11 +520,31 @@ private fun CardWeather(weather: CardWeatherState?) {
     val colors = SkiTheme.colors
     when (weather) {
         null, CardWeatherState.Unavailable -> Unit
-        CardWeatherState.Loading -> CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = colors.tertiary)
+        CardWeatherState.Loading -> CircularProgressIndicator(
+            modifier = Modifier.size(20.dp),
+            strokeWidth = 2.dp,
+            color = colors.tertiary
+        )
         is CardWeatherState.Loaded -> Row(verticalAlignment = Alignment.CenterVertically) {
-            AsyncImage(model = weather.iconUrl, contentDescription = weather.description, modifier = Modifier.size(40.dp))
-            Text(weather.max, fontSize = 18.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceContainer)
-            Text("/", fontSize = 18.sp, lineHeight = 22.sp, color = colors.onSurfaceContainer, modifier = Modifier.padding(horizontal = 3.dp))
+            AsyncImage(
+                model = weather.iconUrl,
+                contentDescription = weather.description,
+                modifier = Modifier.size(40.dp)
+            )
+            Text(
+                weather.max,
+                fontSize = 18.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.onSurfaceContainer
+            )
+            Text(
+                "/",
+                fontSize = 18.sp,
+                lineHeight = 22.sp,
+                color = colors.onSurfaceContainer,
+                modifier = Modifier.padding(horizontal = 3.dp)
+            )
             Text(weather.min, fontSize = 18.sp, lineHeight = 22.sp, color = colors.onSurfaceContainer)
         }
     }
@@ -447,7 +575,13 @@ private fun InfoRow(glyph: SkiGlyph, label: String, value: @Composable () -> Uni
 
 @Composable
 private fun BoldValue(text: String) {
-    Text(text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = SkiTheme.colors.onSurfaceContainer, maxLines = 1)
+    Text(
+        text,
+        fontSize = 15.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = SkiTheme.colors.onSurfaceContainer,
+        maxLines = 1
+    )
 }
 
 /** `.slopeLengthIndicator`: 4px high, radius 2; blue = secondary, red = extreme container, black = #27313f. */
@@ -457,7 +591,7 @@ private fun SlopeBar(slopes: SlopeShareUi, modifier: Modifier = Modifier) {
     Row(modifier = modifier.height(4.dp).clip(RoundedCornerShape(2.dp))) {
         if (slopes.blue > 0f) Box(Modifier.fillMaxSize().weight(slopes.blue).background(colors.secondary))
         if (slopes.red > 0f) Box(Modifier.fillMaxSize().weight(slopes.red).background(colors.extremeContainer))
-        if (slopes.black > 0f) Box(Modifier.fillMaxSize().weight(slopes.black).background(Color(0xFF27313F)))
+        if (slopes.black > 0f) Box(Modifier.fillMaxSize().weight(slopes.black).background(SlopeColors.black))
     }
 }
 
@@ -471,7 +605,13 @@ fun OpeningBadge(isOpen: Boolean, modifier: Modifier = Modifier) {
         modifier = modifier,
     ) {
         Text(
-            stringResource(if (isOpen) R.string.ski_component_skiAreaOpeningBadge_open else R.string.ski_component_skiAreaOpeningBadge_closed),
+            stringResource(
+                if (isOpen) {
+                    R.string.ski_component_skiAreaOpeningBadge_open
+                } else {
+                    R.string.ski_component_skiAreaOpeningBadge_closed
+                }
+            ),
             fontSize = 12.sp,
             color = if (isOpen) colors.onSurfaceContainer else colors.onPrimarySecondary,
         )
@@ -485,15 +625,15 @@ fun AvalancheBadge(level: Int, modifier: Modifier = Modifier) {
     val (background, foreground) = when (level) {
         1 -> colors.favourableContainer to colors.onFavourableContainer
         2 -> colors.tolerableContainer to colors.onTolerableContainer
-        3 -> colors.difficultContainer to colors.onDifficultContainer
-        4 -> colors.dangerContainer to colors.onDangerContainer
+        AVALANCHE_CONSIDERABLE -> colors.difficultContainer to colors.onDifficultContainer
+        AVALANCHE_HIGH -> colors.dangerContainer to colors.onDangerContainer
         else -> colors.extremeContainer to colors.onSurfaceContainer
     }
     val text = when (level) {
         1 -> R.string.ski_component_skiAreaAvalancheInformation_warningLevel1
         2 -> R.string.ski_component_skiAreaAvalancheInformation_warningLevel2
-        3 -> R.string.ski_component_skiAreaAvalancheInformation_warningLevel3
-        4 -> R.string.ski_component_skiAreaAvalancheInformation_warningLevel4
+        AVALANCHE_CONSIDERABLE -> R.string.ski_component_skiAreaAvalancheInformation_warningLevel3
+        AVALANCHE_HIGH -> R.string.ski_component_skiAreaAvalancheInformation_warningLevel4
         else -> R.string.ski_component_skiAreaAvalancheInformation_warningLevel5
     }
     Badge(background = background, foreground = foreground, modifier = modifier) {
@@ -505,12 +645,26 @@ fun AvalancheBadge(level: Int, modifier: Modifier = Modifier) {
 
 /** Shared badge shell: radius 8, padding 4px 8px, 12px. */
 @Composable
-private fun Badge(background: Color, foreground: Color, modifier: Modifier = Modifier, bold: Boolean = false, content: @Composable () -> Unit) {
+private fun Badge(
+    background: Color,
+    foreground: Color,
+    modifier: Modifier = Modifier,
+    bold: Boolean = false,
+    content: @Composable () -> Unit
+) {
     Row(
-        modifier = modifier.clip(RoundedCornerShape(8.dp)).background(background).padding(horizontal = 8.dp, vertical = 4.dp),
+        modifier = modifier.clip(
+            RoundedCornerShape(8.dp)
+        ).background(background).padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        androidx.compose.material3.ProvideTextStyle(TextStyle(color = foreground, fontSize = 12.sp, fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal)) {
+        androidx.compose.material3.ProvideTextStyle(
+            TextStyle(
+                color = foreground,
+                fontSize = 12.sp,
+                fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal
+            )
+        ) {
             content()
         }
     }
@@ -520,34 +674,61 @@ private fun Badge(background: Color, foreground: Color, modifier: Modifier = Mod
 @Composable
 fun PaginationBar(totalCount: Int, pageSize: Int, currentPage: Int, onPage: (Int) -> Unit) {
     val colors = SkiTheme.colors
-    val range = SkiPagination.range(totalCount = totalCount, pageSize = pageSize, siblingCount = 2, currentPage = currentPage)
+    val range = SkiPagination.range(
+        totalCount = totalCount,
+        pageSize = pageSize,
+        siblingCount = 2,
+        currentPage = currentPage
+    )
     val lastPage = (range.lastOrNull() as? SkiPagination.Item.Page)?.number ?: currentPage
     Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp).padding(start = 10.dp, end = 10.dp, bottom = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
     ) {
         PaginationPill(enabled = currentPage > 1, onClick = { onPage(currentPage - 1) }) {
-            SkiIcon(SkiGlyph.WCOM_DROPDOWN, size = 8.sp, tint = if (currentPage > 1) colors.primary else colors.onSurfaceVariant, modifier = Modifier.rotate(90f))
+            SkiIcon(
+                SkiGlyph.WCOM_DROPDOWN,
+                size = 8.sp,
+                tint = if (currentPage > 1) colors.primary else colors.onSurfaceVariant,
+                modifier = Modifier.rotate(degrees = 90f)
+            )
         }
         range.forEach { item ->
             when (item) {
-                SkiPagination.Item.Dots -> PaginationPill(enabled = false, onClick = {}) { Text("…", color = colors.primary) }
+                SkiPagination.Item.Dots -> PaginationPill(
+                    enabled = false,
+                    onClick = {}
+                ) { Text("…", color = colors.primary) }
                 is SkiPagination.Item.Page -> {
                     val active = item.number == currentPage
                     PaginationPill(enabled = !active, active = active, onClick = { onPage(item.number) }) {
-                        Text(item.number.toString(), color = if (active) colors.surface else colors.primary, fontSize = 15.sp)
+                        Text(
+                            item.number.toString(),
+                            color = if (active) colors.surface else colors.primary,
+                            fontSize = 15.sp
+                        )
                     }
                 }
             }
         }
         PaginationPill(enabled = currentPage < lastPage, onClick = { onPage(currentPage + 1) }) {
-            SkiIcon(SkiGlyph.WCOM_DROPDOWN, size = 8.sp, tint = if (currentPage < lastPage) colors.primary else colors.onSurfaceVariant, modifier = Modifier.rotate(270f))
+            SkiIcon(
+                SkiGlyph.WCOM_DROPDOWN,
+                size = 8.sp,
+                tint = if (currentPage < lastPage) colors.primary else colors.onSurfaceVariant,
+                modifier = Modifier.rotate(degrees = 270f)
+            )
         }
     }
 }
 
 @Composable
-private fun PaginationPill(enabled: Boolean, onClick: () -> Unit, active: Boolean = false, content: @Composable () -> Unit) {
+private fun PaginationPill(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    active: Boolean = false,
+    content: @Composable () -> Unit
+) {
     val colors = SkiTheme.colors
     Box(
         modifier = Modifier
@@ -558,3 +739,9 @@ private fun PaginationPill(enabled: Boolean, onClick: () -> Unit, active: Boolea
         contentAlignment = Alignment.Center,
     ) { content() }
 }
+
+private const val SLOPE_BAR_WIDTH = 0.6f
+
+/** European avalanche danger scale: 3 considerable, 4 high. */
+private const val AVALANCHE_CONSIDERABLE = 3
+private const val AVALANCHE_HIGH = 4

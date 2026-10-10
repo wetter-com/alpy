@@ -8,9 +8,9 @@ import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.PlannerStore
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.Trip
+import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 import java.time.LocalTime
-import kotlinx.coroutines.flow.StateFlow
 
 /** Phase of the user journey the Brief tab shows. */
 enum class BriefPhase { GENERAL, COUNTDOWN, EVENING, MORNING, SKI_DAY }
@@ -19,6 +19,7 @@ enum class BriefPhase { GENERAL, COUNTDOWN, EVENING, MORNING, SKI_DAY }
  * Shared state of the planner: settings (trip, group, notifications, favourites, demo clock) and the
  * mocked repository. Screens derive their content from these; nothing here does I/O except prefs.
  */
+@Suppress("TooManyFunctions")
 class PlannerViewModel(
     val repository: PlannerRepository,
     private val store: PlannerStore,
@@ -31,10 +32,16 @@ class PlannerViewModel(
 
     fun tripResort(): Resort = resort(settings.value.trip?.resortId) ?: repository.resorts().first()
 
-    fun phase(s: PlannerSettings, today: LocalDate = LocalDate.now(), now: LocalTime = LocalTime.now()): BriefPhase = briefPhase(s, today, now)
+    fun phase(
+        s: PlannerSettings,
+        today: LocalDate = LocalDate.now(),
+        now: LocalTime = LocalTime.now(),
+    ): BriefPhase = briefPhase(s, today, now)
 
     fun completeOnboarding(trip: Trip?, group: Group?, evening: Boolean, morning: Boolean) {
-        store.update { it.copy(onboardingDone = true, trip = trip, group = group, eveningBrief = evening, morningUpdate = morning) }
+        store.update {
+            it.copy(onboardingDone = true, trip = trip, group = group, eveningBrief = evening, morningUpdate = morning)
+        }
         scheduler.apply(evening, morning)
     }
 
@@ -43,7 +50,10 @@ class PlannerViewModel(
     fun toggleFavourite(id: String) = store.toggleFavourite(id)
     fun setDemoPhase(phase: DemoPhase) = store.update { it.copy(demoPhase = phase) }
 
-    fun setNotifications(evening: Boolean = settings.value.eveningBrief, morning: Boolean = settings.value.morningUpdate) {
+    fun setNotifications(
+        evening: Boolean = settings.value.eveningBrief,
+        morning: Boolean = settings.value.morningUpdate,
+    ) {
         store.update { it.copy(eveningBrief = evening, morningUpdate = morning) }
         scheduler.apply(evening, morning)
     }
@@ -69,6 +79,7 @@ fun briefDay(s: PlannerSettings, phase: BriefPhase, today: LocalDate): LocalDate
 }
 
 /** Which journey phase the Brief tab shows for these settings at this moment. */
+@Suppress("CyclomaticComplexMethod")
 fun briefPhase(s: PlannerSettings, today: LocalDate, now: LocalTime): BriefPhase {
     val trip = s.trip ?: return BriefPhase.GENERAL
     return when (s.demoPhase) {
@@ -80,12 +91,20 @@ fun briefPhase(s: PlannerSettings, today: LocalDate, now: LocalTime): BriefPhase
             val lastDay = trip.startDate.plusDays(trip.days - 1L)
             when {
                 today.isBefore(trip.startDate.minusDays(1)) -> BriefPhase.COUNTDOWN
-                today.isBefore(trip.startDate) -> if (now.hour >= 17) BriefPhase.EVENING else BriefPhase.COUNTDOWN
+                today.isBefore(
+                    trip.startDate
+                ) -> if (now.hour >= EVENING_BRIEF_HOUR) BriefPhase.EVENING else BriefPhase.COUNTDOWN
                 today.isAfter(lastDay) -> BriefPhase.GENERAL
-                now.hour < 10 -> BriefPhase.MORNING
-                now.hour >= 17 && today.isBefore(lastDay) -> BriefPhase.EVENING
+                now.hour < MORNING_UPDATE_UNTIL_HOUR -> BriefPhase.MORNING
+                now.hour >= EVENING_BRIEF_HOUR && today.isBefore(lastDay) -> BriefPhase.EVENING
                 else -> BriefPhase.SKI_DAY
             }
         }
     }
 }
+
+/** From this hour the evening brief replaces the day's view. */
+private const val EVENING_BRIEF_HOUR = 17
+
+/** Until this hour a ski day starts with the morning update. */
+private const val MORNING_UPDATE_UNTIL_HOUR = 10

@@ -2,8 +2,8 @@ package com.wetter.ski.demo.host
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.util.Log
+import androidx.core.net.toUri
 import com.wetter.ski.core.host.HostDestination
 import com.wetter.ski.core.host.LocateResult
 import com.wetter.ski.core.host.LocationProvider
@@ -13,11 +13,11 @@ import com.wetter.ski.core.host.SkiHostConfig
 import com.wetter.ski.core.host.SkiHostConfigProvider
 import com.wetter.ski.core.host.SkiHostNavigator
 import com.wetter.ski.core.host.SkiPageTrack
-import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
+import java.util.Locale
 
 private const val TAG = "WetterSkiDemo"
 
@@ -50,16 +50,18 @@ class IntentHostNavigator(private val context: Context) : SkiHostNavigator {
         val intent = when (destination) {
             is HostDestination.RadarMap -> view(destination.url)
             is HostDestination.ExternalUrl -> view(destination.url)
-            is HostDestination.LivecamDetail -> view("https://www.wetter.com/hd-live-webcams/${destination.slug}/${destination.id}/")
-            is HostDestination.Dial -> Intent(Intent.ACTION_DIAL, Uri.parse("tel:${destination.phoneNumber}"))
-            is HostDestination.Email -> Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${destination.address}"))
+            is HostDestination.LivecamDetail -> view(
+                "https://www.wetter.com/hd-live-webcams/${destination.slug}/${destination.id}/"
+            )
+            is HostDestination.Dial -> Intent(Intent.ACTION_DIAL, "tel:${destination.phoneNumber}".toUri())
+            is HostDestination.Email -> Intent(Intent.ACTION_SENDTO, "mailto:${destination.address}".toUri())
             is HostDestination.Video -> view("https://www.wetter.com/videos/${destination.id}/")
         }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         runCatching { context.startActivity(intent) }
             .onFailure { Log.w(TAG, "No activity for $destination", it) }
     }
 
-    private fun view(url: String) = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    private fun view(url: String) = Intent(Intent.ACTION_VIEW, url.toUri())
 }
 
 class LoggingHostCallbacks : SkiHostCallbacks {

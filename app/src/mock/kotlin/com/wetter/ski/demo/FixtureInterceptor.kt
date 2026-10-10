@@ -6,6 +6,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import java.net.HttpURLConnection
 
 /**
  * Serves the JSON fixtures in `assets/fixtures` (dumped from the web app's mocked responses)
@@ -36,11 +37,11 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
             .request(request)
             .protocol(Protocol.HTTP_1_1)
         return if (fixture == null) {
-            builder.code(404).message("No fixture for $path")
+            builder.code(HttpURLConnection.HTTP_NOT_FOUND).message("No fixture for $path")
                 .body("""{"error":"no fixture for $path"}""".toResponseBody(JSON)).build()
         } else {
             val json = context.assets.open("fixtures/$fixture.json").bufferedReader().use { it.readText() }
-            builder.code(200).message("OK").body(json.toResponseBody(JSON)).build()
+            builder.code(HttpURLConnection.HTTP_OK).message("OK").body(json.toResponseBody(JSON)).build()
         }
     }
 

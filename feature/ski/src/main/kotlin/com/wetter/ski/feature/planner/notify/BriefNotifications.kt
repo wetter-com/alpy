@@ -33,6 +33,10 @@ import java.util.concurrent.TimeUnit
  */
 object BriefNotifications {
     const val EXTRA_DESTINATION = "planner_destination"
+    val EVENING_TIME: LocalTime = LocalTime.parse("19:00")
+    val MORNING_TIME: LocalTime = LocalTime.parse("06:30")
+    private const val EVENING_NOTIFICATION_ID = 1901
+    private const val MORNING_NOTIFICATION_ID = 630
     const val DESTINATION_EVENING = "evening_brief"
     const val DESTINATION_MORNING = "morning_update"
     private const val CHANNEL_EVENING = "evening_brief"
@@ -54,18 +58,33 @@ object BriefNotifications {
 
     fun createChannels(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CHANNEL_EVENING, "Evening brief", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Where to ski tomorrow, when to start and why · every evening at 19:00"
-        })
-        nm.createNotificationChannel(NotificationChannel(CHANNEL_MORNING, "Morning update", NotificationManager.IMPORTANCE_HIGH).apply {
-            description = "Only what changed overnight · every ski morning at 06:30"
-        })
+        nm.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_EVENING,
+                "Evening brief",
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = "Where to ski tomorrow, when to start and why · every evening at 19:00"
+            }
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_MORNING,
+                "Morning update",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Only what changed overnight · every ski morning at 06:30"
+            }
+        )
     }
 
     fun post(context: Context, evening: Boolean) {
-        if (Build.VERSION.SDK_INT >= 33 &&
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
         createChannels(context)
         val repo = MockPlannerRepository()
         val resortId = PlannerStore(context).settings.value.trip?.resortId ?: repo.resorts().first().id
@@ -75,7 +94,8 @@ object BriefNotifications {
             Triple(
                 "Tomorrow: ${resort.name}, best ${b.bestFrom} to ${b.bestTo}",
                 "First lift ${b.firstLift} · leave by ${b.leaveBy}",
-                b.steps.joinToString("\n") { "${it.time}  ${it.title}" } + "\n" + b.highlights.joinToString(" · ") { it.text },
+                b.steps.joinToString("\n") { "${it.time}  ${it.title}" } +
+                    "\n" + b.highlights.joinToString(" · ") { it.text },
             )
         } else {
             val m = repo.morningUpdate(resort.id)
@@ -83,14 +103,25 @@ object BriefNotifications {
                 val change = if (c.from.isNotEmpty()) "${c.from} → ${c.to}" else c.note.orEmpty()
                 "${c.title}: $change (${c.verdict.label()})"
             }
-            Triple(if (m.planStillHolds) "Your plan still holds" else "Your plan changed", "${m.summary} · leave by ${m.leaveBy}", lines)
+            Triple(
+                if (m.planStillHolds) "Your plan still holds" else "Your plan changed",
+                "${m.summary} · leave by ${m.leaveBy}",
+                lines
+            )
         }
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
             putExtra(EXTRA_DESTINATION, if (evening) DESTINATION_EVENING else DESTINATION_MORNING)
             // SINGLE_TOP: a running app gets onNewIntent and keeps its tabs and map instead of being recreated
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
-        val pending = launch?.let { PendingIntent.getActivity(context, if (evening) 1 else 2, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
+        val pending = launch?.let {
+            PendingIntent.getActivity(
+                context,
+                if (evening) 1 else 2,
+                it,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+        }
         val notification = NotificationCompat.Builder(context, if (evening) CHANNEL_EVENING else CHANNEL_MORNING)
             .setSmallIcon(android.R.drawable.ic_menu_today)
             .setContentTitle(title)
@@ -99,11 +130,16 @@ object BriefNotifications {
             .setContentIntent(pending)
             .setAutoCancel(true)
             .build()
-        NotificationManagerCompat.from(context).notify(if (evening) 1901 else 630, notification)
+        NotificationManagerCompat.from(
+            context
+        ).notify(if (evening) EVENING_NOTIFICATION_ID else MORNING_NOTIFICATION_ID, notification)
     }
 
     private fun ChangeVerdict.label() = when (this) {
-        ChangeVerdict.BETTER -> "better"; ChangeVerdict.LATER -> "later"; ChangeVerdict.WORSE -> "worse"; ChangeVerdict.WATCH -> "watch"
+        ChangeVerdict.BETTER -> "better"
+        ChangeVerdict.LATER -> "later"
+        ChangeVerdict.WORSE -> "worse"
+        ChangeVerdict.WATCH -> "watch"
     }
 }
 
@@ -115,9 +151,18 @@ class BriefWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
             return Result.success()
         }
         val settings = PlannerStore(applicationContext).settings.value
-        if (BriefNotifications.isDue(settings, evening, LocalDate.now())) BriefNotifications.post(applicationContext, evening)
+        if (BriefNotifications.isDue(
+                settings,
+                evening,
+                LocalDate.now()
+            )
+        ) {
+            BriefNotifications.post(applicationContext, evening)
+        }
         // chain the next run at the exact time (a 24 h periodic job drifts and keeps stale enqueue times)
-        if (if (evening) settings.eveningBrief else settings.morningUpdate) BriefScheduler(applicationContext).scheduleNext(evening, afterCurrent = true)
+        if (if (evening) settings.eveningBrief else settings.morningUpdate) {
+            BriefScheduler(applicationContext).scheduleNext(evening, afterCurrent = true)
+        }
         return Result.success()
     }
 
@@ -140,7 +185,10 @@ class BriefScheduler(private val context: Context) {
     fun sendNow(evening: Boolean) {
         WorkManager.getInstance(context).enqueue(
             OneTimeWorkRequestBuilder<BriefWorker>().setInputData(
-                Data.Builder().putBoolean(BriefWorker.KEY_EVENING, evening).putBoolean(BriefWorker.KEY_TEST, true).build(),
+                Data.Builder().putBoolean(
+                    BriefWorker.KEY_EVENING,
+                    evening
+                ).putBoolean(BriefWorker.KEY_TEST, true).build(),
             ).build(),
         )
     }
@@ -150,7 +198,7 @@ class BriefScheduler(private val context: Context) {
      * appended behind it instead of replacing (and so cancelling) the work that is still finishing.
      */
     fun scheduleNext(evening: Boolean, afterCurrent: Boolean) {
-        val at = if (evening) LocalTime.of(19, 0) else LocalTime.of(6, 30)
+        val at = if (evening) BriefNotifications.EVENING_TIME else BriefNotifications.MORNING_TIME
         val request = OneTimeWorkRequestBuilder<BriefWorker>()
             .setInitialDelay(BriefNotifications.delayUntil(at, ZonedDateTime.now()).toMillis(), TimeUnit.MILLISECONDS)
             .setInputData(Data.Builder().putBoolean(BriefWorker.KEY_EVENING, evening).build())

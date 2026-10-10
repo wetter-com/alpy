@@ -18,9 +18,17 @@ class MockPlannerRepository : PlannerRepository {
     override fun liveResortCount() = MockSkiData.LIVE_RESORT_COUNT
     override fun resorts() = MockSkiData.resorts
     override fun resort(id: String) = MockSkiData.resorts.firstOrNull { it.id == id }
-    override fun eveningBrief(resortId: String) = MockSkiData.eveningBrief(resort(resortId) ?: MockSkiData.resorts.first())
-    override fun morningUpdate(resortId: String) = MockSkiData.morningUpdate(resort(resortId) ?: MockSkiData.resorts.first())
+    override fun eveningBrief(resortId: String) = MockSkiData.eveningBrief(
+        resort(resortId) ?: MockSkiData.resorts.first()
+    )
+    override fun morningUpdate(resortId: String) = MockSkiData.morningUpdate(
+        resort(resortId) ?: MockSkiData.resorts.first()
+    )
     override fun insights(resortId: String) = MockSkiData.insights(resort(resortId) ?: MockSkiData.resorts.first())
-    override fun nearbySnow() = MockSkiData.resorts.filter { it.isLive }.sortedByDescending { it.newSnowCm }.take(4)
+    override fun nearbySnow() = MockSkiData.resorts.filter { it.isLive }.sortedByDescending { it.newSnowCm }.take(
+        NEARBY_SNOW_RESORTS
+    )
         .map { NearbySnow(it.id, it.newSnowCm, it.weather, it.driveMinutes) }
 }
+
+private const val NEARBY_SNOW_RESORTS = 4

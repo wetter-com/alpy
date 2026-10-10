@@ -8,7 +8,11 @@ import com.wetter.ski.core.host.ConsentPurpose
  * What a CMP reports: the purposes it allows, whether every service of the configuration is accepted
  * (the pay-or-okay test, as `PURManager.shouldDisplayPUR`) and when the user last decided (null = never).
  */
-data class ConsentDecision(val granted: Set<ConsentPurpose>, val decidedAtMillis: Long?, val allAccepted: Boolean = false)
+data class ConsentDecision(
+    val granted: Set<ConsentPurpose>,
+    val decidedAtMillis: Long?,
+    val allAccepted: Boolean = false
+)
 
 data class EngineStatus(
     /** The CMP itself asks for a decision (first start, new configuration version, new services). */

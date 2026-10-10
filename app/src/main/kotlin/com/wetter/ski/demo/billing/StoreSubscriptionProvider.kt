@@ -2,7 +2,7 @@ package com.wetter.ski.demo.billing
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import com.wetter.ski.core.host.SubscriptionProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +26,6 @@ class StoreSubscriptionProvider(private val productId: String) : SubscriptionPro
     override fun manage(activity: Activity) {
         val url = "https://play.google.com/store/account/subscriptions?package=${activity.packageName}" +
             (if (productId.isNotEmpty()) "&sku=$productId" else "")
-        runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+        runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
     }
 }

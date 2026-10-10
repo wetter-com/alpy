@@ -2,8 +2,8 @@
 androidGradlePlugin = "9.4.1"
 kotlin = "2.3.20"
 androidxComposeBom = "2026.09.00"
-androidxCore = "1.18.0"
-androidxLifecycle = "2.10.0"
+androidxCore = "1.19.1"
+androidxLifecycle = "2.11.0"
 androidxActivity = "1.13.0"
 androidxNavigation = "2.9.8"
 androidxTest = "1.7.0"
@@ -25,6 +25,7 @@ androidxWork = "2.12.0"
 composeIconsExtended = "1.7.8"
 haze = "1.7.3"
 usercentrics = "2.28.2"
+detekt = "1.23.8"
 
 [libraries]
 # AndroidX
@@ -75,6 +76,9 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" 
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 coil-svg = { module = "io.coil-kt.coil3:coil-svg", version.ref = "coil" }
 
+# Static analysis (same as the wetter.com app)
+detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
+
 # Test
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
@@ -95,3 +99,4 @@ android-application = { id = "com.android.application", version.ref = "androidGr
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }

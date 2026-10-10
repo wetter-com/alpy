@@ -1,0 +1,31 @@
+# https://github.com/detekt/detekt/blob/main/detekt-core/src/main/resources/default-detekt-config.yml
+# This file is used to override default detekt rules
+# the rules are not listed here will be used from default detekt config
+
+config:
+  validation: true
+  warningsAsErrors: true
+  checkExhaustiveness: false
+
+style:
+  ClassOrdering:
+    active: true
+  WildcardImport:
+    active: true
+    excludeImports: [ ] # default config excludes java.util.*
+  UnusedPrivateMember:
+    ignoreAnnotated: [ "Preview", "PreviewLightDark", "PreviewLightDarkGermanLocale", "PreviewFontScale" ]
+
+complexity:
+  NamedArguments:
+    active: true
+
+potential-bugs:
+  # https://github.com/detekt/detekt/issues/3353
+  # Currently there is a bug that causes still act as error when you use !! even if there is null check
+  UnsafeCallOnNullableType:
+    active: false
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: [ "Composable" ]

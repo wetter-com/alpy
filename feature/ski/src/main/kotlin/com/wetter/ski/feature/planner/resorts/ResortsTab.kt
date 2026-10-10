@@ -1,13 +1,6 @@
-package com.wetter.ski.feature.planner.resorts
+@file:Suppress("TooManyFunctions")
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.runtime.remember
+package com.wetter.ski.feature.planner.resorts
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -22,10 +15,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -48,9 +43,12 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,6 +57,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -69,6 +70,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
+import com.wetter.ski.feature.planner.MINUTES_PER_HOUR
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.tomorrowLabel
 import com.wetter.ski.feature.planner.data.BestMatch
@@ -90,12 +92,22 @@ import com.wetter.ski.feature.planner.designsystem.freshnessText
 import com.wetter.ski.feature.planner.designsystem.glass
 import com.wetter.ski.feature.planner.formatDrive
 
-private enum class Sort(val label: String) { BEST_MATCH("Best match"), WEATHER("Temperature"), NEW("Fresh snow"), DEPTH("Snow depth"), LIFTS("Lifts open"), PISTES("Pistes"), DRIVE("Drive time") }
+private enum class Sort(val label: String) { BEST_MATCH("Best match"), WEATHER(
+    "Temperature"
+), NEW("Fresh snow"), DEPTH("Snow depth"), LIFTS("Lifts open"), PISTES("Pistes"), DRIVE("Drive time") }
 
-private val COLS: List<Pair<Sort, Dp>> = listOf(Sort.WEATHER to 68.dp, Sort.NEW to 54.dp, Sort.DEPTH to 70.dp, Sort.LIFTS to 62.dp, Sort.PISTES to 96.dp)
-private fun Sort.header() = when (this) { Sort.WEATHER -> "Weather"; Sort.NEW -> "New"; Sort.DEPTH -> "Depth"; Sort.LIFTS -> "Lifts"; Sort.PISTES -> "Pistes"; else -> label }
+private val COLS: List<Pair<Sort, Dp>> =
+    listOf(Sort.WEATHER to 68.dp, Sort.NEW to 54.dp, Sort.DEPTH to 70.dp, Sort.LIFTS to 62.dp, Sort.PISTES to 96.dp)
+private val ColumnWidth: Map<Sort, Dp> = COLS.toMap()
+private fun Sort.header() = when (this) { Sort.WEATHER -> "Weather"
+    Sort.NEW -> "New"
+    Sort.DEPTH -> "Depth"
+    Sort.LIFTS -> "Lifts"
+    Sort.PISTES -> "Pistes"
+    else -> label }
 
 /** Resorts (moodboard "Resorts", journey phase 1 · O1). */
+@Suppress("CyclomaticComplexMethod", "LongMethod")
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOpenMap: () -> Unit) {
@@ -103,7 +115,7 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
     var query by rememberSaveable { mutableStateOf("") }
     var countries by rememberSaveable { mutableStateOf(setOf("AT")) }
     var tags by rememberSaveable { mutableStateOf(setOf(ResortTag.FAMILY.name)) }
-    var maxDrive by rememberSaveable { mutableFloatStateOf(120f) }
+    var maxDrive by rememberSaveable { mutableFloatStateOf(MAX_DRIVE_MINUTES) }
     var sort by rememberSaveable { mutableStateOf(Sort.BEST_MATCH) }
     var sortOpen by rememberSaveable { mutableStateOf(false) }
     var filtersOpen by rememberSaveable { mutableStateOf(false) }
@@ -113,25 +125,27 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
     val ranked = remember(all, query, countries, tags, maxDrive, sort, settings.group) {
         val filtered = all.filter { r ->
             (query.isBlank() || r.name.contains(query, true) || r.region.contains(query, true)) &&
-                (countries.isEmpty() || r.countryCode in countries) && tags.all { ResortTag.valueOf(it) in r.tags } && r.driveMinutes <= maxDrive
+                (countries.isEmpty() || r.countryCode in countries) && tags.all {
+                    ResortTag.valueOf(it) in r.tags
+                } && r.driveMinutes <= maxDrive
         }
         BestMatch.rank(filtered, settings.group).let { list ->
-        when (sort) {
-            Sort.BEST_MATCH -> list
-            Sort.WEATHER -> list.sortedByDescending { it.resort.temperatureSummit }
-            Sort.NEW -> list.sortedByDescending { it.resort.newSnowCm }
-            Sort.DEPTH -> list.sortedByDescending { it.resort.snowSummitCm }
-            Sort.LIFTS -> list.sortedByDescending { it.resort.liftsOpen / it.resort.liftsTotal.toFloat() }
-            Sort.PISTES -> list.sortedByDescending { it.resort.pistesOpenKm }
-            Sort.DRIVE -> list.sortedBy { it.resort.driveMinutes }
-        }
+            when (sort) {
+                Sort.BEST_MATCH -> list
+                Sort.WEATHER -> list.sortedByDescending { it.resort.temperatureSummit }
+                Sort.NEW -> list.sortedByDescending { it.resort.newSnowCm }
+                Sort.DEPTH -> list.sortedByDescending { it.resort.snowSummitCm }
+                Sort.LIFTS -> list.sortedByDescending { it.resort.liftsOpen / it.resort.liftsTotal.toFloat() }
+                Sort.PISTES -> list.sortedByDescending { it.resort.pistesOpenKm }
+                Sort.DRIVE -> list.sortedBy { it.resort.driveMinutes }
+            }
         }
     }
-    val freshCount = remember(all) { all.count { it.newSnowCm >= 5 && it.isLive } }
-    val filterCount = countries.size + tags.size + (if (maxDrive < 120f) 1 else 0)
+    val freshCount = remember(all) { all.count { it.newSnowCm >= FRESH_SNOW_CM && it.isLive } }
+    val filterCount = countries.size + tags.size + (if (maxDrive < MAX_DRIVE_MINUTES) 1 else 0)
 
     PhotoHeaderScreen(
-        photo = R.drawable.planner_bg_resorts,
+        photo = R.drawable.ski_planner_bg_resorts,
         topBar = {
             Row(
                 Modifier.weight(1f).height(52.dp).glass(RoundedCornerShape(26.dp)).padding(horizontal = 16.dp),
@@ -140,8 +154,26 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                 Icon(Icons.Outlined.Search, null, tint = PlannerColors.ink, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text("Search resorts or towns", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted)
-                    BasicTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, textStyle = TextStyle(fontSize = 16.sp, color = PlannerColors.ink), cursorBrush = SolidColor(PlannerColors.ink))
+                    if (query.isEmpty()) {
+                        Text(
+                            "Search resorts or towns",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = PlannerColors.inkMuted
+                        )
+                    }
+                    BasicTextField(
+                        query,
+                        {
+                            query = it
+                        },
+                        Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        textStyle = TextStyle(
+                            fontSize = 16.sp,
+                            color = PlannerColors.ink
+                        ),
+                        cursorBrush = SolidColor(PlannerColors.ink)
+                    )
                 }
             }
             Spacer(Modifier.width(10.dp))
@@ -151,53 +183,118 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
         Eyebrow("${tomorrowLabel()} · $freshCount with fresh snow")
         Row(verticalAlignment = Alignment.Bottom) {
             Text("Resorts", style = MaterialTheme.typography.displaySmall, modifier = Modifier.weight(1f))
-            Text("within ${(maxDrive / 60).toInt()} h", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted, modifier = Modifier.padding(bottom = 6.dp))
+            Text(
+                "within ${(maxDrive / MINUTES_PER_HOUR).toInt()} h",
+                style = MaterialTheme.typography.bodyLarge,
+                color = PlannerColors.inkMuted,
+                modifier = Modifier.padding(bottom = 6.dp)
+            )
         }
-        Row(Modifier.padding(vertical = 14.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PlannerChip("Filters", false, { filtersOpen = true },
-                leading = { Icon(Icons.Outlined.FilterList, null, tint = PlannerColors.ink, modifier = Modifier.size(18.dp)) },
-                trailing = if (filterCount > 0) ({ CountBadge(filterCount) }) else null)
+        Row(
+            Modifier.padding(vertical = 14.dp).horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            PlannerChip(
+                "Filters",
+                false,
+                { filtersOpen = true },
+                leading = {
+                    Icon(
+                        Icons.Outlined.FilterList,
+                        null,
+                        tint = PlannerColors.ink,
+                        modifier = Modifier.size(18.dp)
+                    )
+                },
+                trailing = if (filterCount > 0) ({ CountBadge(filterCount) }) else null
+            )
             PlannerChip("Austria", "AT" in countries, { countries = countries.toggle("AT") }, removable = true)
-            PlannerChip("Family", ResortTag.FAMILY.name in tags, { tags = tags.toggle(ResortTag.FAMILY.name) }, removable = true)
-            PlannerChip("Sunny tomorrow", ResortTag.SUNNY.name in tags, { tags = tags.toggle(ResortTag.SUNNY.name) }, removable = true)
-            PlannerChip("Glacier", ResortTag.GLACIER.name in tags, { tags = tags.toggle(ResortTag.GLACIER.name) }, removable = true)
+            PlannerChip(
+                "Family",
+                ResortTag.FAMILY.name in tags,
+                { tags = tags.toggle(ResortTag.FAMILY.name) },
+                removable = true
+            )
+            PlannerChip("Sunny tomorrow", ResortTag.SUNNY.name in tags, {
+                tags = tags.toggle(ResortTag.SUNNY.name)
+            }, removable = true)
+            PlannerChip(
+                "Glacier",
+                ResortTag.GLACIER.name in tags,
+                { tags = tags.toggle(ResortTag.GLACIER.name) },
+                removable = true
+            )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("${ranked.size} of ${viewModel.repository.liveResortCount()} resorts", style = MaterialTheme.typography.bodyLarge, color = PlannerColors.inkMuted, modifier = Modifier.weight(1f))
+            Text(
+                "${ranked.size} of ${viewModel.repository.liveResortCount()} resorts",
+                style = MaterialTheme.typography.bodyLarge,
+                color = PlannerColors.inkMuted,
+                modifier = Modifier.weight(1f)
+            )
             Box {
-                Row(Modifier.clickable { sortOpen = true }.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier.clickable { sortOpen = true }.padding(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text("Sort: ${sort.label}", style = MaterialTheme.typography.titleSmall)
                     Icon(Icons.Outlined.ExpandMore, null, modifier = Modifier.size(18.dp), tint = PlannerColors.ink)
                 }
                 DropdownMenu(sortOpen, { sortOpen = false }) {
-                    Sort.entries.forEach { s -> DropdownMenuItem(text = { Text(s.label) }, onClick = { sort = s; sortOpen = false }) }
+                    Sort.entries.forEach { s ->
+                        DropdownMenuItem(text = { Text(s.label) }, onClick = {
+                            sort = s
+                            sortOpen = false
+                        })
+                    }
                 }
             }
         }
         Spacer(Modifier.height(12.dp))
         if (ranked.isEmpty()) {
-            PlannerCard(Modifier.fillMaxWidth()) { Text("No resort matches these filters.", style = MaterialTheme.typography.bodyLarge) }
+            PlannerCard(Modifier.fillMaxWidth()) {
+                Text("No resort matches these filters.", style = MaterialTheme.typography.bodyLarge)
+            }
             return@PhotoHeaderScreen
         }
         val best = ranked.first()
         val rest = if (sort == Sort.BEST_MATCH) ranked.drop(1) else ranked
         if (sort == Sort.BEST_MATCH) {
-            BestMatchCard(best, best.resort.id in settings.favourites, { viewModel.toggleFavourite(best.resort.id) }) { onOpenResort(best.resort.id) }
+            BestMatchCard(best, best.resort.id in settings.favourites, {
+                viewModel.toggleFavourite(best.resort.id)
+            }) { onOpenResort(best.resort.id) }
             Spacer(Modifier.height(12.dp))
         }
         if (rest.isNotEmpty()) {
             PlannerCard(Modifier.fillMaxWidth(), contentPadding = 0.dp) {
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 10.dp)) {
                     COLS.forEach { (s, w) ->
-                        Row(Modifier.width(w).clickable { sort = if (sort == s) Sort.BEST_MATCH else s }, verticalAlignment = Alignment.CenterVertically) {
-                            Text(s.header(), style = MaterialTheme.typography.titleSmall, color = if (sort == s) PlannerColors.ink else PlannerColors.inkMuted, fontWeight = FontWeight.Bold)
-                            Icon(Icons.Outlined.UnfoldMore, null, tint = PlannerColors.inkMuted, modifier = Modifier.size(14.dp))
+                        Row(
+                            Modifier.width(w).clickable {
+                                sort = if (sort == s) Sort.BEST_MATCH else s
+                            },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                s.header(),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = if (sort == s) PlannerColors.ink else PlannerColors.inkMuted,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Icon(
+                                Icons.Outlined.UnfoldMore,
+                                null,
+                                tint = PlannerColors.inkMuted,
+                                modifier = Modifier.size(14.dp)
+                            )
                         }
                     }
                 }
                 HorizontalDivider(color = PlannerColors.outline)
                 rest.forEachIndexed { i, m ->
-                    ResortRow(m.resort, m.resort.id in settings.favourites, { viewModel.toggleFavourite(m.resort.id) }) { onOpenResort(m.resort.id) }
+                    ResortRow(m.resort, m.resort.id in settings.favourites, {
+                        viewModel.toggleFavourite(m.resort.id)
+                    }) { onOpenResort(m.resort.id) }
                     if (i < rest.lastIndex) HorizontalDivider(color = PlannerColors.outline)
                 }
             }
@@ -208,26 +305,79 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
         ModalBottomSheet(onDismissRequest = { filtersOpen = false }, containerColor = Color.White) {
             Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
                 Text("Filters", style = MaterialTheme.typography.headlineSmall)
-                Text("Group skills", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
+                Text(
+                    "Group skills",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                )
                 val skills = settings.group?.skills.orEmpty()
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     SkillLevel.entries.forEach { level ->
                         PlannerChip(level.name.lowercase().replaceFirstChar { it.uppercase() }, level in skills, {
-                            viewModel.setGroup((settings.group ?: Group(2, emptySet())).copy(skills = if (level in skills) skills - level else skills + level))
+                            viewModel.setGroup(
+                                (settings.group ?: Group(2, emptySet())).copy(
+                                    skills = if (level in skills) skills - level else skills + level
+                                )
+                            )
                         })
                     }
                 }
-                Text("Country", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("AT" to "Austria", "CH" to "Switzerland", "FR" to "France").forEach { (code, name) -> PlannerChip(name, code in countries, { countries = countries.toggle(code) }) }
+                Text(
+                    "Country",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(
+                        "AT" to "Austria",
+                        "CH" to "Switzerland",
+                        "FR" to "France"
+                    ).forEach { (code, name) ->
+                        PlannerChip(name, code in countries, {
+                            countries = countries.toggle(code)
+                        })
+                    }
                 }
-                Text("Resort type", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ResortTag.entries.forEach { t -> PlannerChip(t.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() }, t.name in tags, { tags = tags.toggle(t.name) }) }
+                Text(
+                    "Resort type",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    ResortTag.entries.forEach { t ->
+                        PlannerChip(
+                            t.name.lowercase().replace('_', ' ').replaceFirstChar {
+                                it.uppercase()
+                            },
+                            t.name in tags,
+                            { tags = tags.toggle(t.name) }
+                        )
+                    }
                 }
-                Text("Max. drive: ${formatDrive(maxDrive.toInt())}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
-                Slider(maxDrive, { maxDrive = it }, valueRange = 30f..420f,
-                    colors = SliderDefaults.colors(thumbColor = PlannerColors.ink, activeTrackColor = PlannerColors.ink, inactiveTrackColor = PlannerColors.primaryContainer))
+                Text(
+                    "Max. drive: ${formatDrive(maxDrive.toInt())}",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(top = 16.dp)
+                )
+                Slider(
+                    maxDrive,
+                    { maxDrive = it },
+                    valueRange = 30f..420f,
+                    colors = SliderDefaults.colors(
+                        thumbColor = PlannerColors.ink,
+                        activeTrackColor = PlannerColors.ink,
+                        inactiveTrackColor = PlannerColors.primaryContainer
+                    )
+                )
                 Spacer(Modifier.height(8.dp))
                 PrimaryButton("Show ${ranked.size} resorts", { filtersOpen = false })
             }
@@ -248,30 +398,51 @@ private fun BestMatchCard(match: BestMatch.Match, favourite: Boolean, onFavourit
     val r = match.resort
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFFFF0DA), Color.White, Color.White)))
+            .background(Brush.linearGradient(listOf(PlannerColors.bestMatchGlow, Color.White, Color.White)))
             .clickable(onClick = onClick).padding(18.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f)) {
-                Text("Best match", style = MaterialTheme.typography.titleSmall, color = PlannerColors.eyebrow, fontWeight = FontWeight.ExtraBold)
+                Text(
+                    "Best match",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = PlannerColors.eyebrow,
+                    fontWeight = FontWeight.ExtraBold
+                )
                 Text(r.name, style = MaterialTheme.typography.headlineSmall)
-                Text("${r.countryCode} · ${formatDrive(r.driveMinutes)} · ${updatedText(r.freshness)}", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
+                Text(
+                    "${r.countryCode} · ${formatDrive(r.driveMinutes)} · ${updatedText(r.freshness)}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = PlannerColors.inkMuted
+                )
             }
             Heart(favourite, onFavourite)
         }
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.Bottom) {
-            Column(Modifier.width(72.dp)) { WeatherGlyph(r.weather, Modifier.size(30.dp)); Text("${r.temperatureSummit}°", style = MaterialTheme.typography.titleMedium) }
+            Column(Modifier.width(72.dp)) {
+                WeatherGlyph(r.weather, Modifier.size(30.dp))
+                Text("${r.temperatureSummit}°", style = MaterialTheme.typography.titleMedium)
+            }
             BigValue("New", "${r.newSnowCm} cm", Modifier.weight(1f))
             BigValue("Depth", "${r.snowSummitCm}", Modifier.weight(1f))
             BigValue("Lifts", "${r.liftsOpen}/${r.liftsTotal}", Modifier.weight(1f))
             Column(Modifier.weight(1f)) {
                 Text("Pistes", style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted)
-                Row(verticalAlignment = Alignment.CenterVertically) { DifficultyRing(r); Spacer(Modifier.width(5.dp)); Text("${r.pistesOpenKm}", style = MaterialTheme.typography.titleLarge) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    DifficultyRing(r)
+                    Spacer(Modifier.width(5.dp))
+                    Text("${r.pistesOpenKm}", style = MaterialTheme.typography.titleLarge)
+                }
             }
         }
         if (match.reasons.isNotEmpty()) {
-            Text(match.reasons.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted, modifier = Modifier.padding(top = 12.dp))
+            Text(
+                match.reasons.joinToString(" · "),
+                style = MaterialTheme.typography.bodySmall,
+                color = PlannerColors.inkMuted,
+                modifier = Modifier.padding(top = 12.dp)
+            )
         }
     }
 }
@@ -284,33 +455,70 @@ private fun BigValue(label: String, value: String, modifier: Modifier) {
     }
 }
 
+@Suppress("LongMethod")
 @Composable
 private fun ResortRow(r: Resort, favourite: Boolean, onFavourite: () -> Unit, onClick: () -> Unit) {
     val stale = r.freshness !is Freshness.Live
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 14.dp)) {
+    Column(
+        Modifier.fillMaxWidth().clickable(
+            onClick = onClick
+        ).padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 14.dp)
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(r.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             Heart(favourite, onFavourite)
         }
-        if (stale) Row(verticalAlignment = Alignment.CenterVertically) {
-            DataAgeIcon(); Spacer(Modifier.width(5.dp))
-            Text(freshnessText(r.freshness).first, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = PlannerColors.warnInk)
-        } else Text("${r.countryCode} · ${formatDrive(r.driveMinutes)}", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
+        if (stale) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                DataAgeIcon()
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    freshnessText(r.freshness).first,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = PlannerColors.warnInk
+                )
+            }
+        } else {
+            Text(
+                "${r.countryCode} · ${formatDrive(r.driveMinutes)}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = PlannerColors.inkMuted
+            )
+        }
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.width(COLS[0].second), verticalAlignment = Alignment.CenterVertically) {
-                WeatherGlyph(r.weather, Modifier.size(26.dp)); Spacer(Modifier.width(4.dp)); Text("${r.temperatureSummit}°", style = MaterialTheme.typography.titleMedium)
+            Row(Modifier.width(ColumnWidth.getValue(Sort.WEATHER)), verticalAlignment = Alignment.CenterVertically) {
+                WeatherGlyph(r.weather, Modifier.size(26.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("${r.temperatureSummit}°", style = MaterialTheme.typography.titleMedium)
             }
-            UnitValue("${r.newSnowCm}", "cm", COLS[1].second)
-            UnitValue("${r.snowSummitCm}", "cm", COLS[2].second)
-            Column(Modifier.width(COLS[3].second)) {
-                Text(if (r.isLive) "${r.liftsOpen}/${r.liftsTotal}" else "–", style = MaterialTheme.typography.titleMedium)
-                if (r.isLive) Box(Modifier.padding(top = 4.dp, end = 10.dp).fillMaxWidth().height(3.dp).clip(CircleShape).background(PlannerColors.primaryContainer)) {
-                    Box(Modifier.fillMaxWidth(r.liftsOpen / r.liftsTotal.toFloat()).height(3.dp).background(if (stale) PlannerColors.warn else PlannerColors.accent))
+            UnitValue("${r.newSnowCm}", "cm", ColumnWidth.getValue(Sort.NEW))
+            UnitValue("${r.snowSummitCm}", "cm", ColumnWidth.getValue(Sort.DEPTH))
+            Column(Modifier.width(ColumnWidth.getValue(Sort.LIFTS))) {
+                Text(
+                    if (r.isLive) "${r.liftsOpen}/${r.liftsTotal}" else "–",
+                    style = MaterialTheme.typography.titleMedium
+                )
+                if (r.isLive) {
+                    Box(
+                        Modifier.padding(
+                            top = 4.dp,
+                            end = 10.dp
+                        ).fillMaxWidth().height(3.dp).clip(CircleShape).background(PlannerColors.primaryContainer)
+                    ) {
+                        Box(
+                            Modifier.fillMaxWidth(
+                                r.liftsOpen / r.liftsTotal.toFloat()
+                            ).height(3.dp).background(if (stale) PlannerColors.warn else PlannerColors.accent)
+                        )
+                    }
                 }
             }
-            Row(Modifier.width(COLS[4].second), verticalAlignment = Alignment.CenterVertically) {
-                DifficultyRing(r); Spacer(Modifier.width(6.dp)); Text("${r.pistesOpenKm} km", style = MaterialTheme.typography.titleMedium)
+            Row(Modifier.width(ColumnWidth.getValue(Sort.PISTES)), verticalAlignment = Alignment.CenterVertically) {
+                DifficultyRing(r)
+                Spacer(Modifier.width(6.dp))
+                Text("${r.pistesOpenKm} km", style = MaterialTheme.typography.titleMedium)
             }
         }
     }
@@ -318,10 +526,14 @@ private fun ResortRow(r: Resort, favourite: Boolean, onFavourite: () -> Unit, on
 
 @Composable
 private fun UnitValue(value: String, unit: String, width: Dp) {
-    Text(buildAnnotatedString {
-        withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 16.sp)) { append(value) }
-        withStyle(SpanStyle(fontSize = 12.sp, color = PlannerColors.inkMuted)) { append(" $unit") }
-    }, color = PlannerColors.ink, modifier = Modifier.width(width))
+    Text(
+        buildAnnotatedString {
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 16.sp)) { append(value) }
+            withStyle(SpanStyle(fontSize = 12.sp, color = PlannerColors.inkMuted)) { append(" $unit") }
+        },
+        color = PlannerColors.ink,
+        modifier = Modifier.width(width)
+    )
 }
 
 /** Small donut: share of easy / intermediate / difficult pistes. */
@@ -329,12 +541,24 @@ private fun UnitValue(value: String, unit: String, width: Dp) {
 fun DifficultyRing(r: Resort, size: Dp = 20.dp) {
     val mix = r.difficulty
     Canvas(Modifier.size(size)) {
-        val stroke = 3.5.dp.toPx(); val total = (mix.easyPercent + mix.intermediatePercent + mix.difficultPercent).toFloat()
-        var start = -90f
-        listOf(mix.easyPercent to PlannerColors.easy, mix.intermediatePercent to PlannerColors.intermediate, mix.difficultPercent to PlannerColors.difficult).forEach { (p, c) ->
-            val sweep = 360f * p / total
-            drawArc(c, start + 2f, sweep - 4f, false, style = Stroke(stroke, cap = StrokeCap.Butt), topLeft = androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2),
-                size = androidx.compose.ui.geometry.Size(this.size.width - stroke, this.size.height - stroke))
+        val stroke = 3.5.dp.toPx()
+        val total = (mix.easyPercent + mix.intermediatePercent + mix.difficultPercent).toFloat()
+        var start = RING_START_ANGLE
+        listOf(
+            mix.easyPercent to PlannerColors.easy,
+            mix.intermediatePercent to PlannerColors.intermediate,
+            mix.difficultPercent to PlannerColors.difficult
+        ).forEach { (p, c) ->
+            val sweep = FULL_CIRCLE * p / total
+            drawArc(
+                color = c,
+                startAngle = start + RING_SEGMENT_GAP / 2,
+                sweepAngle = sweep - RING_SEGMENT_GAP,
+                useCenter = false,
+                style = Stroke(stroke, cap = StrokeCap.Butt),
+                topLeft = androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2),
+                size = androidx.compose.ui.geometry.Size(this.size.width - stroke, this.size.height - stroke)
+            )
             start += sweep
         }
     }
@@ -348,10 +572,28 @@ private fun Heart(on: Boolean, onClick: () -> Unit) {
             .semantics { contentDescription = "Favourite" }
             .toggleable(value = on, role = Role.Checkbox, onValueChange = { onClick() }),
         contentAlignment = Alignment.Center,
-    ) { Icon(if (on) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null, tint = PlannerColors.ink, modifier = Modifier.size(24.dp)) }
+    ) {
+        Icon(
+            if (on) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+            null,
+            tint = PlannerColors.ink,
+            modifier = Modifier.size(24.dp)
+        )
+    }
 }
 
-private fun updatedText(f: Freshness) = when (f) { is Freshness.Live -> "updated ${f.minutesAgo} min ago"; else -> freshnessText(f).first }
+private fun updatedText(f: Freshness) = when (f) { is Freshness.Live -> "updated ${f.minutesAgo} min ago"
+    else -> freshnessText(f).first }
 
 private fun Set<String>.toggle(value: String) = if (value in this) this - value else this + value
 
+/** "within 2 h": the drive time filter's upper end, in minutes. */
+private const val MAX_DRIVE_MINUTES = 120f
+
+/** Counts as "fresh snow" in the header. */
+private const val FRESH_SNOW_CM = 5
+
+/** The difficulty ring starts at twelve o'clock, with a small gap between the segments. */
+private const val RING_START_ANGLE = -90f
+private const val FULL_CIRCLE = 360f
+private const val RING_SEGMENT_GAP = 4f

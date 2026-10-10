@@ -1,43 +1,40 @@
 package com.wetter.ski.feature.planner.navigation
 
-import com.wetter.ski.core.host.ConsentProvider
-import com.wetter.ski.core.host.ConsentPurpose
-import com.wetter.ski.core.host.ConsentState
-import com.wetter.ski.feature.planner.consent.ConsentLoading
-import com.wetter.ski.feature.planner.consent.ConsentScreen
-import com.wetter.ski.feature.planner.consent.PremiumOptInScreen
-import org.koin.compose.koinInject
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.wetter.ski.core.host.ConsentProvider
+import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.core.host.ConsentState
 import com.wetter.ski.feature.planner.BriefPhase
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.BriefTab
 import com.wetter.ski.feature.planner.brief.DayPlanScreen
+import com.wetter.ski.feature.planner.consent.ConsentLoading
+import com.wetter.ski.feature.planner.consent.ConsentScreen
+import com.wetter.ski.feature.planner.consent.PremiumOptInScreen
 import com.wetter.ski.feature.planner.data.Trip
 import com.wetter.ski.feature.planner.designsystem.LocalBottomBarInset
 import com.wetter.ski.feature.planner.designsystem.LocalHazeState
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import com.wetter.ski.feature.planner.designsystem.PlannerTheme
 import com.wetter.ski.feature.planner.detail.ResortDetailScreen
 import com.wetter.ski.feature.planner.home.FloatingNavBar
@@ -49,8 +46,11 @@ import com.wetter.ski.feature.planner.notify.BriefNotifications
 import com.wetter.ski.feature.planner.onboarding.OnboardingScreen
 import com.wetter.ski.feature.planner.profile.ProfileTab
 import com.wetter.ski.feature.planner.resorts.ResortsTab
-import java.time.LocalDate
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
+import java.time.LocalDate
 
 /**
  * Entry point of the ski planner. [deepLink] is [BriefNotifications.EXTRA_DESTINATION] from a tapped
@@ -68,7 +68,8 @@ fun PlannerApp(
     val start: PlannerRoute = remember { if (settings.onboardingDone) PlannerRoute.Main else PlannerRoute.Onboarding }
 
     LaunchedEffect(settings.onboardingDone) {
-        if (!settings.onboardingDone && navController.currentDestination?.hasRoute<PlannerRoute.Onboarding>() == false) {
+        val onOnboarding = navController.currentDestination?.hasRoute<PlannerRoute.Onboarding>() == true
+        if (!settings.onboardingDone && !onOnboarding && navController.currentDestination != null) {
             navController.navigate(PlannerRoute.Onboarding) { popUpTo(0) { inclusive = true } }
         }
     }
@@ -79,9 +80,18 @@ fun PlannerApp(
         // as in the wetter.com app: welcome and set-up first, then the PUR screen, then the app
         if (settings.onboardingDone) {
             when (consentState.status) {
-                ConsentState.Status.LOADING -> { ConsentLoading(); return@PlannerTheme }
-                ConsentState.Status.REQUIRED, ConsentState.Status.UNAVAILABLE -> { ConsentScreen(consentState, consent); return@PlannerTheme }
-                ConsentState.Status.PREMIUM_OPT_IN -> { PremiumOptInScreen(consent); return@PlannerTheme }
+                ConsentState.Status.LOADING -> {
+                    ConsentLoading()
+                    return@PlannerTheme
+                }
+                ConsentState.Status.REQUIRED, ConsentState.Status.UNAVAILABLE -> {
+                    ConsentScreen(consentState, consent)
+                    return@PlannerTheme
+                }
+                ConsentState.Status.PREMIUM_OPT_IN -> {
+                    PremiumOptInScreen(consent)
+                    return@PlannerTheme
+                }
                 ConsentState.Status.DECIDED -> Unit
             }
         }
@@ -89,22 +99,35 @@ fun PlannerApp(
             composable<PlannerRoute.Onboarding> {
                 OnboardingScreen(viewModel, onFinished = {
                     // opened from Main ("Change trip"): go back to it, keeping its tabs and the map
-                    if (navController.previousBackStackEntry != null) navController.popBackStack()
-                    else navController.navigate(PlannerRoute.Main) { popUpTo(0) { inclusive = true } }
+                    if (navController.previousBackStackEntry != null) {
+                        navController.popBackStack()
+                    } else {
+                        navController.navigate(PlannerRoute.Main) { popUpTo(0) { inclusive = true } }
+                    }
                 })
             }
             composable<PlannerRoute.Main> {
-                MainScreen(viewModel, deepLink, onDeepLinkHandled, onEditTrip = { navController.navigate(PlannerRoute.Onboarding) })
+                MainScreen(
+                    viewModel,
+                    deepLink,
+                    onDeepLinkHandled,
+                    onEditTrip = { navController.navigate(PlannerRoute.Onboarding) }
+                )
             }
         }
     }
 }
 
 /** Main screen: one back stack per tab, the floating glass tab bar, and the shared 3D map. */
+@Suppress("CyclomaticComplexMethod", "LongMethod")
 @Composable
-private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLinkHandled: () -> Unit, onEditTrip: () -> Unit) {
+private fun MainScreen(
+    viewModel: PlannerViewModel,
+    deepLink: String?,
+    onDeepLinkHandled: () -> Unit,
+    onEditTrip: () -> Unit
+) {
     val nav = rememberNavController()
-    val context = LocalContext.current
     // the map's WebView is created on first use of the Map tab and then kept across tab switches
     val mapBridge = remember { MapBridge() }
     DisposableEffect(Unit) { onDispose { mapBridge.release() } }
@@ -114,22 +137,26 @@ private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLin
     LaunchedEffect(mapAllowed) { if (!mapAllowed) mapBridge.release() }
 
     var briefOverride by rememberSaveable { mutableStateOf<BriefPhase?>(null) }
-    val backStack by nav.currentBackStack.collectAsStateWithLifecycle()
-    val selectedTab = backStack.asReversed().firstNotNullOfOrNull { e ->
-        val d = e.destination
+    // the selected tab follows the tab roots; screens pushed inside a tab (detail, insights) keep it
+    var selectedTab by rememberSaveable { mutableStateOf(PlannerTab.BRIEF) }
+    val currentEntry by nav.currentBackStackEntryAsState()
+    LaunchedEffect(currentEntry) {
+        val d = currentEntry?.destination ?: return@LaunchedEffect
         when {
-            d.hasRoute<TabRoute.Brief>() -> PlannerTab.BRIEF
-            d.hasRoute<TabRoute.Resorts>() -> PlannerTab.RESORTS
-            d.hasRoute<TabRoute.Map>() -> PlannerTab.MAP
-            d.hasRoute<TabRoute.Profile>() -> PlannerTab.PROFILE
-            else -> null
+            d.hasRoute<TabRoute.Brief>() -> selectedTab = PlannerTab.BRIEF
+            d.hasRoute<TabRoute.Resorts>() -> selectedTab = PlannerTab.RESORTS
+            d.hasRoute<TabRoute.Map>() -> selectedTab = PlannerTab.MAP
+            d.hasRoute<TabRoute.Profile>() -> selectedTab = PlannerTab.PROFILE
         }
-    } ?: PlannerTab.BRIEF
+    }
 
     fun selectTab(tab: PlannerTab) {
+        selectedTab = tab
         val route: TabRoute = when (tab) {
-            PlannerTab.BRIEF -> TabRoute.Brief; PlannerTab.RESORTS -> TabRoute.Resorts
-            PlannerTab.MAP -> TabRoute.Map; PlannerTab.PROFILE -> TabRoute.Profile
+            PlannerTab.BRIEF -> TabRoute.Brief
+            PlannerTab.RESORTS -> TabRoute.Resorts
+            PlannerTab.MAP -> TabRoute.Map
+            PlannerTab.PROFILE -> TabRoute.Profile
         }
         nav.navigate(route) {
             popUpTo(nav.graph.findStartDestination().id) { saveState = true }
@@ -137,12 +164,21 @@ private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLin
             restoreState = true
         }
     }
-    fun openMap(resortId: String) { mapBridge.requestFocus(resortId); selectTab(PlannerTab.MAP) }
+    fun openMap(resortId: String) {
+        mapBridge.requestFocus(resortId)
+        selectTab(PlannerTab.MAP)
+    }
 
     LaunchedEffect(deepLink) {
         when (deepLink) {
-            BriefNotifications.DESTINATION_EVENING -> { briefOverride = BriefPhase.EVENING; selectTab(PlannerTab.BRIEF) }
-            BriefNotifications.DESTINATION_MORNING -> { briefOverride = BriefPhase.MORNING; selectTab(PlannerTab.BRIEF) }
+            BriefNotifications.DESTINATION_EVENING -> {
+                briefOverride = BriefPhase.EVENING
+                selectTab(PlannerTab.BRIEF)
+            }
+            BriefNotifications.DESTINATION_MORNING -> {
+                briefOverride = BriefPhase.MORNING
+                selectTab(PlannerTab.BRIEF)
+            }
             else -> return@LaunchedEffect
         }
         onDeepLinkHandled()
@@ -154,7 +190,8 @@ private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLin
             NavHost(nav, startDestination = TabRoute.Brief, modifier = Modifier.fillMaxSize().hazeSource(mainHaze)) {
                 composable<TabRoute.Brief> {
                     BriefTab(
-                        viewModel, phaseOverride = briefOverride,
+                        viewModel,
+                        phaseOverride = briefOverride,
                         onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) },
                         onOpenDayPlan = { nav.navigate(TabRoute.DayPlan(it)) },
                         onOpenInsights = { nav.navigate(TabRoute.Insights(it)) },
@@ -164,22 +201,38 @@ private fun MainScreen(viewModel: PlannerViewModel, deepLink: String?, onDeepLin
                     )
                 }
                 composable<TabRoute.Resorts> {
-                    ResortsTab(viewModel, onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) }, onOpenMap = { selectTab(PlannerTab.MAP) })
+                    ResortsTab(viewModel, onOpenResort = {
+                        nav.navigate(TabRoute.ResortDetail(it))
+                    }, onOpenMap = { selectTab(PlannerTab.MAP) })
                 }
                 composable<TabRoute.Map> { MapTab(viewModel, mapBridge) }
                 composable<TabRoute.Profile> {
-                    ProfileTab(viewModel, onEditTrip = onEditTrip, onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) })
+                    ProfileTab(
+                        viewModel,
+                        onEditTrip = onEditTrip,
+                        onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) }
+                    )
                 }
                 composable<TabRoute.ResortDetail> { entry ->
                     ResortDetailScreen(
-                        viewModel, entry.toRoute<TabRoute.ResortDetail>().resortId, onBack = { nav.popBackStack() },
-                        onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) }, onOpenMap = ::openMap,
+                        viewModel,
+                        entry.toRoute<TabRoute.ResortDetail>().resortId,
+                        onBack = { nav.popBackStack() },
+                        onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) },
+                        onOpenMap = ::openMap,
                         onOpenInsights = { nav.navigate(TabRoute.Insights(it)) },
-                        onPlanTrip = { viewModel.setTrip(Trip(it, LocalDate.now().plusDays(1), 1)); selectTab(PlannerTab.BRIEF) },
+                        onPlanTrip = {
+                            viewModel.setTrip(Trip(it, LocalDate.now().plusDays(1), 1))
+                            selectTab(PlannerTab.BRIEF)
+                        },
                     )
                 }
                 composable<TabRoute.Insights> { entry ->
-                    InsightsScreen(viewModel, entry.toRoute<TabRoute.Insights>().resortId, onBack = { nav.popBackStack() })
+                    InsightsScreen(
+                        viewModel,
+                        entry.toRoute<TabRoute.Insights>().resortId,
+                        onBack = { nav.popBackStack() }
+                    )
                 }
                 composable<TabRoute.DayPlan> { entry ->
                     val id = entry.toRoute<TabRoute.DayPlan>().resortId

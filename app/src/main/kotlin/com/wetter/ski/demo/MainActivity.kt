@@ -11,8 +11,8 @@ import androidx.compose.runtime.setValue
 import androidx.navigation.compose.rememberNavController
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.feature.planner.navigation.PlannerApp
-import org.koin.core.context.GlobalContext
 import com.wetter.ski.feature.planner.notify.BriefNotifications
+import org.koin.core.context.GlobalContext
 
 class MainActivity : ComponentActivity() {
     private var deepLink by mutableStateOf<String?>(null)
@@ -33,7 +33,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        // like the wetter.com app's ConsentLifecycleObserver: back in the foreground, check whether consent is due again
+        // like the wetter.com app's ConsentLifecycleObserver: back in the foreground, check whether consent is due
+        // again
         GlobalContext.get().get<ConsentProvider>().refresh()
     }
 
@@ -44,5 +45,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun takeDeepLink(intent: Intent?): String? =
-        intent?.getStringExtra(BriefNotifications.EXTRA_DESTINATION)?.also { intent.removeExtra(BriefNotifications.EXTRA_DESTINATION) }
+        intent?.getStringExtra(
+            BriefNotifications.EXTRA_DESTINATION
+        )?.also { intent.removeExtra(BriefNotifications.EXTRA_DESTINATION) }
 }

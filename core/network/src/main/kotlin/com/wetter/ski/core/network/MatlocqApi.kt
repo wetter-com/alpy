@@ -22,12 +22,14 @@ import retrofit2.http.Query
  * Error semantics are handled in the repositories: the web maps most failures to `null`
  * and a 404 on the list to an empty result.
  */
+@Suppress("TooManyFunctions")
 interface MatlocqApi {
 
     @GET("ski-areas/{id}")
     suspend fun getSkiArea(@Path("id") id: String): SkiAreaDto
 
     /** Array parameters (`reviews`, `seasonMonths`) are comma-joined, as in `fetcher()`. */
+    @Suppress("LongParameterList")
     @GET("ski-areas/")
     suspend fun getSkiAreas(
         @Query("limit") limit: Int,

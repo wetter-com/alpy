@@ -6,6 +6,10 @@ import java.math.RoundingMode
 /** Port of the `helpers/formatters` helpers. Output matches the web app byte for byte where it matters. */
 object SkiFormatters {
     const val NOT_AVAILABLE = "k.A."
+    private const val THOUSAND = 1000
+    private const val DIGITS_PER_GROUP = 3
+    private const val METERS_PER_KM = 1000.0
+    private const val CM_PER_METER = 100
 
     /** JavaScript `Number.toString()`: no trailing `.0`, e.g. `3.0 -> "3"`, `3.5 -> "3.5"`. */
     fun jsNumber(value: Double): String =
@@ -22,9 +26,9 @@ object SkiFormatters {
     fun number(value: Double, precision: Int): String {
         val rounded = BigDecimal(value).setScale(precision, RoundingMode.HALF_UP)
         var formatted = rounded.toPlainString().replace('.', ',')
-        if (value >= 1000) {
+        if (value >= THOUSAND) {
             val (intPart, fraction) = formatted.split(',').let { it[0] to it.getOrNull(1) }
-            val grouped = intPart.reversed().chunked(3).joinToString(".").reversed()
+            val grouped = intPart.reversed().chunked(DIGITS_PER_GROUP).joinToString(".").reversed()
             formatted = if (fraction != null) "$grouped,$fraction" else grouped
         }
         return formatted
@@ -43,11 +47,18 @@ object SkiFormatters {
         if (meters == null) return fallback
         fun withUnit(value: String, u: String) = if (showUnit) "$value $u" else value
         return when (unit) {
-            DistanceUnit.KM -> withUnit(number(meters / 1000, precision), "km")
+            DistanceUnit.KM -> withUnit(number(meters / METERS_PER_KM, precision), "km")
             DistanceUnit.M -> withUnit(number(meters, precision), "m")
             DistanceUnit.M_OR_KM ->
-                if (meters < 1000) withUnit(number(meters, precision), "m") else withUnit(number(meters / 1000, precision), "km")
-            DistanceUnit.CM -> withUnit(number(meters * 100, precision), "cm")
+                if (meters < METERS_PER_KM) {
+                    withUnit(
+                        number(meters, precision),
+                        "m"
+                    )
+                } else {
+                    withUnit(number(meters / METERS_PER_KM, precision), "km")
+                }
+            DistanceUnit.CM -> withUnit(number(meters * CM_PER_METER, precision), "cm")
         }
     }
 }

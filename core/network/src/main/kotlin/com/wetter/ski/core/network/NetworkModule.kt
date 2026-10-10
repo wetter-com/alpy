@@ -2,7 +2,6 @@ package com.wetter.ski.core.network
 
 import com.wetter.ski.core.common.LocaleMap
 import com.wetter.ski.core.host.SkiHostConfigProvider
-import java.util.concurrent.TimeUnit
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -12,6 +11,7 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import java.util.concurrent.TimeUnit
 
 /** Qualifier for extra OkHttp interceptors the host or a build flavor may contribute (e.g. fixtures). */
 val MATLOCQ_EXTRA_INTERCEPTORS = named("matlocqExtraInterceptors")

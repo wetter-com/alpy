@@ -25,8 +25,9 @@ fun SkiLocalized(content: @Composable () -> Unit) {
     val provider: SkiHostConfigProvider = koinInject()
     val config by provider.config.collectAsStateWithLifecycle()
     val base = LocalContext.current
-    val localized = remember(base, config.locale) {
-        val configuration = Configuration(base.resources.configuration).apply { setLocale(config.locale) }
+    val baseConfiguration = LocalConfiguration.current
+    val localized = remember(base, baseConfiguration, config.locale) {
+        val configuration = Configuration(baseConfiguration).apply { setLocale(config.locale) }
         base.createConfigurationContext(configuration)
     }
     CompositionLocalProvider(

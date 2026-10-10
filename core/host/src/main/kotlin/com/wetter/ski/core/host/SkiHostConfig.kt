@@ -1,7 +1,7 @@
 package com.wetter.ski.core.host
 
-import java.util.Locale
 import kotlinx.coroutines.flow.StateFlow
+import java.util.Locale
 
 /**
  * Replacement for the WebView bridge's `getInitialConfig()`.

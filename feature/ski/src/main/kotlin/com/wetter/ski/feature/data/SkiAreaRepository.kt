@@ -8,10 +8,12 @@ import com.wetter.ski.core.network.model.NowcastDto
 import com.wetter.ski.core.network.model.SkiAreaCountriesDto
 import com.wetter.ski.core.network.model.SkiAreaDto
 import com.wetter.ski.core.network.model.SkiAreasDto
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.SerializationException
 import retrofit2.HttpException
+import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
 
 /** Combined ncast + fcast days for one coordinate (`api/combinedWeatherNearby.ts`). */
 data class CombinedWeather(
@@ -46,24 +48,18 @@ class SkiAreaRepository(private val api: MatlocqApi) {
         dto.items.forEach { skiAreaCache[it.id] = it }
         SkiResult.Success(dto)
     } catch (e: HttpException) {
-        if (e.code() == 404) SkiResult.Empty else SkiResult.Error(e)
-    } catch (e: Exception) {
+        if (e.code() == java.net.HttpURLConnection.HTTP_NOT_FOUND) SkiResult.Empty else SkiResult.Error(e)
+    } catch (e: IOException) {
+        SkiResult.Error(e)
+    } catch (e: SerializationException) {
         SkiResult.Error(e)
     }
 
-    suspend fun getSkiAreaCountries(): SkiResult<SkiAreaCountriesDto> = try {
-        SkiResult.Success(api.getSkiAreaCountries())
-    } catch (e: Exception) {
-        SkiResult.Error(e)
-    }
+    suspend fun getSkiAreaCountries(): SkiResult<SkiAreaCountriesDto> = apiCall { api.getSkiAreaCountries() }
 
     suspend fun getSkiArea(id: String): SkiResult<SkiAreaDto> {
         skiAreaCache[id]?.let { return SkiResult.Success(it) }
-        return try {
-            SkiResult.Success(api.getSkiArea(id).also { skiAreaCache[id] = it })
-        } catch (e: Exception) {
-            SkiResult.Error(e)
-        }
+        return apiCall { api.getSkiArea(id).also { skiAreaCache[id] = it } }
     }
 
     /** ncast and fcast are fetched in parallel; a failing half is simply left out, as on the web. */
@@ -94,3 +90,14 @@ private val com.wetter.ski.core.network.model.SkiAreaReviewType.apiValue: String
         com.wetter.ski.core.network.model.SkiAreaReviewType.FREERIDE -> "freeride"
         com.wetter.ski.core.network.model.SkiAreaReviewType.APRES -> "apres"
     }
+
+/** Network, HTTP and parsing failures become [SkiResult.Error]; anything else is a bug and crashes. */
+private inline fun <T> apiCall(block: () -> T): SkiResult<T> = try {
+    SkiResult.Success(block())
+} catch (e: HttpException) {
+    SkiResult.Error(e)
+} catch (e: IOException) {
+    SkiResult.Error(e)
+} catch (e: SerializationException) {
+    SkiResult.Error(e)
+}

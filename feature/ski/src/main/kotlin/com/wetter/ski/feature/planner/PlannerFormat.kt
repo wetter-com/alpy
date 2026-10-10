@@ -7,6 +7,9 @@ import java.util.Locale
 // Switch to the device locale together with the move of the texts to strings.xml.
 private val UiLocale: Locale = Locale.ENGLISH
 
+const val MINUTES_PER_HOUR = 60
+const val METRES_PER_KM = 1000
+
 /** "Saturday" */
 val DayNameFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE", UiLocale)
 
@@ -17,8 +20,12 @@ val ShortDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MMM"
 val LongDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, d MMM", UiLocale)
 
 /** "42 min", "1 h 35" */
-fun formatDrive(minutes: Int): String = if (minutes < 60) "$minutes min" else "${minutes / 60} h ${"%02d".format(minutes % 60)}"
+fun formatDrive(minutes: Int): String = if (minutes < MINUTES_PER_HOUR) {
+    "$minutes min"
+} else {
+    "${minutes / MINUTES_PER_HOUR} h ${"%02d".format(minutes % MINUTES_PER_HOUR)}"
+}
 
 /** "2 500 m" with a space as thousands separator, in every locale. */
 fun formatMetres(metres: Int): String =
-    if (metres >= 1000) "${metres / 1000} ${"%03d".format(metres % 1000)} m" else "$metres m"
+    if (metres >= METRES_PER_KM) "${metres / METRES_PER_KM} ${"%03d".format(metres % METRES_PER_KM)} m" else "$metres m"

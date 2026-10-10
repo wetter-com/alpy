@@ -59,7 +59,10 @@ data class ConsentState(
         /** The user decided; [granted] holds what they allowed. */
         DECIDED,
 
-        /** The CMP could not load its configuration (e.g. offline on the very first start); see [ConsentProvider.retry]. */
+        /**
+         * The CMP could not load its configuration (e.g. offline on the very first start); see
+         * [ConsentProvider.retry].
+         */
         UNAVAILABLE,
 
         /** Just became Premium: everything was declined; ask once whether pseudonymous analytics may stay on. */

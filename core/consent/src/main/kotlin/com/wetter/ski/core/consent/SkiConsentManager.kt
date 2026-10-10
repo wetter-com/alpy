@@ -8,8 +8,6 @@ import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.ConsentState
 import com.wetter.ski.core.host.ConsentState.Status
-import java.time.Instant
-import java.time.ZoneOffset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -18,6 +16,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneOffset
 
 /**
  * The ski app's consent with the wetter.com app's PUR logic (`ConsentManager`, `ConsentResurfaceManager`,
@@ -37,6 +37,7 @@ import kotlinx.coroutines.launch
  * after buying, the premium configuration is loaded, everything is declined, and one opt-in screen asks about
  * pseudonymous analytics.
  */
+@Suppress("TooManyFunctions")
 class SkiConsentManager(
     private val engine: ConsentEngine,
     private val scope: CoroutineScope,
@@ -55,7 +56,9 @@ class SkiConsentManager(
 
     init {
         // bought (or ended) Premium: other configuration, then the opt-in (wetter.com finalizePurchase)
-        scope.launch { isPremium.drop(1).collect { premium -> load(Mode.PREMIUM_CHANGED.takeIf { premium } ?: Mode.COLD_START) } }
+        scope.launch {
+            isPremium.drop(1).collect { premium -> load(Mode.PREMIUM_CHANGED.takeIf { premium } ?: Mode.COLD_START) }
+        }
     }
 
     /** Called once from Application.onCreate. */
@@ -79,9 +82,12 @@ class SkiConsentManager(
         if (mode != Mode.WARM_RESUME) _state.value = ConsentState.Loading
         job = scope.launch {
             val premium = isPremium.value
-            val status = runCatching { engine.start(premium) }.onFailure { Log.w(TAG, "Consent platform unavailable", it) }.getOrNull()
+            val status = runCatching {
+                engine.start(premium)
+            }.onFailure { Log.w(TAG, "Consent platform unavailable", it) }.getOrNull()
             if (status == null) {
-                if (mode == Mode.RETRY) delay(RETRY_FEEDBACK_MILLIS) // the retry should feel like work, not an instant error
+                // the retry should feel like work, not an instant error
+                if (mode == Mode.RETRY) delay(RETRY_FEEDBACK_MILLIS)
                 if (mode != Mode.WARM_RESUME) _state.value = ConsentState(Status.UNAVAILABLE)
                 return@launch
             }
@@ -94,7 +100,8 @@ class SkiConsentManager(
             val reason = displayReason(status, premium)
             _state.value = when {
                 reason == null -> ConsentState(Status.DECIDED, status.decision.granted, partners)
-                // Premium users get no PUR: everything declined unless they opt in (wetter.com: premium + requested = no screen)
+                // Premium users get no PUR: everything declined unless they opt in (wetter.com: premium + requested =
+                // no screen)
                 premium -> premiumNeedsDecision(status)
                 mode == Mode.WARM_RESUME && reason !in IMMEDIATE_REASONS -> {
                     persistence.consentRequested = true
@@ -106,21 +113,26 @@ class SkiConsentManager(
         }
     }
 
-    internal fun displayReason(status: EngineStatus, premium: Boolean): ConsentDisplayReason? {
-        if (!persistence.userMadeConsentDecision) return ConsentDisplayReason.APP_INSTALL
-        if (persistence.purDisplayedButUnprocessed && !premium) return ConsentDisplayReason.UNFINISHED_PUR
-        forcedResurface()?.let { return it }
-        if (status.shouldCollect) return ConsentDisplayReason.POLICY_UPDATE
-        if (persistence.consentRequested && !premium) return ConsentDisplayReason.REQUESTED
-        if (!premium && !status.decision.allAccepted) return ConsentDisplayReason.PUR_REQUIRED
-        return null
+    internal fun displayReason(status: EngineStatus, premium: Boolean): ConsentDisplayReason? = when {
+        !persistence.userMadeConsentDecision -> ConsentDisplayReason.APP_INSTALL
+        persistence.purDisplayedButUnprocessed && !premium -> ConsentDisplayReason.UNFINISHED_PUR
+        else -> forcedResurface() ?: when {
+            status.shouldCollect -> ConsentDisplayReason.POLICY_UPDATE
+            persistence.consentRequested && !premium -> ConsentDisplayReason.REQUESTED
+            !premium && !status.decision.allAccepted -> ConsentDisplayReason.PUR_REQUIRED
+            else -> null
+        }
     }
+
+    /** Decisions at or before this moment are 13 months old: the TC string has expired. */
+    private fun expiryThreshold(): Instant =
+        Instant.ofEpochMilli(now()).atZone(ZoneOffset.UTC).minusMonths(MAX_AGE_MONTHS).toInstant()
 
     /** wetter.com `ConsentResurfaceManager.shouldForceConsentResurface`. */
     private fun forcedResurface(): ConsentDisplayReason? {
         val last = persistence.lastConsentActionMillis
         val expired = last != null &&
-            !Instant.ofEpochMilli(last).isAfter(Instant.ofEpochMilli(now()).atZone(ZoneOffset.UTC).minusMonths(MAX_AGE_MONTHS).toInstant())
+            !Instant.ofEpochMilli(last).isAfter(expiryThreshold())
         val forced = last == null || (resurfaceAtMillis != null && resurfaceAtMillis > last) || expired
         if (forced) persistence.resurfaceRequired = true
         if (!forced && !persistence.resurfaceRequired) return null
@@ -128,7 +140,13 @@ class SkiConsentManager(
     }
 
     private fun premiumNeedsDecision(status: EngineStatus): ConsentState {
-        if (!status.shouldCollect && persistence.userMadeConsentDecision) return ConsentState(Status.DECIDED, status.decision.granted, partners)
+        if (!status.shouldCollect && persistence.userMadeConsentDecision) {
+            return ConsentState(
+                Status.DECIDED,
+                status.decision.granted,
+                partners
+            )
+        }
         decide(premium = true) { engine.denyAll() }
         return ConsentState(Status.PREMIUM_OPT_IN, partners = partners)
     }
@@ -144,7 +162,9 @@ class SkiConsentManager(
     }
 
     override fun acceptAll() {
-        decide(isPremium.value) { engine.acceptAll() }?.let { _state.value = ConsentState(Status.DECIDED, it.granted, partners) }
+        decide(isPremium.value) {
+            engine.acceptAll()
+        }?.let { _state.value = ConsentState(Status.DECIDED, it.granted, partners) }
     }
 
     /** From the in-app Privacy Center: a free user who declines gets the PUR screen again (and on the next start). */
@@ -173,7 +193,13 @@ class SkiConsentManager(
     }
 
     override fun completePremiumOptIn(analytics: Boolean) {
-        val decision = if (analytics) decide(true) { engine.save(setOf(ConsentPurpose.ANALYTICS)) } else decide(true) { engine.denyAll() }
+        val decision = if (analytics) {
+            decide(true) {
+                engine.save(setOf(ConsentPurpose.ANALYTICS))
+            }
+        } else {
+            decide(true) { engine.denyAll() }
+        }
         _state.value = ConsentState(Status.DECIDED, decision?.granted.orEmpty(), partners)
     }
 
@@ -181,8 +207,11 @@ class SkiConsentManager(
 
     /** Pay or okay after a choice: a free user without everything accepted sees the PUR screen again. */
     private fun afterChoice(decision: ConsentDecision, premium: Boolean): ConsentState =
-        if (!premium && !decision.allAccepted) required(ConsentDisplayReason.PUR_REQUIRED)
-        else ConsentState(Status.DECIDED, decision.granted, partners)
+        if (!premium && !decision.allAccepted) {
+            required(ConsentDisplayReason.PUR_REQUIRED)
+        } else {
+            ConsentState(Status.DECIDED, decision.granted, partners)
+        }
 
     private inline fun decide(premium: Boolean, action: () -> ConsentDecision): ConsentDecision? =
         runCatching(action)

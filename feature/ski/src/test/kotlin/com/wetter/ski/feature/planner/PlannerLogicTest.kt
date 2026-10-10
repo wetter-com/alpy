@@ -7,16 +7,16 @@ import com.wetter.ski.feature.planner.data.MockPlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.SkillLevel
 import com.wetter.ski.feature.planner.data.Trip
-import java.io.File
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.time.LocalDate
-import java.time.LocalTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import java.time.LocalDate
+import java.time.LocalTime
 
 class PlannerLogicTest {
     private val repo = MockPlannerRepository()
@@ -46,7 +46,10 @@ class PlannerLogicTest {
     }
 
     @Test fun `demo clock overrides the real time`() =
-        assertEquals(BriefPhase.MORNING, briefPhase(settings(day.plusDays(10), demo = DemoPhase.MORNING), day, LocalTime.of(19, 0)))
+        assertEquals(
+            BriefPhase.MORNING,
+            briefPhase(settings(day.plusDays(10), demo = DemoPhase.MORNING), day, LocalTime.of(19, 0))
+        )
 
     @Test fun `evening brief talks about the next ski day, never one outside the trip`() {
         val s = settings(day, days = 2)
@@ -58,7 +61,10 @@ class PlannerLogicTest {
     }
 
     @Test fun `mixed group gets the resort that suits everyone first`() {
-        val ranked = BestMatch.rank(repo.resorts(), Group(4, setOf(SkillLevel.BEGINNER, SkillLevel.INTERMEDIATE, SkillLevel.ADVANCED)))
+        val ranked = BestMatch.rank(
+            repo.resorts(),
+            Group(4, setOf(SkillLevel.BEGINNER, SkillLevel.INTERMEDIATE, SkillLevel.ADVANCED))
+        )
         assertEquals("hochzillertal", ranked.first().resort.id)
         assertTrue(ranked.first().reasons.contains("Suits the whole group's skill range"))
     }
@@ -75,7 +81,9 @@ class PlannerLogicTest {
     }
 
     @Test fun `mocked lift names exist in the bundled 3D map data`() {
-        val features = Json.parseToJsonElement(File("src/main/assets/map/data/zillertal.geojson").readText()).jsonObject["features"]!!.jsonArray
+        val features = Json.parseToJsonElement(
+            File("src/main/assets/map/data/zillertal.geojson").readText()
+        ).jsonObject["features"]!!.jsonArray
         val liftNames = features.map { it.jsonObject["properties"]!!.jsonObject }
             .filter { it["kind"]?.jsonPrimitive?.content == "lift" }
             .mapNotNull { it["name"]?.jsonPrimitive?.content }.toSet()

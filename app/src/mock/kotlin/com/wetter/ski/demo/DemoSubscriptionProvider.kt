@@ -2,6 +2,7 @@ package com.wetter.ski.demo
 
 import android.app.Activity
 import android.content.Context
+import androidx.core.content.edit
 import com.wetter.ski.core.host.SubscriptionProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +29,7 @@ class DemoSubscriptionProvider(context: Context) : SubscriptionProvider {
     override fun manage(activity: Activity) = set(false)
 
     private fun set(value: Boolean) {
-        prefs.edit().putBoolean(KEY, value).apply()
+        prefs.edit { putBoolean(KEY, value) }
         premium.value = value
     }
 

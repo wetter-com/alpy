@@ -1,3 +1,5 @@
+@file:Suppress("MagicNumber")
+
 package com.wetter.ski.feature.planner.onboarding
 
 import androidx.annotation.DrawableRes
@@ -41,7 +43,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,19 +60,35 @@ import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.StatusBarIcons
-import kotlin.math.absoluteValue
 import kotlinx.coroutines.delay
+import kotlin.math.absoluteValue
 
 /** One slide of the welcome carousel: a full-height photo and what the app does for you. */
-private data class WelcomeSlide(@DrawableRes val photo: Int, val title: String, val text: String)
+private data class WelcomeSlide(@param:DrawableRes val photo: Int, val title: String, val text: String)
 
 // The skier is the moodboard's onboarding photo; the other three are built from its screen photos by
 // scripts/design/extract_backgrounds.py. Replace them with the design team's originals (same file names).
 private val Slides = listOf(
-    WelcomeSlide(R.drawable.planner_bg_onboarding, "Know where to ski tomorrow.", "One clear plan every evening. What changed, every morning."),
-    WelcomeSlide(R.drawable.planner_welcome_morning, "Wake up to what changed.", "At 06:30: fresh snow, lifts and wind since last night, nothing else."),
-    WelcomeSlide(R.drawable.planner_welcome_evening, "Find the best snow.", "Compare resorts by fresh snow, open lifts and drive time, for your whole group."),
-    WelcomeSlide(R.drawable.planner_welcome_insights, "See the mountain in 3D.", "Pistes, lifts, livecams and the clouds' shadows, hour by hour."),
+    WelcomeSlide(
+        R.drawable.ski_planner_bg_onboarding,
+        "Know where to ski tomorrow.",
+        "One clear plan every evening. What changed, every morning."
+    ),
+    WelcomeSlide(
+        R.drawable.ski_planner_welcome_morning,
+        "Wake up to what changed.",
+        "At 06:30: fresh snow, lifts and wind since last night, nothing else."
+    ),
+    WelcomeSlide(
+        R.drawable.ski_planner_welcome_evening,
+        "Find the best snow.",
+        "Compare resorts by fresh snow, open lifts and drive time, for your whole group."
+    ),
+    WelcomeSlide(
+        R.drawable.ski_planner_welcome_insights,
+        "See the mountain in 3D.",
+        "Pistes, lifts, livecams and the clouds' shadows, hour by hour."
+    ),
 )
 
 private const val SLIDE_MILLIS = 4_500L
@@ -81,11 +98,13 @@ private const val SLIDE_TRANSITION_MILLIS = 900
  * First screen: four photos that slide by on their own (each new one moves in to the right, the current one drifts
  * slowly to the right), a headline per photo, page dots, and the moodboard's "Get started".
  */
+@Suppress("LongMethod")
 @Composable
 fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
     StatusBarIcons(dark = false)
     // a very large page count makes the loop endless in both directions; the slide is page % 4
-    val pager = rememberPagerState(initialPage = Int.MAX_VALUE / 2 - (Int.MAX_VALUE / 2) % Slides.size) { Int.MAX_VALUE }
+    val pager =
+        rememberPagerState(initialPage = Int.MAX_VALUE / 2 - (Int.MAX_VALUE / 2) % Slides.size) { Int.MAX_VALUE }
     val dragged by pager.interactionSource.collectIsDraggedAsState()
     val slide = pager.currentPage % Slides.size
 
@@ -99,15 +118,24 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
 
     Box(Modifier.fillMaxSize().background(PlannerColors.primary)) {
         // reverseLayout: the next photo comes in from the left, so the slides move to the right
-        HorizontalPager(pager, Modifier.fillMaxWidth().fillMaxSize(0.8f), reverseLayout = true, beyondViewportPageCount = 1) { page ->
+        HorizontalPager(
+            pager,
+            Modifier.fillMaxWidth().fillMaxSize(0.8f),
+            reverseLayout = true,
+            beyondViewportPageCount = 1
+        ) { page ->
             // clip: the parallax moves the photo inside its own page, never over the neighbour
             Box(Modifier.fillMaxSize().clipToBounds()) { SlidePhoto(Slides[page % Slides.size].photo, pager, page) }
         }
         Box(
             Modifier.fillMaxSize().background(
                 Brush.verticalGradient(
-                    0f to Color(0x661A253B), 0.16f to Color.Transparent, 0.40f to Color.Transparent,
-                    0.60f to Color(0xB31C2840), 0.76f to Color(0xF01A253B), 1f to PlannerColors.primary,
+                    0f to Color(0x661A253B),
+                    0.16f to Color.Transparent,
+                    0.40f to Color.Transparent,
+                    0.60f to Color(0xB31C2840),
+                    0.76f to Color(0xF01A253B),
+                    1f to PlannerColors.primary,
                 ),
             ),
         )
@@ -116,29 +144,57 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
             Spacer(Modifier.width(10.dp))
             Text("Snowthority", style = MaterialTheme.typography.headlineSmall, color = Color.White)
         }
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
+        Column(
+            Modifier.align(
+                Alignment.BottomCenter
+            ).fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)
+        ) {
             PageDots(count = Slides.size, current = slide)
             Spacer(Modifier.height(18.dp))
             // the words follow the photos: in from the left, out to the right
             AnimatedContent(
                 targetState = slide,
                 transitionSpec = {
-                    (slideInHorizontally(tween(600, easing = FastOutSlowInEasing)) { -it / 3 } + fadeIn(tween(500, delayMillis = 120)))
+                    (
+                        slideInHorizontally(tween(600, easing = FastOutSlowInEasing)) { -it / 3 } +
+                            fadeIn(tween(500, delayMillis = 120))
+                        )
                         .togetherWith(slideOutHorizontally(tween(500)) { it / 3 } + fadeOut(tween(300)))
                 },
                 label = "welcome-text",
             ) { i ->
                 Column(Modifier.fillMaxWidth().height(196.dp)) {
-                    Text(Slides[i].title, style = MaterialTheme.typography.displaySmall, color = Color.White, fontSize = 38.sp, lineHeight = 42.sp)
+                    Text(
+                        Slides[i].title,
+                        style = MaterialTheme.typography.displaySmall,
+                        color = Color.White,
+                        fontSize = 38.sp,
+                        lineHeight = 42.sp
+                    )
                     Spacer(Modifier.height(12.dp))
-                    Text(Slides[i].text, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.9f), fontSize = 18.sp, lineHeight = 25.sp)
+                    Text(
+                        Slides[i].text,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Color.White.copy(alpha = 0.9f),
+                        fontSize = 18.sp,
+                        lineHeight = 25.sp
+                    )
                 }
             }
             Spacer(Modifier.height(12.dp))
             Box(
-                Modifier.fillMaxWidth().height(58.dp).clip(RoundedCornerShape(29.dp)).background(Color.White).clickable(onClick = onStart),
+                Modifier.fillMaxWidth().height(
+                    58.dp
+                ).clip(RoundedCornerShape(29.dp)).background(Color.White).clickable(onClick = onStart),
                 contentAlignment = Alignment.Center,
-            ) { Text("Get started", style = MaterialTheme.typography.titleMedium, color = PlannerColors.ink, fontSize = 17.sp) }
+            ) {
+                Text(
+                    "Get started",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = PlannerColors.ink,
+                    fontSize = 17.sp
+                )
+            }
             TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 Text("I already have an account", color = Color.White, style = MaterialTheme.typography.titleMedium)
             }
@@ -148,7 +204,10 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
 
 private suspend fun PagerState.animateNext() {
     // scroll by one page width so the step uses our slower, softer timing (reverseLayout flips the direction)
-    animateScrollBy(layoutInfo.pageSize.toFloat() + layoutInfo.pageSpacing, tween(SLIDE_TRANSITION_MILLIS, easing = FastOutSlowInEasing))
+    animateScrollBy(
+        layoutInfo.pageSize.toFloat() + layoutInfo.pageSpacing,
+        tween(SLIDE_TRANSITION_MILLIS, easing = FastOutSlowInEasing)
+    )
 }
 
 /** Photo with depth: it lags behind the page while sliding, and the visible one drifts slowly to the right. */
@@ -158,16 +217,27 @@ private fun SlidePhoto(@DrawableRes photo: Int, pager: PagerState, page: Int) {
     val visible = pager.currentPage == page
     val pan by animateFloatAsState(
         targetValue = if (visible) drift else -drift,
-        animationSpec = if (visible) tween(SLIDE_MILLIS.toInt() + SLIDE_TRANSITION_MILLIS, easing = LinearEasing) else tween(0),
+        animationSpec = if (visible) {
+            tween(
+                SLIDE_MILLIS.toInt() + SLIDE_TRANSITION_MILLIS,
+                easing = LinearEasing
+            )
+        } else {
+            tween(0)
+        },
         label = "drift",
     )
     Image(
-        painterResource(photo), contentDescription = null, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter,
+        painterResource(photo),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        alignment = Alignment.TopCenter,
         modifier = Modifier.fillMaxSize().graphicsLayer {
             val offset = (pager.currentPage - page) + pager.currentPageOffsetFraction
             // parallax against the page movement (reverse layout: positive offset = page leaving to the right)
             translationX = -offset * size.width * 0.35f + pan
-            scaleX = 1.12f; scaleY = 1.12f
+            scaleX = 1.12f
+            scaleY = 1.12f
             alpha = 1f - (offset.absoluteValue * 0.25f).coerceIn(0f, 0.25f)
         },
     )

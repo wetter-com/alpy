@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds slides 2-4 of the welcome carousel (planner_welcome_*.webp) from the version 3 moodboard.
+"""Builds slides 2-4 of the welcome carousel (ski_planner_welcome_*.webp) from the version 3 moodboard.
 
-The moodboard has only one full-height photo (the skier, planner_bg_onboarding). For the other slides this takes
+The moodboard has only one full-height photo (the skier, ski_planner_bg_onboarding). For the other slides this takes
 the photo strips at the top of three screens (morning sun, snowy forest, sunset chairlift), removes the baked-in
 buttons, scales them to 1080 x 1500 and adds a little softness and grain so the upscaling reads as atmosphere.
 Replace the outputs with the design team's original photos (same file names) when they are available.
@@ -51,5 +51,5 @@ for name, (x0, x1, frac, boxes, sun) in SLIDES.items():
     x = min(max(x, 0), im.width - W)
     im = im.crop((x, 0, x + W, H)).filter(ImageFilter.GaussianBlur(1.6))
     a = np.array(im).astype(np.float32) + rng.normal(0, 4.5, (H, W))[..., None]
-    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(os.path.join(OUT, f"planner_welcome_{name}.webp"), quality=82, method=6)
-    print("wrote", f"planner_welcome_{name}.webp")
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(os.path.join(OUT, f"ski_planner_welcome_{name}.webp"), quality=82, method=6)
+    print("wrote", f"ski_planner_welcome_{name}.webp")

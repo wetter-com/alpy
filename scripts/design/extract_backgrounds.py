@@ -58,6 +58,6 @@ for name, (x0, x1, frac, boxes) in SCREENS.items():
     out = Image.fromarray(img)
     if out.width > 1080:
         out = out.resize((1080, round(out.height * 1080 / out.width)), Image.LANCZOS)
-    path = os.path.join(OUT, f"planner_bg_{name}.webp")
+    path = os.path.join(OUT, f"ski_ski_planner_bg_{name}.webp")
     out.save(path, "WEBP", quality=86, method=6)
     print(f"{name}: {out.size} -> {os.path.relpath(path, ROOT)} ({os.path.getsize(path) // 1024} KB)")

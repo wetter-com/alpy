@@ -18,10 +18,17 @@ data class SkiAreaSlopeDto(
 /** `SLOPE_TYPES` in `network/matlocq/enums.ts`. */
 @Serializable
 enum class SlopeType {
-    @SerialName("blue") BLUE,
-    @SerialName("red") RED,
-    @SerialName("black") BLACK,
-    @SerialName("skiroute") SKIROUTE,
+    @SerialName("blue")
+    BLUE,
+
+    @SerialName("red")
+    RED,
+
+    @SerialName("black")
+    BLACK,
+
+    @SerialName("skiroute")
+    SKIROUTE,
 }
 
 /** `GET /ski-areas/{id}/lifts` (`types/skiAreaLifts.ts`). */
@@ -42,12 +49,27 @@ data class SkiAreaLiftDto(
  */
 @Serializable
 enum class LiftType {
-    @SerialName("tbar") TBAR,
-    @SerialName("chair") CHAIR,
-    @SerialName("gondolas") GONDOLAS,
-    @SerialName("aerialCableway") AERIAL_CABLEWAY,
-    @SerialName("ropeTow") ROPE_TOW,
-    @SerialName("magicCarpets") MAGIC_CARPETS,
-    @SerialName("mixed") MIXED,
-    @SerialName("funicular") FUNICULAR,
+    @SerialName("tbar")
+    TBAR,
+
+    @SerialName("chair")
+    CHAIR,
+
+    @SerialName("gondolas")
+    GONDOLAS,
+
+    @SerialName("aerialCableway")
+    AERIAL_CABLEWAY,
+
+    @SerialName("ropeTow")
+    ROPE_TOW,
+
+    @SerialName("magicCarpets")
+    MAGIC_CARPETS,
+
+    @SerialName("mixed")
+    MIXED,
+
+    @SerialName("funicular")
+    FUNICULAR,
 }
