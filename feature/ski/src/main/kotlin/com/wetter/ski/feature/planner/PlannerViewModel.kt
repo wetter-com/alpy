@@ -1,8 +1,11 @@
 package com.wetter.ski.feature.planner
 
 import androidx.lifecycle.ViewModel
+import com.wetter.ski.core.host.SkiAnalytics
+import com.wetter.ski.core.host.SkiEvent
 import com.wetter.ski.feature.planner.data.DemoPhase
 import com.wetter.ski.feature.planner.data.Group
+import com.wetter.ski.feature.planner.data.PickedSkiArea
 import com.wetter.ski.feature.planner.data.PlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.PlannerStore
@@ -11,6 +14,7 @@ import com.wetter.ski.feature.planner.data.Trip
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.temporal.ChronoUnit
 
 /** Phase of the user journey the Brief tab shows. */
 enum class BriefPhase { GENERAL, COUNTDOWN, EVENING, MORNING, SKI_DAY }
@@ -24,6 +28,7 @@ class PlannerViewModel(
     val repository: PlannerRepository,
     private val store: PlannerStore,
     private val scheduler: com.wetter.ski.feature.planner.notify.BriefScheduler,
+    private val analytics: SkiAnalytics,
 ) : ViewModel() {
 
     val settings: StateFlow<PlannerSettings> = store.settings
@@ -43,11 +48,40 @@ class PlannerViewModel(
             it.copy(onboardingDone = true, trip = trip, group = group, eveningBrief = evening, morningUpdate = morning)
         }
         scheduler.apply(evening, morning)
+        track(
+            if (trip == null) {
+                PlannerEvents.onboardingSkipped()
+            } else {
+                PlannerEvents.onboardingCompleted(trip.resortId, trip.days, group?.size, evening || morning)
+            },
+        )
     }
 
-    fun setTrip(trip: Trip?) = store.update { it.copy(trip = trip) }
+    /** [source]: where the trip was planned, e.g. "resort_detail". */
+    fun setTrip(trip: Trip?, source: String) {
+        store.update { it.copy(trip = trip) }
+        trip?.let {
+            val startsIn = ChronoUnit.DAYS.between(LocalDate.now(), it.startDate)
+            track(PlannerEvents.tripPlanned(it.resortId, it.days, startsIn, source))
+        }
+    }
+
+    /** Keeps a ski area found in the wetter.com search, so the planner can use it for a trip. */
+    fun rememberSkiArea(area: PickedSkiArea) = store.update {
+        it.copy(
+            pickedSkiAreas = it.pickedSkiAreas + (area.id to area)
+        )
+    }
     fun setGroup(group: Group?) = store.update { it.copy(group = group) }
-    fun toggleFavourite(id: String) = store.toggleFavourite(id)
+    fun toggleFavourite(id: String) {
+        store.toggleFavourite(id)
+        track(PlannerEvents.favouriteChanged(id, id in settings.value.favourites))
+    }
+
+    fun onNotificationPermission(granted: Boolean) = track(PlannerEvents.notificationPermission(granted))
+
+    /** Screens report user actions through here (see [PlannerEvents]). */
+    fun track(event: SkiEvent) = analytics.trackEvent(event)
     fun setDemoPhase(phase: DemoPhase) = store.update { it.copy(demoPhase = phase) }
 
     fun setNotifications(

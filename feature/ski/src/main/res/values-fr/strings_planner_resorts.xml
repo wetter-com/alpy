@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Resorts tab -->
+    <string name="ski_planner_resorts_search_hint">Rechercher une station ou une ville</string>
+    <string name="ski_planner_resorts_map">Carte</string>
+    <plurals name="ski_planner_resorts_fresh_count">
+        <item quantity="one">%1$s · %2$d avec neige fraîche</item>
+        <item quantity="many">%1$s · %2$d avec neige fraîche</item>
+        <item quantity="other">%1$s · %2$d avec neige fraîche</item>
+    </plurals>
+    <string name="ski_planner_resorts_title">Stations</string>
+    <string name="ski_planner_resorts_within_hours">à moins de %1$d h</string>
+    <string name="ski_planner_resorts_filters">Filtres</string>
+    <string name="ski_planner_resorts_country_austria">Autriche</string>
+    <string name="ski_planner_resorts_country_switzerland">Suisse</string>
+    <string name="ski_planner_resorts_country_france">France</string>
+    <string name="ski_planner_resorts_tag_family">Famille</string>
+    <string name="ski_planner_resorts_tag_sunny">Ensoleillé</string>
+    <string name="ski_planner_resorts_tag_sunny_tomorrow">Soleil demain</string>
+    <string name="ski_planner_resorts_tag_snow_sure">Enneigement garanti</string>
+    <string name="ski_planner_resorts_tag_freeride">Freeride</string>
+    <string name="ski_planner_resorts_tag_glacier">Glacier</string>
+    <string name="ski_planner_resorts_tag_night_skiing">Ski nocturne</string>
+    <plurals name="ski_planner_resorts_count">
+        <item quantity="one">%1$d station sur %2$d</item>
+        <item quantity="many">%1$d stations sur %2$d</item>
+        <item quantity="other">%1$d stations sur %2$d</item>
+    </plurals>
+    <string name="ski_planner_resorts_sort">Tri : %1$s</string>
+    <string name="ski_planner_resorts_sort_best_match">Meilleur choix</string>
+    <string name="ski_planner_resorts_sort_temperature">Température</string>
+    <string name="ski_planner_resorts_sort_fresh_snow">Neige fraîche</string>
+    <string name="ski_planner_resorts_sort_snow_depth">Hauteur de neige</string>
+    <string name="ski_planner_resorts_sort_lifts_open">Remontées ouvertes</string>
+    <string name="ski_planner_resorts_sort_pistes">Pistes</string>
+    <string name="ski_planner_resorts_sort_drive_time">Temps de trajet</string>
+    <string name="ski_planner_resorts_col_weather">Météo</string>
+    <string name="ski_planner_resorts_col_new">Fraîche</string>
+    <string name="ski_planner_resorts_col_depth">Hauteur</string>
+    <string name="ski_planner_resorts_col_lifts">Remontées</string>
+    <string name="ski_planner_resorts_empty">Aucune station ne correspond à ces filtres.</string>
+    <string name="ski_planner_resorts_group_skills">Niveau du groupe</string>
+    <string name="ski_planner_resorts_skill_beginner">Débutant</string>
+    <string name="ski_planner_resorts_skill_intermediate">Intermédiaire</string>
+    <string name="ski_planner_resorts_skill_advanced">Confirmé</string>
+    <string name="ski_planner_resorts_skill_expert">Expert</string>
+    <string name="ski_planner_resorts_country">Pays</string>
+    <string name="ski_planner_resorts_resort_type">Type de station</string>
+    <string name="ski_planner_resorts_max_drive">Trajet max. : %1$s</string>
+    <plurals name="ski_planner_resorts_show_count">
+        <item quantity="one">Afficher %1$d station</item>
+        <item quantity="many">Afficher %1$d stations</item>
+        <item quantity="other">Afficher %1$d stations</item>
+    </plurals>
+    <string name="ski_planner_resorts_favourite">Favori</string>
+    <string name="ski_planner_resorts_updated_min_ago">mis à jour il y a %1$d min</string>
+
+    <!-- Resort detail -->
+    <string name="ski_planner_detail_add_favourite">Ajouter aux favoris</string>
+    <string name="ski_planner_detail_remove_favourite">Retirer des favoris</string>
+    <string name="ski_planner_detail_open_today">Ouvert aujourd\'hui, de %1$s à %2$s</string>
+    <plurals name="ski_planner_detail_no_live_status">
+        <item quantity="one">Pas de statut en direct : %1$s ne fait pas partie de notre %2$d station en direct, nous n\'affichons donc que les données de base.</item>
+        <item quantity="many">Pas de statut en direct : %1$s ne fait pas partie de nos %2$d stations en direct, nous n\'affichons donc que les données de base.</item>
+        <item quantity="other">Pas de statut en direct : %1$s ne fait pas partie de nos %2$d stations en direct, nous n\'affichons donc que les données de base.</item>
+    </plurals>
+    <string name="ski_planner_detail_lifts">Remontées</string>
+    <string name="ski_planner_detail_open_now">ouvertes</string>
+    <string name="ski_planner_detail_pistes">Pistes</string>
+    <string name="ski_planner_detail_pistes_of_open">sur %1$d km ouverts</string>
+    <string name="ski_planner_detail_in_total">au total</string>
+    <string name="ski_planner_detail_snow">Neige</string>
+    <string name="ski_planner_detail_snow_summit">sommet · %1$d cm vallée</string>
+    <string name="ski_planner_detail_fresh">Fraîche</string>
+    <string name="ski_planner_detail_last_24_hours">dernières 24 heures</string>
+    <string name="ski_planner_detail_today_summit">Aujourd\'hui au sommet</string>
+    <string name="ski_planner_detail_source_lifts">Remontées via le site de la station, il y a 4 min</string>
+    <string name="ski_planner_detail_source_snow">Bulletin neige via TouriSpo, il y a 2 h</string>
+    <string name="ski_planner_detail_difficulty_mix">Répartition des pistes</string>
+    <string name="ski_planner_detail_easy_percent">%1$d %% faciles</string>
+    <string name="ski_planner_detail_intermediate_percent">%1$d %% moyennes</string>
+    <string name="ski_planner_detail_difficult_percent">%1$d %% difficiles</string>
+    <string name="ski_planner_detail_open_3d_map">Ouvrir la carte 3D</string>
+    <string name="ski_planner_detail_no_3d_map">Carte 3D pas encore disponible pour cette station.</string>
+    <string name="ski_planner_detail_insights">Analyses</string>
+    <string name="ski_planner_detail_plan_trip">Planifier un séjour ici</string>
+    <string name="ski_planner_detail_similar">Stations similaires à proximité</string>
+</resources>

@@ -44,7 +44,6 @@
       this.ctx = this.canvas.getContext("2d");
       this.offset = { x: 0, y: 0 }; this.velocity = { x: 0, y: 0 }; this.last = performance.now(); this.visible = true;
       this.setWeather({ coverage: 0.5, windDeg: 270, windSpeed: 20 }, 1);
-      requestAnimationFrame((t) => this.tick(t));
     }
     /** coverage 0..1, windDeg = meteorological "from" direction, windSpeed km/h, areaWidthM = canvas width in metres. */
     setWeather({ coverage, windDeg, windSpeed }, areaWidthM) {
@@ -55,8 +54,8 @@
         const t = Math.min(1, Math.max(0, (this.noise[i] - thr + 0.06) / 0.12));
         const a = t * t * (3 - 2 * t);
         // shadow: dark blue-grey; gaps between clouds: faint warm sunlight tint
-        img.data[i * 4] = Math.round(255 + (8 - 255) * a); img.data[i * 4 + 1] = Math.round(244 + (16 - 244) * a);
-        img.data[i * 4 + 2] = Math.round(214 + (30 - 214) * a); img.data[i * 4 + 3] = Math.round(22 + (150 - 22) * a);
+        img.data[i * 4] = Math.round(255 + (20 - 255) * a); img.data[i * 4 + 1] = Math.round(244 + (33 - 244) * a);
+        img.data[i * 4 + 2] = Math.round(214 + (58 - 214) * a); img.data[i * 4 + 3] = Math.round(18 + (105 - 18) * a);
       }
       this.texture.getContext("2d").putImageData(img, 0, 0);
       this.pattern = this.ctx.createPattern(this.texture, "repeat");
@@ -66,8 +65,9 @@
       const pxPerM = this.canvas.width / (areaWidthM || 30000);
       this.velocity = { x: Math.sin(toRad) * mps * timeLapse * pxPerM, y: -Math.cos(toRad) * mps * timeLapse * pxPerM };
     }
-    tick(now) {
-      const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
+    /** Moves and redraws the shadows; called by the map's ambient ticker. Returns whether anything was drawn. */
+    step(now) {
+      const dt = Math.min(0.25, (now - this.last) / 1000); this.last = now;
       this.offset.x = (this.offset.x + this.velocity.x * dt) % SIZE; this.offset.y = (this.offset.y + this.velocity.y * dt) % SIZE;
       const { ctx, canvas } = this;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -77,7 +77,7 @@
         this.pattern.setTransform(new DOMMatrix([1, 0, 0, 1, this.offset.x, this.offset.y]));
         ctx.fillStyle = this.pattern; ctx.fillRect(0, 0, canvas.width / k, canvas.height / k);
       }
-      requestAnimationFrame((t) => this.tick(t));
+      return this.visible;
     }
   }
 

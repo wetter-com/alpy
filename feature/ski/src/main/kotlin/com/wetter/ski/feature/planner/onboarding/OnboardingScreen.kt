@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -57,6 +58,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -64,12 +67,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.LongDateFormat
+import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.SampleEveningBrief
 import com.wetter.ski.feature.planner.data.Group
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.SkillLevel
 import com.wetter.ski.feature.planner.data.Trip
+import com.wetter.ski.feature.planner.designsystem.CircleIconButton
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
 import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
 import com.wetter.ski.feature.planner.designsystem.PlannerCard
@@ -79,13 +84,20 @@ import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
 import com.wetter.ski.feature.planner.designsystem.glass
 import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
-import com.wetter.ski.feature.planner.formatDrive
+import com.wetter.ski.feature.planner.designsystem.selectionBounce
+import com.wetter.ski.feature.planner.designsystem.staggeredAppear
+import com.wetter.ski.feature.planner.dotted
+import com.wetter.ski.feature.planner.formatDriveOrNull
+import com.wetter.ski.feature.planner.search.SkiAreaSearchScreen
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 
 private enum class Step { WELCOME, TRIP, GROUP, SAMPLE, NOTIFY }
+
+/** The search slides in from a third of the screen height. */
+private const val SEARCH_SLIDE_DIVISOR = 3
 
 /**
  * Set-up (journey phase 2, key moment): trip and group, then a sample brief that explains what the
@@ -99,6 +111,7 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
     val saved = remember { viewModel.settings.value }
     val editing = saved.onboardingDone
     var step by rememberSaveable { mutableStateOf(if (editing) Step.TRIP else Step.WELCOME) }
+    var searching by rememberSaveable { mutableStateOf(false) }
     var resortId by rememberSaveable {
         mutableStateOf<String?>(
             saved.trip?.resortId ?: viewModel.repository.resorts().first().id
@@ -135,7 +148,10 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
 
     val permission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { finish(withTrip = true) }
+    ) { granted ->
+        viewModel.onNotificationPermission(granted)
+        finish(withTrip = true)
+    }
     val firstStep = if (editing) Step.TRIP else Step.WELCOME
     // back from the first step of an edit leaves without changes
     BackHandler(
@@ -155,78 +171,113 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
             label = "onboarding",
         ) { current ->
             when (current) {
-                Step.WELCOME -> WelcomeCarousel(onStart = { step = Step.TRIP }, onSkip = { finish(withTrip = false) })
+                Step.WELCOME -> WelcomeCarousel(
+                    onStart = {
+                        viewModel.track(PlannerEvents.onboardingStarted())
+                        step = Step.TRIP
+                    },
+                    onSkip = { finish(withTrip = false) },
+                )
                 Step.TRIP -> StepScaffold(
                     index = 1,
-                    title = "Where are you going?",
-                    subtitle = "We plan each ski day around this resort.",
-                    primary = "Continue",
+                    title = stringResource(R.string.ski_planner_onboarding_trip_title),
+                    subtitle = stringResource(R.string.ski_planner_onboarding_trip_subtitle),
+                    primary = stringResource(R.string.ski_planner_onboarding_continue),
                     onPrimary = { step = Step.GROUP },
-                    secondary = "No trip yet, just show me snow",
+                    secondary = stringResource(R.string.ski_planner_onboarding_no_trip),
                     onSecondary = {
                         resortId = null
                         step = Step.GROUP
                     },
                 ) {
-                    viewModel.repository.resorts().filter { it.isLive }.forEachIndexed { i, r ->
+                    // dates first: they decide which resorts make sense
+                    PlannerCard(Modifier.fillMaxWidth().staggeredAppear(index = 0)) {
+                        Text(
+                            stringResource(R.string.ski_planner_onboarding_when),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        // on a Saturday or Sunday "this weekend" is today, not the next one
+                        val today = LocalDate.now()
+                        val weekend = if (today.dayOfWeek >= DayOfWeek.SATURDAY) {
+                            0L
+                        } else {
+                            ChronoUnit.DAYS.between(today, today.with(TemporalAdjusters.next(DayOfWeek.SATURDAY)))
+                        }
+                        val inTenDays =
+                            pluralStringResource(R.plurals.ski_planner_onboarding_in_days, IN_TEN_DAYS, IN_TEN_DAYS)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            listOf(
+                                stringResource(R.string.ski_planner_onboarding_tomorrow) to 1,
+                                stringResource(R.string.ski_planner_onboarding_this_weekend) to weekend.toInt(),
+                                inTenDays to IN_TEN_DAYS,
+                            )
+                                .distinctBy { it.second }
+                                .forEach { (label, offset) ->
+                                    PlannerChip(
+                                        label,
+                                        startOffset == offset,
+                                        { startOffset = offset },
+                                        modifier = Modifier.selectionBounce(startOffset == offset),
+                                    )
+                                }
+                        }
+                        StartDateLine(LocalDate.now().plusDays(startOffset.toLong()))
+                        Stepper(
+                            label = stringResource(R.string.ski_planner_onboarding_ski_days),
+                            value = days,
+                            range = 1..14,
+                            onChange = { days = it }
+                        )
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 6.dp).staggeredAppear(index = 1),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            stringResource(R.string.ski_planner_onboarding_resort),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f)
+                        )
+                        // any wetter.com ski area, or the ones near you (asks for the location)
+                        CircleIconButton(
+                            Icons.Outlined.Search,
+                            stringResource(R.string.ski_planner_onboarding_search_ski_areas),
+                            { searching = true }
+                        )
+                    }
+                    // a ski area picked in the search comes first
+                    val picked = resortId?.let { id -> viewModel.resort(id)?.takeIf { !it.isLive } }
+                    val options = listOfNotNull(picked) + viewModel.repository.resorts().filter { it.isLive }
+                    options.forEachIndexed { i, r ->
                         ResortOption(
                             r,
                             selected = r.id == resortId,
-                            modifier = Modifier.staggeredAppear(i)
+                            modifier = Modifier.staggeredAppear(index = i + 2),
                         ) { resortId = r.id }
                         Spacer(Modifier.height(8.dp))
                     }
-                    Text(
-                        "When?",
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(top = 10.dp, bottom = 8.dp)
-                    )
-                    // on a Saturday or Sunday "this weekend" is today, not the next one
-                    val today = LocalDate.now()
-                    val weekend = if (today.dayOfWeek >= DayOfWeek.SATURDAY) {
-                        0L
-                    } else {
-                        ChronoUnit.DAYS.between(
-                            today,
-                            today.with(TemporalAdjusters.next(DayOfWeek.SATURDAY))
-                        )
-                    }
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        listOf(
-                            "Tomorrow" to 1,
-                            "This weekend" to weekend.toInt(),
-                            "In 10 days" to IN_TEN_DAYS
-                        ).distinctBy { it.second }.forEach { (label, offset) ->
-                            PlannerChip(label, startOffset == offset, { startOffset = offset })
-                        }
-                    }
-                    Text(
-                        "Starts ${LocalDate.now().plusDays(startOffset.toLong()).format(LongDateFormat)}",
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(top = 6.dp),
-                    )
-                    Stepper(label = "Ski days", value = days, range = 1..14, onChange = { days = it })
                 }
                 Step.GROUP -> StepScaffold(
                     index = 2,
-                    title = "Who's coming?",
-                    subtitle = "We match resorts and runs to everyone's level.",
-                    primary = "Continue",
+                    title = stringResource(R.string.ski_planner_onboarding_group_title),
+                    subtitle = stringResource(R.string.ski_planner_onboarding_group_subtitle),
+                    primary = stringResource(R.string.ski_planner_onboarding_continue),
                     onPrimary = { step = Step.SAMPLE },
-                    secondary = "Back",
+                    secondary = stringResource(R.string.ski_planner_onboarding_back),
                     onSecondary = { step = Step.TRIP },
                 ) {
                     Stepper(
-                        label = "People in the group",
+                        label = stringResource(R.string.ski_planner_onboarding_group_size),
                         value = groupSize,
                         range = 1..12,
                         onChange = { groupSize = it }
                     )
                     Text(
-                        "Skill levels in the group",
+                        stringResource(R.string.ski_planner_onboarding_skill_levels),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
                     )
@@ -241,11 +292,11 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                 }
                 Step.SAMPLE -> StepScaffold(
                     index = 3,
-                    title = "Your evening brief",
-                    subtitle = "Every evening at 19:00, one clear plan for tomorrow.",
-                    primary = "Continue",
+                    title = stringResource(R.string.ski_planner_onboarding_sample_title),
+                    subtitle = stringResource(R.string.ski_planner_onboarding_sample_subtitle),
+                    primary = stringResource(R.string.ski_planner_onboarding_continue),
                     onPrimary = { step = Step.NOTIFY },
-                    secondary = "Back",
+                    secondary = stringResource(R.string.ski_planner_onboarding_back),
                     onSecondary = { step = Step.GROUP },
                 ) {
                     val sample = viewModel.resort(resortId) ?: viewModel.repository.resorts().first()
@@ -257,22 +308,28 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     Spacer(Modifier.height(14.dp))
                     Column(Modifier.staggeredAppear(index = 2)) {
                         Explain(
-                            "Where",
-                            "The resort and side of the mountain that fits tomorrow's weather and your group."
+                            stringResource(R.string.ski_planner_onboarding_explain_where),
+                            stringResource(R.string.ski_planner_onboarding_explain_where_text)
                         )
                     }
-                    Column(
-                        Modifier.staggeredAppear(index = 3)
-                    ) { Explain("When", "First lift, the best hours, and when to leave home.") }
+                    Column(Modifier.staggeredAppear(index = 3)) {
+                        Explain(
+                            stringResource(R.string.ski_planner_onboarding_explain_when),
+                            stringResource(R.string.ski_planner_onboarding_explain_when_text)
+                        )
+                    }
                     Column(Modifier.staggeredAppear(index = 4)) {
-                        Explain("Why, and how sure", "What the plan is based on and how fresh the data is.")
+                        Explain(
+                            stringResource(R.string.ski_planner_onboarding_explain_why),
+                            stringResource(R.string.ski_planner_onboarding_explain_why_text)
+                        )
                     }
                 }
                 Step.NOTIFY -> StepScaffold(
                     index = 4,
-                    title = "Get it without opening the app",
-                    subtitle = "Two short notifications. You can change this any time.",
-                    primary = "Turn on notifications",
+                    title = stringResource(R.string.ski_planner_onboarding_notify_title),
+                    subtitle = stringResource(R.string.ski_planner_onboarding_notify_subtitle),
+                    primary = stringResource(R.string.ski_planner_onboarding_notify_turn_on),
                     onPrimary = {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && (evening || morning)) {
                             permission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -280,7 +337,7 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                             finish(withTrip = true)
                         }
                     },
-                    secondary = "Not now",
+                    secondary = stringResource(R.string.ski_planner_onboarding_not_now),
                     onSecondary = {
                         evening = false
                         morning = false
@@ -289,21 +346,36 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                 ) {
                     Column(Modifier.staggeredAppear(0)) {
                         NotifyOption(
-                            "Evening brief",
-                            "Every evening at 19:00 · where to ski tomorrow",
+                            stringResource(R.string.ski_planner_onboarding_evening_brief),
+                            stringResource(R.string.ski_planner_onboarding_evening_brief_text),
                             evening
                         ) { evening = it }
                     }
                     Spacer(Modifier.height(8.dp))
                     Column(Modifier.staggeredAppear(1)) {
                         NotifyOption(
-                            "Morning update",
-                            "Every ski morning at 06:30 · only what changed overnight",
+                            stringResource(R.string.ski_planner_onboarding_morning_update),
+                            stringResource(R.string.ski_planner_onboarding_morning_update_text),
                             morning
                         ) { morning = it }
                     }
                 }
             }
+        }
+        // the search opens over the set-up and returns the picked resort
+        AnimatedVisibility(
+            searching,
+            enter = slideInVertically { it / SEARCH_SLIDE_DIVISOR } + fadeIn(),
+            exit = slideOutVertically { it / SEARCH_SLIDE_DIVISOR } + fadeOut(),
+        ) {
+            SkiAreaSearchScreen(
+                onPicked = { id, area ->
+                    area?.let(viewModel::rememberSkiArea)
+                    resortId = id
+                    searching = false
+                },
+                onClose = { searching = false },
+            )
         }
     }
 }
@@ -343,7 +415,7 @@ private fun StepScaffold(
             },
         ) {
             Column(Modifier.staggeredAppear(index = -2)) {
-                Eyebrow("Set up · step $index of $STEP_COUNT")
+                Eyebrow(stringResource(R.string.ski_planner_onboarding_step_of, index, STEP_COUNT))
                 Text(title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 4.dp))
                 Text(
                     subtitle,
@@ -366,7 +438,7 @@ private fun StepScaffold(
                 )
                 .navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 40.dp, bottom = 8.dp),
         ) {
-            PrimaryButton(primary, onPrimary)
+            PrimaryButton(primary, onPrimary, shimmer = true)
             TextButton(
                 onClick = onSecondary,
                 modifier = Modifier.fillMaxWidth()
@@ -379,7 +451,7 @@ private fun StepScaffold(
 private fun ResortOption(resort: Resort, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     PlannerCard(
         onClick = onClick,
-        border = if (selected) PlannerColors.ink else Color.White,
+        border = if (selected) PlannerColors.ink else PlannerColors.cardBorder,
         contentPadding = 14.dp,
         modifier = modifier.selectionBounce(selected).fillMaxWidth().semantics { this.selected = selected },
     ) {
@@ -389,7 +461,7 @@ private fun ResortOption(resort: Resort, selected: Boolean, modifier: Modifier =
             Column(Modifier.weight(1f)) {
                 Text(resort.name, style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "${resort.countryCode} · ${resort.region} · ${formatDrive(resort.driveMinutes)}",
+                    dotted(resort.countryCode, resort.region, formatDriveOrNull(resort.driveMinutes)),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -402,7 +474,7 @@ private fun ResortOption(resort: Resort, selected: Boolean, modifier: Modifier =
                     Modifier.size(26.dp).clip(CircleShape).background(PlannerColors.ink),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Filled.Check, null, tint = PlannerColors.onPrimary, modifier = Modifier.size(16.dp))
                 }
             }
         }
@@ -412,33 +484,49 @@ private fun ResortOption(resort: Resort, selected: Boolean, modifier: Modifier =
 @Composable
 private fun SkillOption(level: SkillLevel, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val (title, sub) = when (level) {
-        SkillLevel.BEGINNER -> "Beginner" to "Blue runs, wide and gentle"
-        SkillLevel.INTERMEDIATE -> "Intermediate" to "Red runs with confidence"
-        SkillLevel.ADVANCED -> "Advanced" to "Black runs, any snow"
-        SkillLevel.EXPERT -> "Expert" to "Off-piste and steep terrain"
+        SkillLevel.BEGINNER ->
+            R.string.ski_planner_onboarding_skill_beginner to R.string.ski_planner_onboarding_skill_beginner_text
+        SkillLevel.INTERMEDIATE ->
+            R.string.ski_planner_onboarding_skill_intermediate to
+                R.string.ski_planner_onboarding_skill_intermediate_text
+        SkillLevel.ADVANCED ->
+            R.string.ski_planner_onboarding_skill_advanced to R.string.ski_planner_onboarding_skill_advanced_text
+        SkillLevel.EXPERT ->
+            R.string.ski_planner_onboarding_skill_expert to R.string.ski_planner_onboarding_skill_expert_text
     }
     PlannerCard(
         onClick = onClick,
-        border = if (selected) PlannerColors.ink else Color.White,
+        border = if (selected) PlannerColors.ink else PlannerColors.cardBorder,
         contentPadding = 14.dp,
         modifier = modifier.selectionBounce(selected).fillMaxWidth().semantics { this.selected = selected },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleSmall)
-                Text(sub, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(sub), style = MaterialTheme.typography.bodySmall)
             }
             Box(
                 Modifier.size(
                     22.dp
-                ).clip(RoundedCornerShape(6.dp)).background(if (selected) PlannerColors.primary else Color.White)
+                ).clip(
+                    RoundedCornerShape(6.dp)
+                ).background(if (selected) PlannerColors.primary else PlannerColors.surface)
                     .border(
                         1.5.dp,
                         if (selected) PlannerColors.primary else PlannerColors.outline,
                         RoundedCornerShape(6.dp)
                     ),
                 contentAlignment = Alignment.Center,
-            ) { if (selected) Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(16.dp)) }
+            ) {
+                if (selected) {
+                    Icon(
+                        Icons.Filled.Check,
+                        null,
+                        tint = PlannerColors.onPrimary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
         }
     }
 }
@@ -447,7 +535,11 @@ private fun SkillOption(level: SkillLevel, selected: Boolean, modifier: Modifier
 private fun Stepper(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-        StepperButton(Icons.Filled.Remove, "Fewer: $label", enabled = value > range.first) { onChange(value - 1) }
+        StepperButton(
+            Icons.Filled.Remove,
+            stringResource(R.string.ski_planner_onboarding_stepper_fewer, label),
+            enabled = value > range.first
+        ) { onChange(value - 1) }
         // the number rolls up or down
         AnimatedContent(
             targetState = value,
@@ -466,7 +558,11 @@ private fun Stepper(label: String, value: Int, range: IntRange, onChange: (Int) 
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
         }
-        StepperButton(Icons.Filled.Add, "More: $label", enabled = value < range.last) { onChange(value + 1) }
+        StepperButton(
+            Icons.Filled.Add,
+            stringResource(R.string.ski_planner_onboarding_stepper_more, label),
+            enabled = value < range.last
+        ) { onChange(value + 1) }
     }
 }
 
@@ -478,7 +574,9 @@ private fun StepperButton(
     onClick: () -> Unit
 ) {
     Box(
-        Modifier.size(44.dp).clip(CircleShape).background(Color.White).border(1.dp, PlannerColors.outline, CircleShape)
+        Modifier.size(
+            44.dp
+        ).clip(CircleShape).background(PlannerColors.surface).border(1.dp, PlannerColors.outline, CircleShape)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, description, tint = if (enabled) PlannerColors.primary else PlannerColors.inkFaint) }
@@ -528,3 +626,19 @@ private const val PROGRESS_TRACK_ALPHA = 0.7f
 
 /** The pinned buttons sit on a fade from transparent to the page colour. */
 private const val CTA_FADE_END = 0.35f
+
+/** "Starts Sunday, 11 Oct", sliding to the new date when the choice changes. */
+@Composable
+private fun StartDateLine(date: LocalDate) {
+    AnimatedContent(
+        targetState = date,
+        transitionSpec = { dateChange(forward = targetState > initialState) },
+        label = "start-date",
+    ) { d ->
+        Text(
+            stringResource(R.string.ski_planner_onboarding_starts, d.format(LongDateFormat)),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+    }
+}

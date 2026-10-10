@@ -72,24 +72,31 @@ val LocalBottomBarInset = staticCompositionLocalOf { 0.dp }
  * On Android < 12 Haze falls back to a translucent scrim.
  */
 @Composable
-fun Modifier.glass(shape: Shape, tint: Color = Color.White.copy(alpha = 0.42f), border: Boolean = true): Modifier {
+fun Modifier.glass(
+    shape: Shape,
+    tint: Color = PlannerColors.glass.copy(alpha = 0.42f),
+    border: Boolean = true
+): Modifier {
     val state = LocalHazeState.current?.takeIf { GlassConfig.blurEnabled }
     val base = this.clip(shape)
-    val style = remember(tint) {
+    val fallback = PlannerColors.glass.copy(alpha = 0.88f)
+    val page = PlannerColors.page
+    val style = remember(tint, page) {
         HazeStyle(
-            backgroundColor = PlannerColors.page,
+            backgroundColor = page,
             tint = HazeTint(tint),
             blurRadius = 24.dp,
             noiseFactor = 0.03f,
-            fallbackTint = HazeTint(Color.White.copy(alpha = 0.88f)),
+            fallbackTint = HazeTint(fallback),
         )
     }
     val blurred = if (state != null) {
         base.hazeEffect(state, style)
     } else {
-        base.background(Color.White.copy(alpha = 0.88f))
+        base.background(fallback)
     }
-    return if (border) blurred.border(1.dp, Color.White.copy(alpha = 0.65f), shape) else blurred
+    val edge = if (PlannerColors.isDark) Color.White.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.65f)
+    return if (border) blurred.border(1.dp, edge, shape) else blurred
 }
 
 /**
@@ -104,6 +111,8 @@ fun PhotoHeaderScreen(
     /** Extra space between the bottom of the photo and the first line of content (negative = overlap). */
     contentTop: Dp = 0.dp,
     scrollState: ScrollState = rememberScrollState(),
+    /** Light snow falling over the photo. */
+    snowfall: Boolean = true,
     topBar: @Composable RowScope.() -> Unit = {},
     overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
@@ -116,7 +125,10 @@ fun PhotoHeaderScreen(
         Column(Modifier.fillMaxSize().hazeSource(haze).verticalScroll(scrollState)) {
             Box(Modifier.fillMaxWidth()) {
                 // the photo keeps its own proportions (full width, like the moodboard) and fades into the page
-                Box(Modifier.fillMaxWidth().aspectRatio(aspect / PHOTO_STRETCH)) {
+                Box(
+                    Modifier.fillMaxWidth().aspectRatio(aspect / PHOTO_STRETCH)
+                        .then(if (snowfall) Modifier.snowfall() else Modifier),
+                ) {
                     Image(
                         painter,
                         contentDescription = null,
@@ -126,6 +138,7 @@ fun PhotoHeaderScreen(
                             translationY = scrollState.value * PHOTO_PARALLAX
                         },
                     )
+                    Box(Modifier.fillMaxSize().background(PlannerColors.photoScrim))
                     Box(
                         Modifier.fillMaxSize().background(
                             Brush.verticalGradient(
@@ -159,7 +172,7 @@ fun PhotoHeaderScreen(
                 Box(
                     Modifier.fillMaxWidth().height(statusBarHeight() + 72.dp)
                         .graphicsLayer { alpha = ((scrollState.value - fadeStart) / fadeLength).coerceIn(0f, 1f) }
-                        .glass(RectangleShape, tint = Color.White.copy(alpha = 0.55f), border = false),
+                        .glass(RectangleShape, tint = PlannerColors.glass.copy(alpha = 0.55f), border = false),
                 )
             }
             Row(
@@ -179,10 +192,12 @@ private val LightTopPhotos = setOf(R.drawable.ski_planner_bg_resorts, R.drawable
 @Composable
 fun StatusBarIcons(dark: Boolean) {
     val view = LocalView.current
+    val isDarkTheme = PlannerColors.isDark
     if (view.isInEditMode) return
     SideEffect {
         val window = view.context.findActivity()?.window ?: return@SideEffect
-        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = dark
+        // dark icons only on a light background: in the dark theme the photos are dimmed and the page is navy
+        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = dark && !isDarkTheme
     }
 }
 

@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -39,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.data.DayForecast
 
 @Suppress("LongParameterList")
@@ -67,7 +69,7 @@ private fun DrawScope.label(
 @Composable
 fun SnowWeekChart(days: List<DayForecast>, selected: Int, modifier: Modifier = Modifier) {
     val m = rememberTextMeasurer()
-    Column(modifier.fillMaxWidth()) {
+    Column(modifier.fillMaxWidth().revealFromStart()) {
         Box(Modifier.fillMaxWidth().height(184.dp)) {
             Canvas(Modifier.fillMaxWidth().height(184.dp)) {
                 val n = days.size
@@ -79,7 +81,7 @@ fun SnowWeekChart(days: List<DayForecast>, selected: Int, modifier: Modifier = M
                 fun y(v: Int) = bottom - (bottom - top) * 0.85f * v / max
                 if (selected in days.indices) {
                     drawRoundRect(
-                        Brush.verticalGradient(listOf(Color(0xFFE6F0FA), Color(0xFFD5E5F6))),
+                        Brush.verticalGradient(listOf(PlannerColors.chartFillTop, PlannerColors.chartFillBottom)),
                         Offset(slot * selected + slot * 0.1f, 0f),
                         Size(slot * 0.8f, size.height),
                         CornerRadius(18.dp.toPx()),
@@ -110,7 +112,7 @@ fun SnowWeekChart(days: List<DayForecast>, selected: Int, modifier: Modifier = M
                 days.forEachIndexed { i, d ->
                     val c = Offset(x(i), y(d.newSnowCm))
                     val r = if (i == selected) 7.dp.toPx() else 4.5.dp.toPx()
-                    drawCircle(Color.White, r, c)
+                    drawCircle(PlannerColors.surface, r, c)
                     drawCircle(PlannerColors.valley, r, c, style = Stroke(2.dp.toPx()))
                     if (i == selected) {
                         label(
@@ -148,7 +150,9 @@ fun SnowWeekChart(days: List<DayForecast>, selected: Int, modifier: Modifier = M
 @Composable
 fun TemperatureBandChart(summit: List<Int>, valley: List<Int>, hours: List<Int>, modifier: Modifier = Modifier) {
     val m = rememberTextMeasurer()
-    Canvas(modifier.fillMaxWidth().height(150.dp)) {
+    val valleyLabel = stringResource(R.string.ski_planner_core_chart_valley, valley.last())
+    val summitLabel = stringResource(R.string.ski_planner_core_chart_summit, summit.last())
+    Canvas(modifier.fillMaxWidth().height(150.dp).revealFromStart()) {
         // round axis steps (0°, -5°, -10°) as on the moodboard instead of the data's own extremes
         val rawMin = (summit + valley).min()
         val rawMax = (summit + valley).max()
@@ -193,12 +197,12 @@ fun TemperatureBandChart(summit: List<Int>, valley: List<Int>, hours: List<Int>,
             }
             drawPath(p, color, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
             val end = Offset(x(vals.lastIndex), y(vals.last()))
-            drawCircle(Color.White, 5.dp.toPx(), end)
+            drawCircle(PlannerColors.surface, 5.dp.toPx(), end)
             drawCircle(color, 4.dp.toPx(), end)
         }
         label(
             m,
-            "Valley ${valley.last()}°",
+            valleyLabel,
             Offset(right + 10.dp.toPx(), y(valley.last()) - 9.dp.toPx()),
             PlannerColors.ink,
             13f,
@@ -206,7 +210,7 @@ fun TemperatureBandChart(summit: List<Int>, valley: List<Int>, hours: List<Int>,
         )
         label(
             m,
-            "Summit ${summit.last()}°",
+            summitLabel,
             Offset(right + 10.dp.toPx(), y(summit.last()) - 9.dp.toPx()),
             PlannerColors.ink,
             13f,
@@ -238,7 +242,8 @@ fun BarChart(
     unit: String = ""
 ) {
     val m = rememberTextMeasurer()
-    Canvas(modifier.fillMaxWidth().height(150.dp)) {
+    val limitLabel = limit?.let { stringResource(R.string.ski_planner_core_chart_lift_limit, it) }
+    Canvas(modifier.fillMaxWidth().height(150.dp).revealFromStart()) {
         val top = 22.dp.toPx()
         val bottom = size.height - 22.dp.toPx()
         val left = 30.dp.toPx()
@@ -291,18 +296,18 @@ fun BarChart(
                 )
             }
         }
-        limit?.let {
+        if (limit != null && limitLabel != null) {
             drawLine(
                 PlannerColors.overLimit,
-                Offset(left, y(it.toFloat())),
-                Offset(right, y(it.toFloat())),
+                Offset(left, y(limit.toFloat())),
+                Offset(right, y(limit.toFloat())),
                 1.6.dp.toPx(),
                 pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 7f))
             )
             label(
                 m,
-                "Lift limit $it",
-                Offset(left + 4.dp.toPx(), y(it.toFloat()) - 18.dp.toPx()),
+                limitLabel,
+                Offset(left + 4.dp.toPx(), y(limit.toFloat()) - 18.dp.toPx()),
                 PlannerColors.overLimit,
                 12f,
                 bold = true
@@ -325,7 +330,7 @@ fun BarChart(
 /** Sun (amber) and shade (blue) per hour and zone (journey O10). */
 @Composable
 fun SunShadeBars(zones: List<Pair<String, List<Boolean>>>, hours: List<Int>, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier.revealFromStart(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         zones.forEach { (zone, sun) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -368,19 +373,18 @@ fun BestWindowTimeline(from: Int, to: Int, bestFrom: Int, bestTo: Int, modifier:
             Row(
                 Modifier.fillMaxWidth().height(40.dp).clip(
                     RoundedCornerShape(12.dp)
-                ).background(Color(0xFFE4EFF8)).padding(horizontal = 6.dp, vertical = 5.dp)
+                ).background(PlannerColors.chartChip).padding(horizontal = 6.dp, vertical = 5.dp)
             ) {
                 val total = (to - from).toFloat()
                 if (bestFrom > from) Spacer(Modifier.weight((bestFrom - from) / total))
                 if (bestTo > bestFrom) {
                     Box(
-                        Modifier.weight(
-                            (bestTo - bestFrom) / total
-                        ).fillMaxHeight().clip(RoundedCornerShape(9.dp)).background(PlannerColors.sun),
+                        Modifier.weight((bestTo - bestFrom) / total).fillMaxHeight().growFromStart(durationMillis = 900)
+                            .clip(RoundedCornerShape(9.dp)).background(PlannerColors.sun),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            "Best $bestFrom to $bestTo",
+                            stringResource(R.string.ski_planner_core_chart_best_window, bestFrom, bestTo),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.ExtraBold,
                             color = PlannerColors.ink

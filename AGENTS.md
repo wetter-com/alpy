@@ -21,9 +21,9 @@ grep -E '\./gradlew' bitbucket-pipelines.yml
 
 | Purpose                            | Command                                                   |
 |------------------------------------|-----------------------------------------------------------|
-| Static analysis + lint (MUST PASS) | `./gradlew detekt :app:lintLiveDebug :app:lintMockDebug`  |
+| Static analysis + lint (MUST PASS) | `./gradlew detekt :app:lintDevLiveDebug :app:lintDevMockDebug :app:lintStoreLiveDebug` |
 | Run all unit tests                 | `./gradlew testDebugUnitTest`                             |
-| Build debug APKs                   | `./gradlew :app:assembleLiveDebug :app:assembleMockDebug` |
+| Build debug APKs                   | `./gradlew :app:assembleDevLiveDebug :app:assembleDevMockDebug` |
 | Run tests for one module           | prefix the test task with the module, e.g. `:core:consent:` |
 | Run a single test class/method     | append `--tests "com.wetter.ski.MyClass.myMethod"`        |
 
@@ -89,8 +89,8 @@ git config core.hooksPath git-hooks
 
 ## Known gaps to the wetter.com rules
 
-- The planner screens (`feature/ski/.../planner`) still have their English UI text inline; it has to move to
-  `strings.xml` (and into the translation flow) before release.
+- The planner speaks English, German, French and Italian (`res/values*/strings_planner_*.xml`, keys
+  `ski_planner_*`); only these four ship (`localeFilters`). The mock data (`MockSkiData.kt`) is still English.
 - The existing unit tests use JUnit assertions; new tests use AssertJ, existing ones are migrated when touched.
 
 ## Key Files & Configuration
@@ -99,4 +99,7 @@ git config core.hooksPath git-hooks
 - `git-hooks/pre-push` — detekt before every push
 - `local.properties.example` — the ski app's own credential keys
 - `docs/ski-planner-plan.md`, `docs/backend-apis.md` — planner scope, matlocq APIs, consent rules
-- Build variants: `live` / `mock` × `debug` / `release`. `mock` uses fixtures and a local consent engine.
+- Build variants: `dev` / `store` × `live` / `mock` × `debug` / `release` (no `storeMock`). `mock` uses fixtures and a
+  local consent engine.
+- Analytics: `PlannerEvents` (feature) → `SkiAnalytics` → Firebase in `:app`, only with the analytics consent.
+- Dark theme: `PlannerColors` reads the current `PlannerPalette` (light/dark), set by `PlannerTheme`.

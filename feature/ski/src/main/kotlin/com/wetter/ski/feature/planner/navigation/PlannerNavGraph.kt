@@ -1,5 +1,14 @@
 package com.wetter.ski.feature.planner.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -13,7 +22,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -25,7 +37,9 @@ import androidx.navigation.toRoute
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.ConsentState
+import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.feature.planner.BriefPhase
+import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.BriefTab
 import com.wetter.ski.feature.planner.brief.DayPlanScreen
@@ -35,6 +49,7 @@ import com.wetter.ski.feature.planner.consent.PremiumOptInScreen
 import com.wetter.ski.feature.planner.data.Trip
 import com.wetter.ski.feature.planner.designsystem.LocalBottomBarInset
 import com.wetter.ski.feature.planner.designsystem.LocalHazeState
+import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PlannerTheme
 import com.wetter.ski.feature.planner.detail.ResortDetailScreen
 import com.wetter.ski.feature.planner.home.FloatingNavBar
@@ -140,6 +155,7 @@ private fun MainScreen(
     // the selected tab follows the tab roots; screens pushed inside a tab (detail, insights) keep it
     var selectedTab by rememberSaveable { mutableStateOf(PlannerTab.BRIEF) }
     val currentEntry by nav.currentBackStackEntryAsState()
+    val analytics: SkiAnalytics = koinInject()
     LaunchedEffect(currentEntry) {
         val d = currentEntry?.destination ?: return@LaunchedEffect
         when {
@@ -148,6 +164,7 @@ private fun MainScreen(
             d.hasRoute<TabRoute.Map>() -> selectedTab = PlannerTab.MAP
             d.hasRoute<TabRoute.Profile>() -> selectedTab = PlannerTab.PROFILE
         }
+        screenName(d)?.let(analytics::trackScreen)
     }
 
     fun selectTab(tab: PlannerTab) {
@@ -164,7 +181,12 @@ private fun MainScreen(
             restoreState = true
         }
     }
+    fun openResort(resortId: String, source: String) {
+        viewModel.track(PlannerEvents.resortOpened(resortId, viewModel.resort(resortId)?.isLive == true, source))
+        nav.navigate(TabRoute.ResortDetail(resortId))
+    }
     fun openMap(resortId: String) {
+        viewModel.track(PlannerEvents.mapOpened(viewModel.resort(resortId)?.mapArea, resortId))
         mapBridge.requestFocus(resortId)
         selectTab(PlannerTab.MAP)
     }
@@ -181,19 +203,38 @@ private fun MainScreen(
             }
             else -> return@LaunchedEffect
         }
+        viewModel.track(PlannerEvents.briefOpened(deepLink.removePrefix("brief_"), fromNotification = true))
         onDeepLinkHandled()
+    }
+
+    // who uses the app how: theme and language as user properties
+    val darkTheme = PlannerColors.isDark
+    val language = LocalConfiguration.current.locales[0].language
+    LaunchedEffect(darkTheme, language) {
+        analytics.setUserProperty(PlannerEvents.PROPERTY_THEME, if (darkTheme) "dark" else "light")
+        analytics.setUserProperty(PlannerEvents.PROPERTY_LANGUAGE, language)
     }
 
     val mainHaze = rememberHazeState()
     CompositionLocalProvider(LocalBottomBarInset provides bottomBarInset()) {
         Box(Modifier.fillMaxSize()) {
-            NavHost(nav, startDestination = TabRoute.Brief, modifier = Modifier.fillMaxSize().hazeSource(mainHaze)) {
+            NavHost(
+                nav,
+                startDestination = TabRoute.Brief,
+                modifier = Modifier.fillMaxSize().hazeSource(mainHaze),
+                // tabs cross-fade; screens opened from a tab slide in from the side (see pushEnter)
+                enterTransition = { fadeIn(tween(TAB_FADE_MILLIS)) },
+                exitTransition = { fadeOut(tween(TAB_FADE_MILLIS)) },
+            ) {
                 composable<TabRoute.Brief> {
                     BriefTab(
                         viewModel,
                         phaseOverride = briefOverride,
-                        onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) },
-                        onOpenDayPlan = { nav.navigate(TabRoute.DayPlan(it)) },
+                        onOpenResort = { openResort(it, source = "brief") },
+                        onOpenDayPlan = {
+                            viewModel.track(PlannerEvents.dayPlanOpened(it))
+                            nav.navigate(TabRoute.DayPlan(it))
+                        },
                         onOpenInsights = { nav.navigate(TabRoute.Insights(it)) },
                         onOpenMap = ::openMap,
                         onSetUpTrip = onEditTrip,
@@ -201,40 +242,45 @@ private fun MainScreen(
                     )
                 }
                 composable<TabRoute.Resorts> {
-                    ResortsTab(viewModel, onOpenResort = {
-                        nav.navigate(TabRoute.ResortDetail(it))
-                    }, onOpenMap = { selectTab(PlannerTab.MAP) })
+                    ResortsTab(
+                        viewModel,
+                        onOpenResort = { openResort(it, source = "resorts") },
+                        onOpenMap = { selectTab(PlannerTab.MAP) },
+                    )
                 }
                 composable<TabRoute.Map> { MapTab(viewModel, mapBridge) }
                 composable<TabRoute.Profile> {
                     ProfileTab(
                         viewModel,
                         onEditTrip = onEditTrip,
-                        onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) }
+                        onOpenResort = { openResort(it, source = "profile") }
                     )
                 }
-                composable<TabRoute.ResortDetail> { entry ->
+                composable<TabRoute.ResortDetail>(
+                    enterTransition = pushEnter,
+                    popExitTransition = pushPopExit
+                ) { entry ->
                     ResortDetailScreen(
                         viewModel,
                         entry.toRoute<TabRoute.ResortDetail>().resortId,
                         onBack = { nav.popBackStack() },
-                        onOpenResort = { nav.navigate(TabRoute.ResortDetail(it)) },
+                        onOpenResort = { openResort(it, source = "similar") },
                         onOpenMap = ::openMap,
                         onOpenInsights = { nav.navigate(TabRoute.Insights(it)) },
                         onPlanTrip = {
-                            viewModel.setTrip(Trip(it, LocalDate.now().plusDays(1), 1))
+                            viewModel.setTrip(Trip(it, LocalDate.now().plusDays(1), 1), source = "resort_detail")
                             selectTab(PlannerTab.BRIEF)
                         },
                     )
                 }
-                composable<TabRoute.Insights> { entry ->
+                composable<TabRoute.Insights>(enterTransition = pushEnter, popExitTransition = pushPopExit) { entry ->
                     InsightsScreen(
                         viewModel,
                         entry.toRoute<TabRoute.Insights>().resortId,
                         onBack = { nav.popBackStack() }
                     )
                 }
-                composable<TabRoute.DayPlan> { entry ->
+                composable<TabRoute.DayPlan>(enterTransition = pushEnter, popExitTransition = pushPopExit) { entry ->
                     val id = entry.toRoute<TabRoute.DayPlan>().resortId
                     DayPlanScreen(viewModel, id, onBack = { nav.popBackStack() }, onOpenMap = { openMap(id) })
                 }
@@ -244,4 +290,32 @@ private fun MainScreen(
             }
         }
     }
+}
+
+/** Screen names for analytics ("screen_view"). */
+private fun screenName(destination: NavDestination): String? = when {
+    destination.hasRoute<TabRoute.Brief>() -> "brief"
+    destination.hasRoute<TabRoute.Resorts>() -> "resorts"
+    destination.hasRoute<TabRoute.Map>() -> "map"
+    destination.hasRoute<TabRoute.Profile>() -> "profile"
+    destination.hasRoute<TabRoute.ResortDetail>() -> "resort_detail"
+    destination.hasRoute<TabRoute.Insights>() -> "insights"
+    destination.hasRoute<TabRoute.DayPlan>() -> "day_plan"
+    else -> null
+}
+
+private const val TAB_FADE_MILLIS = 220
+private const val PUSH_MILLIS = 340
+private const val PUSH_OFFSET_DIVISOR = 3
+
+/** A detail screen glides in from the right over a third of the width and fades in. */
+private val pushEnter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition = {
+    slideInHorizontally(tween(PUSH_MILLIS, easing = FastOutSlowInEasing)) { it / PUSH_OFFSET_DIVISOR } +
+        fadeIn(tween(PUSH_MILLIS))
+}
+
+/** Going back, it glides out to the right. */
+private val pushPopExit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition = {
+    slideOutHorizontally(tween(PUSH_MILLIS, easing = FastOutSlowInEasing)) { it / PUSH_OFFSET_DIVISOR } +
+        fadeOut(tween(PUSH_MILLIS))
 }

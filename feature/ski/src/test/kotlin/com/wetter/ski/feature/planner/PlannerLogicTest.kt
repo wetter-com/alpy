@@ -3,6 +3,7 @@ package com.wetter.ski.feature.planner
 import com.wetter.ski.feature.planner.data.BestMatch
 import com.wetter.ski.feature.planner.data.DemoPhase
 import com.wetter.ski.feature.planner.data.Group
+import com.wetter.ski.feature.planner.data.MatchReason
 import com.wetter.ski.feature.planner.data.MockPlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.SkillLevel
@@ -66,7 +67,7 @@ class PlannerLogicTest {
             Group(4, setOf(SkillLevel.BEGINNER, SkillLevel.INTERMEDIATE, SkillLevel.ADVANCED))
         )
         assertEquals("hochzillertal", ranked.first().resort.id)
-        assertTrue(ranked.first().reasons.contains("Suits the whole group's skill range"))
+        assertTrue(ranked.first().reasons.contains(MatchReason.WholeGroup))
     }
 
     @Test fun `resorts without live status rank last`() {

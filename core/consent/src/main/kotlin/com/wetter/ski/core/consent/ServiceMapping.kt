@@ -42,6 +42,7 @@ class ServiceMapping(
         val DefaultNameHints = mapOf(
             ConsentPurpose.MAP_SERVICES to listOf("Esri", "ArcGIS", "Amazon Web Services", "MapLibre"),
             ConsentPurpose.ANALYTICS to listOf("Google Analytics", "Firebase Analytics"),
+            ConsentPurpose.CRASH_REPORTS to listOf("Crashlytics"),
         )
     }
 }

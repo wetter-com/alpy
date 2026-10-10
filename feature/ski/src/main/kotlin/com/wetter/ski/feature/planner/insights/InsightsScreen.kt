@@ -30,6 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -50,8 +52,14 @@ import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.SnowWeekChart
 import com.wetter.ski.feature.planner.designsystem.SunShadeBars
 import com.wetter.ski.feature.planner.designsystem.TemperatureBandChart
+import com.wetter.ski.feature.planner.designsystem.staggeredAppear
 
-private enum class Topic(val label: String) { SNOW("Snow"), TEMPERATURE("Temperature"), WIND("Wind"), SUN("Sun") }
+private enum class Topic(val label: Int) {
+    SNOW(R.string.ski_planner_insights_topic_snow),
+    TEMPERATURE(R.string.ski_planner_insights_topic_temperature),
+    WIND(R.string.ski_planner_insights_topic_wind),
+    SUN(R.string.ski_planner_insights_topic_sun),
+}
 
 /** Insights (moodboard "Insights", journey O10): summit vs valley, sun and shade hour by hour. */
 @Suppress("CyclomaticComplexMethod", "LongMethod")
@@ -74,18 +82,34 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
         // tabs: today, the next two days, the whole week (index into data.days, where 1 is today)
         val dayIndex = TabDayIndex.getOrNull(day)
         Eyebrow(
-            dayIndex?.let { "${data.days[it].date.format(DayNameFormat)} · hour by hour" } ?: "Next 7 days · day by day"
+            if (dayIndex != null) {
+                stringResource(
+                    R.string.ski_planner_insights_hour_by_hour,
+                    data.days[dayIndex].date.format(DayNameFormat)
+                )
+            } else {
+                stringResource(R.string.ski_planner_insights_day_by_day)
+            }
         )
-        Text("Insights", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
         Text(
-            "${resort.name} · summit and valley",
+            stringResource(R.string.ski_planner_insights_title),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+        Text(
+            stringResource(R.string.ski_planner_insights_subtitle, resort.name),
             style = MaterialTheme.typography.bodyLarge,
             color = PlannerColors.inkMuted
         )
         Spacer(Modifier.height(16.dp))
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Color.White).padding(5.dp)) {
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(PlannerColors.surface).padding(5.dp)) {
             val (tomorrow, dayAfter) = TabDayIndex.drop(1)
-            listOf("Today", data.days[tomorrow].label, data.days[dayAfter].label, "7 days").forEachIndexed { i, label ->
+            listOf(
+                stringResource(R.string.ski_planner_insights_tab_today),
+                data.days[tomorrow].label,
+                data.days[dayAfter].label,
+                stringResource(R.string.ski_planner_insights_tab_week)
+            ).forEachIndexed { i, label ->
                 Box(
                     Modifier.weight(1f).clip(
                         RoundedCornerShape(21.dp)
@@ -96,7 +120,7 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
                     Text(
                         label,
                         style = MaterialTheme.typography.titleSmall,
-                        color = if (i == day) Color.White else PlannerColors.ink
+                        color = if (i == day) PlannerColors.onPrimary else PlannerColors.ink
                     )
                 }
             }
@@ -108,7 +132,7 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
             Topic.entries.forEach { t ->
                 val on = t.name in topics
                 PlannerChip(
-                    t.label,
+                    stringResource(t.label),
                     on,
                     { topics = if (on) topics - t.name else topics + t.name },
                     leading = if (on) {
@@ -117,7 +141,7 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
                                 Icon(
                                     Icons.Filled.Check,
                                     null,
-                                    tint = Color.White,
+                                    tint = PlannerColors.onPrimary,
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
@@ -129,71 +153,106 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
             }
         }
         if (Topic.SNOW.name in topics) {
-            PlannerCard(Modifier.fillMaxWidth()) {
+            PlannerCard(Modifier.staggeredAppear(index = 0).fillMaxWidth()) {
                 Row {
                     Text(
-                        "Next 7 days",
+                        stringResource(R.string.ski_planner_insights_next_7_days),
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f)
                     )
-                    Text("New snow, cm", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
+                    Text(
+                        stringResource(R.string.ski_planner_insights_new_snow_unit),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = PlannerColors.inkMuted
+                    )
                 }
                 Spacer(Modifier.height(8.dp))
+                val snowDescription = stringResource(
+                    R.string.ski_planner_insights_new_snow_description,
+                    data.days.joinToString { "${it.label} ${it.newSnowCm} cm" }
+                )
                 SnowWeekChart(
                     data.days,
                     selected = dayIndex ?: -1,
                     Modifier.semantics {
-                        contentDescription = "New snow: " + data.days.joinToString { "${it.label} ${it.newSnowCm} cm" }
+                        contentDescription = snowDescription
                     },
                 )
             }
             Spacer(Modifier.height(12.dp))
         }
         if (Topic.TEMPERATURE.name in topics) {
-            PlannerCard(Modifier.fillMaxWidth()) {
+            PlannerCard(Modifier.staggeredAppear(index = 1).fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Temperature", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Text(
+                        stringResource(R.string.ski_planner_insights_topic_temperature),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.weight(1f)
+                    )
                     Legend(
-                        "Summit",
+                        stringResource(R.string.ski_planner_insights_summit),
                         PlannerColors.summit
                     )
                     Spacer(Modifier.width(10.dp))
-                    Legend("Valley", PlannerColors.valley)
+                    Legend(stringResource(R.string.ski_planner_insights_valley), PlannerColors.valley)
                 }
                 Spacer(Modifier.height(10.dp))
+                val summitMax = data.temperatureSummit.max()
+                val valleyMax = data.temperatureValley.max()
+                val temperatureDescription = pluralStringResource(
+                    R.plurals.ski_planner_insights_summit_range,
+                    summitMax,
+                    data.temperatureSummit.min(),
+                    summitMax
+                ) + ", " + pluralStringResource(
+                    R.plurals.ski_planner_insights_valley_range,
+                    valleyMax,
+                    data.temperatureValley.min(),
+                    valleyMax
+                )
                 TemperatureBandChart(
                     data.temperatureSummit,
                     data.temperatureValley,
                     data.hours,
                     Modifier.semantics {
-                        contentDescription = "Summit ${data.temperatureSummit.min()} to " +
-                            "${data.temperatureSummit.max()} degrees, " +
-                            "valley ${data.temperatureValley.min()} to ${data.temperatureValley.max()} degrees"
+                        contentDescription = temperatureDescription
                     },
                 )
             }
             Spacer(Modifier.height(12.dp))
         }
         if (Topic.WIND.name in topics) {
-            PlannerCard(Modifier.fillMaxWidth()) {
+            PlannerCard(Modifier.staggeredAppear(index = 2).fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Wind at summit", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Text(
+                        stringResource(R.string.ski_planner_insights_wind_at_summit),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.weight(1f)
+                    )
                     Legend(
                         "km/h",
                         PlannerColors.accent,
                         square = true
                     )
                     Spacer(Modifier.width(10.dp))
-                    Legend("Over limit", PlannerColors.overLimit, square = true)
+                    Legend(
+                        stringResource(R.string.ski_planner_insights_over_limit),
+                        PlannerColors.overLimit,
+                        square = true
+                    )
                 }
                 Spacer(Modifier.height(10.dp))
+                val windDescription = stringResource(
+                    R.string.ski_planner_insights_wind_description,
+                    data.windSummit.max(),
+                    data.windLimit
+                )
                 BarChart(
                     data.windSummit,
                     hourLabels,
                     limit = data.windLimit,
                     modifier = Modifier.semantics {
-                        contentDescription = "Summit wind up to ${data.windSummit.max()} km/h, " +
-                            "lift limit ${data.windLimit} km/h"
+                        contentDescription = windDescription
                     },
                 )
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
@@ -210,34 +269,40 @@ fun InsightsScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> 
             Spacer(Modifier.height(12.dp))
         }
         if (Topic.SUN.name in topics) {
-            PlannerCard(Modifier.fillMaxWidth()) {
+            PlannerCard(Modifier.staggeredAppear(index = 3).fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "Sun and shade by zone",
+                        stringResource(R.string.ski_planner_insights_sun_and_shade),
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f)
                     )
                     Legend(
-                        "Sun",
+                        stringResource(R.string.ski_planner_insights_topic_sun),
                         PlannerColors.sun,
                         square = true
                     )
                     Spacer(Modifier.width(10.dp))
-                    Legend("Shade", PlannerColors.valley, square = true)
+                    Legend(stringResource(R.string.ski_planner_insights_shade), PlannerColors.valley, square = true)
                 }
                 Spacer(Modifier.height(12.dp))
+                val sunDescription = data.sunAndShade.map { z ->
+                    val sunny = data.hours.filterIndexed { i, _ -> z.sun.getOrElse(i) { false } }
+                    if (sunny.isEmpty()) {
+                        stringResource(R.string.ski_planner_insights_zone_shade, z.zone)
+                    } else {
+                        stringResource(
+                            R.string.ski_planner_insights_zone_sunny,
+                            z.zone,
+                            sunny.first(),
+                            sunny.last() + 1
+                        )
+                    }
+                }.joinToString()
                 SunShadeBars(
                     data.sunAndShade.map { it.zone to it.sun },
                     data.hours,
                     Modifier.semantics {
-                        contentDescription = data.sunAndShade.joinToString { z ->
-                            val sunny = data.hours.filterIndexed { i, _ -> z.sun.getOrElse(i) { false } }
-                            if (sunny.isEmpty()) {
-                                "${z.zone} in shade"
-                            } else {
-                                "${z.zone} sunny ${sunny.first()} to ${sunny.last() + 1} h"
-                            }
-                        }
+                        contentDescription = sunDescription
                     },
                 )
             }

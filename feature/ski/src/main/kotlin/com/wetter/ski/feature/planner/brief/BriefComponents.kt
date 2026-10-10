@@ -28,7 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.data.ChangeKind
 import com.wetter.ski.feature.planner.data.EveningBrief
 import com.wetter.ski.feature.planner.data.LiftState
@@ -51,6 +52,7 @@ import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PlannerIcons
 import com.wetter.ski.feature.planner.designsystem.VerdictBadge
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
+import com.wetter.ski.feature.planner.designsystem.countUpText
 import com.wetter.ski.feature.planner.formatDrive
 import java.time.LocalDate
 
@@ -59,11 +61,12 @@ fun tomorrowLabel(): String = LocalDate.now().plusDays(1).format(com.wetter.ski.
 /** "First lift **08:30** · 42 min drive" */
 @Composable
 fun FirstLiftLine(firstLift: String, driveMinutes: Int) {
+    val line = stringResource(R.string.ski_planner_brief_first_lift_line, firstLift, formatDrive(driveMinutes))
+    val liftAt = line.indexOf(firstLift)
     Text(
         buildAnnotatedString {
-            append("First lift ")
-            withStyle(SpanStyle(fontWeight = FontWeight.ExtraBold)) { append(firstLift) }
-            append(" · ${formatDrive(driveMinutes)} drive")
+            append(line)
+            if (liftAt >= 0) addStyle(SpanStyle(fontWeight = FontWeight.ExtraBold), liftAt, liftAt + firstLift.length)
         },
         style = MaterialTheme.typography.bodyLarge,
         color = PlannerColors.inkMuted,
@@ -93,16 +96,20 @@ fun BriefHighlightTiles(resort: Resort) {
         PlannerCard(Modifier.weight(1f)) {
             WeatherGlyph(WeatherState.LIGHT_SNOW, Modifier.size(32.dp))
             Text(
-                "${resort.newSnowCm} cm",
+                countUpText("${resort.newSnowCm} cm"),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(top = 6.dp)
             )
-            Text("fresh snow overnight", style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
+            Text(
+                stringResource(R.string.ski_planner_brief_fresh_snow_overnight),
+                style = MaterialTheme.typography.bodyMedium,
+                color = PlannerColors.inkMuted
+            )
         }
         PlannerCard(Modifier.weight(1f)) {
             WeatherGlyph(WeatherState.SUNNY, Modifier.size(32.dp))
             Text(
-                sunTime ?: "Sun",
+                sunTime ?: stringResource(R.string.ski_planner_brief_sun),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(top = 6.dp)
             )
@@ -119,7 +126,9 @@ fun BriefHighlightTiles(resort: Resort) {
 @Composable
 fun SampleEveningBrief(brief: EveningBrief, resort: Resort, modifier: Modifier = Modifier) {
     Column(modifier) {
-        com.wetter.ski.feature.planner.designsystem.Eyebrow("Sample evening brief · tomorrow, ${tomorrowLabel()}")
+        com.wetter.ski.feature.planner.designsystem.Eyebrow(
+            stringResource(R.string.ski_planner_brief_sample_eyebrow, tomorrowLabel())
+        )
         Text(resort.name, style = MaterialTheme.typography.headlineSmall)
         FirstLiftLine(brief.firstLift, brief.driveMinutes)
         Spacer(Modifier.height(12.dp))
@@ -166,7 +175,7 @@ fun PlanStepRow(step: PlanStep, active: Boolean = false, done: Boolean = false, 
                     DataAgeIcon()
                     Spacer(Modifier.width(5.dp))
                     Text(
-                        "Could change",
+                        stringResource(R.string.ski_planner_brief_could_change),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = PlannerColors.warnInk
@@ -192,14 +201,20 @@ fun MorningUpdateCard(update: MorningUpdate, modifier: Modifier = Modifier) {
                 Icon(
                     if (update.planStillHolds) Icons.Filled.Check else Icons.Filled.PriorityHigh,
                     null,
-                    tint = Color.White,
+                    tint = PlannerColors.onPrimary,
                     modifier = Modifier.size(22.dp)
                 )
             }
             Spacer(Modifier.width(14.dp))
             Column {
                 Text(
-                    if (update.planStillHolds) "Your plan still holds" else "Your plan changed",
+                    stringResource(
+                        if (update.planStillHolds) {
+                            R.string.ski_planner_brief_plan_holds
+                        } else {
+                            R.string.ski_planner_brief_plan_changed
+                        }
+                    ),
                     style = MaterialTheme.typography.titleLarge
                 )
                 Text(update.summary, style = MaterialTheme.typography.bodyMedium, color = PlannerColors.inkMuted)
@@ -267,17 +282,31 @@ fun changeText(from: String, to: String): AnnotatedString {
 fun LiftsNowCard(resort: Resort, expanded: Boolean, onToggle: (() -> Unit)?) {
     PlannerCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Lifts right now", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Text(
+                stringResource(R.string.ski_planner_brief_lifts_right_now),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f)
+            )
             if (onToggle != null) {
                 Text(
-                    if (expanded) "Show less" else "See all ${resort.liftsTotal}",
+                    if (expanded) {
+                        stringResource(R.string.ski_planner_brief_show_less)
+                    } else {
+                        stringResource(R.string.ski_planner_brief_see_all, resort.liftsTotal)
+                    },
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.clip(
                         RoundedCornerShape(12.dp)
                     ).clickable(onClick = onToggle).padding(horizontal = 8.dp, vertical = 12.dp),
                 )
             } else {
-                Text("${resort.liftsOpen}/${resort.liftsTotal} open", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(
+                        R.string.ski_planner_brief_lifts_open_count,
+                        "${resort.liftsOpen}/${resort.liftsTotal}"
+                    ),
+                    style = MaterialTheme.typography.titleSmall
+                )
             }
         }
         val atRisk = resort.lifts.firstOrNull { it.state == LiftState.COULD_CLOSE || it.state == LiftState.CLOSED }
@@ -294,7 +323,7 @@ fun LiftsNowCard(resort: Resort, expanded: Boolean, onToggle: (() -> Unit)?) {
         }
         if (resort.lifts.isEmpty()) {
             Text(
-                "No live lift status for this resort.",
+                stringResource(R.string.ski_planner_brief_no_live_lifts),
                 style = MaterialTheme.typography.bodySmall
             )
         }
@@ -346,9 +375,12 @@ fun LeaveByBanner(leaveBy: String, firstLift: String, driveMinutes: Int, modifie
             }
             Spacer(Modifier.width(14.dp))
             Column {
-                Text("Leave by $leaveBy", style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "${formatDrive(driveMinutes)} drive · first lift $firstLift",
+                    stringResource(R.string.ski_planner_brief_leave_by, leaveBy),
+                    style = MaterialTheme.typography.titleLarge
+                )
+                Text(
+                    stringResource(R.string.ski_planner_brief_drive_first_lift, formatDrive(driveMinutes), firstLift),
                     style = MaterialTheme.typography.bodyMedium,
                     color = PlannerColors.inkMuted
                 )

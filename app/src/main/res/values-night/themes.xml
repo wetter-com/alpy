@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- dark theme: the planner's navy page behind the first frame instead of a white flash -->
+    <style name="Theme.WetterSki" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF0E1522</item>
+    </style>
+</resources>

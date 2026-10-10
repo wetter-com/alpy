@@ -12,6 +12,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.dp
+import com.wetter.ski.feature.planner.designsystem.LightPalette
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
 
 /** Small app mark (mountain and sun) on the welcome photo. */
@@ -19,7 +20,7 @@ import com.wetter.ski.feature.planner.designsystem.PlannerColors
 internal fun AppMark(modifier: Modifier) {
     Canvas(
         modifier.clip(RoundedCornerShape(12.dp))
-            .background(Brush.verticalGradient(listOf(PlannerColors.markSkyTop, PlannerColors.primary)))
+            .background(Brush.verticalGradient(listOf(PlannerColors.markSkyTop, LightPalette.primary)))
     ) {
         val w = size.width
         val h = size.height

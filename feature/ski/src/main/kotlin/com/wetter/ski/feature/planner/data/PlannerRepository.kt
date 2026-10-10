@@ -14,10 +14,17 @@ interface PlannerRepository {
     fun nearbySnow(): List<NearbySnow>
 }
 
-class MockPlannerRepository : PlannerRepository {
+/**
+ * Planner data: the hard-coded resorts plus the ski areas picked through the wetter.com search
+ * ([pickedResorts], from the stored settings).
+ */
+class MockPlannerRepository(
+    private val pickedResorts: () -> Collection<PickedSkiArea> = { emptyList() }
+) : PlannerRepository {
     override fun liveResortCount() = MockSkiData.LIVE_RESORT_COUNT
     override fun resorts() = MockSkiData.resorts
-    override fun resort(id: String) = MockSkiData.resorts.firstOrNull { it.id == id }
+    override fun resort(id: String) =
+        MockSkiData.resorts.firstOrNull { it.id == id } ?: pickedResorts().firstOrNull { it.id == id }?.toResort()
     override fun eveningBrief(resortId: String) = MockSkiData.eveningBrief(
         resort(resortId) ?: MockSkiData.resorts.first()
     )

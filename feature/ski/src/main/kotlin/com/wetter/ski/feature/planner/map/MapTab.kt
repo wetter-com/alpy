@@ -1,6 +1,9 @@
 package com.wetter.ski.feature.planner.map
 
 import android.view.ViewGroup
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +53,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -60,7 +65,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.METRES_PER_KM
+import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.consent.MapConsentPlaceholder
 import com.wetter.ski.feature.planner.data.Freshness
@@ -69,6 +76,7 @@ import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.WeatherState
 import com.wetter.ski.feature.planner.designsystem.CircleIconButton
 import com.wetter.ski.feature.planner.designsystem.FreshnessChip
+import com.wetter.ski.feature.planner.designsystem.GondolaLoader
 import com.wetter.ski.feature.planner.designsystem.LiftIcon
 import com.wetter.ski.feature.planner.designsystem.PlannerChip
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
@@ -79,6 +87,7 @@ import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
 import com.wetter.ski.feature.planner.designsystem.glass
 import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
+import com.wetter.ski.feature.planner.designsystem.snowfall
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 
@@ -97,7 +106,7 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
         MapConsentPlaceholder(consentState, consent)
         return
     }
-    com.wetter.ski.feature.planner.designsystem.StatusBarIcons(dark = false) // satellite imagery is dark
+    com.wetter.ski.feature.planner.designsystem.StatusBarIcons(dark = true) // misty winter sky behind the status bar
     val context = LocalContext.current
     val mapped = remember { viewModel.repository.resorts().filter { it.mapArea != null } }
     val selected = mapped.firstOrNull {
@@ -134,6 +143,17 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     var liftsOpen by rememberSaveable { mutableStateOf(false) }
     val layers = bridge.layers
 
+    // the map's own light or dark look follows the app theme
+    val darkTheme = PlannerColors.isDark
+    LaunchedEffect(bridge.ready, darkTheme) {
+        if (bridge.ready) bridge.call("setTheme($darkTheme)")
+    }
+
+    val openLivecam = bridge.livecam
+    LaunchedEffect(openLivecam) {
+        if (openLivecam != null) viewModel.track(PlannerEvents.livecamOpened(bridge.area?.area))
+    }
+
     // move the camera only when another resort is picked or requested (switches area if needed)
     LaunchedEffect(selected.id, bridge.ready, bridge.focusedId) {
         if (!bridge.ready || bridge.focusedId == selected.id) return@LaunchedEffect
@@ -153,20 +173,36 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                 webView
             }, modifier = Modifier.fillMaxSize())
         }
+        // light snowfall over the terrain, as on the photo headers; touches go through to the map
+        Box(Modifier.matchParentSize().snowfall(flakes = 42, maxRadius = 2.8.dp))
+        // the gondola glides while the terrain loads
+        AnimatedVisibility(!bridge.ready, Modifier.align(Alignment.Center), enter = fadeIn(), exit = fadeOut()) {
+            GondolaLoader(color = Color.White)
+        }
 
         Column(Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(
                     Modifier.weight(1f).glass(
                         RoundedCornerShape(22.dp),
-                        tint = Color.White.copy(alpha = 0.86f)
+                        tint = PlannerColors.glass.copy(alpha = 0.86f)
                     ).padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
                     Text(selected.name, style = MaterialTheme.typography.titleMedium)
                     Text(
                         bridge.area?.let {
-                            "${it.pistes} pistes · ${it.lifts} lifts · ${it.livecams} livecams in ${it.name}"
-                        } ?: "Loading 3D terrain …",
+                            stringResource(
+                                R.string.ski_planner_map_area_summary,
+                                pluralStringResource(R.plurals.ski_planner_map_pistes_count, it.pistes, it.pistes),
+                                pluralStringResource(R.plurals.ski_planner_map_lifts_count, it.lifts, it.lifts),
+                                pluralStringResource(
+                                    R.plurals.ski_planner_map_livecams_count,
+                                    it.livecams,
+                                    it.livecams,
+                                ),
+                                it.name,
+                            )
+                        } ?: stringResource(R.string.ski_planner_map_loading_terrain),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -187,9 +223,22 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                 bridge.is3d = !bridge.is3d
                 bridge.call("set3d(${bridge.is3d})")
             }
-            CircleIconButton(Icons.Outlined.Explore, "North", { bridge.call("resetNorth()") }, tint = PlannerColors.bad)
-            CircleIconButton(Icons.Outlined.Layers, "Layers", { layersOpen = true })
-            CircleIconButton(PlannerIcons.Gondola, "Lift list", { liftsOpen = true })
+            CircleIconButton(
+                Icons.Outlined.Explore,
+                stringResource(R.string.ski_planner_map_north),
+                { bridge.call("resetNorth()") },
+                tint = PlannerColors.bad
+            )
+            CircleIconButton(
+                Icons.Outlined.Layers,
+                stringResource(R.string.ski_planner_map_layers),
+                { layersOpen = true }
+            )
+            CircleIconButton(
+                PlannerIcons.Gondola,
+                stringResource(R.string.ski_planner_map_lift_list),
+                { liftsOpen = true }
+            )
         }
 
         if (bridge.riding) {
@@ -201,12 +250,17 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Riding along · tap the map to stop",
-                    color = Color.White,
+                    stringResource(R.string.ski_planner_map_riding_along),
+                    color = PlannerColors.onPrimary,
                     style = MaterialTheme.typography.labelMedium
                 )
                 Spacer(Modifier.width(8.dp))
-                Icon(Icons.Outlined.Stop, "Stop", tint = Color.White, modifier = Modifier.size(18.dp))
+                Icon(
+                    Icons.Outlined.Stop,
+                    stringResource(R.string.ski_planner_map_stop),
+                    tint = PlannerColors.onPrimary,
+                    modifier = Modifier.size(18.dp)
+                )
             }
         }
 
@@ -218,16 +272,24 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                 ).padding(start = 16.dp, end = 16.dp, bottom = bottomInset + 4.dp).fillMaxWidth()
                     .glass(
                         RoundedCornerShape(24.dp),
-                        tint = Color.White.copy(alpha = 0.86f)
+                        tint = PlannerColors.glass.copy(alpha = 0.86f)
                     ).padding(horizontal = 18.dp, vertical = 12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WeatherGlyph(WeatherState.CLOUDY, Modifier.size(20.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Cloud shadows", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text(
+                        stringResource(R.string.ski_planner_map_cloud_shadows),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.weight(1f)
+                    )
                     Text(
                         c?.let {
-                            if (it.hour == 0) "now · ${it.clock}" else "+${it.hour} h · ${it.clock}"
+                            if (it.hour == 0) {
+                                stringResource(R.string.ski_planner_map_cloud_now, it.clock)
+                            } else {
+                                "+${it.hour} h · ${it.clock}"
+                            }
                         } ?: "",
                         style = MaterialTheme.typography.labelMedium,
                         color = PlannerColors.primary
@@ -248,8 +310,25 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                 )
                 Text(
                     c?.let {
-                        "Cloud cover ${it.eighths}/8 · wind ${it.windDir} ${it.windSpeed} ${it.windUnit}" +
-                            "${it.text?.let { t -> " · $t" } ?: ""} · sample data"
+                        val dir = windDirection(it.windDir)
+                        if (it.text == null) {
+                            stringResource(
+                                R.string.ski_planner_map_cloud_meta,
+                                it.eighths,
+                                dir,
+                                it.windSpeed,
+                                it.windUnit,
+                            )
+                        } else {
+                            stringResource(
+                                R.string.ski_planner_map_cloud_meta_text,
+                                it.eighths,
+                                dir,
+                                it.windSpeed,
+                                it.windUnit,
+                                it.text,
+                            )
+                        }
                     } ?: "",
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -258,20 +337,20 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     }
 
     if (layersOpen) {
-        ModalBottomSheet(onDismissRequest = { layersOpen = false }, containerColor = Color.White) {
+        ModalBottomSheet(onDismissRequest = { layersOpen = false }, containerColor = PlannerColors.surface) {
             Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
                 Text(
-                    "Layers",
+                    stringResource(R.string.ski_planner_map_layers),
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
                 listOf(
-                    "pistes" to "Pistes",
-                    "lifts" to "Lifts and stations",
-                    "peaks" to "Peaks",
-                    "livecams" to "Livecams",
-                    "clouds" to "Cloud shadows",
-                    "winter" to "Winter look"
+                    "pistes" to stringResource(R.string.ski_planner_map_layer_pistes),
+                    "lifts" to stringResource(R.string.ski_planner_map_layer_lifts),
+                    "peaks" to stringResource(R.string.ski_planner_map_layer_peaks),
+                    "livecams" to stringResource(R.string.ski_planner_map_layer_livecams),
+                    "clouds" to stringResource(R.string.ski_planner_map_cloud_shadows),
+                    "winter" to stringResource(R.string.ski_planner_map_layer_winter)
                 ).forEach { (key, label) ->
                     Row(
                         Modifier.fillMaxWidth().padding(vertical = 6.dp),
@@ -283,13 +362,14 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                             { on ->
                                 layers[key] = on
                                 bridge.call("setLayer('$key', $on)")
+                                viewModel.track(PlannerEvents.mapLayerChanged(key, on))
                             },
                             colors = plannerSwitchColors()
                         )
                     }
                 }
                 Text(
-                    "Pistes and lifts © OpenStreetMap · imagery Esri · terrain AWS Terrain Tiles",
+                    stringResource(R.string.ski_planner_map_attribution),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 8.dp)
                 )
@@ -300,25 +380,30 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     if (liftsOpen) {
         var lifts by remember { mutableStateOf<List<MapLift>>(emptyList()) }
         LaunchedEffect(Unit) { bridge.lifts { lifts = it } }
-        ModalBottomSheet(onDismissRequest = { liftsOpen = false }, containerColor = Color.White) {
+        ModalBottomSheet(onDismissRequest = { liftsOpen = false }, containerColor = PlannerColors.surface) {
             Text(
-                "Lifts",
+                stringResource(R.string.ski_planner_map_lifts_title),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(horizontal = 20.dp)
             )
             Text(
-                "${lifts.size} lifts in ${bridge.area?.name ?: ""}",
+                pluralStringResource(
+                    R.plurals.ski_planner_map_lifts_in_area,
+                    lifts.size,
+                    lifts.size,
+                    bridge.area?.name.orEmpty()
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(horizontal = 20.dp)
             )
             LazyColumn(Modifier.padding(horizontal = 12.dp).height(460.dp)) {
                 val grouped = lifts.filter { it.name != null }
                     .sortedBy { it.name }
-                    .groupBy { it.liftTypeLabel ?: "Lift" }
+                    .groupBy { it.liftType.orEmpty() }
                 grouped.forEach { (type, list) ->
                     item(key = "h-$type") {
                         Text(
-                            type.uppercase(),
+                            liftTypeName(type, list.first().liftTypeLabel).uppercase(),
                             style = MaterialTheme.typography.labelSmall,
                             color = PlannerColors.inkMuted,
                             modifier = Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp)
@@ -348,7 +433,7 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     }
 
     bridge.livecam?.let { cam ->
-        ModalBottomSheet(onDismissRequest = { bridge.livecam = null }, containerColor = Color.White) {
+        ModalBottomSheet(onDismissRequest = { bridge.livecam = null }, containerColor = PlannerColors.surface) {
             LivecamSheet(cam, onShowInMap = {
                 bridge.livecam = null
                 bridge.call("focus(${cam.lng}, ${cam.lat}, 14.5, 70)")
@@ -360,10 +445,11 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
         ModalBottomSheet(onDismissRequest = {
             bridge.feature = null
             bridge.call("clearSelection()")
-        }, containerColor = Color.White) {
+        }, containerColor = PlannerColors.surface) {
             FeatureSheet(f, selected, onRide = {
                 bridge.feature = null
                 bridge.call("ride(${f.id})")
+                viewModel.track(PlannerEvents.rideStarted(f.kind))
             })
         }
     }
@@ -397,7 +483,7 @@ private fun LivecamSheet(cam: MapLivecam, onShowInMap: () -> Unit) {
                 modifier = Modifier.fillMaxSize()
             )
             Text(
-                "● LIVE",
+                stringResource(R.string.ski_planner_map_live_badge),
                 color = Color.White,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
@@ -408,15 +494,18 @@ private fun LivecamSheet(cam: MapLivecam, onShowInMap: () -> Unit) {
         }
         Text(cam.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 12.dp))
         Row(Modifier.padding(top = 4.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Livecam${cam.elevation?.let { " · $it m" } ?: ""}", style = MaterialTheme.typography.bodySmall)
+            Text(
+                cam.elevation?.let { stringResource(R.string.ski_planner_map_livecam_elevation, it) }
+                    ?: stringResource(R.string.ski_planner_map_livecam),
+                style = MaterialTheme.typography.bodySmall
+            )
             Spacer(Modifier.width(8.dp))
             FreshnessChip(Freshness.Live(1))
         }
-        SecondaryButton("Show camera position in 3D", onShowInMap)
+        SecondaryButton(stringResource(R.string.ski_planner_map_show_camera), onShowInMap)
         if (cam.demo) {
             RiskNote(
-                "Demo position: until the livecam API is connected, " +
-                    "this image comes from the livecam “${cam.imageFrom}”.",
+                stringResource(R.string.ski_planner_map_livecam_demo, cam.imageFrom.orEmpty()),
                 Modifier.padding(top = 10.dp)
             )
         }
@@ -429,11 +518,17 @@ private fun FeatureSheet(f: MapFeature, resort: Resort, onRide: () -> Unit) {
     val liveLift = resort.lifts.firstOrNull { it.name.equals(f.name, ignoreCase = true) }
     Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
         Text(
-            f.name ?: if (f.kind == "lift") "Unnamed lift" else "Piste",
+            f.name ?: stringResource(
+                if (f.kind == "lift") R.string.ski_planner_map_unnamed_lift else R.string.ski_planner_map_piste
+            ),
             style = MaterialTheme.typography.headlineSmall
         )
         Text(
-            if (f.kind == "lift") f.liftTypeLabel.orEmpty() else f.difficultyLabel.orEmpty(),
+            when {
+                f.kind == "lift" -> f.liftType?.let { liftTypeName(it, f.liftTypeLabel) }.orEmpty()
+                f.difficulty != null -> stringResource(difficultyName(f.difficulty))
+                else -> ""
+            },
             style = MaterialTheme.typography.bodyMedium,
             color = PlannerColors.inkMuted
         )
@@ -441,19 +536,22 @@ private fun FeatureSheet(f: MapFeature, resort: Resort, onRide: () -> Unit) {
             Row(Modifier.padding(top = 8.dp)) { com.wetter.ski.feature.planner.brief.LiftRow(it) }
         }
         Spacer(Modifier.height(10.dp))
+        val length = stringResource(R.string.ski_planner_map_fact_length) to km(f.length)
+        val vertical = stringResource(R.string.ski_planner_map_fact_vertical) to (f.drop?.let { "$it m" } ?: "–")
         val facts = if (f.kind == "lift") {
+            val capacity = f.capacity?.let { stringResource(R.string.ski_planner_map_fact_capacity_value, it) } ?: "–"
             listOf(
-                "Length" to km(f.length),
-                "Vertical" to (f.drop?.let { "$it m" } ?: "–"),
-                "Top station" to (f.top?.let { "$it m" } ?: "–"),
-                "Capacity" to (f.capacity?.let { "$it p/h" } ?: "–"),
+                length,
+                vertical,
+                stringResource(R.string.ski_planner_map_fact_top_station) to (f.top?.let { "$it m" } ?: "–"),
+                stringResource(R.string.ski_planner_map_fact_capacity) to capacity,
             )
         } else {
             listOf(
-                "Length" to km(f.length),
-                "Vertical" to (f.drop?.let { "$it m" } ?: "–"),
-                "Start" to (f.top?.let { "$it m" } ?: "–"),
-                "Finish" to (f.bottom?.let { "$it m" } ?: "–"),
+                length,
+                vertical,
+                stringResource(R.string.ski_planner_map_fact_start) to (f.top?.let { "$it m" } ?: "–"),
+                stringResource(R.string.ski_planner_map_fact_finish) to (f.bottom?.let { "$it m" } ?: "–"),
             )
         }
         facts.chunked(2).forEach { row ->
@@ -473,13 +571,15 @@ private fun FeatureSheet(f: MapFeature, resort: Resort, onRide: () -> Unit) {
         if (f.kind == "lift" && liveLift == null) {
             HorizontalDivider(color = PlannerColors.outline)
             Text(
-                "No live status for this lift in the mock data.",
+                stringResource(R.string.ski_planner_map_no_live_status),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(vertical = 8.dp)
             )
         }
         PrimaryButton(
-            if (f.kind == "lift") "Ride along in 3D" else "Ski it in 3D",
+            stringResource(
+                if (f.kind == "lift") R.string.ski_planner_map_ride_along else R.string.ski_planner_map_ski_it
+            ),
             onRide,
             leading = Icons.Outlined.PlayArrow
         )
@@ -491,7 +591,7 @@ private fun MapFab(text: String, active: Boolean, onClick: () -> Unit) =
     MapFabContent(onClick, background = if (active) PlannerColors.primary else PlannerColors.mapButton) {
         Text(
             text,
-            color = if (active) Color.White else PlannerColors.primary,
+            color = if (active) PlannerColors.onPrimary else PlannerColors.primary,
             style = MaterialTheme.typography.labelLarge
         )
     }
@@ -519,6 +619,55 @@ private fun km(m: Int) = if (m >= METRES_PER_KM) {
 } else {
     "$m m"
 }
+
+/** Lift type from the map's raw OSM key; unknown keys fall back to the page's label, then to "Lift". */
+@Composable
+private fun liftTypeName(type: String, fallback: String?): String =
+    LiftTypeNames[type]?.let { stringResource(it) } ?: fallback ?: stringResource(R.string.ski_planner_map_lift_generic)
+
+/** Lift type keys of the map data (OpenStreetMap `aerialway`) to their names. */
+private val LiftTypeNames = mapOf(
+    "cable_car" to R.string.ski_planner_map_lift_cable_car,
+    "gondola" to R.string.ski_planner_map_lift_gondola,
+    "mixed_lift" to R.string.ski_planner_map_lift_mixed,
+    "chair_lift" to R.string.ski_planner_map_lift_chair,
+    "drag_lift" to R.string.ski_planner_map_lift_drag,
+    "t-bar" to R.string.ski_planner_map_lift_t_bar,
+    "j-bar" to R.string.ski_planner_map_lift_j_bar,
+    "platter" to R.string.ski_planner_map_lift_platter,
+    "rope_tow" to R.string.ski_planner_map_lift_rope_tow,
+    "magic_carpet" to R.string.ski_planner_map_lift_magic_carpet,
+    "funicular" to R.string.ski_planner_map_lift_funicular,
+)
+
+private fun difficultyName(difficulty: String) = when (difficulty) {
+    "novice" -> R.string.ski_planner_map_difficulty_novice
+    "easy" -> R.string.ski_planner_map_difficulty_easy
+    "intermediate" -> R.string.ski_planner_map_difficulty_intermediate
+    "advanced" -> R.string.ski_planner_map_difficulty_advanced
+    "expert" -> R.string.ski_planner_map_difficulty_expert
+    "freeride" -> R.string.ski_planner_map_difficulty_freeride
+    "extreme" -> R.string.ski_planner_map_difficulty_extreme
+    else -> R.string.ski_planner_map_difficulty_unknown
+}
+
+/** The page sends German compass points (N, NO, O, SO, S, SW, W, NW). */
+@Composable
+private fun windDirection(raw: String): String {
+    val res = when (raw) {
+        "N" -> R.string.ski_planner_map_wind_n
+        "NO" -> R.string.ski_planner_map_wind_ne
+        "O" -> R.string.ski_planner_map_wind_e
+        "SO" -> R.string.ski_planner_map_wind_se
+        "S" -> R.string.ski_planner_map_wind_s
+        "SW" -> R.string.ski_planner_map_wind_sw
+        "W" -> R.string.ski_planner_map_wind_w
+        "NW" -> R.string.ski_planner_map_wind_nw
+        else -> null
+    }
+    return res?.let { stringResource(it) } ?: raw
+}
+
 private fun liftKind(type: String?) = when (type) {
     "gondola", "mixed_lift" -> LiftKind.GONDOLA
     "cable_car", "funicular" -> LiftKind.CABLE_CAR

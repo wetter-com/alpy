@@ -10,6 +10,7 @@ import com.wetter.ski.core.consent.SkiConsentManager
 import com.wetter.ski.core.consent.consentModule
 import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.LegalLinks
+import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.core.network.MatlocqConfig
 import com.wetter.ski.core.network.networkModule
 import com.wetter.ski.demo.host.demoHostModule
@@ -33,7 +34,10 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
             modules(
                 demoHostModule,
                 flavorModule,
-                networkModule(MatlocqConfig.fromBuildConfig(), debugLogging = BuildConfig.DEBUG),
+                networkModule(
+                    MatlocqConfig(BuildConfig.MATLOCQ_BASE_URL, BuildConfig.MATLOCQ_TOKEN, BuildConfig.MATLOCQ_APP_ID),
+                    debugLogging = BuildConfig.DEBUG,
+                ),
                 skiFeatureModule,
                 consentModule(consentConfig(), logoRes = R.drawable.launcher_artwork),
                 module { single { LegalLinks(BuildConfig.PRIVACY_POLICY_URL, BuildConfig.IMPRINT_URL) } },
@@ -41,21 +45,25 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
         }
         // as in the wetter.com app the CMP starts with the process; screens wait for its state
         GlobalContext.get().get<SkiConsentManager>().start()
+        // Firebase follows the consent from the first moment on
+        GlobalContext.get().get<SkiAnalytics>()
     }
 
     private fun consentConfig(): ConsentConfig {
         fun ids(csv: String) = csv.split(',').map(String::trim).filter(String::isNotEmpty).toSet()
         val locale = Locale.getDefault()
+        val isMock = BuildConfig.FLAVOR_data == "mock"
         return ConsentConfig(
             // the mock flavour never talks to Usercentrics: the decision stays on the device
-            settingsId = if (BuildConfig.FLAVOR == "mock") "" else BuildConfig.UC_SETTINGS_ID,
-            nonGermanSettingsId = if (BuildConfig.FLAVOR == "mock") "" else BuildConfig.UC_SETTINGS_ID_NON_DE,
-            premiumSettingsId = if (BuildConfig.FLAVOR == "mock") "" else BuildConfig.UC_SETTINGS_ID_PREMIUM,
+            settingsId = if (isMock) "" else BuildConfig.UC_SETTINGS_ID,
+            nonGermanSettingsId = if (isMock) "" else BuildConfig.UC_SETTINGS_ID_NON_DE,
+            premiumSettingsId = if (isMock) "" else BuildConfig.UC_SETTINGS_ID_PREMIUM,
             language = locale.language,
             country = locale.country,
             templateIds = mapOf(
                 ConsentPurpose.MAP_SERVICES to ids(BuildConfig.UC_MAP_SERVICES),
                 ConsentPurpose.ANALYTICS to ids(BuildConfig.UC_ANALYTICS),
+                ConsentPurpose.CRASH_REPORTS to ids(BuildConfig.UC_CRASH_REPORTS),
             ),
             purIgnoreTemplateIds = ids(BuildConfig.UC_PUR_IGNORE),
             resurfaceAtMillis = BuildConfig.CONSENT_RESURFACE_DATE.takeIf { it.isNotBlank() }?.let {

@@ -7,7 +7,9 @@ import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.data.MockPlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerStore
+import com.wetter.ski.feature.planner.data.SkiAreaSearchRepository
 import com.wetter.ski.feature.planner.notify.BriefScheduler
+import com.wetter.ski.feature.planner.search.SkiAreaSearchViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModelOf
@@ -21,7 +23,9 @@ val skiFeatureModule: Module = module {
     viewModelOf(::SkiAreaListViewModel)
 
     // ski planner (alpy design), mocked data until the API exists
-    single<PlannerRepository> { MockPlannerRepository() }
+    single<PlannerRepository> { MockPlannerRepository { get<PlannerStore>().settings.value.pickedSkiAreas.values } }
+    single { SkiAreaSearchRepository(get()) }
+    viewModelOf(::SkiAreaSearchViewModel)
     single { PlannerStore(androidContext()) }
     single { BriefScheduler(androidContext()) }
     viewModelOf(::PlannerViewModel)

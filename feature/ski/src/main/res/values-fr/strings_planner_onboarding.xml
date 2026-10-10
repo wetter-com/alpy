@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Welcome carousel -->
+    <string name="ski_planner_welcome_slide_plan_title">Sachez où skier demain.</string>
+    <string name="ski_planner_welcome_slide_plan_text">Un plan clair chaque soir. Ce qui a changé, chaque matin.</string>
+    <string name="ski_planner_welcome_slide_morning_title">Réveillez-vous avec ce qui a changé.</string>
+    <string name="ski_planner_welcome_slide_morning_text">À 6h30 : neige fraîche, remontées et vent depuis hier soir, rien d\'autre.</string>
+    <string name="ski_planner_welcome_slide_snow_title">Trouvez la meilleure neige.</string>
+    <string name="ski_planner_welcome_slide_snow_text">Comparez les stations selon la neige fraîche, les remontées ouvertes et le temps de trajet, pour tout votre groupe.</string>
+    <string name="ski_planner_welcome_slide_map_title">Voyez la montagne en 3D.</string>
+    <string name="ski_planner_welcome_slide_map_text">Pistes, remontées, webcams et ombres des nuages, heure par heure.</string>
+    <string name="ski_planner_welcome_get_started">Commencer</string>
+    <string name="ski_planner_welcome_have_account">J\'ai déjà un compte</string>
+    <string name="ski_planner_welcome_slide_position">Image %1$d sur %2$d</string>
+
+    <!-- Set-up steps -->
+    <string name="ski_planner_onboarding_step_of">Configuration · étape %1$d sur %2$d</string>
+    <string name="ski_planner_onboarding_continue">Continuer</string>
+    <string name="ski_planner_onboarding_back">Retour</string>
+    <string name="ski_planner_onboarding_trip_title">Où allez-vous ?</string>
+    <string name="ski_planner_onboarding_trip_subtitle">Nous planifions chaque journée de ski autour de cette station.</string>
+    <string name="ski_planner_onboarding_no_trip">Pas encore de séjour, montrez-moi la neige</string>
+    <string name="ski_planner_onboarding_when">Quand ?</string>
+    <string name="ski_planner_onboarding_tomorrow">Demain</string>
+    <string name="ski_planner_onboarding_this_weekend">Ce week-end</string>
+    <plurals name="ski_planner_onboarding_in_days">
+        <item quantity="one">Dans %1$d jour</item>
+        <item quantity="many">Dans %1$d jours</item>
+        <item quantity="other">Dans %1$d jours</item>
+    </plurals>
+    <string name="ski_planner_onboarding_starts">Début : %1$s</string>
+    <string name="ski_planner_onboarding_ski_days">Journées de ski</string>
+    <string name="ski_planner_onboarding_resort">Station</string>
+    <string name="ski_planner_onboarding_search_ski_areas">Rechercher des stations</string>
+    <string name="ski_planner_onboarding_group_title">Qui vient ?</string>
+    <string name="ski_planner_onboarding_group_subtitle">Nous adaptons stations et pistes au niveau de chacun.</string>
+    <string name="ski_planner_onboarding_group_size">Personnes dans le groupe</string>
+    <string name="ski_planner_onboarding_skill_levels">Niveaux dans le groupe</string>
+    <string name="ski_planner_onboarding_skill_beginner">Débutant</string>
+    <string name="ski_planner_onboarding_skill_beginner_text">Pistes bleues, larges et douces</string>
+    <string name="ski_planner_onboarding_skill_intermediate">Intermédiaire</string>
+    <string name="ski_planner_onboarding_skill_intermediate_text">Pistes rouges en confiance</string>
+    <string name="ski_planner_onboarding_skill_advanced">Confirmé</string>
+    <string name="ski_planner_onboarding_skill_advanced_text">Pistes noires, toute neige</string>
+    <string name="ski_planner_onboarding_skill_expert">Expert</string>
+    <string name="ski_planner_onboarding_skill_expert_text">Hors-piste et terrain raide</string>
+    <string name="ski_planner_onboarding_stepper_fewer">Moins : %1$s</string>
+    <string name="ski_planner_onboarding_stepper_more">Plus : %1$s</string>
+    <string name="ski_planner_onboarding_sample_title">Votre briefing du soir</string>
+    <string name="ski_planner_onboarding_sample_subtitle">Chaque soir à 19h00, un plan clair pour demain.</string>
+    <string name="ski_planner_onboarding_explain_where">Où</string>
+    <string name="ski_planner_onboarding_explain_where_text">La station et le versant qui conviennent à la météo de demain et à votre groupe.</string>
+    <string name="ski_planner_onboarding_explain_when">Quand</string>
+    <string name="ski_planner_onboarding_explain_when_text">Première remontée, les meilleures heures et l\'heure du départ.</string>
+    <string name="ski_planner_onboarding_explain_why">Pourquoi, et avec quelle certitude</string>
+    <string name="ski_planner_onboarding_explain_why_text">Sur quoi repose le plan et la fraîcheur des données.</string>
+    <string name="ski_planner_onboarding_notify_title">Recevez-le sans ouvrir l\'app</string>
+    <string name="ski_planner_onboarding_notify_subtitle">Deux courtes notifications. Vous pouvez modifier cela à tout moment.</string>
+    <string name="ski_planner_onboarding_notify_turn_on">Activer les notifications</string>
+    <string name="ski_planner_onboarding_not_now">Pas maintenant</string>
+    <string name="ski_planner_onboarding_evening_brief">Briefing du soir</string>
+    <string name="ski_planner_onboarding_evening_brief_text">Chaque soir à 19h00 · où skier demain</string>
+    <string name="ski_planner_onboarding_morning_update">Mise à jour du matin</string>
+    <string name="ski_planner_onboarding_morning_update_text">Chaque matin de ski à 6h30 · uniquement ce qui a changé pendant la nuit</string>
+
+    <!-- Ski area search -->
+    <string name="ski_planner_search_eyebrow">Stations wetter.com</string>
+    <string name="ski_planner_search_title">Trouvez votre station</string>
+    <string name="ski_planner_search_subtitle">N\'importe quelle station par son nom, ou celles près de vous.</string>
+    <string name="ski_planner_search_hint">Station ou ville</string>
+    <string name="ski_planner_search_clear">Effacer la recherche</string>
+    <string name="ski_planner_search_no_results">Aucune station trouvée : vérifiez l\'orthographe ou cherchez une ville proche.</string>
+    <string name="ski_planner_search_near_you">Près de vous</string>
+    <string name="ski_planner_search_nearby_unavailable">Aucune station près de vous pour le moment : cherchez par nom ci-dessus.</string>
+    <string name="ski_planner_search_location_rationale">Autorisez votre position approximative pour voir les stations près de vous. Vous pouvez toujours chercher par nom.</string>
+    <string name="ski_planner_search_allow_location">Autoriser la position</string>
+    <string name="ski_planner_search_country_distance">%1$s · à %2$d km</string>
+    <string name="ski_planner_search_loading">Chargement…</string>
+    <string name="ski_planner_search_live">Live</string>
+</resources>

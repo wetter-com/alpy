@@ -7,7 +7,10 @@ plugins {
 android {
     namespace = "com.wetter.ski.feature"
     compileSdk = 37
-    defaultConfig { minSdk = 26 }
+    defaultConfig {
+        minSdk = 26
+        consumerProguardFiles("consumer-rules.pro")
+    }
     resourcePrefix = "ski_"
     buildFeatures { compose = true }
     compileOptions {

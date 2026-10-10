@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
 /** Journey phase the Brief tab shows. [AUTO] derives it from the trip date and the clock. */
@@ -19,11 +20,14 @@ data class PlannerSettings(
     val morningUpdate: Boolean = true,
     val favourites: Set<String> = emptySet(),
     val demoPhase: DemoPhase = DemoPhase.AUTO,
+    /** Ski areas picked through the wetter.com search, by id. */
+    val pickedSkiAreas: Map<String, PickedSkiArea> = emptyMap(),
 )
 
 /** Local persistence of the planner set-up (SharedPreferences). */
 class PlannerStore(context: Context) {
     private val prefs = context.getSharedPreferences("ski_planner", Context.MODE_PRIVATE)
+    private val json = Json { ignoreUnknownKeys = true }
     private val _settings = MutableStateFlow(read())
     val settings: StateFlow<PlannerSettings> = _settings.asStateFlow()
 
@@ -69,12 +73,17 @@ class PlannerStore(context: Context) {
             demoPhase = runCatching {
                 DemoPhase.valueOf(prefs.getString("demo_phase", "AUTO")!!)
             }.getOrDefault(DemoPhase.AUTO),
+            pickedSkiAreas = prefs.getString("picked_ski_areas", null)
+                ?.let { runCatching { json.decodeFromString<List<PickedSkiArea>>(it) }.getOrNull() }
+                .orEmpty()
+                .associateBy { it.id },
         )
     }
 
     private fun write(s: PlannerSettings) {
         prefs.edit {
             putBoolean("onboarding_done", s.onboardingDone)
+            putString("picked_ski_areas", json.encodeToString(s.pickedSkiAreas.values.toList()))
             if (s.trip != null) {
                 putString(
                     "trip_resort",

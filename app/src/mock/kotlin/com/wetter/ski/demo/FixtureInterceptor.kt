@@ -1,11 +1,14 @@
 package com.wetter.ski.demo
 
 import android.content.Context
+import android.net.Uri
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import org.json.JSONArray
+import org.json.JSONObject
 import java.net.HttpURLConnection
 
 /**
@@ -25,6 +28,7 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
         Regex(""".*/weather/ncast/.*""") to "weather_ncast_nearby",
         Regex(""".*/weather/fcast/.*""") to "weather_fcast_nearby",
         Regex(""".*/livecams/nearby/.*""") to "livecams_nearby",
+        Regex(""".*/search/autosuggest/[^/]+/?$""") to "search_autosuggest",
         Regex(""".*/locations/[^/]+/?$""") to "location_berlin",
         Regex(""".*/playlists/[^/]+/?$""") to "playlist",
     )
@@ -40,9 +44,23 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
             builder.code(HttpURLConnection.HTTP_NOT_FOUND).message("No fixture for $path")
                 .body("""{"error":"no fixture for $path"}""".toResponseBody(JSON)).build()
         } else {
-            val json = context.assets.open("fixtures/$fixture.json").bufferedReader().use { it.readText() }
+            val raw = context.assets.open("fixtures/$fixture.json").bufferedReader().use { it.readText() }
+            val json = if (fixture == "search_autosuggest") filterSearch(raw, path) else raw
             builder.code(HttpURLConnection.HTTP_OK).message("OK").body(json.toResponseBody(JSON)).build()
         }
+    }
+
+    /** The fixture holds sample ski areas; like the real search, only names containing the term come back. */
+    private fun filterSearch(raw: String, path: String): String {
+        val term = Uri.decode(path.trimEnd('/').substringAfterLast('/')).lowercase()
+        val root = JSONObject(raw)
+        val all = root.getJSONArray("skiAreas")
+        val hits = JSONArray()
+        for (i in 0 until all.length()) {
+            val item = all.getJSONObject(i)
+            if (item.getString("title").lowercase().contains(term)) hits.put(item)
+        }
+        return root.put("skiAreas", hits).toString()
     }
 
     private companion object {

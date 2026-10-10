@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Resorts tab -->
+    <string name="ski_planner_resorts_search_hint">Cerca comprensori o località</string>
+    <string name="ski_planner_resorts_map">Mappa</string>
+    <plurals name="ski_planner_resorts_fresh_count">
+        <item quantity="one">%1$s · %2$d con neve fresca</item>
+        <item quantity="many">%1$s · %2$d con neve fresca</item>
+        <item quantity="other">%1$s · %2$d con neve fresca</item>
+    </plurals>
+    <string name="ski_planner_resorts_title">Comprensori</string>
+    <string name="ski_planner_resorts_within_hours">entro %1$d h</string>
+    <string name="ski_planner_resorts_filters">Filtri</string>
+    <string name="ski_planner_resorts_country_austria">Austria</string>
+    <string name="ski_planner_resorts_country_switzerland">Svizzera</string>
+    <string name="ski_planner_resorts_country_france">Francia</string>
+    <string name="ski_planner_resorts_tag_family">Famiglie</string>
+    <string name="ski_planner_resorts_tag_sunny">Soleggiato</string>
+    <string name="ski_planner_resorts_tag_sunny_tomorrow">Sole domani</string>
+    <string name="ski_planner_resorts_tag_snow_sure">Neve garantita</string>
+    <string name="ski_planner_resorts_tag_freeride">Freeride</string>
+    <string name="ski_planner_resorts_tag_glacier">Ghiacciaio</string>
+    <string name="ski_planner_resorts_tag_night_skiing">Sci notturno</string>
+    <plurals name="ski_planner_resorts_count">
+        <item quantity="one">%1$d di %2$d comprensori</item>
+        <item quantity="many">%1$d di %2$d comprensori</item>
+        <item quantity="other">%1$d di %2$d comprensori</item>
+    </plurals>
+    <string name="ski_planner_resorts_sort">Ordina: %1$s</string>
+    <string name="ski_planner_resorts_sort_best_match">Scelta migliore</string>
+    <string name="ski_planner_resorts_sort_temperature">Temperatura</string>
+    <string name="ski_planner_resorts_sort_fresh_snow">Neve fresca</string>
+    <string name="ski_planner_resorts_sort_snow_depth">Altezza neve</string>
+    <string name="ski_planner_resorts_sort_lifts_open">Impianti aperti</string>
+    <string name="ski_planner_resorts_sort_pistes">Piste</string>
+    <string name="ski_planner_resorts_sort_drive_time">Tempo di guida</string>
+    <string name="ski_planner_resorts_col_weather">Meteo</string>
+    <string name="ski_planner_resorts_col_new">Fresca</string>
+    <string name="ski_planner_resorts_col_depth">Altezza</string>
+    <string name="ski_planner_resorts_col_lifts">Impianti</string>
+    <string name="ski_planner_resorts_empty">Nessun comprensorio corrisponde a questi filtri.</string>
+    <string name="ski_planner_resorts_group_skills">Livello del gruppo</string>
+    <string name="ski_planner_resorts_skill_beginner">Principiante</string>
+    <string name="ski_planner_resorts_skill_intermediate">Intermedio</string>
+    <string name="ski_planner_resorts_skill_advanced">Avanzato</string>
+    <string name="ski_planner_resorts_skill_expert">Esperto</string>
+    <string name="ski_planner_resorts_country">Paese</string>
+    <string name="ski_planner_resorts_resort_type">Tipo di comprensorio</string>
+    <string name="ski_planner_resorts_max_drive">Guida max.: %1$s</string>
+    <plurals name="ski_planner_resorts_show_count">
+        <item quantity="one">Mostra %1$d comprensorio</item>
+        <item quantity="many">Mostra %1$d comprensori</item>
+        <item quantity="other">Mostra %1$d comprensori</item>
+    </plurals>
+    <string name="ski_planner_resorts_favourite">Preferito</string>
+    <string name="ski_planner_resorts_updated_min_ago">aggiornato %1$d min fa</string>
+
+    <!-- Resort detail -->
+    <string name="ski_planner_detail_add_favourite">Aggiungi ai preferiti</string>
+    <string name="ski_planner_detail_remove_favourite">Rimuovi dai preferiti</string>
+    <string name="ski_planner_detail_open_today">Aperto oggi, dalle %1$s alle %2$s</string>
+    <plurals name="ski_planner_detail_no_live_status">
+        <item quantity="one">Nessuno stato live: %1$s non è il nostro %2$d comprensorio live, quindi mostriamo solo i dati di base.</item>
+        <item quantity="many">Nessuno stato live: %1$s non è tra i nostri %2$d comprensori live, quindi mostriamo solo i dati di base.</item>
+        <item quantity="other">Nessuno stato live: %1$s non è tra i nostri %2$d comprensori live, quindi mostriamo solo i dati di base.</item>
+    </plurals>
+    <string name="ski_planner_detail_lifts">Impianti</string>
+    <string name="ski_planner_detail_open_now">aperti ora</string>
+    <string name="ski_planner_detail_pistes">Piste</string>
+    <string name="ski_planner_detail_pistes_of_open">di %1$d km aperti</string>
+    <string name="ski_planner_detail_in_total">in totale</string>
+    <string name="ski_planner_detail_snow">Neve</string>
+    <string name="ski_planner_detail_snow_summit">vetta · %1$d cm valle</string>
+    <string name="ski_planner_detail_fresh">Fresca</string>
+    <string name="ski_planner_detail_last_24_hours">ultime 24 ore</string>
+    <string name="ski_planner_detail_today_summit">Oggi in vetta</string>
+    <string name="ski_planner_detail_source_lifts">Impianti dal sito del comprensorio, 4 min fa</string>
+    <string name="ski_planner_detail_source_snow">Bollettino neve via TouriSpo, 2 h fa</string>
+    <string name="ski_planner_detail_difficulty_mix">Mix di difficoltà</string>
+    <string name="ski_planner_detail_easy_percent">%1$d %% facili</string>
+    <string name="ski_planner_detail_intermediate_percent">%1$d %% medie</string>
+    <string name="ski_planner_detail_difficult_percent">%1$d %% difficili</string>
+    <string name="ski_planner_detail_open_3d_map">Apri la mappa 3D</string>
+    <string name="ski_planner_detail_no_3d_map">Mappa 3D non ancora disponibile per questo comprensorio.</string>
+    <string name="ski_planner_detail_insights">Approfondimenti</string>
+    <string name="ski_planner_detail_plan_trip">Pianifica un viaggio qui</string>
+    <string name="ski_planner_detail_similar">Comprensori simili nelle vicinanze</string>
+</resources>

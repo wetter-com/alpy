@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.PlannerViewModel
@@ -30,14 +31,18 @@ fun DayPlanScreen(viewModel: PlannerViewModel, resortId: String, onBack: () -> U
             FreshnessChip(resort.freshness, glass = true)
         },
     ) {
-        Eyebrow("Day plan · ${resort.name}")
-        Text("Your day", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+        Eyebrow(stringResource(R.string.ski_planner_brief_day_plan_eyebrow, resort.name))
+        Text(
+            stringResource(R.string.ski_planner_brief_your_day),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(top = 2.dp)
+        )
         FirstLiftLine(resort.openFrom, resort.driveMinutes)
         Spacer(Modifier.height(16.dp))
         LastLiftBanner(resort)
         Spacer(Modifier.height(12.dp))
         DayPlanContent(viewModel.repository.eveningBrief(resortId), resort, nowIndex = 2)
         Spacer(Modifier.height(18.dp))
-        PrimaryButton("Open 3D map", onOpenMap, leading = Icons.Outlined.Map)
+        PrimaryButton(stringResource(R.string.ski_planner_brief_open_3d_map), onOpenMap, leading = Icons.Outlined.Map)
     }
 }

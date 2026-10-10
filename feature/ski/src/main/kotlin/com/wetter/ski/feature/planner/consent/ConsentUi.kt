@@ -4,6 +4,7 @@ package com.wetter.ski.feature.planner.consent
 
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,10 +21,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -41,9 +42,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -67,6 +69,7 @@ import com.wetter.ski.core.host.LegalLinks
 import com.wetter.ski.core.host.SubscriptionProvider
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
+import com.wetter.ski.feature.planner.designsystem.GondolaLoader
 import com.wetter.ski.feature.planner.designsystem.PhotoHeaderScreen
 import com.wetter.ski.feature.planner.designsystem.PlannerCard
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
@@ -78,17 +81,23 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 /** How each purpose is explained to the user: who gets which data, for what. */
-private data class PurposeText(val icon: ImageVector, val title: String, val text: String)
+private data class PurposeText(val icon: ImageVector, @StringRes val title: Int, @StringRes val text: Int)
 
 private val PurposeTexts = mapOf(
     ConsentPurpose.MAP_SERVICES to PurposeText(
-        Icons.Outlined.Map, "3D map services",
-        "Satellite images from Esri, terrain from Amazon Web Services and map fonts from MapLibre. " +
-            "These companies receive your IP address when the map loads.",
+        Icons.Outlined.Map,
+        R.string.ski_planner_consent_purpose_map_title,
+        R.string.ski_planner_consent_purpose_map_text,
     ),
     ConsentPurpose.ANALYTICS to PurposeText(
-        Icons.Outlined.Insights, "Usage statistics",
-        "Which screens are opened, without your name or location. It helps us decide what to improve.",
+        Icons.Outlined.Insights,
+        R.string.ski_planner_consent_purpose_analytics_title,
+        R.string.ski_planner_consent_purpose_analytics_text,
+    ),
+    ConsentPurpose.CRASH_REPORTS to PurposeText(
+        Icons.Outlined.BugReport,
+        R.string.ski_planner_consent_purpose_crash_title,
+        R.string.ski_planner_consent_purpose_crash_text,
     ),
 )
 
@@ -116,41 +125,53 @@ fun ConsentScreen(state: ConsentState, consent: ConsentProvider) {
         Lifecycle.Event.ON_RESUME
     ) { if (state.status == ConsentState.Status.REQUIRED) consent.onScreenShown() }
 
+    val processing = stringResource(R.string.ski_planner_consent_processing)
+    val premiumText = listOfNotNull(
+        stringResource(R.string.ski_planner_consent_premium_text),
+        price?.let { stringResource(R.string.ski_planner_consent_paid_price, it) }
+            ?: stringResource(R.string.ski_planner_consent_paid),
+        if (subscription.isDemo) stringResource(R.string.ski_planner_consent_demo_no_payment) else null,
+    ).joinToString(" ")
+
     PrivacySettingsLauncher(consent) { openPrivacyCenter, openingPrivacyCenter ->
         val busy = purchasing || accepting || openingPrivacyCenter
         Box(Modifier.fillMaxSize()) {
             PhotoHeaderScreen(photo = R.drawable.ski_planner_bg_resorts) {
-                Eyebrow("Privacy")
+                Eyebrow(stringResource(R.string.ski_planner_consent_eyebrow_privacy))
                 Text(
-                    "Welcome!",
+                    stringResource(R.string.ski_planner_consent_welcome),
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.padding(top = 4.dp)
                 )
                 Text(
-                    "Choose how you want to use Snowthority.",
+                    stringResource(R.string.ski_planner_consent_choose),
                     style = MaterialTheme.typography.bodyLarge,
                     color = PlannerColors.inkMuted,
                     modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
                 )
                 when (state.status) {
                     ConsentState.Status.UNAVAILABLE -> {
-                        RiskNote("Couldn't load the privacy settings: check your connection and try again.")
+                        RiskNote(stringResource(R.string.ski_planner_consent_unavailable))
                         Spacer(Modifier.height(12.dp))
-                        PrimaryButton("Try again", consent::retry)
+                        PrimaryButton(stringResource(R.string.ski_planner_consent_try_again), consent::retry)
                     }
                     ConsentState.Status.LOADING -> Box(
                         Modifier.fillMaxWidth().height(160.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularProgressIndicator(color = PlannerColors.ink, modifier = Modifier.size(32.dp))
+                        GondolaLoader()
                     }
                     ConsentState.Status.PREMIUM_OPT_IN, ConsentState.Status.DECIDED -> Unit
                     else -> {
                         ChoiceCard(
-                            title = "Free, with tracking",
-                            text = "Storage and processing of your data for the 3D map and usage statistics, " +
-                                "together with third-party providers.",
-                            button = if (accepting) "Processing …" else "Accept & continue",
+                            title = stringResource(R.string.ski_planner_consent_free_title),
+                            text = stringResource(R.string.ski_planner_consent_free_text),
+                            button = if (accepting) {
+                                processing
+                            } else {
+                                stringResource(R.string.ski_planner_consent_accept_continue)
+                            },
+                            shimmer = true,
                             enabled = !busy,
                             onClick = {
                                 accepting = true
@@ -161,16 +182,12 @@ fun ConsentScreen(state: ConsentState, consent: ConsentProvider) {
                         )
                         Spacer(Modifier.height(12.dp))
                         ChoiceCard(
-                            title = "Premium, without tracking",
-                            text = "No usage statistics and no data for third-party providers " +
-                                "unless you switch them on. " +
-                                "Paid subscription" +
-                                (price?.let { ", $it / month." } ?: ".") +
-                                (if (subscription.isDemo) " Demo build: no payment is taken." else ""),
+                            title = stringResource(R.string.ski_planner_consent_premium_title),
+                            text = premiumText,
                             button = when {
-                                purchasing -> "Processing …"
-                                subscription.canPurchase -> "Subscribe to Premium"
-                                else -> "Premium is not available yet"
+                                purchasing -> processing
+                                subscription.canPurchase -> stringResource(R.string.ski_planner_consent_subscribe)
+                                else -> stringResource(R.string.ski_planner_consent_premium_unavailable)
                             },
                             enabled = subscription.canPurchase && !busy && activity != null,
                             onClick = {
@@ -183,7 +200,7 @@ fun ConsentScreen(state: ConsentState, consent: ConsentProvider) {
                         )
                         Spacer(Modifier.height(16.dp))
                         SecondaryButton(
-                            "Privacy Center",
+                            stringResource(R.string.ski_planner_consent_privacy_center),
                             { if (!busy) openPrivacyCenter() },
                             leading = Icons.Outlined.Shield
                         )
@@ -216,8 +233,12 @@ private fun ProcessingOverlay() {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            CircularProgressIndicator(color = PlannerColors.ink, modifier = Modifier.size(32.dp))
-            Text("Processing …", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 12.dp))
+            GondolaLoader()
+            Text(
+                stringResource(R.string.ski_planner_consent_processing),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 12.dp)
+            )
         }
     }
 }
@@ -226,7 +247,7 @@ private fun ProcessingOverlay() {
 @Composable
 fun ConsentLoading() {
     Box(Modifier.fillMaxSize().background(PlannerColors.page), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(color = PlannerColors.ink, modifier = Modifier.size(32.dp))
+        GondolaLoader()
     }
 }
 
@@ -240,14 +261,14 @@ fun PremiumOptInScreen(consent: ConsentProvider) {
     var analytics by remember { mutableStateOf(false) }
     BackHandler { activity?.moveTaskToBack(true) }
     PhotoHeaderScreen(photo = R.drawable.ski_planner_bg_morning) {
-        Eyebrow("Premium")
+        Eyebrow(stringResource(R.string.ski_planner_consent_premium_eyebrow))
         Text(
-            "You are Premium!",
+            stringResource(R.string.ski_planner_consent_you_are_premium),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(top = 4.dp)
         )
         Text(
-            "No usage statistics and no data for third-party providers unless you switch them on.",
+            stringResource(R.string.ski_planner_consent_premium_text),
             style = MaterialTheme.typography.bodyLarge,
             color = PlannerColors.inkMuted,
             modifier = Modifier.padding(top = 6.dp, bottom = 16.dp)
@@ -258,7 +279,7 @@ fun PremiumOptInScreen(consent: ConsentProvider) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Help us improve the app by allowing pseudonymous usage statistics.",
+                    stringResource(R.string.ski_planner_consent_premium_analytics),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f).padding(end = 12.dp)
                 )
@@ -266,17 +287,28 @@ fun PremiumOptInScreen(consent: ConsentProvider) {
             }
         }
         Text(
-            "The 3D map asks for its map services when you open it. You can change everything in Profile → Privacy.",
+            stringResource(R.string.ski_planner_consent_premium_map_note),
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 12.dp, bottom = 18.dp)
         )
-        PrimaryButton("Continue", { consent.completePremiumOptIn(analytics) })
+        PrimaryButton(
+            stringResource(R.string.ski_planner_consent_continue),
+            { consent.completePremiumOptIn(analytics) }
+        )
     }
 }
 
 /** One side of pay or okay: title, what it means, and its button. */
+@Suppress("LongParameterList") // the card's texts and button state, all used together
 @Composable
-private fun ChoiceCard(title: String, text: String, button: String, onClick: () -> Unit, enabled: Boolean = true) {
+private fun ChoiceCard(
+    title: String,
+    text: String,
+    button: String,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    shimmer: Boolean = false,
+) {
     PlannerCard(Modifier.fillMaxWidth()) {
         Text(title, style = MaterialTheme.typography.titleLarge)
         Text(
@@ -286,7 +318,7 @@ private fun ChoiceCard(title: String, text: String, button: String, onClick: () 
             modifier = Modifier.padding(top = 4.dp, bottom = 14.dp)
         )
         if (enabled) {
-            PrimaryButton(button, onClick)
+            PrimaryButton(button, onClick, shimmer = shimmer)
         } else {
             Box(
                 Modifier.fillMaxWidth().height(
@@ -313,27 +345,39 @@ private fun PartnersCard(partners: Int?, onOpenDetails: () -> Unit) {
     )
     fun AnnotatedString.Builder.detailsLink(text: String) =
         withLink(LinkAnnotation.Clickable(text, link) { onOpenDetails() }) { append(text) }
+    val links = mapOf(
+        PARTNERS_MARK to pluralStringResource(
+            R.plurals.ski_planner_consent_partners,
+            partners ?: 0,
+            partners?.toString() ?: "–"
+        ),
+        PURPOSES_MARK to stringResource(R.string.ski_planner_consent_purposes_link),
+    )
+    val text = stringResource(R.string.ski_planner_consent_partners_text, PARTNERS_MARK, PURPOSES_MARK)
+    val details = stringResource(R.string.ski_planner_consent_details_description)
     PlannerCard(Modifier.fillMaxWidth(), warm = false) {
         Text(
             buildAnnotatedString {
-                append(
-                    "ⓘ We and our partners need your consent to use your device and other technical information. " +
-                        "We and our up to "
-                )
-                detailsLink("${partners ?: "–"} partners")
-                append(" process personal data (such as your IP address and device information) for the following ")
-                detailsLink("purposes")
-                append(":")
+                var from = 0
+                while (from < text.length) {
+                    val next = links.keys.map { it to text.indexOf(it, from) }.filter { it.second >= 0 }
+                        .minByOrNull { it.second }
+                    if (next == null) {
+                        append(text.substring(from))
+                        break
+                    }
+                    append(text.substring(from, next.second))
+                    detailsLink(links.getValue(next.first))
+                    from = next.second + next.first.length
+                }
             },
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.semantics {
-                contentDescription = "Get detailed information about the data we collect and share."
-            },
+            modifier = Modifier.semantics { contentDescription = details },
         )
         Spacer(Modifier.height(4.dp))
         ConsentPurpose.entries.forEach { PurposeRow(it) }
         Text(
-            "You can change or revoke your consent at any time in Profile → Privacy.",
+            stringResource(R.string.ski_planner_consent_change_anytime),
             style = MaterialTheme.typography.bodySmall
         )
     }
@@ -344,10 +388,14 @@ private fun LegalLinksRow(legal: LegalLinks, onPrivacy: () -> Unit, onImprint: (
     if (legal.privacyPolicyUrl.isBlank() && legal.imprintUrl.isBlank()) return
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.Center) {
         if (legal.privacyPolicyUrl.isNotBlank()) {
-            TextButton(onClick = onPrivacy) { Text("Privacy policy", color = PlannerColors.ink) }
+            TextButton(onClick = onPrivacy) {
+                Text(stringResource(R.string.ski_planner_consent_privacy_policy), color = PlannerColors.ink)
+            }
         }
         if (legal.imprintUrl.isNotBlank()) {
-            TextButton(onClick = onImprint) { Text("Imprint", color = PlannerColors.ink) }
+            TextButton(onClick = onImprint) {
+                Text(stringResource(R.string.ski_planner_consent_imprint), color = PlannerColors.ink)
+            }
         }
     }
 }
@@ -364,8 +412,12 @@ private fun PurposeRow(p: ConsentPurpose, trailing: (@Composable () -> Unit)? = 
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(t.title, style = MaterialTheme.typography.titleMedium)
-            Text(t.text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 2.dp))
+            Text(stringResource(t.title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(t.text),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 2.dp)
+            )
         }
         trailing?.let {
             Spacer(Modifier.width(8.dp))
@@ -402,11 +454,14 @@ fun PrivacySettingsLauncher(
 @Composable
 private fun ConsentSettingsSheet(consent: ConsentProvider, onDismiss: () -> Unit) {
     var granted by remember { mutableStateOf(consent.state.value.granted) }
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = PlannerColors.surface) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-            Text("Privacy Center", style = MaterialTheme.typography.headlineSmall)
             Text(
-                "Turn each service on or off.",
+                stringResource(R.string.ski_planner_consent_privacy_center),
+                style = MaterialTheme.typography.headlineSmall
+            )
+            Text(
+                stringResource(R.string.ski_planner_consent_sheet_hint),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 2.dp, bottom = 8.dp)
             )
@@ -420,17 +475,17 @@ private fun ConsentSettingsSheet(consent: ConsentProvider, onDismiss: () -> Unit
             }
             Spacer(Modifier.height(12.dp))
             // the same three choices as the Usercentrics second layer
-            PrimaryButton("Accept all", {
+            PrimaryButton(stringResource(R.string.ski_planner_consent_accept_all), {
                 consent.acceptAll()
                 onDismiss()
             })
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SecondaryButton("Deny all", {
+                SecondaryButton(stringResource(R.string.ski_planner_consent_deny_all), {
                     consent.denyAll()
                     onDismiss()
                 }, Modifier.weight(1f))
-                SecondaryButton("Save choices", {
+                SecondaryButton(stringResource(R.string.ski_planner_consent_save_choices), {
                     consent.save(granted)
                     onDismiss()
                 }, Modifier.weight(1f))
@@ -451,29 +506,48 @@ fun PrivacyCard(state: ConsentState, consent: ConsentProvider) {
                 if (i > 0) HorizontalDivider(color = PlannerColors.outline)
                 Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        PurposeTexts.getValue(p).title,
+                        stringResource(PurposeTexts.getValue(p).title),
                         style = MaterialTheme.typography.titleSmall,
                         modifier = Modifier.weight(1f)
                     )
+                    val allowed = state.allows(p)
                     Text(
-                        if (state.allows(p)) "Allowed" else "Off",
+                        stringResource(
+                            if (allowed) R.string.ski_planner_consent_allowed else R.string.ski_planner_consent_off
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = if (state.allows(p)) PlannerColors.ink else PlannerColors.inkMuted
+                        color = if (allowed) PlannerColors.ink else PlannerColors.inkMuted
                     )
                 }
             }
             Spacer(Modifier.height(8.dp))
-            SecondaryButton("Privacy settings", open, leading = Icons.Outlined.Shield)
+            SecondaryButton(
+                stringResource(R.string.ski_planner_consent_privacy_settings),
+                open,
+                leading = Icons.Outlined.Shield
+            )
             if (premium) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Premium · no tracking unless you switch it on" + if (subscription.isDemo) " (demo)" else "",
+                    stringResource(
+                        if (subscription.isDemo) {
+                            R.string.ski_planner_consent_premium_status_demo
+                        } else {
+                            R.string.ski_planner_consent_premium_status
+                        }
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 4.dp)
                 )
                 TextButton(onClick = { activity?.let(subscription::manage) }, modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        if (subscription.isDemo) "End demo Premium" else "Manage subscription",
+                        stringResource(
+                            if (subscription.isDemo) {
+                                R.string.ski_planner_consent_end_demo
+                            } else {
+                                R.string.ski_planner_consent_manage_subscription
+                            }
+                        ),
                         color = PlannerColors.ink
                     )
                 }
@@ -487,9 +561,9 @@ fun PrivacyCard(state: ConsentState, consent: ConsentProvider) {
 fun MapConsentPlaceholder(state: ConsentState, consent: ConsentProvider) {
     PrivacySettingsLauncher(consent) { open, _ ->
         PhotoHeaderScreen(photo = R.drawable.ski_planner_bg_detail) {
-            Eyebrow("3D map")
+            Eyebrow(stringResource(R.string.ski_planner_consent_map_eyebrow))
             Text(
-                "Allow the map services?",
+                stringResource(R.string.ski_planner_consent_map_question),
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(top = 4.dp)
             )
@@ -498,15 +572,26 @@ fun MapConsentPlaceholder(state: ConsentState, consent: ConsentProvider) {
             Spacer(Modifier.height(18.dp))
             if (state.status == ConsentState.Status.DECIDED) {
                 PrimaryButton(
-                    "Allow map services",
+                    stringResource(R.string.ski_planner_consent_allow_map),
                     { consent.save(state.granted + ConsentPurpose.MAP_SERVICES) },
                     leading = Icons.Outlined.Map
                 )
                 Spacer(Modifier.height(10.dp))
-                SecondaryButton("Privacy settings", open, leading = Icons.Outlined.Shield)
+                SecondaryButton(
+                    stringResource(R.string.ski_planner_consent_privacy_settings),
+                    open,
+                    leading = Icons.Outlined.Shield
+                )
             } else {
-                Text("Make your privacy choice first.", style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(R.string.ski_planner_consent_choose_first),
+                    style = MaterialTheme.typography.bodyMedium
+                )
             }
         }
     }
 }
+
+/** Stand-ins for the two links in the partner text, replaced by the clickable link texts. */
+private const val PARTNERS_MARK = "\u0001"
+private const val PURPOSES_MARK = "\u0002"

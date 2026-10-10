@@ -3,23 +3,27 @@ package com.wetter.ski.feature.planner
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// The UI copy is English for now, so dates are English too: no "tomorrow, Samstag" on a German phone.
-// Switch to the device locale together with the move of the texts to strings.xml.
-private val UiLocale: Locale = Locale.ENGLISH
-
 const val MINUTES_PER_HOUR = 60
 const val METRES_PER_KM = 1000
 
-/** "Saturday" */
-val DayNameFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE", UiLocale)
+// Dates in the app's language (English, German, French or Italian); read on every use, so a language switch applies.
 
-/** "Sat 10 Oct" */
-val ShortDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MMM", UiLocale)
+/** "Saturday", "Samstag" */
+val DayNameFormat: DateTimeFormatter get() = DateTimeFormatter.ofPattern("EEEE", Locale.getDefault())
 
-/** "Saturday, 10 Oct" */
-val LongDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, d MMM", UiLocale)
+/** "Sat 10 Oct", "Sa. 10 Okt." */
+val ShortDateFormat: DateTimeFormatter get() = DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault())
+
+/** "Saturday, 10 Oct", "Samstag, 10 Okt." */
+val LongDateFormat: DateTimeFormatter get() = DateTimeFormatter.ofPattern("EEEE, d MMM", Locale.getDefault())
 
 /** "42 min", "1 h 35" */
+/** Drive time, or null when it is unknown (ski areas found through the search far away or without a location). */
+fun formatDriveOrNull(minutes: Int): String? = minutes.takeIf { it > 0 }?.let(::formatDrive)
+
+/** "AT · Zillertal · 42 min": the parts that are known, separated by dots. */
+fun dotted(vararg parts: String?): String = parts.filterNot { it.isNullOrBlank() }.joinToString(" · ")
+
 fun formatDrive(minutes: Int): String = if (minutes < MINUTES_PER_HOUR) {
     "$minutes min"
 } else {

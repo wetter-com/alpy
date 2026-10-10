@@ -5,7 +5,10 @@ plugins {
 android {
     namespace = "com.wetter.ski.core.consent"
     compileSdk = 37
-    defaultConfig { minSdk = 26 }
+    defaultConfig {
+        minSdk = 26
+        consumerProguardFiles("consumer-rules.pro")
+    }
     testOptions { unitTests.isReturnDefaultValues = true } // android.util.Log in unit tests
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

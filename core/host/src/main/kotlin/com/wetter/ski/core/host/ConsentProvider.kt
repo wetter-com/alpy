@@ -11,8 +11,14 @@ enum class ConsentPurpose {
     /** 3D map: satellite imagery (Esri), terrain tiles (AWS) and map fonts (MapLibre) load from third parties. */
     MAP_SERVICES,
 
-    /** Usage statistics (page tracking) forwarded to the analytics stack. */
+    /** Usage statistics (screens opened) in Firebase Analytics. */
     ANALYTICS,
+
+    /**
+     * Crash reports in Firebase Crashlytics. As in the wetter.com app (`CrashlyticsConsent`, default true) they are
+     * sent until the user declines them.
+     */
+    CRASH_REPORTS,
 }
 
 /** Why the consent screen is shown (wetter.com `ConsentDisplayReason`), for tracking and debugging. */
@@ -68,6 +74,9 @@ data class ConsentState(
         /** Just became Premium: everything was declined; ask once whether pseudonymous analytics may stay on. */
         PREMIUM_OPT_IN,
     }
+
+    /** Crash reports are on by default and only off once the user declined them (wetter.com behaviour). */
+    val crashReportsAllowed: Boolean get() = status != Status.DECIDED || ConsentPurpose.CRASH_REPORTS in granted
 
     fun allows(purpose: ConsentPurpose) = status == Status.DECIDED && purpose in granted
 

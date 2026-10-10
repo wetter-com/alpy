@@ -3,9 +3,13 @@
 package com.wetter.ski.feature.planner.brief
 
 import android.content.Intent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -37,11 +41,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.BriefPhase
+import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.briefDay
 import com.wetter.ski.feature.planner.data.EveningBrief
@@ -60,7 +67,11 @@ import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.SectionHeader
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
-import com.wetter.ski.feature.planner.formatDrive
+import com.wetter.ski.feature.planner.designsystem.breathing
+import com.wetter.ski.feature.planner.designsystem.countUpText
+import com.wetter.ski.feature.planner.designsystem.staggeredAppear
+import com.wetter.ski.feature.planner.dotted
+import com.wetter.ski.feature.planner.formatDriveOrNull
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -93,6 +104,15 @@ fun BriefTab(
     val autoPhaseAtOverride = remember(phaseOverride) { autoPhase }
     LaunchedEffect(autoPhase) { if (phaseOverride != null && autoPhase != autoPhaseAtOverride) onClearOverride() }
     val phase = phaseOverride?.takeIf { settings.trip != null } ?: autoPhase
+    // the brief itself (not the countdown): opening from a notification is tracked by the navigation
+    LaunchedEffect(phase) {
+        val name = BriefPhaseNames[phase]
+        if (phaseOverride == null && name != null) {
+            viewModel.track(
+                PlannerEvents.briefOpened(name, fromNotification = false)
+            )
+        }
+    }
     val resort = viewModel.tripResort()
     val repo = viewModel.repository
     val context = LocalContext.current
@@ -115,7 +135,7 @@ fun BriefTab(
                 if (phaseOverride != null) {
                     GlassPill(Modifier.clickable(onClick = onClearOverride)) {
                         Text(
-                            "From notification",
+                            stringResource(R.string.ski_planner_brief_from_notification),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = PlannerColors.ink
@@ -123,7 +143,7 @@ fun BriefTab(
                         Spacer(Modifier.width(6.dp))
                         Icon(
                             Icons.Outlined.Close,
-                            "Back to now",
+                            stringResource(R.string.ski_planner_brief_back_to_now),
                             tint = PlannerColors.ink,
                             modifier = Modifier.size(15.dp)
                         )
@@ -136,7 +156,7 @@ fun BriefTab(
                         Spacer(Modifier.width(8.dp))
                         CircleIconButton(
                             Icons.Outlined.Share,
-                            "Share plan with the group",
+                            stringResource(R.string.ski_planner_brief_share_plan_group),
                             { shareBrief(context, resort, repo.eveningBrief(resort.id)) }
                         )
                     }
@@ -189,33 +209,38 @@ private fun ColumnScope.EveningContent(
     onOpenInsights: (String) -> Unit,
     onOpenMap: (String) -> Unit,
 ) {
-    Eyebrow("Evening brief · tomorrow, $dayName")
+    Eyebrow(stringResource(R.string.ski_planner_brief_evening_eyebrow, dayName))
     Text(resort.name, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
     FirstLiftLine(brief.firstLift, brief.driveMinutes)
     Spacer(Modifier.height(16.dp))
     // moodboard: three one-line steps; the details and the later steps are in the day plan
-    BriefTimelineCard(brief, compact = true)
+    BriefTimelineCard(brief, Modifier.staggeredAppear(index = 0), compact = true)
     Spacer(Modifier.height(12.dp))
-    BriefHighlightTiles(resort)
+    Box(Modifier.staggeredAppear(index = 1)) { BriefHighlightTiles(resort) }
     brief.risks.filterIsInstance<Freshness.CouldChange>().forEach {
         RiskNote(
-            "Could change: ${it.reason}.",
-            Modifier.padding(top = 12.dp)
+            stringResource(R.string.ski_planner_brief_could_change_reason, it.reason),
+            Modifier.padding(top = 12.dp).staggeredAppear(index = 2)
         )
     }
     Spacer(Modifier.height(12.dp))
-    LeaveByBanner(brief.leaveBy, brief.firstLift, brief.driveMinutes)
+    LeaveByBanner(brief.leaveBy, brief.firstLift, brief.driveMinutes, Modifier.staggeredAppear(index = 3))
     Spacer(Modifier.height(18.dp))
-    PrimaryButton("See day plan", { onOpenDayPlan(resort.id) })
+    PrimaryButton(stringResource(R.string.ski_planner_brief_see_day_plan), { onOpenDayPlan(resort.id) }, shimmer = true)
     Spacer(Modifier.height(10.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         SecondaryButton(
-            "Insights",
+            stringResource(R.string.ski_planner_brief_insights),
             { onOpenInsights(resort.id) },
             Modifier.weight(1f),
             leading = Icons.Outlined.Insights
         )
-        SecondaryButton("3D map", { onOpenMap(resort.id) }, Modifier.weight(1f), leading = Icons.Outlined.Map)
+        SecondaryButton(
+            stringResource(R.string.ski_planner_brief_3d_map),
+            { onOpenMap(resort.id) },
+            Modifier.weight(1f),
+            leading = Icons.Outlined.Map
+        )
     }
 }
 
@@ -230,48 +255,62 @@ private fun ColumnScope.MorningContent(
     onOpenDayPlan: (String) -> Unit,
 ) {
     val update = viewModel.repository.morningUpdate(resort.id)
-    Eyebrow("Morning update · $dayName")
-    Text("Overnight changes", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+    Eyebrow(stringResource(R.string.ski_planner_brief_morning_eyebrow, dayName))
     Text(
-        "${resort.name}, since last night's brief",
+        stringResource(R.string.ski_planner_brief_overnight_changes),
+        style = MaterialTheme.typography.headlineMedium,
+        modifier = Modifier.padding(top = 2.dp)
+    )
+    Text(
+        stringResource(R.string.ski_planner_brief_since_last_night, resort.name),
         style = MaterialTheme.typography.bodyLarge,
         color = PlannerColors.inkMuted
     )
     Spacer(Modifier.height(16.dp))
-    MorningUpdateCard(update)
+    MorningUpdateCard(update, Modifier.staggeredAppear(index = 0))
     Spacer(Modifier.height(12.dp))
-    LeaveByBanner(update.leaveBy, viewModel.repository.eveningBrief(resort.id).firstLift, resort.driveMinutes)
-    if (!introSeen) {
-        Spacer(Modifier.height(12.dp))
-        PlannerCard(Modifier.fillMaxWidth()) {
+    LeaveByBanner(
+        update.leaveBy,
+        viewModel.repository.eveningBrief(resort.id).firstLift,
+        resort.driveMinutes,
+        Modifier.staggeredAppear(index = 1),
+    )
+    // "Understood" folds the card away
+    AnimatedVisibility(!introSeen, exit = shrinkVertically() + fadeOut()) {
+        PlannerCard(Modifier.fillMaxWidth().padding(top = 12.dp).staggeredAppear(index = 2)) {
             Row(verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f)) {
-                    Eyebrow("New · morning update")
+                    Eyebrow(stringResource(R.string.ski_planner_brief_new_morning_update))
                     Text(
-                        "Every ski morning at 06:30",
+                        stringResource(R.string.ski_planner_brief_every_ski_morning),
                         style = MaterialTheme.typography.headlineSmall,
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }
-                WeatherGlyph(WeatherState.SUNNY, Modifier.size(56.dp))
+                WeatherGlyph(WeatherState.SUNNY, Modifier.size(56.dp).breathing())
             }
             Text(
-                "We check lifts, snow and wind before you leave, and only tell you what changed.",
+                stringResource(R.string.ski_planner_brief_morning_intro),
                 style = MaterialTheme.typography.bodyLarge,
                 color = PlannerColors.inkMuted,
                 modifier = Modifier.padding(top = 8.dp, bottom = 6.dp)
             )
             Text(
-                "Understood",
+                stringResource(R.string.ski_planner_brief_understood),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.align(Alignment.CenterHorizontally).clickable(onClick = onIntroSeen).padding(12.dp)
             )
         }
     }
     Spacer(Modifier.height(18.dp))
-    PrimaryButton("See today's plan", { onOpenDayPlan(resort.id) })
+    PrimaryButton(
+        stringResource(R.string.ski_planner_brief_see_todays_plan),
+        { onOpenDayPlan(resort.id) },
+        shimmer = true
+    )
 }
 
+@Suppress("LongMethod")
 @Composable
 private fun ColumnScope.CountdownContent(
     resort: Resort,
@@ -279,36 +318,50 @@ private fun ColumnScope.CountdownContent(
     onOpenResort: (String) -> Unit,
     onOpenInsights: (String) -> Unit
 ) {
-    Eyebrow("Countdown · ${resort.name}")
+    Eyebrow(stringResource(R.string.ski_planner_brief_countdown_eyebrow, resort.name))
     Text(
-        if (days == 1L) "1 day to go" else "$days days to go",
+        countUpText(pluralStringResource(R.plurals.ski_planner_brief_days_to_go, days.toInt(), days.toInt())),
         style = MaterialTheme.typography.headlineMedium,
         modifier = Modifier.padding(top = 2.dp)
     )
     Text(
-        "${resort.countryName} · ${resort.region} · ${formatDrive(resort.driveMinutes)}",
+        dotted(resort.countryName, resort.region, formatDriveOrNull(resort.driveMinutes)),
         style = MaterialTheme.typography.bodyLarge,
         color = PlannerColors.inkMuted
     )
     Spacer(Modifier.height(16.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        MiniStatCard("${resort.snowSummitCm} cm", "snow on top", Modifier.weight(1f))
-        MiniStatCard("${resort.liftsOpen}/${resort.liftsTotal}", "lifts open", Modifier.weight(1f))
-        MiniStatCard("${resort.newSnowCm} cm", "fresh", Modifier.weight(1f))
+        MiniStatCard(
+            "${resort.snowSummitCm} cm",
+            stringResource(R.string.ski_planner_brief_snow_on_top),
+            Modifier.weight(1f)
+        )
+        MiniStatCard(
+            "${resort.liftsOpen}/${resort.liftsTotal}",
+            stringResource(R.string.ski_planner_brief_lifts_open),
+            Modifier.weight(1f)
+        )
+        MiniStatCard("${resort.newSnowCm} cm", stringResource(R.string.ski_planner_brief_fresh), Modifier.weight(1f))
     }
     Spacer(Modifier.height(12.dp))
     PlannerCard(Modifier.fillMaxWidth()) {
-        Text("Snow before your trip", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.ski_planner_brief_snow_before_trip), style = MaterialTheme.typography.titleLarge)
         Text(
             if (days <= 2) "8 – 14 cm" else "10 – 25 cm",
             style = MaterialTheme.typography.displaySmall,
             modifier = Modifier.padding(vertical = 4.dp)
         )
         FreshnessChip(
-            Freshness.CouldChange(if (days <= 2) "forecast still settling" else "$days days out, forecasts often miss")
+            Freshness.CouldChange(
+                if (days <= 2) {
+                    stringResource(R.string.ski_planner_brief_forecast_settling)
+                } else {
+                    pluralStringResource(R.plurals.ski_planner_brief_days_out, days.toInt(), days.toInt())
+                }
+            )
         )
         Text(
-            "We show a range and how sure we are, not one exact number. It narrows as the trip gets closer.",
+            stringResource(R.string.ski_planner_brief_range_explainer),
             style = MaterialTheme.typography.bodyMedium,
             color = PlannerColors.inkMuted,
             modifier = Modifier.padding(top = 10.dp)
@@ -316,16 +369,20 @@ private fun ColumnScope.CountdownContent(
     }
     RiskNote(
         if (days <= 1) {
-            "Tonight: your first evening brief arrives at 19:00."
+            stringResource(R.string.ski_planner_brief_first_brief_tonight)
         } else {
-            "Heads-up: the brief starts the evening before your first ski day."
+            stringResource(R.string.ski_planner_brief_heads_up)
         },
         Modifier.padding(top = 12.dp),
     )
     Spacer(Modifier.height(18.dp))
-    PrimaryButton("See ${resort.name}", { onOpenResort(resort.id) })
+    PrimaryButton(stringResource(R.string.ski_planner_brief_see_resort, resort.name), { onOpenResort(resort.id) })
     Spacer(Modifier.height(10.dp))
-    SecondaryButton("Insights", { onOpenInsights(resort.id) }, leading = Icons.Outlined.Insights)
+    SecondaryButton(
+        stringResource(R.string.ski_planner_brief_insights),
+        { onOpenInsights(resort.id) },
+        leading = Icons.Outlined.Insights
+    )
 }
 
 @Composable
@@ -342,16 +399,20 @@ private fun ColumnScope.GeneralContent(
     onOpenResort: (String) -> Unit,
     onSetUpTrip: () -> Unit
 ) {
-    Eyebrow("General mode · no trip yet")
-    Text("Snow near you", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+    Eyebrow(stringResource(R.string.ski_planner_brief_general_eyebrow))
     Text(
-        "Add a trip to get one clear plan every evening.",
+        stringResource(R.string.ski_planner_brief_snow_near_you),
+        style = MaterialTheme.typography.headlineMedium,
+        modifier = Modifier.padding(top = 2.dp)
+    )
+    Text(
+        stringResource(R.string.ski_planner_brief_add_trip_hint),
         style = MaterialTheme.typography.bodyLarge,
         color = PlannerColors.inkMuted
     )
     Spacer(Modifier.height(16.dp))
-    PrimaryButton("Add trip", onSetUpTrip)
-    SectionHeader("Fresh snow nearby")
+    PrimaryButton(stringResource(R.string.ski_planner_brief_add_trip), onSetUpTrip)
+    SectionHeader(stringResource(R.string.ski_planner_brief_fresh_snow_nearby))
     viewModel.repository.nearbySnow().forEach { snow ->
         val r = viewModel.repository.resort(snow.resortId) ?: return@forEach
         NearbyResortCard(r) { onOpenResort(r.id) }
@@ -361,10 +422,14 @@ private fun ColumnScope.GeneralContent(
 
 @Composable
 private fun ColumnScope.SkiDayContent(brief: EveningBrief, resort: Resort, onOpenMap: (String) -> Unit) {
-    Eyebrow("Today · ${resort.name}")
-    Text("Day plan", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
+    Eyebrow(stringResource(R.string.ski_planner_brief_today_eyebrow, resort.name))
     Text(
-        "Open ${resort.openFrom} to ${resort.openTo}",
+        stringResource(R.string.ski_planner_brief_day_plan),
+        style = MaterialTheme.typography.headlineMedium,
+        modifier = Modifier.padding(top = 2.dp)
+    )
+    Text(
+        stringResource(R.string.ski_planner_brief_open_hours, resort.openFrom, resort.openTo),
         style = MaterialTheme.typography.bodyLarge,
         color = PlannerColors.inkMuted
     )
@@ -373,7 +438,11 @@ private fun ColumnScope.SkiDayContent(brief: EveningBrief, resort: Resort, onOpe
     Spacer(Modifier.height(12.dp))
     DayPlanContent(brief, resort, nowIndex = 2)
     Spacer(Modifier.height(18.dp))
-    PrimaryButton("Open 3D map", { onOpenMap(resort.id) }, leading = Icons.Outlined.Map)
+    PrimaryButton(
+        stringResource(R.string.ski_planner_brief_open_3d_map),
+        { onOpenMap(resort.id) },
+        leading = Icons.Outlined.Map
+    )
 }
 
 @Composable
@@ -385,14 +454,22 @@ fun NearbyResortCard(resort: Resort, onClick: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(resort.name, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "${resort.countryCode} · ${formatDrive(resort.driveMinutes)} · ${resort.temperatureSummit}° on top",
+                    dotted(
+                        resort.countryCode,
+                        formatDriveOrNull(resort.driveMinutes),
+                        stringResource(R.string.ski_planner_brief_temp_on_top, resort.temperatureSummit)
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = PlannerColors.inkMuted
                 )
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text("${resort.newSnowCm} cm", style = MaterialTheme.typography.titleLarge)
-                Text("fresh snow", style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted)
+                Text(
+                    stringResource(R.string.ski_planner_brief_fresh_snow),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = PlannerColors.inkMuted
+                )
             }
         }
         if (resort.freshness !is Freshness.Live) {
@@ -414,12 +491,16 @@ fun LastLiftBanner(resort: Resort) {
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                "3 h 20 min to the last lift home",
+                stringResource(R.string.ski_planner_brief_last_lift_countdown),
                 style = MaterialTheme.typography.titleMedium,
                 color = PlannerColors.sunInk
             )
             Text(
-                "${home?.name ?: "Valley lift"} runs until ${home?.lastLiftHome ?: resort.openTo}",
+                stringResource(
+                    R.string.ski_planner_brief_runs_until,
+                    home?.name ?: stringResource(R.string.ski_planner_brief_valley_lift),
+                    home?.lastLiftHome ?: resort.openTo
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = PlannerColors.sunInk
             )
@@ -432,7 +513,11 @@ fun LastLiftBanner(resort: Resort) {
 fun DayPlanContent(brief: EveningBrief, resort: Resort, nowIndex: Int) {
     PlannerCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Today's plan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Text(
+                stringResource(R.string.ski_planner_brief_todays_plan),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f)
+            )
             FreshnessChip(resort.freshness)
         }
         Spacer(Modifier.height(6.dp))
@@ -444,17 +529,26 @@ fun DayPlanContent(brief: EveningBrief, resort: Resort, nowIndex: Int) {
 
 fun shareBrief(context: android.content.Context, resort: Resort, brief: EveningBrief) {
     val text = buildString {
-        appendLine("Tomorrow: ${resort.name}, best ${brief.bestFrom} to ${brief.bestTo}")
-        appendLine("Leave by ${brief.leaveBy} · first lift ${brief.firstLift}")
+        appendLine(
+            context.getString(R.string.ski_planner_brief_share_tomorrow, resort.name, brief.bestFrom, brief.bestTo)
+        )
+        appendLine(context.getString(R.string.ski_planner_brief_share_leave_by, brief.leaveBy, brief.firstLift))
         brief.steps.forEach { appendLine("${it.time}  ${it.title}") }
         brief.highlights.forEach { appendLine("• ${it.text}") }
     }
     context.startActivity(
         Intent.createChooser(
             Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text),
-            "Share plan"
+            context.getString(R.string.ski_planner_brief_share_plan)
         )
     )
 }
 
 private const val MINUTE_MILLIS = 60_000L
+
+/** Phases that are a brief, with their analytics names. */
+private val BriefPhaseNames = mapOf(
+    BriefPhase.EVENING to "evening",
+    BriefPhase.MORNING to "morning",
+    BriefPhase.SKI_DAY to "trip_day",
+)

@@ -5,6 +5,7 @@ import com.wetter.ski.core.network.model.LivecamDto
 import com.wetter.ski.core.network.model.LocationDto
 import com.wetter.ski.core.network.model.NcastNearbyDto
 import com.wetter.ski.core.network.model.PlaylistDto
+import com.wetter.ski.core.network.model.SearchResultDto
 import com.wetter.ski.core.network.model.SkiAreaCountriesDto
 import com.wetter.ski.core.network.model.SkiAreaDto
 import com.wetter.ski.core.network.model.SkiAreaLiftsDto
@@ -84,6 +85,10 @@ interface MatlocqApi {
         @Query("limit") limit: Int,
         @Query("distance") distance: Int,
     ): List<LivecamDto>
+
+    /** Search as you type (web app: `getAutosuggestSearch`); returns places, livecams, videos and ski areas. */
+    @GET("search/autosuggest/{term}/")
+    suspend fun autosuggest(@Path("term") term: String): SearchResultDto
 
     @GET("locations/{code}/")
     suspend fun getLocation(@Path("code") code: String): LocationDto

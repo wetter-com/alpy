@@ -23,15 +23,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.PlannerViewModel
+import com.wetter.ski.feature.planner.ShortDateFormat
 import com.wetter.ski.feature.planner.consent.PrivacyCard
 import com.wetter.ski.feature.planner.data.DemoPhase
 import com.wetter.ski.feature.planner.data.Freshness
+import com.wetter.ski.feature.planner.data.SkillLevel
 import com.wetter.ski.feature.planner.designsystem.Eyebrow
 import com.wetter.ski.feature.planner.designsystem.FreshnessChip
 import com.wetter.ski.feature.planner.designsystem.KeyValueRow
@@ -42,6 +46,7 @@ import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.SectionHeader
 import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
+import com.wetter.ski.feature.planner.designsystem.staggeredAppear
 import org.koin.compose.koinInject
 
 /** Profile: trip, group, notifications, favourites, data sources and the demo clock. */
@@ -50,7 +55,10 @@ import org.koin.compose.koinInject
 @Composable
 fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort: (String) -> Unit) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val permission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+        viewModel::onNotificationPermission,
+    )
     fun ensurePermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             permission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -61,56 +69,72 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
     val consentState by consent.state.collectAsStateWithLifecycle()
 
     PhotoHeaderScreen(photo = R.drawable.ski_planner_bg_evening) {
-        Eyebrow("Your set-up")
-        Text("Profile", style = MaterialTheme.typography.displaySmall)
+        Eyebrow(stringResource(R.string.ski_planner_profile_eyebrow))
+        Text(stringResource(R.string.ski_planner_profile_title), style = MaterialTheme.typography.displaySmall)
 
-        SectionHeader("Trip", action = "Change", onAction = onEditTrip)
-        PlannerCard(Modifier.fillMaxWidth()) {
+        SectionHeader(
+            stringResource(R.string.ski_planner_profile_section_trip),
+            action = stringResource(R.string.ski_planner_profile_trip_change),
+            onAction = onEditTrip
+        )
+        PlannerCard(Modifier.staggeredAppear(index = 0).fillMaxWidth()) {
             val trip = s.trip
             if (trip == null) {
-                Text("No trip yet · general mode", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.ski_planner_profile_no_trip), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "Add a trip to get the evening brief and morning update.",
+                    stringResource(R.string.ski_planner_profile_no_trip_hint),
                     style = MaterialTheme.typography.bodySmall
                 )
             } else {
                 val resort = viewModel.resort(trip.resortId)
                 Text(resort?.name ?: trip.resortId, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "${trip.startDate.format(
-                        com.wetter.ski.feature.planner.ShortDateFormat
-                    )} · ${trip.days} ski day${if (trip.days > 1) "s" else ""}",
+                    pluralStringResource(
+                        R.plurals.ski_planner_profile_trip_days,
+                        trip.days,
+                        trip.startDate.format(ShortDateFormat),
+                        trip.days
+                    ),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
         }
 
-        SectionHeader("Group")
-        PlannerCard(Modifier.fillMaxWidth()) {
+        SectionHeader(stringResource(R.string.ski_planner_profile_section_group))
+        PlannerCard(Modifier.staggeredAppear(index = 1).fillMaxWidth()) {
             val g = s.group
-            KeyValueRow("People", "${g?.size ?: "–"}")
+            KeyValueRow(stringResource(R.string.ski_planner_profile_people), "${g?.size ?: "–"}")
             HorizontalDivider(color = PlannerColors.outline)
-            KeyValueRow("Skill levels", g?.skills?.sortedBy { it.ordinal }?.joinToString { it.name.lowercase() } ?: "–")
+            val skills = g?.skills?.sortedBy { it.ordinal }?.map { stringResource(it.labelRes()) }
+            KeyValueRow(stringResource(R.string.ski_planner_profile_skill_levels), skills?.joinToString() ?: "–")
         }
 
-        SectionHeader("Notifications")
-        PlannerCard(Modifier.fillMaxWidth()) {
-            ToggleRow("Evening brief · 19:00", "Where to ski tomorrow, when and why", s.eveningBrief) {
+        SectionHeader(stringResource(R.string.ski_planner_profile_section_notifications))
+        PlannerCard(Modifier.staggeredAppear(index = 2).fillMaxWidth()) {
+            ToggleRow(
+                stringResource(R.string.ski_planner_profile_evening_title),
+                stringResource(R.string.ski_planner_profile_evening_subtitle),
+                s.eveningBrief
+            ) {
                 viewModel.setNotifications(evening = it)
                 if (it) ensurePermission()
             }
             HorizontalDivider(color = PlannerColors.outline)
-            ToggleRow("Morning update · 06:30", "Only what changed overnight", s.morningUpdate) {
+            ToggleRow(
+                stringResource(R.string.ski_planner_profile_morning_title),
+                stringResource(R.string.ski_planner_profile_morning_subtitle),
+                s.morningUpdate
+            ) {
                 viewModel.setNotifications(morning = it)
                 if (it) ensurePermission()
             }
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SecondaryButton("Test evening", {
+                SecondaryButton(stringResource(R.string.ski_planner_profile_test_evening), {
                     ensurePermission()
                     viewModel.sendSampleEveningBrief()
                 }, Modifier.weight(1f))
-                SecondaryButton("Test morning", {
+                SecondaryButton(stringResource(R.string.ski_planner_profile_test_morning), {
                     ensurePermission()
                     viewModel.sendSampleMorningUpdate()
                 }, Modifier.weight(1f))
@@ -118,25 +142,28 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
         }
 
         if (s.favourites.isNotEmpty()) {
-            SectionHeader("Favourite resorts")
-            PlannerCard(Modifier.fillMaxWidth()) {
+            SectionHeader(stringResource(R.string.ski_planner_profile_section_favourites))
+            PlannerCard(Modifier.staggeredAppear(index = 3).fillMaxWidth()) {
                 s.favourites.mapNotNull(viewModel::resort).forEachIndexed { i, r ->
                     if (i > 0) HorizontalDivider(color = PlannerColors.outline)
                     TextButton(onClick = { onOpenResort(r.id) }, modifier = Modifier.fillMaxWidth()) {
                         Text(r.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                        Text("${r.newSnowCm} cm fresh", style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            stringResource(R.string.ski_planner_profile_fresh_snow, r.newSnowCm),
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
                 }
             }
         }
 
-        SectionHeader("Privacy")
+        SectionHeader(stringResource(R.string.ski_planner_profile_section_privacy))
         PrivacyCard(consentState, consent)
 
-        SectionHeader("Demo clock")
-        PlannerCard(Modifier.fillMaxWidth()) {
+        SectionHeader(stringResource(R.string.ski_planner_profile_section_demo_clock))
+        PlannerCard(Modifier.staggeredAppear(index = 4).fillMaxWidth()) {
             Text(
-                "Show the Brief tab as it looks at a given moment of the trip.",
+                stringResource(R.string.ski_planner_profile_demo_clock_hint),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
@@ -145,33 +172,46 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 listOf(
-                    DemoPhase.AUTO to "Real time",
-                    DemoPhase.COUNTDOWN to "10 days before",
-                    DemoPhase.EVENING to "Evening 19:00",
-                    DemoPhase.MORNING to "Morning 07:00",
-                    DemoPhase.SKI_DAY to "Ski day 12:55"
+                    DemoPhase.AUTO to stringResource(R.string.ski_planner_profile_demo_real_time),
+                    DemoPhase.COUNTDOWN to stringResource(R.string.ski_planner_profile_demo_countdown),
+                    DemoPhase.EVENING to stringResource(R.string.ski_planner_profile_demo_evening),
+                    DemoPhase.MORNING to stringResource(R.string.ski_planner_profile_demo_morning),
+                    DemoPhase.SKI_DAY to stringResource(R.string.ski_planner_profile_demo_ski_day)
                 ).forEach { (phase, label) ->
                     PlannerChip(label, s.demoPhase == phase, { viewModel.setDemoPhase(phase) })
                 }
             }
         }
 
-        SectionHeader("Data sources")
-        PlannerCard(Modifier.fillMaxWidth()) {
+        SectionHeader(stringResource(R.string.ski_planner_profile_section_data_sources))
+        PlannerCard(Modifier.staggeredAppear(index = 5).fillMaxWidth()) {
             Text(
-                "Every screen shows how fresh its data is. Sources in this preview are mocked.",
+                stringResource(R.string.ski_planner_profile_data_sources_hint),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FreshnessChip(Freshness.Live(minutesAgo = 4))
                 FreshnessChip(Freshness.Updated("18:05"))
-                FreshnessChip(Freshness.Fallback("Lifts", "3 h old", "TouriSpo"))
-                FreshnessChip(Freshness.CouldChange("forecast changed overnight"))
-                FreshnessChip(Freshness.Degraded("resort website not answering", "last night"))
+                FreshnessChip(
+                    Freshness.Fallback(
+                        stringResource(R.string.ski_planner_profile_sample_lifts),
+                        stringResource(R.string.ski_planner_profile_sample_lifts_age),
+                        "TouriSpo"
+                    )
+                )
+                FreshnessChip(
+                    Freshness.CouldChange(stringResource(R.string.ski_planner_profile_sample_forecast_changed))
+                )
+                FreshnessChip(
+                    Freshness.Degraded(
+                        stringResource(R.string.ski_planner_profile_sample_website_down),
+                        stringResource(R.string.ski_planner_profile_sample_last_night)
+                    )
+                )
             }
             Text(
-                "Pistes and lifts © OpenStreetMap contributors · weather wetter.com",
+                stringResource(R.string.ski_planner_profile_attribution),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 10.dp)
             )
@@ -179,7 +219,7 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
 
         Spacer(Modifier.height(16.dp))
         TextButton(onClick = viewModel::restartOnboarding, modifier = Modifier.fillMaxWidth()) {
-            Text("Restart set-up", color = PlannerColors.bad)
+            Text(stringResource(R.string.ski_planner_profile_restart), color = PlannerColors.bad)
         }
     }
 }
@@ -201,4 +241,11 @@ private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChang
         }
         Switch(checked, null, colors = plannerSwitchColors())
     }
+}
+
+private fun SkillLevel.labelRes(): Int = when (this) {
+    SkillLevel.BEGINNER -> R.string.ski_planner_profile_skill_beginner
+    SkillLevel.INTERMEDIATE -> R.string.ski_planner_profile_skill_intermediate
+    SkillLevel.ADVANCED -> R.string.ski_planner_profile_skill_advanced
+    SkillLevel.EXPERT -> R.string.ski_planner_profile_skill_expert
 }

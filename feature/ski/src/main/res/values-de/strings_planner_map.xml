@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ski_planner_map_loading_terrain">3D-Gelände wird geladen …</string>
+    <string name="ski_planner_map_area_summary">%1$s · %2$s · %3$s in %4$s</string>
+    <string name="ski_planner_map_north">Norden</string>
+    <string name="ski_planner_map_layers">Ebenen</string>
+    <string name="ski_planner_map_lift_list">Liftliste</string>
+    <string name="ski_planner_map_riding_along">Mitfahrt · tippe auf die Karte zum Beenden</string>
+    <string name="ski_planner_map_stop">Stopp</string>
+    <string name="ski_planner_map_cloud_shadows">Wolkenschatten</string>
+    <string name="ski_planner_map_cloud_now">jetzt · %1$s</string>
+    <string name="ski_planner_map_cloud_meta">Bewölkung %1$d/8 · Wind %2$s %3$d %4$s · Beispieldaten</string>
+    <string name="ski_planner_map_cloud_meta_text">Bewölkung %1$d/8 · Wind %2$s %3$d %4$s · %5$s · Beispieldaten</string>
+    <string name="ski_planner_map_wind_n">N</string>
+    <string name="ski_planner_map_wind_ne">NO</string>
+    <string name="ski_planner_map_wind_e">O</string>
+    <string name="ski_planner_map_wind_se">SO</string>
+    <string name="ski_planner_map_wind_s">S</string>
+    <string name="ski_planner_map_wind_sw">SW</string>
+    <string name="ski_planner_map_wind_w">W</string>
+    <string name="ski_planner_map_wind_nw">NW</string>
+    <string name="ski_planner_map_layer_pistes">Pisten</string>
+    <string name="ski_planner_map_layer_lifts">Lifte und Stationen</string>
+    <string name="ski_planner_map_layer_peaks">Gipfel</string>
+    <string name="ski_planner_map_layer_livecams">Livecams</string>
+    <string name="ski_planner_map_layer_winter">Winterlook</string>
+    <string name="ski_planner_map_attribution">Pisten und Lifte © OpenStreetMap · Bilder Esri · Gelände AWS Terrain Tiles</string>
+    <string name="ski_planner_map_lifts_title">Lifte</string>
+    <string name="ski_planner_map_lift_generic">Lift</string>
+    <string name="ski_planner_map_live_badge">● LIVE</string>
+    <string name="ski_planner_map_livecam">Livecam</string>
+    <string name="ski_planner_map_livecam_elevation">Livecam · %1$d m</string>
+    <string name="ski_planner_map_show_camera">Kameraposition in 3D zeigen</string>
+    <string name="ski_planner_map_livecam_demo">Demo-Position: Bis die Livecam-API angebunden ist, stammt dieses Bild von der Livecam „%1$s“.</string>
+    <string name="ski_planner_map_unnamed_lift">Lift ohne Namen</string>
+    <string name="ski_planner_map_piste">Piste</string>
+    <string name="ski_planner_map_fact_length">Länge</string>
+    <string name="ski_planner_map_fact_vertical">Höhenunterschied</string>
+    <string name="ski_planner_map_fact_top_station">Bergstation</string>
+    <string name="ski_planner_map_fact_capacity">Kapazität</string>
+    <string name="ski_planner_map_fact_capacity_value">%1$d P./h</string>
+    <string name="ski_planner_map_fact_start">Start</string>
+    <string name="ski_planner_map_fact_finish">Ziel</string>
+    <string name="ski_planner_map_no_live_status">Kein Live-Status für diesen Lift in den Testdaten.</string>
+    <string name="ski_planner_map_ride_along">In 3D mitfahren</string>
+    <string name="ski_planner_map_ski_it">In 3D abfahren</string>
+    <string name="ski_planner_map_difficulty_novice">Anfänger</string>
+    <string name="ski_planner_map_difficulty_easy">Leicht</string>
+    <string name="ski_planner_map_difficulty_intermediate">Mittel</string>
+    <string name="ski_planner_map_difficulty_advanced">Schwer</string>
+    <string name="ski_planner_map_difficulty_expert">Experte</string>
+    <string name="ski_planner_map_difficulty_freeride">Freeride</string>
+    <string name="ski_planner_map_difficulty_extreme">Extrem</string>
+    <string name="ski_planner_map_difficulty_unknown">Unbekannt</string>
+    <string name="ski_planner_map_lift_cable_car">Pendelbahn</string>
+    <string name="ski_planner_map_lift_gondola">Gondelbahn</string>
+    <string name="ski_planner_map_lift_mixed">Kombibahn</string>
+    <string name="ski_planner_map_lift_chair">Sessellift</string>
+    <string name="ski_planner_map_lift_drag">Schlepplift</string>
+    <string name="ski_planner_map_lift_t_bar">T-Bügellift</string>
+    <string name="ski_planner_map_lift_j_bar">Ankerlift</string>
+    <string name="ski_planner_map_lift_platter">Tellerlift</string>
+    <string name="ski_planner_map_lift_rope_tow">Seillift</string>
+    <string name="ski_planner_map_lift_magic_carpet">Förderband</string>
+    <string name="ski_planner_map_lift_funicular">Standseilbahn</string>
+    <plurals name="ski_planner_map_pistes_count">
+        <item quantity="one">%1$d Piste</item>
+        <item quantity="other">%1$d Pisten</item>
+    </plurals>
+    <plurals name="ski_planner_map_lifts_count">
+        <item quantity="one">%1$d Lift</item>
+        <item quantity="other">%1$d Lifte</item>
+    </plurals>
+    <plurals name="ski_planner_map_livecams_count">
+        <item quantity="one">%1$d Livecam</item>
+        <item quantity="other">%1$d Livecams</item>
+    </plurals>
+    <plurals name="ski_planner_map_lifts_in_area">
+        <item quantity="one">%1$d Lift in %2$s</item>
+        <item quantity="other">%1$d Lifte in %2$s</item>
+    </plurals>
+</resources>

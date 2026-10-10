@@ -3,6 +3,7 @@
 package com.wetter.ski.feature.planner.onboarding
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -53,41 +54,48 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.R
-import com.wetter.ski.feature.planner.designsystem.PlannerColors
+import com.wetter.ski.feature.planner.designsystem.LightPalette
 import com.wetter.ski.feature.planner.designsystem.StatusBarIcons
+import com.wetter.ski.feature.planner.designsystem.shimmerSweep
+import com.wetter.ski.feature.planner.designsystem.snowfall
 import kotlinx.coroutines.delay
 import kotlin.math.absoluteValue
 
 /** One slide of the welcome carousel: a full-height photo and what the app does for you. */
-private data class WelcomeSlide(@param:DrawableRes val photo: Int, val title: String, val text: String)
+private data class WelcomeSlide(
+    @param:DrawableRes val photo: Int,
+    @param:StringRes val title: Int,
+    @param:StringRes val text: Int,
+)
 
 // The skier is the moodboard's onboarding photo; the other three are built from its screen photos by
 // scripts/design/extract_backgrounds.py. Replace them with the design team's originals (same file names).
 private val Slides = listOf(
     WelcomeSlide(
         R.drawable.ski_planner_bg_onboarding,
-        "Know where to ski tomorrow.",
-        "One clear plan every evening. What changed, every morning."
+        R.string.ski_planner_welcome_slide_plan_title,
+        R.string.ski_planner_welcome_slide_plan_text
     ),
     WelcomeSlide(
         R.drawable.ski_planner_welcome_morning,
-        "Wake up to what changed.",
-        "At 06:30: fresh snow, lifts and wind since last night, nothing else."
+        R.string.ski_planner_welcome_slide_morning_title,
+        R.string.ski_planner_welcome_slide_morning_text
     ),
     WelcomeSlide(
         R.drawable.ski_planner_welcome_evening,
-        "Find the best snow.",
-        "Compare resorts by fresh snow, open lifts and drive time, for your whole group."
+        R.string.ski_planner_welcome_slide_snow_title,
+        R.string.ski_planner_welcome_slide_snow_text
     ),
     WelcomeSlide(
         R.drawable.ski_planner_welcome_insights,
-        "See the mountain in 3D.",
-        "Pistes, lifts, livecams and the clouds' shadows, hour by hour."
+        R.string.ski_planner_welcome_slide_map_title,
+        R.string.ski_planner_welcome_slide_map_text
     ),
 )
 
@@ -116,11 +124,11 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
         }
     }
 
-    Box(Modifier.fillMaxSize().background(PlannerColors.primary)) {
+    Box(Modifier.fillMaxSize().background(LightPalette.primary)) {
         // reverseLayout: the next photo comes in from the left, so the slides move to the right
         HorizontalPager(
             pager,
-            Modifier.fillMaxWidth().fillMaxSize(0.8f),
+            Modifier.fillMaxWidth().fillMaxSize(0.8f).snowfall(flakes = 48, maxRadius = 3.dp),
             reverseLayout = true,
             beyondViewportPageCount = 1
         ) { page ->
@@ -135,7 +143,7 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
                     0.40f to Color.Transparent,
                     0.60f to Color(0xB31C2840),
                     0.76f to Color(0xF01A253B),
-                    1f to PlannerColors.primary,
+                    1f to LightPalette.primary,
                 ),
             ),
         )
@@ -165,7 +173,7 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
             ) { i ->
                 Column(Modifier.fillMaxWidth().height(196.dp)) {
                     Text(
-                        Slides[i].title,
+                        stringResource(Slides[i].title),
                         style = MaterialTheme.typography.displaySmall,
                         color = Color.White,
                         fontSize = 38.sp,
@@ -173,7 +181,7 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        Slides[i].text,
+                        stringResource(Slides[i].text),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color.White.copy(alpha = 0.9f),
                         fontSize = 18.sp,
@@ -183,20 +191,23 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
             }
             Spacer(Modifier.height(12.dp))
             Box(
-                Modifier.fillMaxWidth().height(
-                    58.dp
-                ).clip(RoundedCornerShape(29.dp)).background(Color.White).clickable(onClick = onStart),
+                Modifier.fillMaxWidth().height(58.dp).clip(RoundedCornerShape(29.dp)).background(Color.White)
+                    .shimmerSweep().clickable(onClick = onStart),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    "Get started",
+                    stringResource(R.string.ski_planner_welcome_get_started),
                     style = MaterialTheme.typography.titleMedium,
-                    color = PlannerColors.ink,
+                    color = LightPalette.ink,
                     fontSize = 17.sp
                 )
             }
             TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
-                Text("I already have an account", color = Color.White, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.ski_planner_welcome_have_account),
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleMedium
+                )
             }
         }
     }
@@ -245,9 +256,10 @@ private fun SlidePhoto(@DrawableRes photo: Int, pager: PagerState, page: Int) {
 
 @Composable
 private fun PageDots(count: Int, current: Int) {
+    val description = stringResource(R.string.ski_planner_welcome_slide_position, current + 1, count)
     Row(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier.semantics { contentDescription = "Slide ${current + 1} of $count" },
+        modifier = Modifier.semantics { contentDescription = description },
     ) {
         repeat(count) { i ->
             val width by animateDpAsState(if (i == current) 28.dp else 6.dp, tween(400), label = "dot")

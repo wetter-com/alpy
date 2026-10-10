@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation -->
+    <string name="ski_planner_core_tab_brief">Briefing</string>
+    <string name="ski_planner_core_tab_resorts">Stations</string>
+    <string name="ski_planner_core_tab_map">Carte</string>
+    <string name="ski_planner_core_tab_profile">Profil</string>
+
+    <!-- Design system -->
+    <string name="ski_planner_core_loading">Chargement</string>
+    <string name="ski_planner_core_back">Retour</string>
+    <string name="ski_planner_core_verdict_better">Mieux</string>
+    <string name="ski_planner_core_verdict_later">Plus tard</string>
+    <string name="ski_planner_core_verdict_worse">Moins bien</string>
+    <string name="ski_planner_core_verdict_watch">À surveiller</string>
+    <string name="ski_planner_core_fresh_live">Live · il y a %1$d min</string>
+    <string name="ski_planner_core_fresh_updated">Mis à jour à %1$s</string>
+    <string name="ski_planner_core_fresh_fallback">%1$s %2$s · via %3$s</string>
+    <string name="ski_planner_core_fresh_no_live">Pas de statut live · données de base via %1$s</string>
+    <string name="ski_planner_core_fresh_could_change">Peut changer : %1$s</string>
+    <string name="ski_planner_core_fresh_degraded">Source indisponible · dernières données %1$s</string>
+    <string name="ski_planner_core_chart_valley">Vallée %1$d°</string>
+    <string name="ski_planner_core_chart_summit">Sommet %1$d°</string>
+    <string name="ski_planner_core_chart_lift_limit">Limite remontées %1$d</string>
+    <string name="ski_planner_core_chart_best_window">Idéal de %1$d à %2$d h</string>
+
+    <!-- Consent -->
+    <string name="ski_planner_consent_purpose_map_title">Services de carte 3D</string>
+    <string name="ski_planner_consent_purpose_map_text">Images satellite d\'Esri, relief d\'Amazon Web Services et polices de carte de MapLibre. Ces entreprises reçoivent votre adresse IP lors du chargement de la carte.</string>
+    <string name="ski_planner_consent_purpose_analytics_title">Statistiques d\'utilisation</string>
+    <string name="ski_planner_consent_purpose_analytics_text">Les écrans ouverts, sans votre nom ni votre position (Google Firebase Analytics). Cela nous aide à choisir quoi améliorer.</string>
+    <string name="ski_planner_consent_purpose_crash_title">Rapports de plantage</string>
+    <string name="ski_planner_consent_purpose_crash_text">Si l\'application plante, un rapport technique (modèle de l\'appareil, version de l\'app, endroit du plantage) est envoyé à Google Firebase Crashlytics pour que nous puissions corriger le problème.</string>
+    <string name="ski_planner_consent_eyebrow_privacy">Confidentialité</string>
+    <string name="ski_planner_consent_welcome">Bienvenue !</string>
+    <string name="ski_planner_consent_choose">Choisissez comment vous souhaitez utiliser Snowthority.</string>
+    <string name="ski_planner_consent_unavailable">Impossible de charger les paramètres de confidentialité : vérifiez votre connexion et réessayez.</string>
+    <string name="ski_planner_consent_try_again">Réessayer</string>
+    <string name="ski_planner_consent_free_title">Gratuit, avec suivi</string>
+    <string name="ski_planner_consent_free_text">Stockage et traitement de vos données pour la carte 3D, les statistiques d\'utilisation et les rapports de plantage, avec des fournisseurs tiers.</string>
+    <string name="ski_planner_consent_processing">Traitement en cours …</string>
+    <string name="ski_planner_consent_accept_continue">Accepter et continuer</string>
+    <string name="ski_planner_consent_premium_title">Premium, sans suivi</string>
+    <string name="ski_planner_consent_premium_text">Aucune statistique d\'utilisation et aucune donnée pour des fournisseurs tiers, sauf si vous les activez.</string>
+    <string name="ski_planner_consent_paid_price">Abonnement payant, %1$s / mois.</string>
+    <string name="ski_planner_consent_paid">Abonnement payant.</string>
+    <string name="ski_planner_consent_demo_no_payment">Version de démo : aucun paiement n\'est effectué.</string>
+    <string name="ski_planner_consent_subscribe">S\'abonner à Premium</string>
+    <string name="ski_planner_consent_premium_unavailable">Premium n\'est pas encore disponible</string>
+    <string name="ski_planner_consent_privacy_center">Centre de confidentialité</string>
+    <string name="ski_planner_consent_premium_eyebrow">Premium</string>
+    <string name="ski_planner_consent_you_are_premium">Vous êtes Premium !</string>
+    <string name="ski_planner_consent_premium_analytics">Aidez-nous à améliorer l\'application en autorisant des statistiques d\'utilisation pseudonymisées et des rapports de plantage.</string>
+    <string name="ski_planner_consent_premium_map_note">La carte 3D demande l\'accès à ses services de carte à l\'ouverture. Vous pouvez tout modifier dans Profil → Confidentialité.</string>
+    <string name="ski_planner_consent_continue">Continuer</string>
+    <!-- %1$s and %2$s become the links "N partners" and "purposes" -->
+    <string name="ski_planner_consent_partners_text">ⓘ Nos partenaires et nous avons besoin de votre consentement pour utiliser votre appareil et d\'autres informations techniques. Nous et jusqu\'à %1$s traitons des données personnelles (comme votre adresse IP et les informations de votre appareil) pour les %2$s suivantes :</string>
+    <plurals name="ski_planner_consent_partners">
+        <item quantity="one">%1$s partenaire</item>
+        <item quantity="many">%1$s partenaires</item>
+        <item quantity="other">%1$s partenaires</item>
+    </plurals>
+    <string name="ski_planner_consent_purposes_link">finalités</string>
+    <string name="ski_planner_consent_details_description">Obtenir des informations détaillées sur les données que nous collectons et partageons.</string>
+    <string name="ski_planner_consent_change_anytime">Vous pouvez modifier ou retirer votre consentement à tout moment dans Profil → Confidentialité.</string>
+    <string name="ski_planner_consent_privacy_policy">Politique de confidentialité</string>
+    <string name="ski_planner_consent_imprint">Mentions légales</string>
+    <string name="ski_planner_consent_sheet_hint">Activez ou désactivez chaque service.</string>
+    <string name="ski_planner_consent_accept_all">Tout accepter</string>
+    <string name="ski_planner_consent_deny_all">Tout refuser</string>
+    <string name="ski_planner_consent_save_choices">Enregistrer mes choix</string>
+    <string name="ski_planner_consent_allowed">Autorisé</string>
+    <string name="ski_planner_consent_off">Désactivé</string>
+    <string name="ski_planner_consent_privacy_settings">Paramètres de confidentialité</string>
+    <string name="ski_planner_consent_premium_status">Premium · aucun suivi sauf si vous l\'activez</string>
+    <string name="ski_planner_consent_premium_status_demo">Premium · aucun suivi sauf si vous l\'activez (démo)</string>
+    <string name="ski_planner_consent_end_demo">Arrêter le Premium de démo</string>
+    <string name="ski_planner_consent_manage_subscription">Gérer l\'abonnement</string>
+    <string name="ski_planner_consent_map_eyebrow">Carte 3D</string>
+    <string name="ski_planner_consent_map_question">Autoriser les services de carte ?</string>
+    <string name="ski_planner_consent_allow_map">Autoriser les services de carte</string>
+    <string name="ski_planner_consent_choose_first">Faites d\'abord votre choix de confidentialité.</string>
+</resources>

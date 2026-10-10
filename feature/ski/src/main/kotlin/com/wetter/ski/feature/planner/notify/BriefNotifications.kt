@@ -17,6 +17,7 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.data.ChangeVerdict
 import com.wetter.ski.feature.planner.data.MockPlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerSettings
@@ -61,23 +62,24 @@ object BriefNotifications {
         nm.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_EVENING,
-                "Evening brief",
+                context.getString(R.string.ski_planner_notify_channel_evening),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Where to ski tomorrow, when to start and why · every evening at 19:00"
+                description = context.getString(R.string.ski_planner_notify_channel_evening_desc)
             }
         )
         nm.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_MORNING,
-                "Morning update",
+                context.getString(R.string.ski_planner_notify_channel_morning),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Only what changed overnight · every ski morning at 06:30"
+                description = context.getString(R.string.ski_planner_notify_channel_morning_desc)
             }
         )
     }
 
+    @Suppress("LongMethod") // permission check, two notification styles and their texts
     fun post(context: Context, evening: Boolean) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
@@ -86,14 +88,15 @@ object BriefNotifications {
             return
         }
         createChannels(context)
-        val repo = MockPlannerRepository()
-        val resortId = PlannerStore(context).settings.value.trip?.resortId ?: repo.resorts().first().id
+        val store = PlannerStore(context)
+        val repo = MockPlannerRepository { store.settings.value.pickedSkiAreas.values }
+        val resortId = store.settings.value.trip?.resortId ?: repo.resorts().first().id
         val resort = repo.resort(resortId) ?: repo.resorts().first()
         val (title, text, big) = if (evening) {
             val b = repo.eveningBrief(resort.id)
             Triple(
-                "Tomorrow: ${resort.name}, best ${b.bestFrom} to ${b.bestTo}",
-                "First lift ${b.firstLift} · leave by ${b.leaveBy}",
+                context.getString(R.string.ski_planner_notify_evening_title, resort.name, b.bestFrom, b.bestTo),
+                context.getString(R.string.ski_planner_notify_evening_text, b.firstLift, b.leaveBy),
                 b.steps.joinToString("\n") { "${it.time}  ${it.title}" } +
                     "\n" + b.highlights.joinToString(" · ") { it.text },
             )
@@ -101,11 +104,17 @@ object BriefNotifications {
             val m = repo.morningUpdate(resort.id)
             val lines = m.changes.joinToString("\n") { c ->
                 val change = if (c.from.isNotEmpty()) "${c.from} → ${c.to}" else c.note.orEmpty()
-                "${c.title}: $change (${c.verdict.label()})"
+                "${c.title}: $change (${c.verdict.label(context)})"
             }
             Triple(
-                if (m.planStillHolds) "Your plan still holds" else "Your plan changed",
-                "${m.summary} · leave by ${m.leaveBy}",
+                context.getString(
+                    if (m.planStillHolds) {
+                        R.string.ski_planner_notify_plan_holds
+                    } else {
+                        R.string.ski_planner_notify_plan_changed
+                    },
+                ),
+                context.getString(R.string.ski_planner_notify_morning_text, m.summary, m.leaveBy),
                 lines
             )
         }
@@ -135,12 +144,14 @@ object BriefNotifications {
         ).notify(if (evening) EVENING_NOTIFICATION_ID else MORNING_NOTIFICATION_ID, notification)
     }
 
-    private fun ChangeVerdict.label() = when (this) {
-        ChangeVerdict.BETTER -> "better"
-        ChangeVerdict.LATER -> "later"
-        ChangeVerdict.WORSE -> "worse"
-        ChangeVerdict.WATCH -> "watch"
-    }
+    private fun ChangeVerdict.label(context: Context) = context.getString(
+        when (this) {
+            ChangeVerdict.BETTER -> R.string.ski_planner_notify_verdict_better
+            ChangeVerdict.LATER -> R.string.ski_planner_notify_verdict_later
+            ChangeVerdict.WORSE -> R.string.ski_planner_notify_verdict_worse
+            ChangeVerdict.WATCH -> R.string.ski_planner_notify_verdict_watch
+        }
+    )
 }
 
 class BriefWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {

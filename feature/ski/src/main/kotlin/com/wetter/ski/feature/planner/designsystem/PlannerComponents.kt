@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -50,6 +51,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.data.ChangeVerdict
 import com.wetter.ski.feature.planner.data.Freshness
 
@@ -73,7 +75,7 @@ fun PlannerCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     background: Color = PlannerColors.surface,
-    border: Color = Color.White,
+    border: Color = PlannerColors.cardBorder,
     contentPadding: Dp = 16.dp,
     warm: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
@@ -126,12 +128,15 @@ fun StatCard(
             Text(label, style = MaterialTheme.typography.titleSmall, color = PlannerColors.inkMuted)
         }
         Spacer(Modifier.height(4.dp))
-        Text(value, style = MaterialTheme.typography.headlineSmall)
+        Text(countUpText(value), style = MaterialTheme.typography.headlineSmall)
         sub?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted) }
         progress?.let {
             Spacer(Modifier.height(10.dp))
             Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(PlannerColors.primaryContainer)) {
-                Box(Modifier.fillMaxWidth(it.coerceIn(0f, 1f)).height(4.dp).clip(CircleShape).background(progressColor))
+                Box(
+                    Modifier.fillMaxWidth(it.coerceIn(0f, 1f)).height(4.dp).growFromStart()
+                        .clip(CircleShape).background(progressColor),
+                )
             }
         }
     }
@@ -139,11 +144,19 @@ fun StatCard(
 
 /** Navy pill button ("See day plan"). */
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, leading: ImageVector? = null) {
+fun PrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    leading: ImageVector? = null,
+    shimmer: Boolean = false,
+) {
     Row(
         modifier.fillMaxWidth().height(56.dp)
             .shadow(8.dp, RoundedCornerShape(28.dp), spotColor = PlannerColors.buttonShadow)
-            .clip(RoundedCornerShape(28.dp)).background(PlannerColors.primary).clickable(onClick = onClick),
+            .clip(RoundedCornerShape(28.dp)).background(PlannerColors.primary)
+            .then(if (shimmer) Modifier.shimmerSweep() else Modifier)
+            .clickable(onClick = onClick),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -151,7 +164,7 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
             Icon(
                 it,
                 null,
-                tint = Color.White,
+                tint = PlannerColors.onPrimary,
                 modifier = Modifier.size(18.dp)
             )
             Spacer(Modifier.width(8.dp))
@@ -159,7 +172,7 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
         Text(
             text,
             style = MaterialTheme.typography.labelLarge,
-            color = Color.White,
+            color = PlannerColors.onPrimary,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold
         )
@@ -174,7 +187,9 @@ fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modi
             .shadow(4.dp, RoundedCornerShape(28.dp), spotColor = PlannerColors.shadowSpot)
             .clip(
                 RoundedCornerShape(28.dp)
-            ).background(Color.White).border(1.dp, Color.White, RoundedCornerShape(28.dp)).clickable(onClick = onClick),
+            ).background(
+                PlannerColors.surface
+            ).border(1.dp, PlannerColors.cardBorder, RoundedCornerShape(28.dp)).clickable(onClick = onClick),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -211,7 +226,7 @@ fun PlannerChip(
 ) {
     Row(
         modifier.height(40.dp).clip(RoundedCornerShape(20.dp))
-            .background(if (selected) PlannerColors.primary else Color.White)
+            .background(if (selected) PlannerColors.primary else PlannerColors.surface)
             .border(1.dp, if (selected) PlannerColors.primary else PlannerColors.outline, RoundedCornerShape(20.dp))
             .clickable(onClick = onClick).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -222,10 +237,17 @@ fun PlannerChip(
             text,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
-            color = if (selected) Color.White else PlannerColors.ink,
+            color = if (selected) PlannerColors.onPrimary else PlannerColors.ink,
             maxLines = 1
         )
-        if (selected && removable) Icon(Icons.Filled.Close, null, tint = Color.White, modifier = Modifier.size(15.dp))
+        if (selected && removable) {
+            Icon(
+                Icons.Filled.Close,
+                null,
+                tint = PlannerColors.onPrimary,
+                modifier = Modifier.size(15.dp)
+            )
+        }
         trailing?.invoke()
     }
 }
@@ -259,9 +281,9 @@ fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, glass: Bo
         glass -> Modifier.glass(shape)
         kind == FreshnessKind.WARN -> Modifier.clip(
             shape
-        ).background(Color.White).border(1.dp, PlannerColors.warnBorder, shape)
+        ).background(PlannerColors.surface).border(1.dp, PlannerColors.warnBorder, shape)
         kind == FreshnessKind.BAD -> Modifier.clip(shape).background(PlannerColors.badSoft)
-        else -> Modifier.clip(shape).background(Color.White).border(1.dp, PlannerColors.outline, shape)
+        else -> Modifier.clip(shape).background(PlannerColors.surface).border(1.dp, PlannerColors.outline, shape)
     }
     // over a photo it is as tall as the glass buttons next to it (moodboard "Live · 4 min ago")
     val size = if (glass) {
@@ -271,7 +293,7 @@ fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, glass: Bo
     }
     Row(modifier.then(size), verticalAlignment = Alignment.CenterVertically) {
         when (kind) {
-            FreshnessKind.LIVE -> Box(Modifier.size(8.dp).clip(CircleShape).background(PlannerColors.ink))
+            FreshnessKind.LIVE -> LiveDot(PlannerColors.ink)
             FreshnessKind.INFO -> Icon(Icons.Outlined.Update, null, tint = fg, modifier = Modifier.size(15.dp))
             FreshnessKind.WARN, FreshnessKind.BAD -> DataAgeIcon(fg)
         }
@@ -289,13 +311,17 @@ fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, glass: Bo
 
 enum class FreshnessKind { LIVE, INFO, WARN, BAD }
 
+@Composable
 fun freshnessText(f: Freshness): Pair<String, FreshnessKind> = when (f) {
-    is Freshness.Live -> "Live · ${f.minutesAgo} min ago" to FreshnessKind.LIVE
-    is Freshness.Updated -> "Updated ${f.time}" to FreshnessKind.INFO
-    is Freshness.Fallback -> "${f.what} ${f.age} · via ${f.source}" to FreshnessKind.WARN
-    is Freshness.NoLiveStatus -> "No live status · basic data via ${f.source}" to FreshnessKind.WARN
-    is Freshness.CouldChange -> "Could change: ${f.reason}" to FreshnessKind.WARN
-    is Freshness.Degraded -> "Source down · last data ${f.age}" to FreshnessKind.BAD
+    is Freshness.Live -> stringResource(R.string.ski_planner_core_fresh_live, f.minutesAgo) to FreshnessKind.LIVE
+    is Freshness.Updated -> stringResource(R.string.ski_planner_core_fresh_updated, f.time) to FreshnessKind.INFO
+    is Freshness.Fallback ->
+        stringResource(R.string.ski_planner_core_fresh_fallback, f.what, f.age, f.source) to FreshnessKind.WARN
+    is Freshness.NoLiveStatus ->
+        stringResource(R.string.ski_planner_core_fresh_no_live, f.source) to FreshnessKind.WARN
+    is Freshness.CouldChange ->
+        stringResource(R.string.ski_planner_core_fresh_could_change, f.reason) to FreshnessKind.WARN
+    is Freshness.Degraded -> stringResource(R.string.ski_planner_core_fresh_degraded, f.age) to FreshnessKind.BAD
 }
 
 /** Warm warning box: "Could change: summit wind may close the …" with a bold prefix. */
@@ -327,10 +353,14 @@ fun RiskNote(text: String, modifier: Modifier = Modifier) {
 /** "Better" / "Later" gray pills, "Watch" outlined in brown. */
 @Composable
 fun VerdictBadge(verdict: ChangeVerdict, modifier: Modifier = Modifier) {
-    val text = when (verdict) { ChangeVerdict.BETTER -> "Better"
-        ChangeVerdict.LATER -> "Later"
-        ChangeVerdict.WORSE -> "Worse"
-        ChangeVerdict.WATCH -> "Watch" }
+    val text = stringResource(
+        when (verdict) {
+            ChangeVerdict.BETTER -> R.string.ski_planner_core_verdict_better
+            ChangeVerdict.LATER -> R.string.ski_planner_core_verdict_later
+            ChangeVerdict.WORSE -> R.string.ski_planner_core_verdict_worse
+            ChangeVerdict.WATCH -> R.string.ski_planner_core_verdict_watch
+        }
+    )
     val outlined = verdict == ChangeVerdict.WATCH
     Text(
         text,
@@ -338,7 +368,7 @@ fun VerdictBadge(verdict: ChangeVerdict, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.Bold,
         color = if (outlined || verdict == ChangeVerdict.WORSE) PlannerColors.warnInk else PlannerColors.ink,
         modifier = modifier.clip(RoundedCornerShape(16.dp))
-            .background(if (outlined) Color.White else PlannerColors.primaryContainer)
+            .background(if (outlined) PlannerColors.surface else PlannerColors.primaryContainer)
             .then(if (outlined) Modifier.border(1.5.dp, PlannerColors.warn, RoundedCornerShape(16.dp)) else Modifier)
             .padding(horizontal = 12.dp, vertical = 5.dp),
     )
@@ -359,7 +389,7 @@ fun CircleIconButton(
         Surface(
             onClick = onClick,
             shape = CircleShape,
-            color = Color.White,
+            color = PlannerColors.surface,
             border = BorderStroke(1.dp, PlannerColors.outline),
             modifier = modifier.size(44.dp),
             shadowElevation = 2.dp
@@ -373,7 +403,12 @@ fun CircleIconButton(
 
 @Composable
 fun BackButton(onBack: () -> Unit, modifier: Modifier = Modifier) =
-    CircleIconButton(Icons.AutoMirrored.Filled.ArrowBackIos, "Back", onBack, modifier)
+    CircleIconButton(
+        Icons.AutoMirrored.Filled.ArrowBackIos,
+        stringResource(R.string.ski_planner_core_back),
+        onBack,
+        modifier
+    )
 
 @Composable
 fun SectionHeader(
@@ -421,7 +456,7 @@ fun KeyValueRow(
 @Composable
 fun plannerSwitchColors() = androidx.compose.material3.SwitchDefaults.colors(
     checkedTrackColor = PlannerColors.ink,
-    checkedThumbColor = Color.White,
+    checkedThumbColor = PlannerColors.onPrimary,
     checkedBorderColor = PlannerColors.ink,
     uncheckedTrackColor = PlannerColors.primaryContainer,
     uncheckedThumbColor = PlannerColors.inkFaint,

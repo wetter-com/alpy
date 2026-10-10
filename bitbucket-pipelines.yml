@@ -15,7 +15,7 @@ definitions:
         script:
           - export GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g"
           # same quality gate as the wetter.com app: detekt and lint must pass with zero findings
-          - ./gradlew --no-daemon detekt :app:lintLiveDebug :app:lintMockDebug
+          - ./gradlew --no-daemon detekt :app:lintDevLiveDebug :app:lintDevMockDebug :app:lintStoreLiveDebug
           - ./gradlew --no-daemon testDebugUnitTest
         artifacts:
           - "**/build/reports/**"
@@ -26,7 +26,7 @@ definitions:
         caches: [gradle-wrapper, gradle-caches]
         script:
           - export GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g"
-          - ./gradlew --no-daemon :app:assembleLiveDebug :app:assembleMockDebug
+          - ./gradlew --no-daemon :app:assembleDevLiveDebug :app:assembleDevMockDebug
         artifacts:
           - app/build/outputs/apk/**/*.apk
 

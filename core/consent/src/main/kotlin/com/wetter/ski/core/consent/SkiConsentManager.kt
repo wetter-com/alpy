@@ -193,10 +193,9 @@ class SkiConsentManager(
     }
 
     override fun completePremiumOptIn(analytics: Boolean) {
+        // wetter.com: the opt-in switches on the tracking consents (analytics and crash reports)
         val decision = if (analytics) {
-            decide(true) {
-                engine.save(setOf(ConsentPurpose.ANALYTICS))
-            }
+            decide(true) { engine.save(setOf(ConsentPurpose.ANALYTICS, ConsentPurpose.CRASH_REPORTS)) }
         } else {
             decide(true) { engine.denyAll() }
         }

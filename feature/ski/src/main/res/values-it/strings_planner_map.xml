@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ski_planner_map_loading_terrain">Caricamento del terreno 3D …</string>
+    <string name="ski_planner_map_area_summary">%1$s · %2$s · %3$s in %4$s</string>
+    <string name="ski_planner_map_north">Nord</string>
+    <string name="ski_planner_map_layers">Livelli</string>
+    <string name="ski_planner_map_lift_list">Elenco impianti</string>
+    <string name="ski_planner_map_riding_along">Stai viaggiando · tocca la mappa per fermarti</string>
+    <string name="ski_planner_map_stop">Ferma</string>
+    <string name="ski_planner_map_cloud_shadows">Ombre delle nuvole</string>
+    <string name="ski_planner_map_cloud_now">ora · %1$s</string>
+    <string name="ski_planner_map_cloud_meta">Copertura nuvolosa %1$d/8 · vento %2$s %3$d %4$s · dati di esempio</string>
+    <string name="ski_planner_map_cloud_meta_text">Copertura nuvolosa %1$d/8 · vento %2$s %3$d %4$s · %5$s · dati di esempio</string>
+    <string name="ski_planner_map_wind_n">N</string>
+    <string name="ski_planner_map_wind_ne">NE</string>
+    <string name="ski_planner_map_wind_e">E</string>
+    <string name="ski_planner_map_wind_se">SE</string>
+    <string name="ski_planner_map_wind_s">S</string>
+    <string name="ski_planner_map_wind_sw">SO</string>
+    <string name="ski_planner_map_wind_w">O</string>
+    <string name="ski_planner_map_wind_nw">NO</string>
+    <string name="ski_planner_map_layer_pistes">Piste</string>
+    <string name="ski_planner_map_layer_lifts">Impianti e stazioni</string>
+    <string name="ski_planner_map_layer_peaks">Vette</string>
+    <string name="ski_planner_map_layer_livecams">Webcam</string>
+    <string name="ski_planner_map_layer_winter">Aspetto invernale</string>
+    <string name="ski_planner_map_attribution">Piste e impianti © OpenStreetMap · immagini Esri · terreno AWS Terrain Tiles</string>
+    <string name="ski_planner_map_lifts_title">Impianti</string>
+    <string name="ski_planner_map_lift_generic">Impianto</string>
+    <string name="ski_planner_map_live_badge">● LIVE</string>
+    <string name="ski_planner_map_livecam">Webcam</string>
+    <string name="ski_planner_map_livecam_elevation">Webcam · %1$d m</string>
+    <string name="ski_planner_map_show_camera">Mostra la posizione della webcam in 3D</string>
+    <string name="ski_planner_map_livecam_demo">Posizione demo: finché l\'API delle webcam non è collegata, questa immagine proviene dalla webcam “%1$s”.</string>
+    <string name="ski_planner_map_unnamed_lift">Impianto senza nome</string>
+    <string name="ski_planner_map_piste">Pista</string>
+    <string name="ski_planner_map_fact_length">Lunghezza</string>
+    <string name="ski_planner_map_fact_vertical">Dislivello</string>
+    <string name="ski_planner_map_fact_top_station">Stazione a monte</string>
+    <string name="ski_planner_map_fact_capacity">Portata</string>
+    <string name="ski_planner_map_fact_capacity_value">%1$d pers./h</string>
+    <string name="ski_planner_map_fact_start">Partenza</string>
+    <string name="ski_planner_map_fact_finish">Arrivo</string>
+    <string name="ski_planner_map_no_live_status">Nessuno stato live per questo impianto nei dati di prova.</string>
+    <string name="ski_planner_map_ride_along">Sali a bordo in 3D</string>
+    <string name="ski_planner_map_ski_it">Scendila in 3D</string>
+    <string name="ski_planner_map_difficulty_novice">Principiante</string>
+    <string name="ski_planner_map_difficulty_easy">Facile</string>
+    <string name="ski_planner_map_difficulty_intermediate">Media</string>
+    <string name="ski_planner_map_difficulty_advanced">Difficile</string>
+    <string name="ski_planner_map_difficulty_expert">Esperto</string>
+    <string name="ski_planner_map_difficulty_freeride">Freeride</string>
+    <string name="ski_planner_map_difficulty_extreme">Estrema</string>
+    <string name="ski_planner_map_difficulty_unknown">Sconosciuta</string>
+    <string name="ski_planner_map_lift_cable_car">Funivia</string>
+    <string name="ski_planner_map_lift_gondola">Cabinovia</string>
+    <string name="ski_planner_map_lift_mixed">Impianto misto</string>
+    <string name="ski_planner_map_lift_chair">Seggiovia</string>
+    <string name="ski_planner_map_lift_drag">Sciovia</string>
+    <string name="ski_planner_map_lift_t_bar">Sciovia a T</string>
+    <string name="ski_planner_map_lift_j_bar">Sciovia ad ancora</string>
+    <string name="ski_planner_map_lift_platter">Sciovia a piattello</string>
+    <string name="ski_planner_map_lift_rope_tow">Manovia</string>
+    <string name="ski_planner_map_lift_magic_carpet">Tapis roulant</string>
+    <string name="ski_planner_map_lift_funicular">Funicolare</string>
+    <plurals name="ski_planner_map_pistes_count">
+        <item quantity="one">%1$d pista</item>
+        <item quantity="many">%1$d piste</item>
+        <item quantity="other">%1$d piste</item>
+    </plurals>
+    <plurals name="ski_planner_map_lifts_count">
+        <item quantity="one">%1$d impianto</item>
+        <item quantity="many">%1$d impianti</item>
+        <item quantity="other">%1$d impianti</item>
+    </plurals>
+    <plurals name="ski_planner_map_livecams_count">
+        <item quantity="one">%1$d webcam</item>
+        <item quantity="many">%1$d webcam</item>
+        <item quantity="other">%1$d webcam</item>
+    </plurals>
+    <plurals name="ski_planner_map_lifts_in_area">
+        <item quantity="one">%1$d impianto in %2$s</item>
+        <item quantity="many">%1$d impianti in %2$s</item>
+        <item quantity="other">%1$d impianti in %2$s</item>
+    </plurals>
+</resources>

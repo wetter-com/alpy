@@ -44,6 +44,7 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,10 +54,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -71,6 +73,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.MINUTES_PER_HOUR
+import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.tomorrowLabel
 import com.wetter.ski.feature.planner.data.BestMatch
@@ -90,21 +93,65 @@ import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
 import com.wetter.ski.feature.planner.designsystem.freshnessText
 import com.wetter.ski.feature.planner.designsystem.glass
+import com.wetter.ski.feature.planner.designsystem.growFromStart
+import com.wetter.ski.feature.planner.designsystem.selectionBounce
+import com.wetter.ski.feature.planner.designsystem.shimmerSweep
+import com.wetter.ski.feature.planner.designsystem.staggeredAppear
+import com.wetter.ski.feature.planner.dotted
 import com.wetter.ski.feature.planner.formatDrive
+import com.wetter.ski.feature.planner.formatDriveOrNull
+import com.wetter.ski.feature.planner.text
 
-private enum class Sort(val label: String) { BEST_MATCH("Best match"), WEATHER(
-    "Temperature"
-), NEW("Fresh snow"), DEPTH("Snow depth"), LIFTS("Lifts open"), PISTES("Pistes"), DRIVE("Drive time") }
+private enum class Sort { BEST_MATCH, WEATHER, NEW, DEPTH, LIFTS, PISTES, DRIVE }
+
+@Composable
+private fun Sort.label(): String = stringResource(
+    when (this) {
+        Sort.BEST_MATCH -> R.string.ski_planner_resorts_sort_best_match
+        Sort.WEATHER -> R.string.ski_planner_resorts_sort_temperature
+        Sort.NEW -> R.string.ski_planner_resorts_sort_fresh_snow
+        Sort.DEPTH -> R.string.ski_planner_resorts_sort_snow_depth
+        Sort.LIFTS -> R.string.ski_planner_resorts_sort_lifts_open
+        Sort.PISTES -> R.string.ski_planner_resorts_sort_pistes
+        Sort.DRIVE -> R.string.ski_planner_resorts_sort_drive_time
+    }
+)
 
 private val COLS: List<Pair<Sort, Dp>> =
     listOf(Sort.WEATHER to 68.dp, Sort.NEW to 54.dp, Sort.DEPTH to 70.dp, Sort.LIFTS to 62.dp, Sort.PISTES to 96.dp)
 private val ColumnWidth: Map<Sort, Dp> = COLS.toMap()
-private fun Sort.header() = when (this) { Sort.WEATHER -> "Weather"
-    Sort.NEW -> "New"
-    Sort.DEPTH -> "Depth"
-    Sort.LIFTS -> "Lifts"
-    Sort.PISTES -> "Pistes"
-    else -> label }
+
+@Composable
+private fun Sort.header(): String = when (this) {
+    Sort.WEATHER -> stringResource(R.string.ski_planner_resorts_col_weather)
+    Sort.NEW -> stringResource(R.string.ski_planner_resorts_col_new)
+    Sort.DEPTH -> stringResource(R.string.ski_planner_resorts_col_depth)
+    Sort.LIFTS -> stringResource(R.string.ski_planner_resorts_col_lifts)
+    Sort.PISTES -> stringResource(R.string.ski_planner_resorts_sort_pistes)
+    else -> label()
+}
+
+@Composable
+private fun SkillLevel.label(): String = stringResource(
+    when (this) {
+        SkillLevel.BEGINNER -> R.string.ski_planner_resorts_skill_beginner
+        SkillLevel.INTERMEDIATE -> R.string.ski_planner_resorts_skill_intermediate
+        SkillLevel.ADVANCED -> R.string.ski_planner_resorts_skill_advanced
+        SkillLevel.EXPERT -> R.string.ski_planner_resorts_skill_expert
+    }
+)
+
+@Composable
+private fun ResortTag.label(): String = stringResource(
+    when (this) {
+        ResortTag.FAMILY -> R.string.ski_planner_resorts_tag_family
+        ResortTag.SUNNY -> R.string.ski_planner_resorts_tag_sunny
+        ResortTag.SNOW_SURE -> R.string.ski_planner_resorts_tag_snow_sure
+        ResortTag.FREERIDE -> R.string.ski_planner_resorts_tag_freeride
+        ResortTag.GLACIER -> R.string.ski_planner_resorts_tag_glacier
+        ResortTag.NIGHT_SKIING -> R.string.ski_planner_resorts_tag_night_skiing
+    }
+)
 
 /** Resorts (moodboard "Resorts", journey phase 1 · O1). */
 @Suppress("CyclomaticComplexMethod", "LongMethod")
@@ -156,7 +203,7 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) {
                         Text(
-                            "Search resorts or towns",
+                            stringResource(R.string.ski_planner_resorts_search_hint),
                             style = MaterialTheme.typography.bodyLarge,
                             color = PlannerColors.inkMuted
                         )
@@ -177,14 +224,20 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                 }
             }
             Spacer(Modifier.width(10.dp))
-            CircleIconButton(Icons.Outlined.Map, "Map", onOpenMap)
+            CircleIconButton(Icons.Outlined.Map, stringResource(R.string.ski_planner_resorts_map), onOpenMap)
         },
     ) {
-        Eyebrow("${tomorrowLabel()} · $freshCount with fresh snow")
+        Eyebrow(
+            pluralStringResource(R.plurals.ski_planner_resorts_fresh_count, freshCount, tomorrowLabel(), freshCount)
+        )
         Row(verticalAlignment = Alignment.Bottom) {
-            Text("Resorts", style = MaterialTheme.typography.displaySmall, modifier = Modifier.weight(1f))
             Text(
-                "within ${(maxDrive / MINUTES_PER_HOUR).toInt()} h",
+                stringResource(R.string.ski_planner_resorts_title),
+                style = MaterialTheme.typography.displaySmall,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                stringResource(R.string.ski_planner_resorts_within_hours, (maxDrive / MINUTES_PER_HOUR).toInt()),
                 style = MaterialTheme.typography.bodyLarge,
                 color = PlannerColors.inkMuted,
                 modifier = Modifier.padding(bottom = 6.dp)
@@ -195,7 +248,7 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             PlannerChip(
-                "Filters",
+                stringResource(R.string.ski_planner_resorts_filters),
                 false,
                 { filtersOpen = true },
                 leading = {
@@ -208,18 +261,23 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                 },
                 trailing = if (filterCount > 0) ({ CountBadge(filterCount) }) else null
             )
-            PlannerChip("Austria", "AT" in countries, { countries = countries.toggle("AT") }, removable = true)
             PlannerChip(
-                "Family",
+                stringResource(R.string.ski_planner_resorts_country_austria),
+                "AT" in countries,
+                { countries = countries.toggle("AT") },
+                removable = true
+            )
+            PlannerChip(
+                ResortTag.FAMILY.label(),
                 ResortTag.FAMILY.name in tags,
                 { tags = tags.toggle(ResortTag.FAMILY.name) },
                 removable = true
             )
-            PlannerChip("Sunny tomorrow", ResortTag.SUNNY.name in tags, {
+            PlannerChip(stringResource(R.string.ski_planner_resorts_tag_sunny_tomorrow), ResortTag.SUNNY.name in tags, {
                 tags = tags.toggle(ResortTag.SUNNY.name)
             }, removable = true)
             PlannerChip(
-                "Glacier",
+                ResortTag.GLACIER.label(),
                 ResortTag.GLACIER.name in tags,
                 { tags = tags.toggle(ResortTag.GLACIER.name) },
                 removable = true
@@ -227,7 +285,12 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "${ranked.size} of ${viewModel.repository.liveResortCount()} resorts",
+                pluralStringResource(
+                    R.plurals.ski_planner_resorts_count,
+                    ranked.size,
+                    ranked.size,
+                    viewModel.repository.liveResortCount()
+                ),
                 style = MaterialTheme.typography.bodyLarge,
                 color = PlannerColors.inkMuted,
                 modifier = Modifier.weight(1f)
@@ -237,12 +300,15 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                     Modifier.clickable { sortOpen = true }.padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Sort: ${sort.label}", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        stringResource(R.string.ski_planner_resorts_sort, sort.label()),
+                        style = MaterialTheme.typography.titleSmall
+                    )
                     Icon(Icons.Outlined.ExpandMore, null, modifier = Modifier.size(18.dp), tint = PlannerColors.ink)
                 }
                 DropdownMenu(sortOpen, { sortOpen = false }) {
                     Sort.entries.forEach { s ->
-                        DropdownMenuItem(text = { Text(s.label) }, onClick = {
+                        DropdownMenuItem(text = { Text(s.label()) }, onClick = {
                             sort = s
                             sortOpen = false
                         })
@@ -253,16 +319,21 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
         Spacer(Modifier.height(12.dp))
         if (ranked.isEmpty()) {
             PlannerCard(Modifier.fillMaxWidth()) {
-                Text("No resort matches these filters.", style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.ski_planner_resorts_empty), style = MaterialTheme.typography.bodyLarge)
             }
             return@PhotoHeaderScreen
         }
         val best = ranked.first()
         val rest = if (sort == Sort.BEST_MATCH) ranked.drop(1) else ranked
         if (sort == Sort.BEST_MATCH) {
-            BestMatchCard(best, best.resort.id in settings.favourites, {
-                viewModel.toggleFavourite(best.resort.id)
-            }) { onOpenResort(best.resort.id) }
+            key(best.resort.id) {
+                BestMatchCard(
+                    best,
+                    best.resort.id in settings.favourites,
+                    { viewModel.toggleFavourite(best.resort.id) },
+                    Modifier.staggeredAppear(index = 0),
+                ) { onOpenResort(best.resort.id) }
+            }
             Spacer(Modifier.height(12.dp))
         }
         if (rest.isNotEmpty()) {
@@ -292,9 +363,14 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                 }
                 HorizontalDivider(color = PlannerColors.outline)
                 rest.forEachIndexed { i, m ->
-                    ResortRow(m.resort, m.resort.id in settings.favourites, {
-                        viewModel.toggleFavourite(m.resort.id)
-                    }) { onOpenResort(m.resort.id) }
+                    key(m.resort.id) {
+                        ResortRow(
+                            m.resort,
+                            m.resort.id in settings.favourites,
+                            { viewModel.toggleFavourite(m.resort.id) },
+                            Modifier.staggeredAppear(index = i + 1),
+                        ) { onOpenResort(m.resort.id) }
+                    }
                     if (i < rest.lastIndex) HorizontalDivider(color = PlannerColors.outline)
                 }
             }
@@ -302,11 +378,14 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
     }
 
     if (filtersOpen) {
-        ModalBottomSheet(onDismissRequest = { filtersOpen = false }, containerColor = Color.White) {
+        ModalBottomSheet(onDismissRequest = { filtersOpen = false }, containerColor = PlannerColors.surface) {
             Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-                Text("Filters", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "Group skills",
+                    stringResource(R.string.ski_planner_resorts_filters),
+                    style = MaterialTheme.typography.headlineSmall
+                )
+                Text(
+                    stringResource(R.string.ski_planner_resorts_group_skills),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
                 )
@@ -316,7 +395,7 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     SkillLevel.entries.forEach { level ->
-                        PlannerChip(level.name.lowercase().replaceFirstChar { it.uppercase() }, level in skills, {
+                        PlannerChip(level.label(), level in skills, {
                             viewModel.setGroup(
                                 (settings.group ?: Group(2, emptySet())).copy(
                                     skills = if (level in skills) skills - level else skills + level
@@ -326,7 +405,7 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                     }
                 }
                 Text(
-                    "Country",
+                    stringResource(R.string.ski_planner_resorts_country),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
                 )
@@ -335,17 +414,17 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     listOf(
-                        "AT" to "Austria",
-                        "CH" to "Switzerland",
-                        "FR" to "France"
+                        "AT" to R.string.ski_planner_resorts_country_austria,
+                        "CH" to R.string.ski_planner_resorts_country_switzerland,
+                        "FR" to R.string.ski_planner_resorts_country_france
                     ).forEach { (code, name) ->
-                        PlannerChip(name, code in countries, {
+                        PlannerChip(stringResource(name), code in countries, {
                             countries = countries.toggle(code)
                         })
                     }
                 }
                 Text(
-                    "Resort type",
+                    stringResource(R.string.ski_planner_resorts_resort_type),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
                 )
@@ -355,16 +434,14 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                 ) {
                     ResortTag.entries.forEach { t ->
                         PlannerChip(
-                            t.name.lowercase().replace('_', ' ').replaceFirstChar {
-                                it.uppercase()
-                            },
+                            t.label(),
                             t.name in tags,
                             { tags = tags.toggle(t.name) }
                         )
                     }
                 }
                 Text(
-                    "Max. drive: ${formatDrive(maxDrive.toInt())}",
+                    stringResource(R.string.ski_planner_resorts_max_drive, formatDrive(maxDrive.toInt())),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 16.dp)
                 )
@@ -379,7 +456,13 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
                     )
                 )
                 Spacer(Modifier.height(8.dp))
-                PrimaryButton("Show ${ranked.size} resorts", { filtersOpen = false })
+                PrimaryButton(
+                    pluralStringResource(R.plurals.ski_planner_resorts_show_count, ranked.size, ranked.size),
+                    {
+                        filtersOpen = false
+                        viewModel.track(PlannerEvents.filtersApplied(filterCount, sort.name.lowercase()))
+                    }
+                )
             }
         }
     }
@@ -388,30 +471,46 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
 @Composable
 private fun CountBadge(n: Int) {
     Box(Modifier.size(22.dp).clip(CircleShape).background(PlannerColors.ink), contentAlignment = Alignment.Center) {
-        Text("$n", style = MaterialTheme.typography.labelMedium, color = Color.White, fontWeight = FontWeight.Bold)
+        Text(
+            "$n",
+            style = MaterialTheme.typography.labelMedium,
+            color = PlannerColors.onPrimary,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
 /** Highlighted top result with the reasons it fits the group. */
+@Suppress("LongMethod") // one card: header, stats, reasons and actions
 @Composable
-private fun BestMatchCard(match: BestMatch.Match, favourite: Boolean, onFavourite: () -> Unit, onClick: () -> Unit) {
+private fun BestMatchCard(
+    match: BestMatch.Match,
+    favourite: Boolean,
+    onFavourite: () -> Unit,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
     val r = match.resort
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
-            .background(Brush.linearGradient(listOf(PlannerColors.bestMatchGlow, Color.White, Color.White)))
+        modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
+            .background(
+                Brush.linearGradient(listOf(PlannerColors.bestMatchGlow, PlannerColors.surface, PlannerColors.surface))
+            )
+            // the best match catches the light now and then
+            .shimmerSweep()
             .clickable(onClick = onClick).padding(18.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    "Best match",
+                    stringResource(R.string.ski_planner_resorts_sort_best_match),
                     style = MaterialTheme.typography.titleSmall,
                     color = PlannerColors.eyebrow,
                     fontWeight = FontWeight.ExtraBold
                 )
                 Text(r.name, style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "${r.countryCode} · ${formatDrive(r.driveMinutes)} · ${updatedText(r.freshness)}",
+                    dotted(r.countryCode, formatDriveOrNull(r.driveMinutes), updatedText(r.freshness)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = PlannerColors.inkMuted
                 )
@@ -424,11 +523,19 @@ private fun BestMatchCard(match: BestMatch.Match, favourite: Boolean, onFavourit
                 WeatherGlyph(r.weather, Modifier.size(30.dp))
                 Text("${r.temperatureSummit}°", style = MaterialTheme.typography.titleMedium)
             }
-            BigValue("New", "${r.newSnowCm} cm", Modifier.weight(1f))
-            BigValue("Depth", "${r.snowSummitCm}", Modifier.weight(1f))
-            BigValue("Lifts", "${r.liftsOpen}/${r.liftsTotal}", Modifier.weight(1f))
+            BigValue(stringResource(R.string.ski_planner_resorts_col_new), "${r.newSnowCm} cm", Modifier.weight(1f))
+            BigValue(stringResource(R.string.ski_planner_resorts_col_depth), "${r.snowSummitCm}", Modifier.weight(1f))
+            BigValue(
+                stringResource(R.string.ski_planner_resorts_col_lifts),
+                "${r.liftsOpen}/${r.liftsTotal}",
+                Modifier.weight(1f)
+            )
             Column(Modifier.weight(1f)) {
-                Text("Pistes", style = MaterialTheme.typography.bodySmall, color = PlannerColors.inkMuted)
+                Text(
+                    stringResource(R.string.ski_planner_resorts_sort_pistes),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = PlannerColors.inkMuted
+                )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     DifficultyRing(r)
                     Spacer(Modifier.width(5.dp))
@@ -438,7 +545,7 @@ private fun BestMatchCard(match: BestMatch.Match, favourite: Boolean, onFavourit
         }
         if (match.reasons.isNotEmpty()) {
             Text(
-                match.reasons.joinToString(" · "),
+                match.reasons.map { it.text() }.joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
                 color = PlannerColors.inkMuted,
                 modifier = Modifier.padding(top = 12.dp)
@@ -457,10 +564,16 @@ private fun BigValue(label: String, value: String, modifier: Modifier) {
 
 @Suppress("LongMethod")
 @Composable
-private fun ResortRow(r: Resort, favourite: Boolean, onFavourite: () -> Unit, onClick: () -> Unit) {
+private fun ResortRow(
+    r: Resort,
+    favourite: Boolean,
+    onFavourite: () -> Unit,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
     val stale = r.freshness !is Freshness.Live
     Column(
-        Modifier.fillMaxWidth().clickable(
+        modifier.fillMaxWidth().clickable(
             onClick = onClick
         ).padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 14.dp)
     ) {
@@ -481,7 +594,7 @@ private fun ResortRow(r: Resort, favourite: Boolean, onFavourite: () -> Unit, on
             }
         } else {
             Text(
-                "${r.countryCode} · ${formatDrive(r.driveMinutes)}",
+                dotted(r.countryCode, formatDriveOrNull(r.driveMinutes)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = PlannerColors.inkMuted
             )
@@ -508,9 +621,8 @@ private fun ResortRow(r: Resort, favourite: Boolean, onFavourite: () -> Unit, on
                         ).fillMaxWidth().height(3.dp).clip(CircleShape).background(PlannerColors.primaryContainer)
                     ) {
                         Box(
-                            Modifier.fillMaxWidth(
-                                r.liftsOpen / r.liftsTotal.toFloat()
-                            ).height(3.dp).background(if (stale) PlannerColors.warn else PlannerColors.accent)
+                            Modifier.fillMaxWidth(r.liftsOpen / r.liftsTotal.toFloat()).height(3.dp).growFromStart()
+                                .background(if (stale) PlannerColors.warn else PlannerColors.accent),
                         )
                     }
                 }
@@ -567,9 +679,10 @@ fun DifficultyRing(r: Resort, size: Dp = 20.dp) {
 @Composable
 private fun Heart(on: Boolean, onClick: () -> Unit) {
     // 44 dp touch area around the 24 dp heart; read out as a checkbox "Favourite, checked"
+    val label = stringResource(R.string.ski_planner_resorts_favourite)
     Box(
         Modifier.size(44.dp).offset(x = 10.dp).clip(CircleShape)
-            .semantics { contentDescription = "Favourite" }
+            .semantics { contentDescription = label }
             .toggleable(value = on, role = Role.Checkbox, onValueChange = { onClick() }),
         contentAlignment = Alignment.Center,
     ) {
@@ -577,13 +690,16 @@ private fun Heart(on: Boolean, onClick: () -> Unit) {
             if (on) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
             null,
             tint = PlannerColors.ink,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(24.dp).selectionBounce(on)
         )
     }
 }
 
-private fun updatedText(f: Freshness) = when (f) { is Freshness.Live -> "updated ${f.minutesAgo} min ago"
-    else -> freshnessText(f).first }
+@Composable
+private fun updatedText(f: Freshness): String = when (f) {
+    is Freshness.Live -> stringResource(R.string.ski_planner_resorts_updated_min_ago, f.minutesAgo)
+    else -> freshnessText(f).first
+}
 
 private fun Set<String>.toggle(value: String) = if (value in this) this - value else this + value
 

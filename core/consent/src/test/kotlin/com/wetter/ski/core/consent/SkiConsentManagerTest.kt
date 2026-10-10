@@ -190,7 +190,7 @@ class SkiConsentManagerTest {
         assertEquals(true, engine.startedPremium)
         assertEquals(Status.PREMIUM_OPT_IN, m.state.value.status)
         m.completePremiumOptIn(analytics = true)
-        assertEquals(setOf(ANALYTICS), engine.saved)
+        assertEquals(setOf(ANALYTICS, ConsentPurpose.CRASH_REPORTS), engine.saved)
         assertEquals(Status.DECIDED, m.state.value.status)
         assertFalse(m.state.value.allows(MAP_SERVICES))
     }

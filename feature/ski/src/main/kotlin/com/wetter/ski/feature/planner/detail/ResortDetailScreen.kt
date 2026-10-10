@@ -29,6 +29,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,8 +57,13 @@ import com.wetter.ski.feature.planner.designsystem.SectionHeader
 import com.wetter.ski.feature.planner.designsystem.SnowDepthIcon
 import com.wetter.ski.feature.planner.designsystem.StatCard
 import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
+import com.wetter.ski.feature.planner.designsystem.selectionBounce
+import com.wetter.ski.feature.planner.designsystem.staggeredAppear
+import com.wetter.ski.feature.planner.dotted
 import com.wetter.ski.feature.planner.formatDrive
+import com.wetter.ski.feature.planner.formatDriveOrNull
 import com.wetter.ski.feature.planner.formatMetres
+import com.wetter.ski.feature.planner.text
 
 /** Resort detail (moodboard "Resort detail"). */
 @Suppress("LongMethod", "LongParameterList")
@@ -82,66 +89,81 @@ fun ResortDetailScreen(
             Spacer(Modifier.weight(1f))
             CircleIconButton(
                 if (favourite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                if (favourite) "Remove from favourites" else "Add to favourites",
+                stringResource(
+                    if (favourite) {
+                        R.string.ski_planner_detail_remove_favourite
+                    } else {
+                        R.string.ski_planner_detail_add_favourite
+                    },
+                ),
                 { viewModel.toggleFavourite(r.id) },
+                Modifier.selectionBounce(favourite),
             )
             Spacer(Modifier.width(8.dp))
             FreshnessChip(r.freshness, glass = true)
         },
     ) {
-        Eyebrow("${r.countryName} · ${r.region} · ${formatDrive(r.driveMinutes)}")
+        Eyebrow(dotted(r.countryName, r.region, formatDriveOrNull(r.driveMinutes)))
         Text(r.name, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 2.dp))
         Text(
-            "Open today, ${r.openFrom} to ${r.openTo}",
+            stringResource(R.string.ski_planner_detail_open_today, r.openFrom, r.openTo),
             style = MaterialTheme.typography.bodyLarge,
             color = PlannerColors.inkMuted
         )
         if (!r.isLive) {
+            val liveCount = viewModel.repository.liveResortCount()
             RiskNote(
-                "No live status: ${r.name} isn't one of our ${viewModel.repository.liveResortCount()} live resorts, " +
-                    "so we only show basic data.",
+                pluralStringResource(R.plurals.ski_planner_detail_no_live_status, liveCount, r.name, liveCount),
                 Modifier.padding(top = 12.dp)
             )
         }
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.staggeredAppear(index = 0), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard(
                 { Icon(PlannerIcons.Gondola, null, tint = PlannerColors.ink, modifier = Modifier.size(20.dp)) },
-                "Lifts",
+                stringResource(R.string.ski_planner_detail_lifts),
                 if (r.isLive) "${r.liftsOpen}/${r.liftsTotal}" else "–",
-                "open now",
+                stringResource(R.string.ski_planner_detail_open_now),
                 Modifier.weight(1f),
                 progress = if (r.isLive) r.liftsOpen / r.liftsTotal.toFloat() else null
             )
             StatCard(
                 { PisteIcon(tint = PlannerColors.ink, size = 20.sp) },
-                "Pistes",
+                stringResource(R.string.ski_planner_detail_pistes),
                 if (r.isLive) "${r.pistesOpenKm} km" else "${r.pistesTotalKm} km",
-                if (r.isLive) "of ${r.pistesTotalKm} km open" else "in total",
+                if (r.isLive) {
+                    stringResource(R.string.ski_planner_detail_pistes_of_open, r.pistesTotalKm)
+                } else {
+                    stringResource(R.string.ski_planner_detail_in_total)
+                },
                 Modifier.weight(1f)
             )
         }
         Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.staggeredAppear(index = 1), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard(
                 { SnowDepthIcon(tint = PlannerColors.ink, size = 20.sp) },
-                "Snow",
+                stringResource(R.string.ski_planner_detail_snow),
                 "${r.snowSummitCm} cm",
-                "summit · ${r.snowValleyCm} cm valley",
+                stringResource(R.string.ski_planner_detail_snow_summit, r.snowValleyCm),
                 Modifier.weight(1f)
             )
             StatCard(
                 { WeatherGlyph(com.wetter.ski.feature.planner.data.WeatherState.LIGHT_SNOW, Modifier.size(20.dp)) },
-                "Fresh",
+                stringResource(R.string.ski_planner_detail_fresh),
                 "${r.newSnowCm} cm",
-                "last 24 hours",
+                stringResource(R.string.ski_planner_detail_last_24_hours),
                 Modifier.weight(1f)
             )
         }
         Spacer(Modifier.height(12.dp))
-        PlannerCard(Modifier.fillMaxWidth()) {
+        PlannerCard(Modifier.staggeredAppear(index = 2).fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Today at the summit", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text(
+                    stringResource(R.string.ski_planner_detail_today_summit),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.weight(1f)
+                )
                 Text(
                     formatMetres(r.topAltitude),
                     style = MaterialTheme.typography.bodyMedium,
@@ -165,37 +187,43 @@ fun ResortDetailScreen(
         }
         if (r.lifts.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
-            LiftsNowCard(r, expanded = showAllLifts, onToggle = { showAllLifts = !showAllLifts })
+            Box(Modifier.staggeredAppear(index = 3)) {
+                LiftsNowCard(r, expanded = showAllLifts, onToggle = { showAllLifts = !showAllLifts })
+            }
         }
         Spacer(Modifier.height(14.dp))
         SourceLine(
             com.wetter.ski.feature.planner.data.Freshness.Live(minutesAgo = 4),
-            "Lifts from the resort website, 4 min ago"
+            stringResource(R.string.ski_planner_detail_source_lifts)
         )
         SourceLine(
             com.wetter.ski.feature.planner.data.Freshness.Fallback("Snow report", "2 h old", "TouriSpo"),
-            "Snow report via TouriSpo, 2 h old"
+            stringResource(R.string.ski_planner_detail_source_snow)
         )
-        SectionHeader("Difficulty mix")
+        SectionHeader(stringResource(R.string.ski_planner_detail_difficulty_mix))
         DifficultyBar(r)
         SimilarResorts(viewModel, r, onOpenResort)
         Spacer(Modifier.height(18.dp))
         if (r.mapArea != null) {
-            PrimaryButton("Open 3D map", { onOpenMap(r.id) }, leading = Icons.Outlined.Map)
+            PrimaryButton(
+                stringResource(R.string.ski_planner_detail_open_3d_map),
+                { onOpenMap(r.id) },
+                leading = Icons.Outlined.Map
+            )
         } else {
-            Text("3D map not available for this resort yet.", style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.ski_planner_detail_no_3d_map), style = MaterialTheme.typography.bodySmall)
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             SecondaryButton(
-                "Insights",
+                stringResource(R.string.ski_planner_detail_insights),
                 { onOpenInsights(r.id) },
                 Modifier.weight(1f),
                 leading = Icons.Outlined.Insights
             )
             if (settings.trip?.resortId != r.id) {
                 SecondaryButton(
-                    "Plan trip here",
+                    stringResource(R.string.ski_planner_detail_plan_trip),
                     { onPlanTrip(r.id) },
                     Modifier.weight(1f)
                 )
@@ -247,17 +275,17 @@ private fun DifficultyBar(r: Resort) {
         }
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
-                "${r.difficulty.easyPercent} % easy",
+                stringResource(R.string.ski_planner_detail_easy_percent, r.difficulty.easyPercent),
                 style = MaterialTheme.typography.bodySmall,
                 color = PlannerColors.easy
             )
             Text(
-                "${r.difficulty.intermediatePercent} % intermediate",
+                stringResource(R.string.ski_planner_detail_intermediate_percent, r.difficulty.intermediatePercent),
                 style = MaterialTheme.typography.bodySmall,
                 color = PlannerColors.intermediate
             )
             Text(
-                "${r.difficulty.difficultPercent} % difficult",
+                stringResource(R.string.ski_planner_detail_difficult_percent, r.difficulty.difficultPercent),
                 style = MaterialTheme.typography.bodySmall,
                 color = PlannerColors.difficult
             )
@@ -275,10 +303,10 @@ private fun DifficultyBar(r: Resort) {
 private fun SimilarResorts(viewModel: PlannerViewModel, r: Resort, onOpenResort: (String) -> Unit) {
     val similar = r.similarResortIds.mapNotNull(viewModel::resort).take(2)
     if (similar.isEmpty()) return
-    SectionHeader("Similar resorts nearby")
+    SectionHeader(stringResource(R.string.ski_planner_detail_similar))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         similar.forEach { s ->
-            val reason = BestMatch.score(s, viewModel.settings.value.group).reasons.firstOrNull() ?: s.sunNote
+            val reason = BestMatch.score(s, viewModel.settings.value.group).reasons.firstOrNull()?.text() ?: s.sunNote
             PlannerCard(Modifier.weight(1f), onClick = { onOpenResort(s.id) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WeatherGlyph(s.weather, Modifier.size(26.dp))

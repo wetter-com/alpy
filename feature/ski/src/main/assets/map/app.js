@@ -18,9 +18,30 @@ function notify(method, payload) {
   catch (e) { console.warn("bridge", method, e); }
 }
 const EXAGGERATION = 1.25;
+/*
+ * Look (moodboard version 3, "real imagery, neutral ski colours"): winter-graded imagery with snow above the tree
+ * line, misty horizon like the photo headers, navy ink for lifts and labels. `dark` is the app's dark theme.
+ */
+const THEMES = {
+  light: {
+    sky: { "sky-color": "#a9cdef", "horizon-color": "#eef4fb", "fog-color": "#f3f6fa", "sky-horizon-blend": 0.7,
+      "horizon-fog-blend": 0.85, "fog-ground-blend": 0.22, "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 12, 0.55] },
+    ink: "#14213a", halo: "rgba(255,255,255,0.92)", brightnessMax: 1, shadow: "#5a6f92", highlight: "#fff3dc",
+  },
+  dark: {
+    sky: { "sky-color": "#0b1424", "horizon-color": "#25344d", "fog-color": "#16202f", "sky-horizon-blend": 0.6,
+      "horizon-fog-blend": 0.8, "fog-ground-blend": 0.3, "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 12, 0.5] },
+    ink: "#eef3fa", halo: "rgba(11,20,36,0.9)", brightnessMax: 0.7, shadow: "#050a14", highlight: "#9fb6d8",
+  },
+};
+/** Snow cover by elevation, drawn over the imagery (the satellite photos are mostly summer). */
+const SNOW_COVER = ["interpolate", ["linear"], ["elevation"],
+  950, "rgba(255,255,255,0)", 1300, "rgba(250,251,253,0.55)", 1700, "rgba(253,253,254,0.8)", 2400, "rgba(255,255,255,0.9)"];
+/** Aerial lifts get moving cabins; drag lifts and carpets do not. */
+const CABIN_LIFTS = ["cable_car", "gondola", "mixed_lift", "chair_lift", "funicular"];
 const DIFFICULTY = {
-  novice: ["Anfänger", "#2bb24c"], easy: ["Leicht", "#398ff9"], intermediate: ["Mittel", "#e53935"], advanced: ["Schwer", "#1b1f27"],
-  expert: ["Experte", "#1b1f27"], freeride: ["Freeride", "#f59e0b"], extreme: ["Extrem", "#f59e0b"], unknown: ["Unbekannt", "#9aa3ae"],
+  novice: ["Anfänger", "#2fa765"], easy: ["Leicht", "#2f7fd8"], intermediate: ["Mittel", "#d9443f"], advanced: ["Schwer", "#14213a"],
+  expert: ["Experte", "#14213a"], freeride: ["Freeride", "#f59e0b"], extreme: ["Extrem", "#f59e0b"], unknown: ["Unbekannt", "#9aa3ae"],
 };
 const LIFT_TYPE = {
   cable_car: "Pendelbahn", gondola: "Gondelbahn", mixed_lift: "Kombibahn", chair_lift: "Sessellift", drag_lift: "Schlepplift",
@@ -28,13 +49,17 @@ const LIFT_TYPE = {
 };
 const LIFT_ORDER = ["cable_car", "funicular", "gondola", "mixed_lift", "chair_lift", "t-bar", "j-bar", "drag_lift", "platter", "rope_tow", "magic_carpet"];
 
-const state = { area: "portes-du-soleil", data: {}, cams: [], markers: [], selected: null, is3d: true, ride: null, cloudHour: 0 };
+const state = { area: "portes-du-soleil", data: {}, cams: [], markers: [], selected: null, is3d: true, ride: null, cloudHour: 0,
+  winter: true, theme: "light", cabins: true, flyToken: 0 };
 const $ = (id) => document.getElementById(id);
 
 const map = new maplibregl.Map({
   container: "map",
   center: [6.772, 46.205], zoom: 9.6, pitch: 0, bearing: 0, maxPitch: 80,
   attributionControl: { compact: true },
+  // 3x phone screens render 2.25x the pixels of 2x for no visible gain on photos and terrain
+  pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+  fadeDuration: 200,
   style: {
     version: 8,
     glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
@@ -51,11 +76,15 @@ const map = new maplibregl.Map({
       demHillshade: { type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 14, tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"] },
     },
     layers: [
-      { id: "satellite", type: "raster", source: "satellite", paint: { "raster-saturation": -0.1, "raster-contrast": 0.05 } },
-      { id: "hillshade", type: "hillshade", source: "demHillshade", paint: { "hillshade-exaggeration": 0.25, "hillshade-shadow-color": "#1b2a3a" } },
+      { id: "satellite", type: "raster", source: "satellite", paint: { "raster-fade-duration": 200 } },
+      { id: "snow-cover", type: "color-relief", source: "demHillshade", paint: { "color-relief-color": SNOW_COVER } },
+      // light from the top left (warm) and shadows towards the bottom right (cool), like the app's cards
+      { id: "hillshade", type: "hillshade", source: "demHillshade",
+        paint: { "hillshade-exaggeration": 0.5, "hillshade-illumination-direction": 315, "hillshade-shadow-color": THEMES.light.shadow,
+          "hillshade-highlight-color": THEMES.light.highlight, "hillshade-accent-color": THEMES.light.shadow } },
     ],
     terrain: { source: "dem", exaggeration: EXAGGERATION },
-    sky: { "sky-color": "#8fc3ff", "horizon-color": "#dbeeff", "fog-color": "#e8f2fb", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.4, "atmosphere-blend": 0.8 },
+    sky: THEMES.light.sky,
   },
 });
 map.touchPitch.enable();
@@ -82,30 +111,40 @@ function addAreaLayers() {
   map.addSource("stations", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addSource("selected", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
 
+  map.addSource("cabins", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+
+  // a soft groomed-snow glow under each run, then a crisp white edge
+  map.addLayer({ id: "piste-glow", type: "line", source: "area", filter: ["==", ["get", "kind"], "piste"],
+    layout: { "line-join": "round", "line-cap": "round" },
+    paint: { "line-color": "#ffffff", "line-opacity": 0.45, "line-blur": 3, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 4, 16, 18] } });
   map.addLayer({ id: "piste-casing", type: "line", source: "area", filter: ["==", ["get", "kind"], "piste"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": "rgba(255,255,255,0.85)", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 2, 16, 8] } });
+    paint: { "line-color": "rgba(255,255,255,0.95)", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 2.6, 16, 9] } });
   map.addLayer({ id: "pistes", type: "line", source: "area", filter: ["==", ["get", "kind"], "piste"],
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": pisteColor, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.2, 16, 5.5],
+    paint: { "line-color": pisteColor, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.6, 16, 6],
       "line-dasharray": ["case", ["in", ["get", "difficulty"], ["literal", ["freeride", "extreme", "expert"]]], ["literal", [2, 1.2]], ["literal", [1, 0]]] } });
   map.addLayer({ id: "selected-glow", type: "line", source: "selected",
     layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#fbbb21", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 6, 16, 14], "line-opacity": 0.9, "line-blur": 1 } });
   map.addLayer({ id: "lift-casing", type: "line", source: "area", filter: ["==", ["get", "kind"], "lift"],
-    paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 2.5, 16, 6] } });
+    paint: { "line-color": "rgba(255,255,255,0.9)", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 2.2, 16, 5.5] } });
   map.addLayer({ id: "lifts", type: "line", source: "area", filter: ["==", ["get", "kind"], "lift"],
-    paint: { "line-color": "#1b1f27", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.2, 16, 3] } });
-  map.addLayer({ id: "stations", type: "circle", source: "stations", minzoom: 11.5,
-    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 11.5, 2.5, 16, 6], "circle-color": "#1b1f27", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
+    paint: { "line-color": THEMES.light.ink, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1, 16, 2.4] } });
+  map.addLayer({ id: "stations", type: "circle", source: "stations", minzoom: 12.8,
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12.8, 2, 16, 5], "circle-color": THEMES.light.ink,
+      "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
+  map.addLayer({ id: "cabins", type: "circle", source: "cabins", minzoom: 12,
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 1.8, 16, 4.5], "circle-color": THEMES.light.ink,
+      "circle-stroke-color": "#ffffff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 12, 0.8, 16, 1.6] } });
   map.addLayer({ id: "lift-labels", type: "symbol", source: "area", minzoom: 13, filter: ["all", ["==", ["get", "kind"], "lift"], ["has", "name"]],
     layout: { "symbol-placement": "line-center", "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-keep-upright": true },
-    paint: { "text-color": "#1b1f27", "text-halo-color": "#fff", "text-halo-width": 2 } });
+    paint: { "text-color": THEMES.light.ink, "text-halo-color": THEMES.light.halo, "text-halo-width": 2 } });
   map.addLayer({ id: "piste-labels", type: "symbol", source: "area", minzoom: 14.2, filter: ["all", ["==", ["get", "kind"], "piste"], ["has", "name"]],
     layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 11, "symbol-spacing": 400 },
     paint: { "text-color": pisteColor, "text-halo-color": "#fff", "text-halo-width": 1.8 } });
   const peakLayout = (size) => ({ "text-field": ["format", ["concat", "▲ ", ["get", "name"]], {}, "\n", {}, ["concat", ["to-string", ["get", "ele"]], " m"], { "font-scale": 0.85 }],
       "text-font": ["Noto Sans Bold"], "text-size": size, "text-anchor": "bottom", "symbol-sort-key": ["-", 0, ["get", "ele"]], "text-padding": 14 });
-  const peakPaint = { "text-color": "#fff", "text-halo-color": "rgba(40,30,20,0.85)", "text-halo-width": 1.6 };
+  const peakPaint = { "text-color": THEMES.light.ink, "text-halo-color": THEMES.light.halo, "text-halo-width": 1.8 };
   map.addLayer({ id: "peaks", type: "symbol", source: "area", minzoom: 10.5, filter: ["all", ["==", ["get", "kind"], "peak"], [">=", ["get", "ele"], 2200]], layout: peakLayout(12), paint: peakPaint });
   map.addLayer({ id: "peaks-minor", type: "symbol", source: "area", minzoom: 13.2, filter: ["all", ["==", ["get", "kind"], "peak"], ["<", ["get", "ele"], 2200]], layout: peakLayout(11), paint: peakPaint });
 }
@@ -116,7 +155,7 @@ function areaWidthM(b) { return (b[2] - b[0]) * 111320 * Math.cos(((b[1] + b[3])
 function addCloudLayer() {
   clouds = new CloudShadowLayer();
   const b = AREAS[state.area].bounds, pad = 0.08;
-  map.addSource("clouds", { type: "canvas", canvas: clouds.canvas, animate: true,
+  map.addSource("clouds", { type: "canvas", canvas: clouds.canvas, animate: false,
     coordinates: [[b[0] - pad, b[3] + pad], [b[2] + pad, b[3] + pad], [b[2] + pad, b[1] - pad], [b[0] - pad, b[1] - pad]] });
   map.addLayer({ id: "clouds", type: "raster", source: "clouds", paint: { "raster-opacity": 1, "raster-fade-duration": 0 } }, "piste-casing");
 }
@@ -143,7 +182,10 @@ function renderCams() {
     el.innerHTML = '<span class="dot"></span>';
     el.style.display = show ? "block" : "none";
     el.addEventListener("click", (e) => { e.stopPropagation(); openCam(cam); });
-    const marker = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([cam.lng, cam.lat]).addTo(map);
+    // fully visible even when a ridge covers the spot (the occlusion test flips near ridges and made the tiles flicker),
+    // and positioned to the subpixel so they glide with the camera instead of jumping between pixels
+    const marker = new maplibregl.Marker({ element: el, anchor: "bottom", opacity: "1", opacityWhenCovered: "1", subpixelPositioning: true })
+      .setLngLat([cam.lng, cam.lat]).addTo(map);
     state.markers.push(marker);
   }
 }
@@ -258,6 +300,7 @@ function pointAt(path, dist) {
 function bearing(a, b) { const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r);
   const x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r); return (Math.atan2(y, x) / r + 360) % 360; }
 function ride(feature) {
+  state.flyToken++;
   const path = densify(feature.geometry.coordinates);
   const duration = Math.min(22000, Math.max(8000, path.total * 6));
   select(feature);
@@ -298,6 +341,65 @@ function openLiftList() {
   });
 }
 
+// ---------- look: winter grading and light/dark theme ----------
+function applyLook() {
+  const t = THEMES[state.theme], w = state.winter;
+  map.setPaintProperty("satellite", "raster-saturation", w ? -0.35 : -0.1);
+  map.setPaintProperty("satellite", "raster-brightness-min", w ? 0.08 : 0);
+  map.setPaintProperty("satellite", "raster-brightness-max", t.brightnessMax);
+  map.setPaintProperty("satellite", "raster-contrast", w ? 0.12 : 0.05);
+  map.setLayoutProperty("snow-cover", "visibility", w ? "visible" : "none");
+  map.setPaintProperty("hillshade", "hillshade-shadow-color", t.shadow);
+  map.setPaintProperty("hillshade", "hillshade-accent-color", t.shadow);
+  map.setPaintProperty("hillshade", "hillshade-highlight-color", t.highlight);
+  map.setSky(t.sky);
+  map.setPaintProperty("lifts", "line-color", t.ink);
+  ["stations", "cabins"].forEach((id) => map.setPaintProperty(id, "circle-color", t.ink));
+  ["lift-labels", "peaks", "peaks-minor"].forEach((id) => { map.setPaintProperty(id, "text-color", t.ink); map.setPaintProperty(id, "text-halo-color", t.halo); });
+  document.documentElement.classList.toggle("dark", state.theme === "dark");
+}
+
+// ---------- ambient motion: drifting cloud shadows and moving lift cabins ----------
+/*
+ * One slow ticker instead of a render loop: the map only redraws when something moved (12 times a second), not 60
+ * times a second for as long as it is open; nothing runs while the page is hidden or the user moves the map.
+ */
+const AMBIENT_MS = 83, CABIN_TIME_LAPSE = 6;
+let cabinPaths = [], cabinsShown = false;
+function prepareCabins(fc) {
+  cabinPaths = fc.features
+    .filter((f) => f.properties.kind === "lift" && CABIN_LIFTS.includes(f.properties.liftType) && f.geometry.type === "LineString")
+    .map((f) => {
+      const p = densify(f.geometry.coordinates);
+      p.count = Math.max(2, Math.min(12, Math.round(p.total / 180)));
+      p.speed = f.properties.liftType === "chair_lift" ? 2.5 : 5; // m/s
+      return p;
+    });
+}
+function updateCabins(now) {
+  const source = map.getSource("cabins");
+  if (!source) return;
+  if (!state.cabins || map.getZoom() < 12) {
+    if (cabinsShown) source.setData({ type: "FeatureCollection", features: [] });
+    cabinsShown = false;
+    return;
+  }
+  const view = map.getBounds(), features = [], t = (now / 1000) * CABIN_TIME_LAPSE;
+  for (const p of cabinPaths) {
+    if (!view.contains(p.coords[0]) && !view.contains(p.coords[p.coords.length - 1])) continue;
+    const spacing = p.total / p.count, offset = (t * p.speed) % spacing;
+    for (let i = 0; i < p.count; i++) features.push({ type: "Feature", geometry: { type: "Point", coordinates: pointAt(p, offset + i * spacing) }, properties: {} });
+  }
+  source.setData({ type: "FeatureCollection", features });
+  cabinsShown = features.length > 0;
+}
+setInterval(() => {
+  if (document.hidden || !map.loaded() || map.isMoving()) return;
+  const now = performance.now();
+  if (clouds?.visible && clouds.step(now)) { const src = map.getSource("clouds"); src.play(); src.pause(); }
+  updateCabins(now);
+}, AMBIENT_MS);
+
 // ---------- area switching ----------
 async function setArea(key, fly = true) {
   stopRide(); closeSheet();
@@ -306,6 +408,7 @@ async function setArea(key, fly = true) {
   const fc = state.data[key];
   map.getSource("area").setData(fc);
   map.getSource("stations").setData(stationsOf(fc));
+  prepareCabins(fc);
   const b = a.bounds, pad = 0.08;
   map.getSource("clouds").setCoordinates([[b[0] - pad, b[3] + pad], [b[2] + pad, b[3] + pad], [b[2] + pad, b[1] - pad], [b[0] - pad, b[1] - pad]]);
   applyCloudHour(state.cloudHour);
@@ -317,7 +420,14 @@ async function setArea(key, fly = true) {
   $("btnLifts").title = `Liftliste (${count("lift")})`;
   renderCams();
   notify("onAreaChanged", { area: key, name: a.name, pistes: count("piste"), lifts: count("lift"), livecams: cams });
-  if (fly) map.flyTo({ center: a.center, zoom: a.zoom, pitch: state.is3d ? a.pitch : 0, bearing: a.bearing, duration: 3500, essential: true });
+  if (fly) {
+    const token = ++state.flyToken;
+    map.flyTo({ center: a.center, zoom: a.zoom, pitch: state.is3d ? a.pitch : 0, bearing: a.bearing, duration: 3500, essential: true });
+    // a slow drone-like turn after arriving; any touch or other camera move ends it
+    map.once("moveend", () => {
+      if (token === state.flyToken && !state.ride) map.easeTo({ bearing: a.bearing + 14, duration: 16000, easing: (x) => x });
+    });
+  }
 }
 
 // ---------- controls ----------
@@ -335,15 +445,11 @@ $("btnLayers").onclick = () => $("layersPanel").classList.toggle("open");
 $("btnLifts").onclick = openLiftList;
 document.querySelectorAll("[data-layer]").forEach((cb) => cb.onchange = () => {
   const on = cb.checked, vis = on ? "visible" : "none";
-  const groups = { pistes: ["piste-casing", "pistes", "piste-labels"], lifts: ["lift-casing", "lifts", "stations", "lift-labels"], peaks: ["peaks", "peaks-minor"], clouds: ["clouds"] };
+  const groups = { pistes: ["piste-glow", "piste-casing", "pistes", "piste-labels"], lifts: ["lift-casing", "lifts", "stations", "cabins", "lift-labels"], peaks: ["peaks", "peaks-minor"], clouds: ["clouds"] };
   switch (cb.dataset.layer) {
     case "livecams": state.markers.forEach((m) => m.getElement().style.display = on ? "block" : "none"); break;
     case "clouds": clouds.visible = on; $("cloudsBar").classList.toggle("hidden", !on); map.setLayoutProperty("clouds", "visibility", vis); break;
-    case "winter":
-      map.setPaintProperty("satellite", "raster-saturation", on ? -0.75 : -0.1);
-      map.setPaintProperty("satellite", "raster-brightness-min", on ? 0.35 : 0);
-      map.setPaintProperty("satellite", "raster-contrast", on ? 0.15 : 0.05);
-      break;
+    case "winter": state.winter = on; applyLook(); break;
     default: groups[cb.dataset.layer].forEach((id) => map.setLayoutProperty(id, "visibility", vis));
   }
 });
@@ -352,6 +458,7 @@ $("cloudsTime").oninput = (e) => applyCloudHour(+e.target.value);
 // ---------- boot ----------
 map.on("load", async () => {
   addAreaLayers();
+  applyLook();
   const [cams, cloudSample] = await Promise.all([loadJson("data/livecams.json"), loadJson("data/clouds_sample.json")]);
   state.cams = cams;
   cloudProvider = new CloudShadowProvider(cloudSample);
@@ -361,7 +468,7 @@ map.on("load", async () => {
   await setArea(AREAS[initial] ? initial : state.area, !PARAMS.get("focus"));
   if (PARAMS.get("focus")) { const [lng, lat, zoom] = PARAMS.get("focus").split(",").map(Number); skiMap.focus(lng, lat, zoom || 13.2); }
   notify("onReady", { areas: Object.keys(AREAS) });
-  // the animated cloud canvas keeps the map from ever becoming "idle", so poll tile loading instead
+  // the ambient ticker redraws the map a few times a second, so poll tile loading instead of waiting for "idle"
   const started = Date.now();
   const waitTiles = setInterval(() => { if (map.areTilesLoaded() || Date.now() - started > 8000) { clearInterval(waitTiles); $("loading").classList.add("done"); } }, 300);
 });
@@ -370,9 +477,10 @@ map.on("error", (e) => console.warn("map error", e.error?.message || e));
 // ---------- API for the native host ----------
 window.skiMap = {
   setArea: (key) => AREAS[key] ? setArea(key) : null,
-  focus: (lng, lat, zoom = 13.2, pitch = 64, bearing = null) => { stopRide(); map.flyTo({ center: [lng, lat], zoom, pitch: state.is3d ? pitch : 0, bearing: bearing ?? map.getBearing(), duration: 2600, essential: true }); },
+  focus: (lng, lat, zoom = 13.2, pitch = 64, bearing = null) => { stopRide(); state.flyToken++; map.flyTo({ center: [lng, lat], zoom, pitch: state.is3d ? pitch : 0, bearing: bearing ?? map.getBearing(), duration: 2600, essential: true }); },
   set3d: (on) => { if (state.is3d !== !!on) $("btn3d").click(); },
   resetNorth: () => map.easeTo({ bearing: 0, duration: 600 }),
+  setTheme: (dark) => { state.theme = dark ? "dark" : "light"; if (map.loaded()) applyLook(); },
   setLayer: (name, on) => { const cb = document.querySelector(`[data-layer="${name}"]`); if (cb && cb.checked !== !!on) { cb.checked = !!on; cb.onchange(); } },
   setCloudHour: (i) => { $("cloudsTime").value = i; applyCloudHour(+i); },
   clearSelection: () => { stopRide(); select(null); },

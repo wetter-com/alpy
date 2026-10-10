@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Welcome carousel -->
+    <string name="ski_planner_welcome_slide_plan_title">Scopri dove sciare domani.</string>
+    <string name="ski_planner_welcome_slide_plan_text">Un piano chiaro ogni sera. Cosa è cambiato, ogni mattina.</string>
+    <string name="ski_planner_welcome_slide_morning_title">Svegliati sapendo cosa è cambiato.</string>
+    <string name="ski_planner_welcome_slide_morning_text">Alle 06:30: neve fresca, impianti e vento da ieri sera, nient\'altro.</string>
+    <string name="ski_planner_welcome_slide_snow_title">Trova la neve migliore.</string>
+    <string name="ski_planner_welcome_slide_snow_text">Confronta i comprensori per neve fresca, impianti aperti e tempo di viaggio, per tutto il tuo gruppo.</string>
+    <string name="ski_planner_welcome_slide_map_title">Guarda la montagna in 3D.</string>
+    <string name="ski_planner_welcome_slide_map_text">Piste, impianti, webcam e ombre delle nuvole, ora per ora.</string>
+    <string name="ski_planner_welcome_get_started">Inizia</string>
+    <string name="ski_planner_welcome_have_account">Ho già un account</string>
+    <string name="ski_planner_welcome_slide_position">Immagine %1$d di %2$d</string>
+
+    <!-- Set-up steps -->
+    <string name="ski_planner_onboarding_step_of">Configurazione · passo %1$d di %2$d</string>
+    <string name="ski_planner_onboarding_continue">Continua</string>
+    <string name="ski_planner_onboarding_back">Indietro</string>
+    <string name="ski_planner_onboarding_trip_title">Dove vai?</string>
+    <string name="ski_planner_onboarding_trip_subtitle">Pianifichiamo ogni giornata sugli sci attorno a questo comprensorio.</string>
+    <string name="ski_planner_onboarding_no_trip">Nessun viaggio per ora, mostrami la neve</string>
+    <string name="ski_planner_onboarding_when">Quando?</string>
+    <string name="ski_planner_onboarding_tomorrow">Domani</string>
+    <string name="ski_planner_onboarding_this_weekend">Questo weekend</string>
+    <plurals name="ski_planner_onboarding_in_days">
+        <item quantity="one">Tra %1$d giorno</item>
+        <item quantity="many">Tra %1$d giorni</item>
+        <item quantity="other">Tra %1$d giorni</item>
+    </plurals>
+    <string name="ski_planner_onboarding_starts">Inizio: %1$s</string>
+    <string name="ski_planner_onboarding_ski_days">Giornate sugli sci</string>
+    <string name="ski_planner_onboarding_resort">Comprensorio</string>
+    <string name="ski_planner_onboarding_search_ski_areas">Cerca comprensori</string>
+    <string name="ski_planner_onboarding_group_title">Chi viene?</string>
+    <string name="ski_planner_onboarding_group_subtitle">Scegliamo comprensori e piste in base al livello di tutti.</string>
+    <string name="ski_planner_onboarding_group_size">Persone nel gruppo</string>
+    <string name="ski_planner_onboarding_skill_levels">Livelli nel gruppo</string>
+    <string name="ski_planner_onboarding_skill_beginner">Principiante</string>
+    <string name="ski_planner_onboarding_skill_beginner_text">Piste blu, larghe e dolci</string>
+    <string name="ski_planner_onboarding_skill_intermediate">Intermedio</string>
+    <string name="ski_planner_onboarding_skill_intermediate_text">Piste rosse con sicurezza</string>
+    <string name="ski_planner_onboarding_skill_advanced">Avanzato</string>
+    <string name="ski_planner_onboarding_skill_advanced_text">Piste nere, con ogni neve</string>
+    <string name="ski_planner_onboarding_skill_expert">Esperto</string>
+    <string name="ski_planner_onboarding_skill_expert_text">Fuoripista e terreno ripido</string>
+    <string name="ski_planner_onboarding_stepper_fewer">Meno: %1$s</string>
+    <string name="ski_planner_onboarding_stepper_more">Più: %1$s</string>
+    <string name="ski_planner_onboarding_sample_title">Il tuo briefing serale</string>
+    <string name="ski_planner_onboarding_sample_subtitle">Ogni sera alle 19:00, un piano chiaro per domani.</string>
+    <string name="ski_planner_onboarding_explain_where">Dove</string>
+    <string name="ski_planner_onboarding_explain_where_text">Il comprensorio e il versante adatti al meteo di domani e al tuo gruppo.</string>
+    <string name="ski_planner_onboarding_explain_when">Quando</string>
+    <string name="ski_planner_onboarding_explain_when_text">Primo impianto, le ore migliori e quando partire da casa.</string>
+    <string name="ski_planner_onboarding_explain_why">Perché, e con quale certezza</string>
+    <string name="ski_planner_onboarding_explain_why_text">Su cosa si basa il piano e quanto sono aggiornati i dati.</string>
+    <string name="ski_planner_onboarding_notify_title">Ricevilo senza aprire l\'app</string>
+    <string name="ski_planner_onboarding_notify_subtitle">Due brevi notifiche. Puoi cambiarle in qualsiasi momento.</string>
+    <string name="ski_planner_onboarding_notify_turn_on">Attiva le notifiche</string>
+    <string name="ski_planner_onboarding_not_now">Non ora</string>
+    <string name="ski_planner_onboarding_evening_brief">Briefing serale</string>
+    <string name="ski_planner_onboarding_evening_brief_text">Ogni sera alle 19:00 · dove sciare domani</string>
+    <string name="ski_planner_onboarding_morning_update">Aggiornamento del mattino</string>
+    <string name="ski_planner_onboarding_morning_update_text">Ogni mattina sugli sci alle 06:30 · solo ciò che è cambiato durante la notte</string>
+
+    <!-- Ski area search -->
+    <string name="ski_planner_search_eyebrow">Comprensori wetter.com</string>
+    <string name="ski_planner_search_title">Trova il tuo comprensorio</string>
+    <string name="ski_planner_search_subtitle">Qualsiasi comprensorio per nome, o quelli vicino a te.</string>
+    <string name="ski_planner_search_hint">Comprensorio o località</string>
+    <string name="ski_planner_search_clear">Cancella ricerca</string>
+    <string name="ski_planner_search_no_results">Nessun comprensorio trovato: controlla l\'ortografia o cerca una località vicina.</string>
+    <string name="ski_planner_search_near_you">Vicino a te</string>
+    <string name="ski_planner_search_nearby_unavailable">Nessun comprensorio vicino a te al momento: cerca per nome qui sopra.</string>
+    <string name="ski_planner_search_location_rationale">Consenti la tua posizione approssimativa per vedere i comprensori vicino a te. Puoi sempre cercare per nome.</string>
+    <string name="ski_planner_search_allow_location">Consenti posizione</string>
+    <string name="ski_planner_search_country_distance">%1$s · a %2$d km</string>
+    <string name="ski_planner_search_loading">Caricamento…</string>
+    <string name="ski_planner_search_live">Live</string>
+</resources>

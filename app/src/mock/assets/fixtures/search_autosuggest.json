@@ -1,0 +1,170 @@
+{
+ "locations": [],
+ "videos": [],
+ "touristicRegions": [],
+ "livecams": [],
+ "skiAreas": [
+  {
+   "type": "skiAreas",
+   "title": "Saas-Almagell",
+   "id": "4143",
+   "normalized": {
+    "name": "saas-almagell",
+    "country": "schweiz"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Saas-Fee",
+   "id": "4129",
+   "normalized": {
+    "name": "saas-fee",
+    "country": "schweiz"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Saas-Grund – Hohsaas",
+   "id": "4067",
+   "normalized": {
+    "name": "saas-grund-–-hohsaas",
+    "country": "schweiz"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Macugnaga",
+   "id": "4318",
+   "normalized": {
+    "name": "macugnaga",
+    "country": "italien"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Saas-Balen",
+   "id": "69491",
+   "normalized": {
+    "name": "saas-balen",
+    "country": "schweiz"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Portes du Soleil",
+   "id": "4105",
+   "normalized": {
+    "name": "portes-du-soleil",
+    "country": "schweiz"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Via Lattea",
+   "id": "4316",
+   "normalized": {
+    "name": "via-lattea",
+    "country": "italien"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Ischgl",
+   "id": "3131",
+   "normalized": {
+    "name": "ischgl",
+    "country": "oesterreich"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Sölden",
+   "id": "3145",
+   "normalized": {
+    "name": "sölden",
+    "country": "oesterreich"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Kitzbühel",
+   "id": "3355",
+   "normalized": {
+    "name": "kitzbühel",
+    "country": "oesterreich"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Zermatt",
+   "id": "3001",
+   "normalized": {
+    "name": "zermatt",
+    "country": "schweiz"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "St. Moritz - Corviglia",
+   "id": "3002",
+   "normalized": {
+    "name": "st.-moritz---corviglia",
+    "country": "schweiz"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Garmisch-Classic",
+   "id": "3003",
+   "normalized": {
+    "name": "garmisch-classic",
+    "country": "deutschland"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Mayrhofen - Penken",
+   "id": "3004",
+   "normalized": {
+    "name": "mayrhofen---penken",
+    "country": "oesterreich"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Hintertuxer Gletscher",
+   "id": "3005",
+   "normalized": {
+    "name": "hintertuxer-gletscher",
+    "country": "oesterreich"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Saalbach Hinterglemm",
+   "id": "3006",
+   "normalized": {
+    "name": "saalbach-hinterglemm",
+    "country": "oesterreich"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Les 3 Vallées",
+   "id": "3007",
+   "normalized": {
+    "name": "les-3-vallées",
+    "country": "frankreich"
+   }
+  },
+  {
+   "type": "skiAreas",
+   "title": "Val Gardena",
+   "id": "3008",
+   "normalized": {
+    "name": "val-gardena",
+    "country": "italien"
+   }
+  }
+ ]
+}
