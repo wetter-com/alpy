@@ -57,7 +57,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -404,7 +403,7 @@ private fun StepScaffold(
                         val fill = animatedFill(done = step <= index)
                         Box(
                             Modifier.weight(1f).height(5.dp).clip(CircleShape)
-                                .background(Color.White.copy(alpha = PROGRESS_TRACK_ALPHA))
+                                .background(PlannerColors.inkFaint.copy(alpha = PROGRESS_TRACK_ALPHA))
                         ) {
                             Box(
                                 Modifier.fillMaxWidth(fill).height(5.dp).clip(CircleShape).background(PlannerColors.ink)
@@ -622,7 +621,7 @@ private fun NotifyOption(title: String, subtitle: String, checked: Boolean, onCh
 private const val STEP_COUNT = 4
 private const val DEFAULT_GROUP_SIZE = 4
 private const val IN_TEN_DAYS = 10
-private const val PROGRESS_TRACK_ALPHA = 0.7f
+private const val PROGRESS_TRACK_ALPHA = 0.35f
 
 /** The pinned buttons sit on a fade from transparent to the page colour. */
 private const val CTA_FADE_END = 0.35f
