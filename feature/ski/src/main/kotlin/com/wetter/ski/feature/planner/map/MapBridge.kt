@@ -192,7 +192,8 @@ class MapBridge {
         @SuppressLint("SetJavaScriptEnabled")
         fun createWebView(context: Context, bridge: MapBridge): WebView {
             val loader = WebViewAssetLoader.Builder().setDomain(ASSET_HOST)
-                .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
+                .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context))
+                .addPathHandler("/livecam/", LivecamImagesHandler()).build()
             return WebView(context).apply {
                 // MATCH_PARENT matters: with the default wrap_content height the page's viewport is 0 px high
                 layoutParams = ViewGroup.LayoutParams(

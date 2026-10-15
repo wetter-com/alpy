@@ -4,6 +4,7 @@ import com.wetter.ski.feature.data.SkiAreaRepository
 import com.wetter.ski.feature.list.SkiAreaCardMapper
 import com.wetter.ski.feature.list.SkiAreaListViewModel
 import com.wetter.ski.feature.planner.PlannerViewModel
+import com.wetter.ski.feature.planner.data.LivecamRepository
 import com.wetter.ski.feature.planner.data.MockPlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerStore
@@ -25,6 +26,7 @@ val skiFeatureModule: Module = module {
     // ski planner (alpy design), mocked data until the API exists
     single<PlannerRepository> { MockPlannerRepository { get<PlannerStore>().settings.value.pickedSkiAreas.values } }
     single { SkiAreaSearchRepository(get()) }
+    single { LivecamRepository(get()) }
     viewModelOf(::SkiAreaSearchViewModel)
     single { PlannerStore(androidContext()) }
     single { BriefScheduler(androidContext()) }

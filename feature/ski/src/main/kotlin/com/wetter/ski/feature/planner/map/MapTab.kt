@@ -2,6 +2,7 @@
 
 package com.wetter.ski.feature.planner.map
 
+import android.util.Base64
 import android.view.ViewGroup
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -75,6 +76,7 @@ import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.consent.MapConsentPlaceholder
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.data.LiftKind
+import com.wetter.ski.feature.planner.data.LivecamRepository
 import com.wetter.ski.feature.planner.data.MockSkiData
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.WeatherState
@@ -95,6 +97,7 @@ import com.wetter.ski.feature.planner.designsystem.snowfall
 import com.wetter.ski.feature.planner.preview.PlannerPreview
 import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import kotlinx.coroutines.delay
+import kotlinx.serialization.json.Json
 import org.koin.compose.koinInject
 
 /**
@@ -149,6 +152,17 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     var liftsOpen by rememberSaveable { mutableStateOf(false) }
     val layers = bridge.layers
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+
+    // the wetter.com livecams near the resort (matlocq livecams/nearby); the page keeps its demo cams without them
+    val livecams: LivecamRepository = koinInject()
+    LaunchedEffect(bridge.ready, selected.id) {
+        if (!bridge.ready) return@LaunchedEffect
+        val cams = livecams.nearby(selected.latitude, selected.longitude)
+        if (cams.isNotEmpty()) {
+            val json = LivecamJson.encodeToString(cams).toByteArray(Charsets.UTF_8)
+            bridge.call("setLivecams('${Base64.encodeToString(json, Base64.NO_WRAP)}')")
+        }
+    }
 
     // a new page starts with its own defaults: give it the layers the switches show
     LaunchedEffect(bridge.ready) {
@@ -887,3 +901,5 @@ private fun LivecamSheetPreview() {
         }
     }
 }
+
+private val LivecamJson = Json { encodeDefaults = true }

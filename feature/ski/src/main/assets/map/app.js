@@ -49,7 +49,7 @@ const LIFT_TYPE = {
 };
 const LIFT_ORDER = ["cable_car", "funicular", "gondola", "mixed_lift", "chair_lift", "t-bar", "j-bar", "drag_lift", "platter", "rope_tow", "magic_carpet"];
 
-const state = { area: "portes-du-soleil", data: {}, cams: [], selected: null, is3d: true, ride: null, cloudHour: 0,
+const state = { area: "portes-du-soleil", data: {}, cams: [], apiCams: {}, selected: null, is3d: true, ride: null, cloudHour: 0,
   winter: true, theme: "light", cabins: true, flyToken: 0 };
 const $ = (id) => document.getElementById(id);
 
@@ -158,8 +158,45 @@ function addAreaLayers() {
  */
 function addLivecamLayer() {
   map.addLayer({ id: "livecams", type: "symbol", source: "livecams",
-    layout: { "icon-image": "livecam-pin", "icon-anchor": "bottom", "icon-allow-overlap": true, "icon-ignore-placement": true,
-      "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.7, 14, 1] } });
+    // the cam's own photo tile once it has loaded, the camera pin until then
+    layout: { "icon-image": ["coalesce", ["image", ["get", "icon"]], ["image", "livecam-pin"]], "icon-anchor": "bottom",
+      "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.75, 14, 1] } });
+}
+
+/*
+ * Photo tiles (the look the livecams had as HTML markers): the cam's thumbnail in a white rounded frame with a red
+ * live dot and a pointer, drawn into the map like the pin. The thumbnail comes from the app (`/livecam/...`, same
+ * origin), because the image CDN does not allow the page to draw its photos.
+ */
+const TILE = 46, TILE_BORDER = 3, TILE_RADIUS = 13;
+const camPhotoId = (cam) => (cam.thumbnail.match(/variants\/([A-Za-z0-9]+)\//) || [])[1] || null;
+async function loadCamTile(cam) {
+  const key = `cam-${cam.id}`, photo = camPhotoId(cam);
+  if (!photo || map.hasImage(key)) return false;
+  try {
+    const { data } = await map.loadImage(`/livecam/${photo}/200_200.jpg`);
+    if (!map.hasImage(key)) map.addImage(key, camTile(data), { pixelRatio: PIN_RATIO });
+    return true;
+  } catch (e) { return false; }
+}
+function camTile(img) {
+  const s = PIN_RATIO, size = TILE * s, h = (TILE + 10) * s, c = document.createElement("canvas");
+  c.width = size + 8 * s; c.height = h + 4 * s;
+  const g = c.getContext("2d"), x = 4 * s, y = 2 * s, b = TILE_BORDER * s, r = TILE_RADIUS * s;
+  g.shadowColor = "rgba(20,33,58,0.4)"; g.shadowBlur = 8 * s; g.shadowOffsetY = 2 * s;
+  g.fillStyle = "#ffffff";
+  g.beginPath(); g.roundRect(x, y, size, size, r); g.fill();
+  g.beginPath(); g.moveTo(x + size / 2 - 7 * s, y + size - 1); g.lineTo(x + size / 2, y + size + 8 * s); g.lineTo(x + size / 2 + 7 * s, y + size - 1); g.fill();
+  g.shadowColor = "transparent";
+  // the photo, cropped to a square inside the frame
+  g.save(); g.beginPath(); g.roundRect(x + b, y + b, size - 2 * b, size - 2 * b, r - b); g.clip();
+  const side = Math.min(img.width, img.height);
+  g.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, x + b, y + b, size - 2 * b, size - 2 * b);
+  g.restore();
+  // live dot
+  g.fillStyle = "#e0343b"; g.strokeStyle = "#ffffff"; g.lineWidth = 2 * s;
+  g.beginPath(); g.arc(x + size - 3 * s, y + 3 * s, 6 * s, 0, Math.PI * 2); g.fill(); g.stroke();
+  return g.getImageData(0, 0, c.width, c.height);
 }
 const PIN_RATIO = 2;
 /** The livecam pin: a white rounded tile with a navy camera, a red live dot and a pointer, like the app's glass tiles. */
@@ -207,9 +244,25 @@ function applyCloudHour(i) {
 // ---------- livecams ----------
 const camImage = (pattern, w, h) => pattern.replace("<<WIDTH>>", w).replace("<<HEIGHT>>", h);
 function renderCams() {
-  const cams = state.cams.filter((c) => c.area === state.area);
-  map.getSource("livecams")?.setData({ type: "FeatureCollection",
-    features: cams.map((c) => ({ type: "Feature", geometry: { type: "Point", coordinates: [c.lng, c.lat] }, properties: { id: c.id } })) });
+  const fromApi = state.apiCams[state.area] || [];
+  const cams = fromApi.length ? fromApi : state.cams.filter((c) => c.area === state.area);
+  const show = () => map.getSource("livecams")?.setData({ type: "FeatureCollection",
+    features: cams.map((c) => ({ type: "Feature", geometry: { type: "Point", coordinates: [c.lng, c.lat] },
+      properties: { id: c.id, icon: `cam-${c.id}` } })) });
+  show();
+  // lay the symbols out again once the photos are there (the layer then uses them instead of the pin)
+  Promise.all(cams.map(loadCamTile)).then((added) => { if (added.some(Boolean)) show(); });
+}
+
+/** The app's livecams near the resort (wetter.com matlocq `livecams/nearby`), Base64 JSON; replace the demo cams. */
+function setLivecams(base64) {
+  const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
+  const [w, south, e, north] = AREAS[state.area].bounds;
+  const inArea = (c) => c.lng >= w && c.lng <= e && c.lat >= south && c.lat <= north;
+  // only cams inside the ski area; without any the page keeps its own cams for the area
+  const cams = JSON.parse(new TextDecoder().decode(bytes)).filter(inArea).map((c) => ({ ...c, area: state.area, demo: false }));
+  state.apiCams[state.area] = cams;
+  renderCams();
 }
 let camTimer;
 function openCam(cam) {
@@ -295,7 +348,7 @@ map.on("click", (e) => {
   if (state.ride) return stopRide();
   const box = [[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]];
   const cam = map.getLayer("livecams") && map.queryRenderedFeatures(e.point, { layers: ["livecams"] })[0];
-  if (cam) return openCam(state.cams.find((c) => c.id === cam.properties.id));
+  if (cam) return openCam([...(state.apiCams[state.area] || []), ...state.cams].find((c) => c.id === cam.properties.id));
   const hits = map.queryRenderedFeatures(box, { layers: ["lifts", "pistes"] });
   const f = hits.find((h) => h.layer.id === "lifts") || hits[0];
   if (f) showFeature(f);
@@ -505,6 +558,7 @@ window.skiMap = {
   focus: (lng, lat, zoom = 13.2, pitch = 64, bearing = null) => { stopRide(); state.flyToken++; map.flyTo({ center: [lng, lat], zoom, pitch: state.is3d ? pitch : 0, bearing: bearing ?? map.getBearing(), duration: 2600, essential: true }); },
   set3d: (on) => { if (state.is3d !== !!on) $("btn3d").click(); },
   resetNorth: () => map.easeTo({ bearing: 0, duration: 600 }),
+  setLivecams: (base64) => setLivecams(base64),
   setTheme: (dark) => { state.theme = dark ? "dark" : "light"; if (map.loaded()) applyLook(); },
   setLayer: (name, on) => { const cb = document.querySelector(`[data-layer="${name}"]`); if (cb && cb.checked !== !!on) { cb.checked = !!on; cb.onchange(); } },
   setCloudHour: (i) => { $("cloudsTime").value = i; applyCloudHour(+i); },
