@@ -52,10 +52,6 @@ class PlannerPalette(
     val livecamBackdrop: Color,
     val liveBadge: Color,
     val mapButton: Color,
-    val markSkyTop: Color,
-    val markSun: Color,
-    val markMountain: Color,
-    val markShade: Color,
     val onPrimary: Color,
     val cardBorder: Color,
     val glass: Color,
@@ -108,11 +104,7 @@ val LightPalette = PlannerPalette(
     bestMatchGlow = Color(0xFFFFF0DA),
     livecamBackdrop = Color(0xFF1B2333),
     liveBadge = Color(0xFFE0343B),
-    mapButton = Color(0xF2FFFFFF), // app mark
-    markSkyTop = Color(0xFF3B5A8C),
-    markSun = Color(0xFFF6C35B),
-    markMountain = Color(0xFFF2D49B),
-    markShade = Color(0xFFC9DBF0),
+    mapButton = Color(0xF2FFFFFF),
     onPrimary = Color(0xFFFFFFFF), // text and icons on primary buttons and selected chips
     cardBorder = Color(0xFFFFFFFF), // hairline around cards
     glass = Color(0xFFFFFFFF), // frosted glass tint (used with alpha)
@@ -166,10 +158,6 @@ val DarkPalette = PlannerPalette(
     livecamBackdrop = Color(0xFF0B111C),
     liveBadge = Color(0xFFE0343B),
     mapButton = Color(0xF21A2436),
-    markSkyTop = Color(0xFF3B5A8C),
-    markSun = Color(0xFFF6C35B),
-    markMountain = Color(0xFFF2D49B),
-    markShade = Color(0xFFC9DBF0),
     onPrimary = Color(0xFF0F1829),
     cardBorder = Color(0x14FFFFFF),
     glass = Color(0xFF1A2436),
@@ -229,10 +217,6 @@ object PlannerColors {
     val livecamBackdrop: Color get() = palette.livecamBackdrop
     val liveBadge: Color get() = palette.liveBadge
     val mapButton: Color get() = palette.mapButton
-    val markSkyTop: Color get() = palette.markSkyTop
-    val markSun: Color get() = palette.markSun
-    val markMountain: Color get() = palette.markMountain
-    val markShade: Color get() = palette.markShade
     val onPrimary: Color get() = palette.onPrimary
     val cardBorder: Color get() = palette.cardBorder
     val glass: Color get() = palette.glass

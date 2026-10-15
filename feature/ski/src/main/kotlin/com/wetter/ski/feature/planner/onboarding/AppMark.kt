@@ -15,39 +15,65 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.wetter.ski.feature.planner.designsystem.LightPalette
-import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.preview.PlannerPreview
 
-/** Small app mark (mountain and sun) on the welcome photo. */
+/**
+ * Small app mark on the welcome photo, the same scene as the launcher icon: a golden-hour sky, the sun rising behind
+ * three ridges. No snow and no letters, so it fits any season and name.
+ */
 @Composable
 internal fun AppMark(modifier: Modifier) {
-    Canvas(
-        modifier.clip(RoundedCornerShape(12.dp))
-            .background(Brush.verticalGradient(listOf(PlannerColors.markSkyTop, LightPalette.primary)))
-    ) {
-        val w = size.width
-        val h = size.height
-        drawCircle(PlannerColors.markSun, w * 0.13f, Offset(w * 0.34f, h * 0.36f))
-        val mountain = Path().apply {
-            moveTo(w * 0.18f, h * 0.8f)
-            lineTo(w * 0.56f, h * 0.24f)
-            lineTo(w * 0.86f, h * 0.8f)
-            close()
+    Canvas(modifier.clip(RoundedCornerShape(12.dp)).background(Sky)) {
+        // icon coordinates (108 × 108 adaptive canvas) cropped to its visible middle (18…90)
+        fun x(v: Float) = (v - ICON_INSET) / ICON_VISIBLE * size.width
+        fun y(v: Float) = (v - ICON_INSET) / ICON_VISIBLE * size.height
+        val sun = Offset(x(58f), y(63f))
+        drawCircle(
+            Brush.radialGradient(listOf(SunGlow, Color.Transparent), sun, x(58f + 30f) - sun.x),
+            x(58f + 30f) - sun.x,
+            sun
+        )
+        drawCircle(Sun, x(58f + 13f) - sun.x, sun)
+        Ridges.forEach { (points, color) ->
+            val path = Path().apply {
+                moveTo(x(points.first().first), y(points.first().second))
+                points.drop(1).forEach { (px, py) -> lineTo(x(px), y(py)) }
+                lineTo(size.width * 2, size.height * 2)
+                lineTo(-size.width, size.height * 2)
+                close()
+            }
+            drawPath(path, color)
         }
-        drawPath(mountain, PlannerColors.markMountain)
-        val shade = Path().apply {
-            moveTo(w * 0.56f, h * 0.24f)
-            lineTo(w * 0.86f, h * 0.8f)
-            lineTo(w * 0.6f, h * 0.8f)
-            close()
-        }
-        drawPath(shade, PlannerColors.markShade)
     }
 }
+
+private const val ICON_INSET = 18f
+private const val ICON_VISIBLE = 72f
+
+private val Sky = Brush.verticalGradient(
+    0f to Color(0xFF16233F),
+    0.35f to Color(0xFF2E528F),
+    0.62f to Color(0xFFA0809A),
+    0.85f to Color(0xFFF4B278),
+)
+private val Sun = Color(0xFFFFD680)
+private val SunGlow = Color(0x80FFB45A)
+
+/** Far, middle and near ridge: lighter with distance, the nearest in the app's navy ink. */
+private val Ridges = listOf(
+    listOf(
+        0f to 74f, 14f to 68f, 26f to 71f, 40f to 62f, 52f to 67f, 66f to 60f, 80f to 66f, 94f to 61f, 108f to 66f,
+    ) to Color(0xFF7880AC),
+    listOf(
+        0f to 80f, 12f to 76f, 24f to 79f, 36f to 70f, 48f to 76f, 60f to 72f, 74f to 79f, 88f to 73f, 108f to 80f,
+    ) to Color(0xFF3A548A),
+    listOf(0f to 92f, 18f to 84f, 30f to 87f, 44f to 72f, 56f to 84f, 70f to 82f, 86f to 89f, 108f to 86f) to
+        Color(0xFF14213A),
+)
 
 @PreviewLightDark
 @Composable
