@@ -38,14 +38,16 @@ android {
         versionCode = setting("snowthority.versionCode", "SNOWTHORITY_VERSION_CODE", "1").toInt()
         versionName = setting("snowthority.versionName", "SNOWTHORITY_VERSION_NAME", "1.0.0")
 
-        fun field(name: String, key: String) = buildConfigField(
+        fun field(name: String, key: String, default: String = "") = buildConfigField(
             "String",
             name,
-            quoted(setting("snowthority.$key", "SNOWTHORITY_$name"))
+            quoted(setting("snowthority.$key", "SNOWTHORITY_$name", default))
         )
         field("MATLOCQ_TOKEN", "matlocq.token")
         field("MATLOCQ_APP_ID", "matlocq.appId")
-        field("UC_SETTINGS_ID", "usercentrics.settingsId")
+        // the ski app's own Usercentrics configuration (public in the app anyway);
+        // local.properties or CI can override it
+        field("UC_SETTINGS_ID", "usercentrics.settingsId", default = "tuNuGD2jOoF23j")
         field("UC_SETTINGS_ID_NON_DE", "usercentrics.settingsIdNonGermany")
         field("UC_SETTINGS_ID_PREMIUM", "usercentrics.settingsIdPremium")
         // comma-separated Usercentrics template IDs per purpose; empty = match the services by name

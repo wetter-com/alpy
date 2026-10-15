@@ -13,6 +13,7 @@ snowthority.matlocq.appId=
 
 # Usercentrics (privacy team creates the ski app's configurations: German, non-German, Premium).
 # Empty = the decision is only kept on the device (development).
+# default in app/build.gradle.kts: tuNuGD2jOoF23j (the ski app's CMP); set only to use another configuration
 snowthority.usercentrics.settingsId=
 snowthority.usercentrics.settingsIdNonGermany=
 snowthority.usercentrics.settingsIdPremium=
