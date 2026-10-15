@@ -1,5 +1,8 @@
 package com.wetter.ski.feature.planner
 
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -13,6 +16,14 @@ val DayNameFormat: DateTimeFormatter get() = DateTimeFormatter.ofPattern("EEEE",
 
 /** "Sat 10 Oct", "Sa. 10 Okt." */
 val ShortDateFormat: DateTimeFormatter get() = DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault())
+
+/** When saved data is from: "09:12" today, else "14 Oct, 09:12" ("14 Okt., 09:12"). */
+fun formatSavedAt(millis: Long, zone: ZoneId = ZoneId.systemDefault(), today: LocalDate = LocalDate.now(zone)): String {
+    val at = Instant.ofEpochMilli(millis).atZone(zone)
+    val time = at.format(DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault()))
+    if (at.toLocalDate() == today) return time
+    return "${at.format(DateTimeFormatter.ofPattern("d MMM", Locale.getDefault()))}, $time"
+}
 
 /** "Saturday, 10 Oct", "Samstag, 10 Okt." */
 val LongDateFormat: DateTimeFormatter get() = DateTimeFormatter.ofPattern("EEEE, d MMM", Locale.getDefault())

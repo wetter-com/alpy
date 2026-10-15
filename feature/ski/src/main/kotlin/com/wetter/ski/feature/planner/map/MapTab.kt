@@ -95,6 +95,8 @@ import com.wetter.ski.feature.planner.designsystem.WeatherGlyph
 import com.wetter.ski.feature.planner.designsystem.glass
 import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
 import com.wetter.ski.feature.planner.designsystem.snowfall
+import com.wetter.ski.feature.planner.offline.MapTileCache
+import com.wetter.ski.feature.planner.offline.rememberOnline
 import com.wetter.ski.feature.planner.preview.PlannerPreview
 import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import kotlinx.coroutines.delay
@@ -118,13 +120,14 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     }
     com.wetter.ski.feature.planner.designsystem.StatusBarIcons(dark = true) // misty winter sky behind the status bar
     val context = LocalContext.current
+    val tiles: MapTileCache = koinInject()
     val mapped = remember { viewModel.repository.resorts().filter { it.mapArea != null } }
     val selected = mapped.firstOrNull {
         it.id == (bridge.selectedId ?: viewModel.settings.value.trip?.resortId)
     } ?: mapped.first()
     // the WebView is created on the first visit and then kept by the main screen across tab switches
     val webView = remember(bridge, bridge.generation) {
-        (bridge.webView ?: MapBridge.createWebView(context, bridge)).also {
+        (bridge.webView ?: MapBridge.createWebView(context, bridge, tiles)).also {
             if (it.url == null) {
                 it.loadUrl(MapBridge.url(selected.mapArea!!, selected.longitude, selected.latitude, selected.mapZoom))
                 bridge.focusedId = selected.id
@@ -156,8 +159,9 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
 
     // the wetter.com livecams near the resort (matlocq livecams/nearby); the page keeps its demo cams without them
     val livecams: LivecamRepository = koinInject()
-    LaunchedEffect(bridge.ready, selected.id) {
-        if (!bridge.ready) return@LaunchedEffect
+    val online = rememberOnline()
+    LaunchedEffect(bridge.ready, selected.id, online) {
+        if (!bridge.ready || !online) return@LaunchedEffect
         val cams = livecams.nearby(selected.latitude, selected.longitude)
         if (cams.isNotEmpty()) {
             val json = LivecamJson.encodeToString(cams).toByteArray(Charsets.UTF_8)
@@ -169,8 +173,13 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     LaunchedEffect(bridge.ready) {
         if (bridge.ready) layers.forEach { (key, on) -> bridge.call("setLayer('$key', $on)") }
     }
-    LaunchedEffect(bridge.ready, settings.mapStyle) {
-        if (bridge.ready) bridge.call("setStyle('${settings.mapStyle.key}')")
+    // without a connection: the relief look, which needs only the terrain stored for the saved areas, and no livecams
+    // (live pictures)
+    LaunchedEffect(bridge.ready, settings.mapStyle, online) {
+        if (bridge.ready) bridge.call("setStyle('${(if (online) settings.mapStyle else MapStyle.RELIEF).key}')")
+    }
+    LaunchedEffect(bridge.ready, online) {
+        if (bridge.ready) bridge.call("setLayer('livecams', ${online && layers["livecams"] == true})")
     }
 
     // the map's own light or dark look follows the app theme
@@ -230,9 +239,12 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
             CloudPanel(
                 bridge.clouds,
                 onHour = { bridge.call("setCloudHour($it)") },
-                modifier = Modifier.align(
-                    Alignment.BottomCenter
-                ).padding(start = 16.dp, end = 16.dp, bottom = bottomInset + 4.dp),
+                modifier = Modifier.align(Alignment.BottomCenter).padding(
+                    start = 16.dp,
+                    end = 16.dp,
+                    // above the offline badge of the main screen
+                    bottom = bottomInset + 4.dp + if (online) 0.dp else OFFLINE_BADGE_SPACE,
+                ),
             )
         }
     }
@@ -780,6 +792,9 @@ private const val LIVECAM_REFRESH_MILLIS = 60_000L
 
 /** Time the page needs to load another area before the camera can move there. */
 private const val AREA_SWITCH_MILLIS = 400L
+
+/** Height of the main screen's offline badge plus its gap. */
+private val OFFLINE_BADGE_SPACE = 44.dp
 
 private val PreviewMapArea = MapArea(area = "zillertal", name = "Hochzillertal", pistes = 42, lifts = 21, livecams = 6)
 

@@ -1,8 +1,10 @@
 package com.wetter.ski.core.network
 
 import com.wetter.ski.core.common.LocaleMap
+import com.wetter.ski.core.host.NetworkStatus
 import com.wetter.ski.core.host.SkiHostConfigProvider
 import kotlinx.serialization.json.Json
+import okhttp3.Cache
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -23,7 +25,15 @@ val matlocqJson: Json = Json {
     isLenient = true
 }
 
-fun networkModule(config: MatlocqConfig, debugLogging: Boolean = false): Module = module {
+/**
+ * [cache]: answers are stored on the device and served from there without a connection (see [OfflineCacheInterceptor]);
+ * the connectivity comes from the host's [NetworkStatus], when it registers one.
+ */
+fun networkModule(
+    config: MatlocqConfig,
+    debugLogging: Boolean = false,
+    cache: HttpCacheConfig? = null,
+): Module = module {
     single { config }
     single { matlocqJson }
 
@@ -37,6 +47,12 @@ fun networkModule(config: MatlocqConfig, debugLogging: Boolean = false): Module 
                     LocaleMap.acceptLanguageFor(hostConfig.config.value.country)
                 },
             )
+        if (cache != null) {
+            val network = getOrNull<NetworkStatus>() ?: NetworkStatus.AlwaysOnline
+            builder.cache(Cache(cache.directory, cache.maxBytes))
+                .addInterceptor(OfflineCacheInterceptor({ network.online.value }, cache.maxStaleDays))
+                .addNetworkInterceptor(CacheableResponseInterceptor(cache.maxAgeSeconds))
+        }
         getOrNull<List<okhttp3.Interceptor>>(MATLOCQ_EXTRA_INTERCEPTORS)?.forEach { builder.addInterceptor(it) }
         if (debugLogging) {
             builder.addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC })

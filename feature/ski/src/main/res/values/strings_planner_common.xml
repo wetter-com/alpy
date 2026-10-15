@@ -4,4 +4,8 @@
     <string name="ski_planner_match_black_runs">%1$d %% black runs for the strong skiers</string>
     <string name="ski_planner_match_whole_group">Suits the whole group\'s skill range</string>
     <string name="ski_planner_match_snow_sure">Snow-sure up to %1$s</string>
+    <!-- offline: no connection, the saved places' data is shown -->
+    <string name="ski_planner_offline">Offline</string>
+    <string name="ski_planner_offline_saved_at">Updated %1$s</string>
+    <string name="ski_planner_offline_saved">Showing saved data</string>
 </resources>

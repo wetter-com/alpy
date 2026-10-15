@@ -57,6 +57,7 @@ import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PlannerTheme
 import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.map.MapBridge
+import com.wetter.ski.feature.planner.offline.MapTileCache
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -101,6 +102,7 @@ private fun MapWidgetConfigScreen(appWidgetId: Int, onSaved: () -> Unit) {
     val repository: PlannerRepository = koinInject()
     val store: PlannerStore = koinInject()
     val analytics: SkiAnalytics = koinInject()
+    val tiles: MapTileCache = koinInject()
     val context = LocalContext.current
     val widgets = remember { MapWidgetStore(context) }
     val mapped = remember { repository.resorts().filter { it.mapArea != null } }
@@ -112,7 +114,7 @@ private fun MapWidgetConfigScreen(appWidgetId: Int, onSaved: () -> Unit) {
     val scope = rememberCoroutineScope()
     val bridge = remember { MapBridge() }
     val webView = remember {
-        MapBridge.createWebView(context, bridge).also {
+        MapBridge.createWebView(context, bridge, tiles).also {
             val first = selected
             val zoom = first.mapZoom - OVERVIEW_ZOOM_OUT
             it.loadUrl(MapBridge.url(first.mapArea!!, first.longitude, first.latitude, zoom, snapshot = true))

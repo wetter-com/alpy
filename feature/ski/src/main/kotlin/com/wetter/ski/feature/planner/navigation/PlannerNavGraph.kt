@@ -11,6 +11,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -23,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
@@ -58,6 +60,8 @@ import com.wetter.ski.feature.planner.insights.InsightsScreen
 import com.wetter.ski.feature.planner.map.MapBridge
 import com.wetter.ski.feature.planner.map.MapTab
 import com.wetter.ski.feature.planner.notify.BriefNotifications
+import com.wetter.ski.feature.planner.offline.OfflineBadge
+import com.wetter.ski.feature.planner.offline.rememberOnline
 import com.wetter.ski.feature.planner.onboarding.OnboardingScreen
 import com.wetter.ski.feature.planner.preview.PlannerPreview
 import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
@@ -298,6 +302,12 @@ private fun MainScreen(
                 }
             }
             CompositionLocalProvider(LocalHazeState provides mainHaze) {
+                val savedAt by viewModel.offlineSavedAt.collectAsStateWithLifecycle()
+                OfflineBadge(
+                    visible = !rememberOnline(),
+                    savedAt = savedAt,
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bottomBarInset() + 8.dp),
+                )
                 FloatingNavBar(selectedTab, ::selectTab, Modifier.align(Alignment.BottomCenter))
             }
         }

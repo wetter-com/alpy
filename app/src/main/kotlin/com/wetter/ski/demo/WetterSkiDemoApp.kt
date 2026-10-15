@@ -11,6 +11,7 @@ import com.wetter.ski.core.consent.consentModule
 import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.LegalLinks
 import com.wetter.ski.core.host.SkiAnalytics
+import com.wetter.ski.core.network.HttpCacheConfig
 import com.wetter.ski.core.network.MatlocqConfig
 import com.wetter.ski.core.network.networkModule
 import com.wetter.ski.demo.host.demoHostModule
@@ -20,6 +21,7 @@ import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.dsl.module
+import java.io.File
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -37,6 +39,8 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
                 networkModule(
                     MatlocqConfig(BuildConfig.MATLOCQ_BASE_URL, BuildConfig.MATLOCQ_TOKEN, BuildConfig.MATLOCQ_APP_ID),
                     debugLogging = BuildConfig.DEBUG,
+                    // kept apart from the cache folder, which the system may clear: it is the offline data
+                    cache = HttpCacheConfig(File(noBackupFilesDir, "http/matlocq")),
                 ),
                 skiFeatureModule,
                 consentModule(consentConfig(), logoRes = R.drawable.launcher_artwork),

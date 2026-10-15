@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.webkit.WebViewAssetLoader
+import com.wetter.ski.feature.planner.offline.MapTileCache
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -202,11 +203,12 @@ class MapBridge {
             if (snapshot) append("&snapshot=1")
         }
 
+        /** [tiles]: the map's tiles, fonts and livecam photos load through the offline cache. */
         @SuppressLint("SetJavaScriptEnabled")
-        fun createWebView(context: Context, bridge: MapBridge): WebView {
+        fun createWebView(context: Context, bridge: MapBridge, tiles: MapTileCache): WebView {
             val loader = WebViewAssetLoader.Builder().setDomain(ASSET_HOST)
                 .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context))
-                .addPathHandler("/livecam/", LivecamImagesHandler()).build()
+                .addPathHandler("/livecam/", LivecamImagesHandler(tiles)).build()
             return WebView(context).apply {
                 // MATCH_PARENT matters: with the default wrap_content height the page's viewport is 0 px high
                 layoutParams = ViewGroup.LayoutParams(
@@ -232,7 +234,7 @@ class MapBridge {
                 if (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) {
                     WebView.setWebContentsDebuggingEnabled(true)
                 }
-                webViewClient = MapWebViewClient(loader, bridge)
+                webViewClient = MapWebViewClient(loader, tiles, bridge)
                 bridge.webView = this
             }
         }
@@ -244,15 +246,19 @@ private const val DEFAULT_FOCUS_ZOOM = 13.0
 /** Light sky blue behind the map while its tiles load (#DDEBFA). */
 private const val MAP_LOADING_BACKGROUND = 0xFFDDEBFA.toInt()
 
-/** Serves the bundled map from the assets; a crashed or killed renderer drops the page, which then loads again. */
+/**
+ * Serves the bundled map from the assets and its tiles from the offline cache; a crashed or killed renderer drops the
+ * page, which then loads again.
+ */
 // onRenderProcessGone is implemented below; the androidx.webkit check also reports the `: WebViewClient()` super call
 @SuppressLint("MissingOnRenderProcessGone")
 private class MapWebViewClient(
     private val loader: WebViewAssetLoader,
-    private val bridge: MapBridge
+    private val tiles: MapTileCache,
+    private val bridge: MapBridge,
 ) : WebViewClient() {
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-        loader.shouldInterceptRequest(request.url)
+        loader.shouldInterceptRequest(request.url) ?: tiles.intercept(request)
 
     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
         bridge.release()

@@ -1,6 +1,7 @@
 package com.wetter.ski.feature.planner
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.core.host.SkiEvent
 import com.wetter.ski.feature.planner.data.DemoPhase
@@ -12,7 +13,13 @@ import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.PlannerStore
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.Trip
+import com.wetter.ski.feature.planner.offline.OfflineSync
+import com.wetter.ski.feature.planner.offline.savedPlaceIds
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectIndexed
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.temporal.ChronoUnit
@@ -30,9 +37,22 @@ class PlannerViewModel(
     private val store: PlannerStore,
     private val scheduler: com.wetter.ski.feature.planner.notify.BriefScheduler,
     private val analytics: SkiAnalytics,
+    offlineSync: OfflineSync,
 ) : ViewModel() {
 
     val settings: StateFlow<PlannerSettings> = store.settings
+
+    /** When the saved places' data was last stored for offline use. */
+    val offlineSavedAt: StateFlow<Long?> = offlineSync.lastSync
+
+    init {
+        // the saved places' data is kept for the mountain: on start, and right after a place is saved
+        viewModelScope.launch {
+            store.settings.map { it.savedPlaceIds() }.distinctUntilChanged().collectIndexed { index, _ ->
+                offlineSync.schedule(placesChanged = index > 0)
+            }
+        }
+    }
 
     fun resort(id: String?): Resort? = id?.let(repository::resort)
 

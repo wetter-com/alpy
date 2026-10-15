@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.core.net.toUri
 import com.wetter.ski.core.host.HostDestination
 import com.wetter.ski.core.host.LocationProvider
+import com.wetter.ski.core.host.NetworkStatus
 import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.core.host.SkiHostCallbacks
 import com.wetter.ski.core.host.SkiHostConfig
@@ -28,6 +29,7 @@ val demoHostModule = module {
     single<SkiHostConfigProvider> { DemoHostConfigProvider() }
     single<LocationProvider> { AndroidLocationProvider(androidContext()) }
     single<SkiHostNavigator> { IntentHostNavigator(androidContext()) }
+    single<NetworkStatus> { AndroidNetworkStatus(androidContext()) }
     single<SkiHostCallbacks> { LoggingHostCallbacks() }
     single<SkiAnalytics> { FirebaseTracking(androidContext(), get(), MainScope()) }
 }

@@ -1,5 +1,6 @@
 package com.wetter.ski.feature.di
 
+import com.wetter.ski.core.host.NetworkStatus
 import com.wetter.ski.feature.data.SkiAreaRepository
 import com.wetter.ski.feature.list.SkiAreaCardMapper
 import com.wetter.ski.feature.list.SkiAreaListViewModel
@@ -10,11 +11,14 @@ import com.wetter.ski.feature.planner.data.PlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerStore
 import com.wetter.ski.feature.planner.data.SkiAreaSearchRepository
 import com.wetter.ski.feature.planner.notify.BriefScheduler
+import com.wetter.ski.feature.planner.offline.MapTileCache
+import com.wetter.ski.feature.planner.offline.OfflineSync
 import com.wetter.ski.feature.planner.search.SkiAreaSearchViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
+import java.io.File
 
 /** Koin module of the ski feature: repositories, mappers and ViewModels. */
 val skiFeatureModule: Module = module {
@@ -30,5 +34,13 @@ val skiFeatureModule: Module = module {
     viewModelOf(::SkiAreaSearchViewModel)
     single { PlannerStore(androidContext()) }
     single { BriefScheduler(androidContext()) }
+    // offline: the saved places' data and map terrain on the device (not in the cache folder, which the system clears)
+    single { OfflineSync(androidContext()) }
+    single {
+        MapTileCache(
+            File(androidContext().noBackupFilesDir, "http/map"),
+            getOrNull<NetworkStatus>() ?: NetworkStatus.AlwaysOnline,
+        )
+    }
     viewModelOf(::PlannerViewModel)
 }

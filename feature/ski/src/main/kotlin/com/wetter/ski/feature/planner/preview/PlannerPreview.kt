@@ -27,6 +27,7 @@ import com.wetter.ski.feature.planner.data.Trip
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PlannerTheme
 import com.wetter.ski.feature.planner.notify.BriefScheduler
+import com.wetter.ski.feature.planner.offline.OfflineSync
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.koin.compose.KoinApplicationPreview
@@ -71,6 +72,7 @@ fun rememberPreviewViewModel(settings: PlannerSettings = PreviewSettings): Plann
             store = PlannerStore(context, initial = settings),
             scheduler = BriefScheduler(context),
             analytics = PreviewAnalytics,
+            offlineSync = OfflineSync(context),
         )
     }
 }
