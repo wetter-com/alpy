@@ -24,6 +24,10 @@ import com.wetter.ski.feature.planner.data.WeatherState.SUNNY
 object MockSkiData {
     const val LIVE_RESORT_COUNT = 61
 
+    /** Summit highs of the outlook relative to today's summit temperature, and the day's range (mock values). */
+    private val DAY_HIGH_OFFSETS = listOf(-2, 0, -3, 1, 2, 0, -4)
+    private const val DAY_RANGE = 6
+
     val resorts: List<Resort> = listOf(
         Resort(
             id = "hochzillertal",
@@ -403,11 +407,14 @@ object MockSkiData {
         )
             .mapIndexed { i, (state, cm) ->
                 val date = java.time.LocalDate.now().plusDays(i - 1L)
+                val high = resort.temperatureSummit + DAY_HIGH_OFFSETS[i]
                 DayForecast(
                     date,
                     date.format(java.time.format.DateTimeFormatter.ofPattern("EEE", java.util.Locale.ENGLISH)),
                     state,
-                    cm
+                    cm,
+                    high = high,
+                    low = high - DAY_RANGE,
                 )
             },
         hours = (8..16).toList(),

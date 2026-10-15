@@ -32,4 +32,13 @@
         <item quantity="one">%1$d Tag</item>
         <item quantity="other">%1$d Tage</item>
     </plurals>
+    <string name="ski_planner_widget_map_name">3D-Karte</string>
+    <string name="ski_planner_widget_map_description">Dein Skigebiet in 3D, so wie du es magst, mit dem Wetter der nächsten Tage.</string>
+    <string name="ski_planner_widget_map_today">Heute</string>
+    <string name="ski_planner_widget_map_fresh">+%1$d cm Neuschnee</string>
+    <string name="ski_planner_widget_map_config_title">Karten-Widget</string>
+    <string name="ski_planner_widget_map_config_text">Wähle ein Skigebiet und richte die Ansicht so ein, wie sie dir gefällt. Das Widget zeigt sie mit dem Wetter der nächsten Tage.</string>
+    <string name="ski_planner_widget_map_config_hint">Ziehen, drehen und zoomen · das Schönste in die Mitte</string>
+    <string name="ski_planner_widget_map_config_save">Zum Startbildschirm hinzufügen</string>
+    <string name="ski_planner_widget_map_config_saving">Ansicht wird gespeichert …</string>
 </resources>

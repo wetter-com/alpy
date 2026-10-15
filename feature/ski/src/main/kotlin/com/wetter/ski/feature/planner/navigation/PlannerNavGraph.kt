@@ -198,6 +198,7 @@ private fun MainScreen(
     LaunchedEffect(deepLink) {
         val link = deepLink ?: return@LaunchedEffect
         val widgetResort = PlannerWidgets.resortId(link)
+        val widgetMap = PlannerWidgets.mapResortId(link)
         when {
             link == BriefNotifications.DESTINATION_EVENING || link == BriefNotifications.DESTINATION_MORNING -> {
                 val evening = link == BriefNotifications.DESTINATION_EVENING
@@ -208,6 +209,7 @@ private fun MainScreen(
                 )
             }
             link == PlannerWidgets.DESTINATION_BRIEF -> selectTab(PlannerTab.BRIEF)
+            widgetMap != null -> openMap(widgetMap)
             widgetResort != null -> {
                 selectTab(PlannerTab.RESORTS)
                 openResort(widgetResort, source = "widget")

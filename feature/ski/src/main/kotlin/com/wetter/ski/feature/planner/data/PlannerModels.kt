@@ -136,7 +136,15 @@ data class MorningUpdate(
     val leaveBy: String,
 )
 
-data class DayForecast(val date: java.time.LocalDate, val label: String, val state: WeatherState, val newSnowCm: Int)
+/** One day of the outlook; [high] and [low] are the summit temperatures in °C when known. */
+data class DayForecast(
+    val date: java.time.LocalDate,
+    val label: String,
+    val state: WeatherState,
+    val newSnowCm: Int,
+    val high: Int? = null,
+    val low: Int? = null,
+)
 
 /** Sun or shade in a zone, with one entry per hour of [Insights.hours] in [sun] (true = sun). */
 data class ZoneSun(val zone: String, val sun: List<Boolean>)

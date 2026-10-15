@@ -27,5 +27,26 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/ski_widget_snow_info" />
         </receiver>
+        <receiver
+            android:name="com.wetter.ski.feature.planner.widget.MapWidgetProvider"
+            android:exported="false"
+            android:label="@string/ski_planner_widget_map_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ski_widget_map_info" />
+        </receiver>
+        <!-- the launcher opens this set-up when the map widget is added or reconfigured, so it is exported -->
+        <activity
+            android:name="com.wetter.ski.feature.planner.widget.MapWidgetConfigActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/ski_planner_widget_map_config_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

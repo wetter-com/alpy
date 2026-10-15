@@ -21,13 +21,24 @@ import com.wetter.ski.feature.planner.designsystem.DarkPalette
 import com.wetter.ski.feature.planner.designsystem.drawWeatherGlyph
 import com.wetter.ski.feature.planner.notify.BriefNotifications
 
-/** The planner's home-screen widgets: trip ([TripWidgetProvider]) and snow report ([SnowWidgetProvider]). */
+/**
+ * The planner's home-screen widgets: trip ([TripWidgetProvider]), snow report ([SnowWidgetProvider]) and 3D map
+ * ([MapWidgetProvider]).
+ */
 object PlannerWidgets {
     /** Opens the Brief tab. */
     const val DESTINATION_BRIEF = "widget_brief"
     private const val RESORT_PREFIX = "widget_resort:"
 
+    private const val MAP_PREFIX = "widget_map:"
+
     fun resortDestination(resortId: String) = RESORT_PREFIX + resortId
+
+    /** Opens the 3D map at a resort. */
+    fun mapDestination(resortId: String) = MAP_PREFIX + resortId
+
+    /** The resort a map widget link opens, or null for other links. */
+    fun mapResortId(link: String): String? = link.takeIf { it.startsWith(MAP_PREFIX) }?.removePrefix(MAP_PREFIX)
 
     /** The resort a widget link opens, or null for other links. */
     fun resortId(link: String): String? = link.takeIf { it.startsWith(RESORT_PREFIX) }?.removePrefix(RESORT_PREFIX)
@@ -35,7 +46,11 @@ object PlannerWidgets {
     /** Redraws the planner widgets on the home screen, e.g. after the trip or the favourites changed. */
     fun refresh(context: Context) {
         val manager = AppWidgetManager.getInstance(context) ?: return
-        listOf(TripWidgetProvider::class.java, SnowWidgetProvider::class.java).forEach { provider ->
+        listOf(
+            TripWidgetProvider::class.java,
+            SnowWidgetProvider::class.java,
+            MapWidgetProvider::class.java
+        ).forEach { provider ->
             val ids = manager.getAppWidgetIds(ComponentName(context, provider))
             if (ids.isNotEmpty()) {
                 context.sendBroadcast(

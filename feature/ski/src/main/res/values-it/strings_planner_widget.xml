@@ -33,4 +33,13 @@
         <item quantity="many">%1$d giorni</item>
         <item quantity="other">%1$d giorni</item>
     </plurals>
+    <string name="ski_planner_widget_map_name">Mappa 3D</string>
+    <string name="ski_planner_widget_map_description">Il tuo comprensorio in 3D, inquadrato come preferisci, con il meteo dei prossimi giorni.</string>
+    <string name="ski_planner_widget_map_today">Oggi</string>
+    <string name="ski_planner_widget_map_fresh">+%1$d cm di neve fresca</string>
+    <string name="ski_planner_widget_map_config_title">Widget mappa</string>
+    <string name="ski_planner_widget_map_config_text">Scegli un comprensorio e inquadra la vista che preferisci. Il widget la mostra con il meteo dei prossimi giorni.</string>
+    <string name="ski_planner_widget_map_config_hint">Trascina, ruota e zooma · tieni la parte più bella al centro</string>
+    <string name="ski_planner_widget_map_config_save">Aggiungi alla schermata Home</string>
+    <string name="ski_planner_widget_map_config_saving">Salvataggio della vista …</string>
 </resources>

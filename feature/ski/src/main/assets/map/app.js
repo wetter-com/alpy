@@ -59,6 +59,8 @@ const map = new maplibregl.Map({
   attributionControl: { compact: true },
   // 3x phone screens render 2.25x the pixels of 2x for no visible gain on photos and terrain
   pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+  // the widget set-up captures the map: keep the drawn frame readable there (costs a little speed, so only there)
+  ...(PARAMS.has("snapshot") ? { canvasContextAttributes: { preserveDrawingBuffer: true } } : {}),
   fadeDuration: 200,
   style: {
     version: 8,
@@ -477,6 +479,29 @@ setInterval(() => {
   updateCabins(now);
 }, AMBIENT_MS);
 
+// ---------- snapshot for the home-screen map widget ----------
+/*
+ * Captures the current view without the moving extras (cloud shadows, lift cabins, livecam pins) and labels, scaled to at most
+ * [maxWidth] pixels, and hands it to the app as a JPEG (Base64). Only works on a page opened with `?snapshot=1`.
+ */
+async function snapshot(maxWidth = 900) {
+  // the widget writes its own text, so the map's labels go too
+  const extras = ["clouds", "cabins", "livecams", "peaks", "peaks-minor", "lift-labels", "piste-labels"]
+    .filter((id) => map.getLayer(id));
+  const shown = extras.filter((id) => map.getLayoutProperty(id, "visibility") !== "none");
+  shown.forEach((id) => map.setLayoutProperty(id, "visibility", "none"));
+  const started = Date.now();
+  while (!map.areTilesLoaded() && Date.now() - started < 8000) await new Promise((r) => setTimeout(r, 200));
+  await new Promise((r) => { map.once("render", r); map.triggerRepaint(); });
+  const source = map.getCanvas(), scale = Math.min(1, maxWidth / source.width);
+  const out = document.createElement("canvas");
+  out.width = Math.round(source.width * scale); out.height = Math.round(source.height * scale);
+  out.getContext("2d").drawImage(source, 0, 0, out.width, out.height);
+  const image = out.toDataURL("image/jpeg", 0.86).split(",")[1];
+  shown.forEach((id) => map.setLayoutProperty(id, "visibility", "visible"));
+  notify("onSnapshot", { image, area: state.area });
+}
+
 // ---------- area switching ----------
 async function setArea(key, fly = true) {
   stopRide(); closeSheet();
@@ -559,6 +584,7 @@ window.skiMap = {
   set3d: (on) => { if (state.is3d !== !!on) $("btn3d").click(); },
   resetNorth: () => map.easeTo({ bearing: 0, duration: 600 }),
   setLivecams: (base64) => setLivecams(base64),
+  snapshot: (maxWidth) => snapshot(maxWidth),
   setTheme: (dark) => { state.theme = dark ? "dark" : "light"; if (map.loaded()) applyLook(); },
   setLayer: (name, on) => { const cb = document.querySelector(`[data-layer="${name}"]`); if (cb && cb.checked !== !!on) { cb.checked = !!on; cb.onchange(); } },
   setCloudHour: (i) => { $("cloudsTime").value = i; applyCloudHour(+i); },

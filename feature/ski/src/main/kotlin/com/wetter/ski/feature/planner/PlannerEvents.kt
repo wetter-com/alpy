@@ -59,6 +59,9 @@ object PlannerEvents {
 
     fun livecamOpened(area: String?) = SkiEvent("livecam_open", mapOf("area" to area))
 
+    /** A home-screen widget was added and set up ("map"). */
+    fun widgetAdded(kind: String) = SkiEvent("widget_add", mapOf("kind" to kind))
+
     /** The camera rides along a lift or piste. */
     fun rideStarted(kind: String) = SkiEvent("map_ride", mapOf("kind" to kind))
 }

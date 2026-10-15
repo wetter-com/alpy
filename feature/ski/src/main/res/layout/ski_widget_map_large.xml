@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/ski_widget_bg">
+
+    <include layout="@layout/ski_widget_backdrop_map" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_place"
+                    style="@style/SkiWidgetPlace"
+                    android:text="@string/ski_planner_widget_map_name" />
+
+                <TextView
+                    android:id="@+id/ski_widget_kicker"
+                    style="@style/SkiWidgetCaption"
+                    android:layout_marginTop="1dp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ski_widget_weather"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_vertical"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/ski_widget_big"
+                style="@style/SkiWidgetBig"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="4dp"
+                android:textSize="34sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_day1"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_day1_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginVertical="3dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day1_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day1_snow"
+                    style="@style/SkiWidgetCaption"
+                    android:textColor="@color/ski_widget_snow_accent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_day2"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_day2_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginVertical="3dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day2_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day2_snow"
+                    style="@style/SkiWidgetCaption"
+                    android:textColor="@color/ski_widget_snow_accent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_day3"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_day3_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginVertical="3dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day3_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day3_snow"
+                    style="@style/SkiWidgetCaption"
+                    android:textColor="@color/ski_widget_snow_accent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_day4"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_day4_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginVertical="3dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day4_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day4_snow"
+                    style="@style/SkiWidgetCaption"
+                    android:textColor="@color/ski_widget_snow_accent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_day5"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_day5_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginVertical="3dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day5_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day5_snow"
+                    style="@style/SkiWidgetCaption"
+                    android:textColor="@color/ski_widget_snow_accent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ski_widget_day6"
+                    style="@style/SkiWidgetCaption" />
+
+                <ImageView
+                    android:id="@+id/ski_widget_day6_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginVertical="3dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day6_temp"
+                    style="@style/SkiWidgetValue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/ski_widget_day6_snow"
+                    style="@style/SkiWidgetCaption"
+                    android:textColor="@color/ski_widget_snow_accent" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/SkiWidgetCaption"
+            android:layout_width="match_parent"
+            android:layout_marginTop="6dp"
+            android:gravity="end"
+            android:text="@string/ski_planner_widget_map_attribution"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+</FrameLayout>

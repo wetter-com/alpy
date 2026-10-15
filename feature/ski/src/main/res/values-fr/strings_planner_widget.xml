@@ -33,4 +33,13 @@
         <item quantity="many">%1$d jours</item>
         <item quantity="other">%1$d jours</item>
     </plurals>
+    <string name="ski_planner_widget_map_name">Carte 3D</string>
+    <string name="ski_planner_widget_map_description">Votre station en 3D, cadrée à votre goût, avec la météo des prochains jours.</string>
+    <string name="ski_planner_widget_map_today">Auj.</string>
+    <string name="ski_planner_widget_map_fresh">+%1$d cm de neige fraîche</string>
+    <string name="ski_planner_widget_map_config_title">Widget carte</string>
+    <string name="ski_planner_widget_map_config_text">Choisissez une station et cadrez la vue qui vous plaît. Le widget l\'affiche avec la météo des prochains jours.</string>
+    <string name="ski_planner_widget_map_config_hint">Glissez, tournez et zoomez · gardez le plus beau au centre</string>
+    <string name="ski_planner_widget_map_config_save">Ajouter à l\'écran d\'accueil</string>
+    <string name="ski_planner_widget_map_config_saving">Enregistrement de la vue …</string>
 </resources>

@@ -22,6 +22,10 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /** Events from the web map (`assets/map/app.js`, embedded mode). */
+/** A captured map view (`snapshot()` in the page). */
+@Serializable
+data class MapSnapshot(val image: String, val area: String? = null)
+
 @Serializable
 data class MapLivecam(
     val id: String,
@@ -111,6 +115,9 @@ class MapBridge {
         "clouds" to true,
     )
 
+    /** Receives the JPEG (Base64) of `snapshot()`; set by the map widget set-up. */
+    var onSnapshot: ((String) -> Unit)? = null
+
     /** Destroys the page (consent withdrawn, or the main screen is gone); the next visit loads it again. */
     /** Bumped when the page is dropped, so the map screen creates a new WebView. */
     var generation by mutableIntStateOf(0)
@@ -137,6 +144,10 @@ class MapBridge {
     }
 
     @JavascriptInterface fun onReady(ignored: String) = main.post { ready = true }
+
+    @JavascriptInterface fun onSnapshot(payload: String) = main.post {
+        decode<MapSnapshot>(payload)?.let { onSnapshot?.invoke(it.image) }
+    }
 
     @JavascriptInterface fun onAreaChanged(payload: String) = main.post { decode<MapArea>(payload)?.let { area = it } }
 
@@ -184,9 +195,11 @@ class MapBridge {
     companion object {
         const val ASSET_HOST = "appassets.androidplatform.net"
 
-        fun url(area: String, lng: Double?, lat: Double?, zoom: Double?) = buildString {
+        /** [snapshot]: the page for the widget set-up, whose frames can be captured. */
+        fun url(area: String, lng: Double?, lat: Double?, zoom: Double?, snapshot: Boolean = false) = buildString {
             append("https://$ASSET_HOST/assets/map/index.html?embedded=1&area=$area")
             if (lng != null && lat != null) append("&focus=$lng,$lat,${zoom ?: DEFAULT_FOCUS_ZOOM}")
+            if (snapshot) append("&snapshot=1")
         }
 
         @SuppressLint("SetJavaScriptEnabled")

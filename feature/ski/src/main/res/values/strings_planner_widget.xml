@@ -32,4 +32,15 @@
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
+    <string name="ski_planner_widget_map_name">3D map</string>
+    <string name="ski_planner_widget_map_description">Your resort in 3D, framed the way you like it, with the weather for the next days.</string>
+    <string name="ski_planner_widget_map_today">Today</string>
+    <string name="ski_planner_widget_map_fresh">+%1$d cm fresh snow</string>
+    <string name="ski_planner_widget_map_config_title">Map widget</string>
+    <string name="ski_planner_widget_map_config_text">Pick a resort and frame the view you like. The widget shows it with the weather for the coming days.</string>
+    <string name="ski_planner_widget_map_config_hint">Drag, twist and pinch to frame the view · keep the best part in the middle</string>
+    <string name="ski_planner_widget_map_config_save">Add to home screen</string>
+    <string name="ski_planner_widget_map_config_saving">Saving the view …</string>
+    <!-- imagery and terrain credits, the same in every language -->
+    <string name="ski_planner_widget_map_attribution" translatable="false">© Esri, Maxar, Earthstar · Mapzen</string>
 </resources>
