@@ -5,6 +5,7 @@ import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.core.host.SkiEvent
 import com.wetter.ski.feature.planner.data.DemoPhase
 import com.wetter.ski.feature.planner.data.Group
+import com.wetter.ski.feature.planner.data.MapStyle
 import com.wetter.ski.feature.planner.data.PickedSkiArea
 import com.wetter.ski.feature.planner.data.PlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerSettings
@@ -84,10 +85,10 @@ class PlannerViewModel(
         track(PlannerEvents.mapLayerChanged("snowfall", on))
     }
 
-    /** The 3D map's snow-covered winter imagery on or off (remembered). */
-    fun setMapWinterLook(on: Boolean) {
-        store.update { it.copy(mapWinterLook = on) }
-        track(PlannerEvents.mapLayerChanged("winter", on))
+    /** The 3D map's style: winter, natural or relief (remembered). */
+    fun setMapStyle(style: MapStyle) {
+        store.update { it.copy(mapStyle = style) }
+        track(PlannerEvents.mapStyleChanged(style.key))
     }
 
     fun onNotificationPermission(granted: Boolean) = track(PlannerEvents.notificationPermission(granted))

@@ -77,6 +77,7 @@ import com.wetter.ski.feature.planner.consent.MapConsentPlaceholder
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.data.LiftKind
 import com.wetter.ski.feature.planner.data.LivecamRepository
+import com.wetter.ski.feature.planner.data.MapStyle
 import com.wetter.ski.feature.planner.data.MockSkiData
 import com.wetter.ski.feature.planner.data.Resort
 import com.wetter.ski.feature.planner.data.WeatherState
@@ -168,8 +169,8 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     LaunchedEffect(bridge.ready) {
         if (bridge.ready) layers.forEach { (key, on) -> bridge.call("setLayer('$key', $on)") }
     }
-    LaunchedEffect(bridge.ready, settings.mapWinterLook) {
-        if (bridge.ready) bridge.call("setLayer('winter', ${settings.mapWinterLook})")
+    LaunchedEffect(bridge.ready, settings.mapStyle) {
+        if (bridge.ready) bridge.call("setStyle('${settings.mapStyle.key}')")
     }
 
     // the map's own light or dark look follows the app theme
@@ -240,14 +241,14 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
         ModalBottomSheet(onDismissRequest = { layersOpen = false }, containerColor = PlannerColors.surface) {
             LayerSheetContent(
                 layers = layers,
-                look = MapLook(snowfall = settings.mapSnowfall, winter = settings.mapWinterLook),
+                look = MapLook(snowfall = settings.mapSnowfall, style = settings.mapStyle),
                 onToggle = { key, on ->
                     layers[key] = on
                     bridge.call("setLayer('$key', $on)")
                     viewModel.track(PlannerEvents.mapLayerChanged(key, on))
                 },
                 onSnowfall = viewModel::setMapSnowfall,
-                onWinterLook = viewModel::setMapWinterLook,
+                onStyle = viewModel::setMapStyle,
             )
         }
     }
@@ -452,7 +453,7 @@ private fun CloudPanel(clouds: MapClouds?, onHour: (Int) -> Unit, modifier: Modi
 
 /**
  * Content of the layers sheet: a switch per map layer (keys as in the page's `setLayer`), then the look of the map
- * (winter imagery, snowfall).
+ * (map style, snowfall).
  */
 @Composable
 private fun LayerSheetContent(
@@ -460,7 +461,7 @@ private fun LayerSheetContent(
     look: MapLook,
     onToggle: (key: String, on: Boolean) -> Unit,
     onSnowfall: (Boolean) -> Unit,
-    onWinterLook: (Boolean) -> Unit,
+    onStyle: (MapStyle) -> Unit,
 ) {
     Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
         Text(
@@ -480,7 +481,7 @@ private fun LayerSheetContent(
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 16.dp, bottom = 4.dp)
         )
-        SwitchRow(stringResource(R.string.ski_planner_map_layer_winter), look.winter, onWinterLook)
+        MapStylePicker(look.style, onStyle, Modifier.padding(vertical = 6.dp))
         SwitchRow(stringResource(R.string.ski_planner_map_layer_snowfall), look.snowfall, onSnowfall)
         Text(
             stringResource(R.string.ski_planner_map_attribution),
@@ -830,10 +831,10 @@ private fun MapSheetsPreview() {
         Column(Modifier.background(PlannerColors.surface).padding(top = 16.dp)) {
             LayerSheetContent(
                 layers = PreviewMapLayers,
-                look = MapLook(snowfall = true, winter = false),
+                look = MapLook(snowfall = true, style = MapStyle.NATURAL),
                 onToggle = { _, _ -> },
                 onSnowfall = {},
-                onWinterLook = {},
+                onStyle = {},
             )
             HorizontalDivider(color = PlannerColors.outline)
             LiftListContent(PreviewLifts, PreviewMapArea.name, onPick = {})

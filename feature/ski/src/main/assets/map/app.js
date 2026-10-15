@@ -37,6 +37,24 @@ const THEMES = {
 /** Snow cover by elevation, drawn over the imagery (the satellite photos are mostly summer). */
 const SNOW_COVER = ["interpolate", ["linear"], ["elevation"],
   950, "rgba(255,255,255,0)", 1300, "rgba(250,251,253,0.55)", 1700, "rgba(253,253,254,0.8)", 2400, "rgba(255,255,255,0.9)"];
+/*
+ * Map styles the user picks in the app (Profile, set-up, layers sheet):
+ * - winter: winter-graded imagery with snow above the tree line (the default);
+ * - natural: the imagery in true colours, for every season;
+ * - relief: no photos, an illustrated shaded relief tinted by height, the calmest for planning.
+ */
+const RELIEF_TINT = {
+  light: ["interpolate", ["linear"], ["elevation"],
+    400, "#bfd6a6", 1000, "#d6e2bb", 1500, "#e8dec6", 2000, "#d8cdbd", 2450, "#eceef1", 2900, "#ffffff"],
+  dark: ["interpolate", ["linear"], ["elevation"],
+    400, "#1b2738", 900, "#213045", 1400, "#283850", 1900, "#33445f", 2300, "#435574", 2800, "#5a6d91"],
+};
+const STYLES = {
+  winter: { photo: true, saturation: -0.35, brightnessMin: 0.08, contrast: 0.12, snow: true, relief: false, shade: 0.5 },
+  natural: { photo: true, saturation: 0.05, brightnessMin: 0, contrast: 0.08, snow: false, relief: false, shade: 0.3 },
+  relief: { photo: false, snow: false, relief: true, shade: 0.6, shadow: "#6f7f99", highlight: "#ffffff" },
+};
+
 /** Aerial lifts get moving cabins; drag lifts and carpets do not. */
 const CABIN_LIFTS = ["cable_car", "gondola", "mixed_lift", "chair_lift", "funicular"];
 const DIFFICULTY = {
@@ -50,7 +68,7 @@ const LIFT_TYPE = {
 const LIFT_ORDER = ["cable_car", "funicular", "gondola", "mixed_lift", "chair_lift", "t-bar", "j-bar", "drag_lift", "platter", "rope_tow", "magic_carpet"];
 
 const state = { area: "portes-du-soleil", data: {}, cams: [], apiCams: {}, selected: null, is3d: true, ride: null, cloudHour: 0,
-  winter: true, theme: "light", cabins: true, flyToken: 0 };
+  style: "winter", theme: "light", cabins: true, flyToken: 0 };
 const $ = (id) => document.getElementById(id);
 
 const map = new maplibregl.Map({
@@ -78,6 +96,9 @@ const map = new maplibregl.Map({
       demHillshade: { type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 14, tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"] },
     },
     layers: [
+      { id: "paper", type: "background", paint: { "background-color": "#eef2f6" }, layout: { visibility: "none" } },
+      { id: "relief-tint", type: "color-relief", source: "demHillshade", paint: { "color-relief-color": RELIEF_TINT.light },
+        layout: { visibility: "none" } },
       { id: "satellite", type: "raster", source: "satellite", paint: { "raster-fade-duration": 200 } },
       { id: "snow-cover", type: "color-relief", source: "demHillshade", paint: { "color-relief-color": SNOW_COVER } },
       // light from the top left (warm) and shadows towards the bottom right (cool), like the app's cards
@@ -422,15 +443,28 @@ function openLiftList() {
 
 // ---------- look: winter grading and light/dark theme ----------
 function applyLook() {
-  const t = THEMES[state.theme], w = state.winter;
-  map.setPaintProperty("satellite", "raster-saturation", w ? -0.35 : -0.1);
-  map.setPaintProperty("satellite", "raster-brightness-min", w ? 0.08 : 0);
-  map.setPaintProperty("satellite", "raster-brightness-max", t.brightnessMax);
-  map.setPaintProperty("satellite", "raster-contrast", w ? 0.12 : 0.05);
-  map.setLayoutProperty("snow-cover", "visibility", w ? "visible" : "none");
-  map.setPaintProperty("hillshade", "hillshade-shadow-color", t.shadow);
-  map.setPaintProperty("hillshade", "hillshade-accent-color", t.shadow);
-  map.setPaintProperty("hillshade", "hillshade-highlight-color", t.highlight);
+  const t = THEMES[state.theme], s = STYLES[state.style] || STYLES.winter, dark = state.theme === "dark";
+  const show = (id, on) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+  show("satellite", s.photo);
+  if (s.photo) {
+    map.setPaintProperty("satellite", "raster-saturation", s.saturation);
+    map.setPaintProperty("satellite", "raster-brightness-min", s.brightnessMin);
+    map.setPaintProperty("satellite", "raster-brightness-max", t.brightnessMax);
+    map.setPaintProperty("satellite", "raster-contrast", s.contrast);
+  }
+  show("snow-cover", s.snow);
+  show("paper", s.relief);
+  show("relief-tint", s.relief);
+  if (s.relief) {
+    map.setPaintProperty("paper", "background-color", dark ? "#121b2b" : "#eef2f6");
+    map.setPaintProperty("relief-tint", "color-relief-color", dark ? RELIEF_TINT.dark : RELIEF_TINT.light);
+  }
+  map.setPaintProperty("hillshade", "hillshade-exaggeration", s.shade);
+  // relief has its own soft grey-blue shading; the photo styles take the theme's
+  const shadow = s.relief && !dark ? s.shadow : t.shadow, highlight = s.relief && !dark ? s.highlight : t.highlight;
+  map.setPaintProperty("hillshade", "hillshade-shadow-color", shadow);
+  map.setPaintProperty("hillshade", "hillshade-accent-color", shadow);
+  map.setPaintProperty("hillshade", "hillshade-highlight-color", highlight);
   map.setSky(t.sky);
   map.setPaintProperty("lifts", "line-color", t.ink);
   ["stations", "cabins"].forEach((id) => map.setPaintProperty(id, "circle-color", t.ink));
@@ -551,7 +585,7 @@ document.querySelectorAll("[data-layer]").forEach((cb) => cb.onchange = () => {
   switch (cb.dataset.layer) {
     case "livecams": map.setLayoutProperty("livecams", "visibility", vis); break;
     case "clouds": clouds.visible = on; $("cloudsBar").classList.toggle("hidden", !on); map.setLayoutProperty("clouds", "visibility", vis); break;
-    case "winter": state.winter = on; applyLook(); break;
+    case "winter": state.style = on ? "winter" : "natural"; applyLook(); break;
     default: groups[cb.dataset.layer].forEach((id) => map.setLayoutProperty(id, "visibility", vis));
   }
 });
@@ -585,7 +619,9 @@ window.skiMap = {
   resetNorth: () => map.easeTo({ bearing: 0, duration: 600 }),
   setLivecams: (base64) => setLivecams(base64),
   snapshot: (maxWidth) => snapshot(maxWidth),
-  setTheme: (dark) => { state.theme = dark ? "dark" : "light"; if (map.loaded()) applyLook(); },
+  // applied as soon as the style's layers exist (map.loaded() stays false while tiles load)
+  setStyle: (name) => { if (STYLES[name]) { state.style = name; if (map.getLayer("satellite")) applyLook(); } },
+  setTheme: (dark) => { state.theme = dark ? "dark" : "light"; if (map.getLayer("satellite")) applyLook(); },
   setLayer: (name, on) => { const cb = document.querySelector(`[data-layer="${name}"]`); if (cb && cb.checked !== !!on) { cb.checked = !!on; cb.onchange(); } },
   setCloudHour: (i) => { $("cloudsTime").value = i; applyCloudHour(+i); },
   clearSelection: () => { stopRide(); select(null); },

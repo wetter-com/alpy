@@ -55,6 +55,8 @@ object PlannerEvents {
         mapOf("area" to area, "resort_id" to resortId)
     )
 
+    fun mapStyleChanged(style: String) = SkiEvent("map_style", mapOf("style" to style))
+
     fun mapLayerChanged(layer: String, on: Boolean) = SkiEvent("map_layer", mapOf("layer" to layer, "on" to on))
 
     fun livecamOpened(area: String?) = SkiEvent("livecam_open", mapOf("area" to area))

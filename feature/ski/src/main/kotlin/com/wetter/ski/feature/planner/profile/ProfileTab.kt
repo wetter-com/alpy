@@ -150,9 +150,9 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
 
         Spacer(Modifier.height(20.dp))
         MapLookCard(
-            look = MapLook(snowfall = s.mapSnowfall, winter = s.mapWinterLook),
+            look = MapLook(snowfall = s.mapSnowfall, style = s.mapStyle),
             onSnowfall = viewModel::setMapSnowfall,
-            onWinterLook = viewModel::setMapWinterLook,
+            onStyle = viewModel::setMapStyle,
             modifier = Modifier.staggeredAppear(index = 3),
         )
 

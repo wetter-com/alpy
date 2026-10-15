@@ -23,9 +23,9 @@ data class PlannerSettings(
     val demoPhase: DemoPhase = DemoPhase.AUTO,
     /** Ski areas picked through the wetter.com search, by id. */
     val pickedSkiAreas: Map<String, PickedSkiArea> = emptyMap(),
-    /** 3D map look: falling snow over the map, and snow-covered winter imagery. */
+    /** 3D map look: falling snow over the map, and the map style. */
     val mapSnowfall: Boolean = true,
-    val mapWinterLook: Boolean = true,
+    val mapStyle: MapStyle = MapStyle.WINTER,
 )
 
 /**
@@ -88,7 +88,7 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
                 .orEmpty()
                 .associateBy { it.id },
             mapSnowfall = prefs.getBoolean("map_snowfall", true),
-            mapWinterLook = prefs.getBoolean("map_winter_look", true),
+            mapStyle = MapStyle.stored(prefs.getString("map_style", null), prefs.getBoolean("map_winter_look", true)),
         )
     }
 
@@ -120,7 +120,8 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
             putStringSet("favourites", s.favourites)
             putString("demo_phase", s.demoPhase.name)
             putBoolean("map_snowfall", s.mapSnowfall)
-            putBoolean("map_winter_look", s.mapWinterLook)
+            putString("map_style", s.mapStyle.key)
+            remove("map_winter_look")
         }
     }
 }

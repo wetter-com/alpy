@@ -327,9 +327,9 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                     // make the map theirs: the two look options, saved right away
                     val settings by viewModel.settings.collectAsStateWithLifecycle()
                     MapLookCard(
-                        look = MapLook(snowfall = settings.mapSnowfall, winter = settings.mapWinterLook),
+                        look = MapLook(snowfall = settings.mapSnowfall, style = settings.mapStyle),
                         onSnowfall = viewModel::setMapSnowfall,
-                        onWinterLook = viewModel::setMapWinterLook,
+                        onStyle = viewModel::setMapStyle,
                         modifier = Modifier.padding(top = 16.dp).staggeredAppear(2),
                     )
                 }

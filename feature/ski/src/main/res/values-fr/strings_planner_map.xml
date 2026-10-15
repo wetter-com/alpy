@@ -23,12 +23,10 @@
     <string name="ski_planner_map_layer_lifts">Remontées et gares</string>
     <string name="ski_planner_map_layer_peaks">Sommets</string>
     <string name="ski_planner_map_layer_livecams">Webcams</string>
-    <string name="ski_planner_map_layer_winter">Aspect hivernal</string>
     <string name="ski_planner_map_layer_snowfall">Chute de neige</string>
     <string name="ski_planner_map_look">Apparence</string>
     <string name="ski_planner_map_look_title">Votre carte 3D</string>
-    <string name="ski_planner_map_look_text">Choisissez l\'aspect des montagnes. Modifiable à tout moment sur la carte.</string>
-    <string name="ski_planner_map_winter_subtitle">Sommets enneigés, même sur les images d\'été</string>
+    <string name="ski_planner_map_look_text">Choisissez un style de carte et s\'il neige dessus. Modifiable à tout moment sur la carte.</string>
     <string name="ski_planner_map_snowfall_subtitle">Une neige légère tombe sur la carte</string>
     <string name="ski_planner_map_attribution">Pistes et remontées © OpenStreetMap · imagerie Esri · relief AWS Terrain Tiles</string>
     <string name="ski_planner_map_lifts_title">Remontées</string>
@@ -89,4 +87,10 @@
         <item quantity="many">%1$d remontées à %2$s</item>
         <item quantity="other">%1$d remontées à %2$s</item>
     </plurals>
+    <string name="ski_planner_map_style_winter">Hiver</string>
+    <string name="ski_planner_map_style_winter_text">Sommets enneigés</string>
+    <string name="ski_planner_map_style_natural">Naturel</string>
+    <string name="ski_planner_map_style_natural_text">Vraies couleurs, toute l\'année</string>
+    <string name="ski_planner_map_style_relief">Relief</string>
+    <string name="ski_planner_map_style_relief_text">Épuré et illustré</string>
 </resources>

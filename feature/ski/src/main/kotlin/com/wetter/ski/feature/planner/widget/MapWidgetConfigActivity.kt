@@ -120,9 +120,9 @@ private fun MapWidgetConfigScreen(appWidgetId: Int, onSaved: () -> Unit) {
         }
     }
     DisposableEffect(Unit) { onDispose { bridge.release() } }
-    // the user's map look applies here too, so the snapshot looks like their map
+    // the user's map style applies here too, so the snapshot looks like their map
     LaunchedEffect(bridge.ready) {
-        if (bridge.ready) bridge.call("setLayer('winter', ${store.settings.value.mapWinterLook})")
+        if (bridge.ready) bridge.call("setStyle('${store.settings.value.mapStyle.key}')")
     }
     LaunchedEffect(selected.id, bridge.ready) {
         if (!bridge.ready || bridge.focusedId == selected.id) return@LaunchedEffect
