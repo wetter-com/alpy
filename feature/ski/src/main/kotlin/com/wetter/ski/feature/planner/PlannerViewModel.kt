@@ -78,6 +78,18 @@ class PlannerViewModel(
         track(PlannerEvents.favouriteChanged(id, id in settings.value.favourites))
     }
 
+    /** The 3D map's falling snow on or off (remembered). */
+    fun setMapSnowfall(on: Boolean) {
+        store.update { it.copy(mapSnowfall = on) }
+        track(PlannerEvents.mapLayerChanged("snowfall", on))
+    }
+
+    /** The 3D map's snow-covered winter imagery on or off (remembered). */
+    fun setMapWinterLook(on: Boolean) {
+        store.update { it.copy(mapWinterLook = on) }
+        track(PlannerEvents.mapLayerChanged("winter", on))
+    }
+
     fun onNotificationPermission(granted: Boolean) = track(PlannerEvents.notificationPermission(granted))
 
     /** Screens report user actions through here (see [PlannerEvents]). */

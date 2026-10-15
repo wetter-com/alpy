@@ -24,6 +24,12 @@
     <string name="ski_planner_map_layer_peaks">Gipfel</string>
     <string name="ski_planner_map_layer_livecams">Livecams</string>
     <string name="ski_planner_map_layer_winter">Winterlook</string>
+    <string name="ski_planner_map_layer_snowfall">Schneefall</string>
+    <string name="ski_planner_map_look">Darstellung</string>
+    <string name="ski_planner_map_look_title">Deine 3D-Karte</string>
+    <string name="ski_planner_map_look_text">Wähle, wie die Berge aussehen. Du kannst das jederzeit auf der Karte ändern.</string>
+    <string name="ski_planner_map_winter_subtitle">Verschneite Gipfel, auch auf Sommerbildern</string>
+    <string name="ski_planner_map_snowfall_subtitle">Leichter Schneefall über der Karte</string>
     <string name="ski_planner_map_attribution">Pisten und Lifte © OpenStreetMap · Bilder Esri · Gelände AWS Terrain Tiles</string>
     <string name="ski_planner_map_lifts_title">Lifte</string>
     <string name="ski_planner_map_lift_generic">Lift</string>

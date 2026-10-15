@@ -24,6 +24,12 @@
     <string name="ski_planner_map_layer_peaks">Vette</string>
     <string name="ski_planner_map_layer_livecams">Webcam</string>
     <string name="ski_planner_map_layer_winter">Aspetto invernale</string>
+    <string name="ski_planner_map_layer_snowfall">Nevicata</string>
+    <string name="ski_planner_map_look">Aspetto</string>
+    <string name="ski_planner_map_look_title">La tua mappa 3D</string>
+    <string name="ski_planner_map_look_text">Scegli l\'aspetto delle montagne. Puoi cambiarlo quando vuoi sulla mappa.</string>
+    <string name="ski_planner_map_winter_subtitle">Vette innevate, anche sulle immagini estive</string>
+    <string name="ski_planner_map_snowfall_subtitle">Neve leggera che cade sulla mappa</string>
     <string name="ski_planner_map_attribution">Piste e impianti © OpenStreetMap · immagini Esri · terreno AWS Terrain Tiles</string>
     <string name="ski_planner_map_lifts_title">Impianti</string>
     <string name="ski_planner_map_lift_generic">Impianto</string>

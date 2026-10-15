@@ -109,7 +109,6 @@ class MapBridge {
         "peaks" to true,
         "livecams" to true,
         "clouds" to true,
-        "winter" to true
     )
 
     /** Destroys the page (consent withdrawn, or the main screen is gone); the next visit loads it again. */

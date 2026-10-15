@@ -66,6 +66,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.LongDateFormat
 import com.wetter.ski.feature.planner.PlannerEvents
@@ -91,6 +92,8 @@ import com.wetter.ski.feature.planner.designsystem.selectionBounce
 import com.wetter.ski.feature.planner.designsystem.staggeredAppear
 import com.wetter.ski.feature.planner.dotted
 import com.wetter.ski.feature.planner.formatDriveOrNull
+import com.wetter.ski.feature.planner.map.MapLook
+import com.wetter.ski.feature.planner.map.MapLookCard
 import com.wetter.ski.feature.planner.preview.PlannerPreview
 import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import com.wetter.ski.feature.planner.preview.PreviewSettings
@@ -320,6 +323,14 @@ fun OnboardingScreen(viewModel: PlannerViewModel, onFinished: () -> Unit) {
                         onEveningChange = { evening = it },
                         morning = morning,
                         onMorningChange = { morning = it },
+                    )
+                    // make the map theirs: the two look options, saved right away
+                    val settings by viewModel.settings.collectAsStateWithLifecycle()
+                    MapLookCard(
+                        look = MapLook(snowfall = settings.mapSnowfall, winter = settings.mapWinterLook),
+                        onSnowfall = viewModel::setMapSnowfall,
+                        onWinterLook = viewModel::setMapWinterLook,
+                        modifier = Modifier.padding(top = 16.dp).staggeredAppear(2),
                     )
                 }
             }

@@ -48,6 +48,8 @@ import com.wetter.ski.feature.planner.designsystem.SecondaryButton
 import com.wetter.ski.feature.planner.designsystem.SectionHeader
 import com.wetter.ski.feature.planner.designsystem.plannerSwitchColors
 import com.wetter.ski.feature.planner.designsystem.staggeredAppear
+import com.wetter.ski.feature.planner.map.MapLook
+import com.wetter.ski.feature.planner.map.MapLookCard
 import com.wetter.ski.feature.planner.preview.PlannerPreview
 import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import com.wetter.ski.feature.planner.preview.PreviewSettings
@@ -145,6 +147,14 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
                 }, Modifier.weight(1f))
             }
         }
+
+        Spacer(Modifier.height(20.dp))
+        MapLookCard(
+            look = MapLook(snowfall = s.mapSnowfall, winter = s.mapWinterLook),
+            onSnowfall = viewModel::setMapSnowfall,
+            onWinterLook = viewModel::setMapWinterLook,
+            modifier = Modifier.staggeredAppear(index = 3),
+        )
 
         if (s.favourites.isNotEmpty()) {
             SectionHeader(stringResource(R.string.ski_planner_profile_section_favourites))

@@ -24,6 +24,12 @@
     <string name="ski_planner_map_layer_peaks">Sommets</string>
     <string name="ski_planner_map_layer_livecams">Webcams</string>
     <string name="ski_planner_map_layer_winter">Aspect hivernal</string>
+    <string name="ski_planner_map_layer_snowfall">Chute de neige</string>
+    <string name="ski_planner_map_look">Apparence</string>
+    <string name="ski_planner_map_look_title">Votre carte 3D</string>
+    <string name="ski_planner_map_look_text">Choisissez l\'aspect des montagnes. Modifiable à tout moment sur la carte.</string>
+    <string name="ski_planner_map_winter_subtitle">Sommets enneigés, même sur les images d\'été</string>
+    <string name="ski_planner_map_snowfall_subtitle">Une neige légère tombe sur la carte</string>
     <string name="ski_planner_map_attribution">Pistes et remontées © OpenStreetMap · imagerie Esri · relief AWS Terrain Tiles</string>
     <string name="ski_planner_map_lifts_title">Remontées</string>
     <string name="ski_planner_map_lift_generic">Remontée</string>

@@ -24,6 +24,12 @@
     <string name="ski_planner_map_layer_peaks">Peaks</string>
     <string name="ski_planner_map_layer_livecams">Livecams</string>
     <string name="ski_planner_map_layer_winter">Winter look</string>
+    <string name="ski_planner_map_layer_snowfall">Snowfall</string>
+    <string name="ski_planner_map_look">Look</string>
+    <string name="ski_planner_map_look_title">Your 3D map</string>
+    <string name="ski_planner_map_look_text">Choose how the mountains look. You can change it any time on the map.</string>
+    <string name="ski_planner_map_winter_subtitle">Snow-covered peaks, even on summer imagery</string>
+    <string name="ski_planner_map_snowfall_subtitle">Light snow falling over the map</string>
     <string name="ski_planner_map_attribution">Pistes and lifts © OpenStreetMap · imagery Esri · terrain AWS Terrain Tiles</string>
     <string name="ski_planner_map_lifts_title">Lifts</string>
     <string name="ski_planner_map_lift_generic">Lift</string>

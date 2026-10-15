@@ -148,6 +148,15 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
     var layersOpen by rememberSaveable { mutableStateOf(false) }
     var liftsOpen by rememberSaveable { mutableStateOf(false) }
     val layers = bridge.layers
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+
+    // a new page starts with its own defaults: give it the layers the switches show
+    LaunchedEffect(bridge.ready) {
+        if (bridge.ready) layers.forEach { (key, on) -> bridge.call("setLayer('$key', $on)") }
+    }
+    LaunchedEffect(bridge.ready, settings.mapWinterLook) {
+        if (bridge.ready) bridge.call("setLayer('winter', ${settings.mapWinterLook})")
+    }
 
     // the map's own light or dark look follows the app theme
     val darkTheme = PlannerColors.isDark
@@ -179,8 +188,8 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
                 webView
             }, modifier = Modifier.fillMaxSize())
         }
-        // light snowfall over the terrain, as on the photo headers; touches go through to the map
-        Box(Modifier.matchParentSize().snowfall(flakes = 42, maxRadius = 2.8.dp))
+        // light snowfall over the terrain, as on the photo headers (optional); touches go through to the map
+        if (settings.mapSnowfall) Box(Modifier.matchParentSize().snowfall(flakes = 42, maxRadius = 2.8.dp))
         // the gondola glides while the terrain loads
         AnimatedVisibility(!bridge.ready, Modifier.align(Alignment.Center), enter = fadeIn(), exit = fadeOut()) {
             GondolaLoader(color = Color.White)
@@ -215,11 +224,17 @@ fun MapTab(viewModel: PlannerViewModel, bridge: MapBridge) {
 
     if (layersOpen) {
         ModalBottomSheet(onDismissRequest = { layersOpen = false }, containerColor = PlannerColors.surface) {
-            LayerSheetContent(layers) { key, on ->
-                layers[key] = on
-                bridge.call("setLayer('$key', $on)")
-                viewModel.track(PlannerEvents.mapLayerChanged(key, on))
-            }
+            LayerSheetContent(
+                layers = layers,
+                look = MapLook(snowfall = settings.mapSnowfall, winter = settings.mapWinterLook),
+                onToggle = { key, on ->
+                    layers[key] = on
+                    bridge.call("setLayer('$key', $on)")
+                    viewModel.track(PlannerEvents.mapLayerChanged(key, on))
+                },
+                onSnowfall = viewModel::setMapSnowfall,
+                onWinterLook = viewModel::setMapWinterLook,
+            )
         }
     }
 
@@ -421,9 +436,18 @@ private fun CloudPanel(clouds: MapClouds?, onHour: (Int) -> Unit, modifier: Modi
     }
 }
 
-/** Content of the layers sheet: a switch per map layer (keys as in the page's `setLayer`). */
+/**
+ * Content of the layers sheet: a switch per map layer (keys as in the page's `setLayer`), then the look of the map
+ * (winter imagery, snowfall).
+ */
 @Composable
-private fun LayerSheetContent(layers: Map<String, Boolean>, onToggle: (key: String, on: Boolean) -> Unit) {
+private fun LayerSheetContent(
+    layers: Map<String, Boolean>,
+    look: MapLook,
+    onToggle: (key: String, on: Boolean) -> Unit,
+    onSnowfall: (Boolean) -> Unit,
+    onWinterLook: (Boolean) -> Unit,
+) {
     Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
         Text(
             stringResource(R.string.ski_planner_map_layers),
@@ -436,25 +460,27 @@ private fun LayerSheetContent(layers: Map<String, Boolean>, onToggle: (key: Stri
             "peaks" to stringResource(R.string.ski_planner_map_layer_peaks),
             "livecams" to stringResource(R.string.ski_planner_map_layer_livecams),
             "clouds" to stringResource(R.string.ski_planner_map_cloud_shadows),
-            "winter" to stringResource(R.string.ski_planner_map_layer_winter)
-        ).forEach { (key, label) ->
-            Row(
-                Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                Switch(
-                    layers[key] == true,
-                    { on -> onToggle(key, on) },
-                    colors = plannerSwitchColors()
-                )
-            }
-        }
+        ).forEach { (key, label) -> SwitchRow(label, layers[key] == true) { on -> onToggle(key, on) } }
+        Text(
+            stringResource(R.string.ski_planner_map_look),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 16.dp, bottom = 4.dp)
+        )
+        SwitchRow(stringResource(R.string.ski_planner_map_layer_winter), look.winter, onWinterLook)
+        SwitchRow(stringResource(R.string.ski_planner_map_layer_snowfall), look.snowfall, onSnowfall)
         Text(
             stringResource(R.string.ski_planner_map_attribution),
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 8.dp)
         )
+    }
+}
+
+@Composable
+private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Switch(checked, onChange, colors = plannerSwitchColors())
     }
 }
 
@@ -756,7 +782,6 @@ private val PreviewMapLayers = mapOf(
     "peaks" to false,
     "livecams" to true,
     "clouds" to false,
-    "winter" to true,
 )
 
 @PreviewLightDarkGermanLocale
@@ -789,7 +814,13 @@ private fun MapOverlaysPreview() {
 private fun MapSheetsPreview() {
     PlannerPreview {
         Column(Modifier.background(PlannerColors.surface).padding(top = 16.dp)) {
-            LayerSheetContent(PreviewMapLayers, onToggle = { _, _ -> })
+            LayerSheetContent(
+                layers = PreviewMapLayers,
+                look = MapLook(snowfall = true, winter = false),
+                onToggle = { _, _ -> },
+                onSnowfall = {},
+                onWinterLook = {},
+            )
             HorizontalDivider(color = PlannerColors.outline)
             LiftListContent(PreviewLifts, PreviewMapArea.name, onPick = {})
         }
