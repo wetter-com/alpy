@@ -52,6 +52,12 @@ import com.wetter.ski.feature.planner.BriefPhase
 import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.briefDay
+import com.wetter.ski.feature.planner.conditions.BestDayCard
+import com.wetter.ski.feature.planner.conditions.LivecamLookCard
+import com.wetter.ski.feature.planner.conditions.ResortConditionsSection
+import com.wetter.ski.feature.planner.conditions.rememberBestDay
+import com.wetter.ski.feature.planner.conditions.rememberNearestLivecam
+import com.wetter.ski.feature.planner.conditions.rememberResortConditions
 import com.wetter.ski.feature.planner.data.DemoPhase
 import com.wetter.ski.feature.planner.data.EveningBrief
 import com.wetter.ski.feature.planner.data.Freshness
@@ -76,6 +82,7 @@ import com.wetter.ski.feature.planner.designsystem.countUpText
 import com.wetter.ski.feature.planner.designsystem.staggeredAppear
 import com.wetter.ski.feature.planner.dotted
 import com.wetter.ski.feature.planner.formatDriveOrNull
+import com.wetter.ski.feature.planner.offline.rememberOnline
 import com.wetter.ski.feature.planner.preview.PlannerPreview
 import com.wetter.ski.feature.planner.preview.PreviewLightDarkGermanLocale
 import com.wetter.ski.feature.planner.preview.PreviewSettings
@@ -200,6 +207,9 @@ fun BriefTab(
                     onOpenDayPlan
                 )
                 BriefPhase.SKI_DAY -> SkiDayContent(repo.eveningBrief(resort.id), resort, onOpenMap)
+            }
+            if (phase != BriefPhase.GENERAL) {
+                TripConditions(viewModel, resort, briefDay(settings, phase, LocalDate.now()), onOpenMap)
             }
         }
     }
@@ -419,12 +429,38 @@ private fun ColumnScope.GeneralContent(
     )
     Spacer(Modifier.height(16.dp))
     PrimaryButton(stringResource(R.string.ski_planner_brief_add_trip), onSetUpTrip)
+    rememberBestDay()?.let { best ->
+        Spacer(Modifier.height(16.dp))
+        BestDayCard(best, onOpen = {
+            viewModel.track(PlannerEvents.conditionsOpened("best_day", best.resort.id))
+            onOpenResort(best.resort.id)
+        })
+    }
     SectionHeader(stringResource(R.string.ski_planner_brief_fresh_snow_nearby))
     viewModel.repository.nearbySnow().forEach { snow ->
         val r = viewModel.repository.resort(snow.resortId) ?: return@forEach
         NearbyResortCard(r) { onOpenResort(r.id) }
         Spacer(Modifier.height(10.dp))
     }
+}
+
+/** The trip resort's conditions for the brief's ski day, with a look at the nearest livecam (online only). */
+@Composable
+private fun ColumnScope.TripConditions(
+    viewModel: PlannerViewModel,
+    resort: Resort,
+    day: LocalDate,
+    onOpenMap: (String) -> Unit,
+) {
+    val cam = rememberNearestLivecam(resort.id)
+    if (cam != null && rememberOnline()) {
+        Spacer(Modifier.height(16.dp))
+        LivecamLookCard(cam, onOpen = {
+            viewModel.track(PlannerEvents.conditionsOpened("livecam", resort.id))
+            onOpenMap(resort.id)
+        })
+    }
+    ResortConditionsSection(rememberResortConditions(resort.id), resort, day = day, withClimate = false)
 }
 
 @Composable

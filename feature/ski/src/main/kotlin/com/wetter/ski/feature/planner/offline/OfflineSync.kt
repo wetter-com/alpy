@@ -13,6 +13,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.feature.planner.conditions.ConditionsAlertWorker
 import com.wetter.ski.feature.planner.data.PlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerSettings
 import com.wetter.ski.feature.planner.data.PlannerStore
@@ -32,7 +33,8 @@ fun PlannerSettings.savedPlaceIds(): Set<String> =
 
 /**
  * Keeps the saved places' data on the device for the mountain, where the connection is often bad: right after a place
- * is saved, then once a day. The map terrain of saved areas follows on Wi-Fi.
+ * is saved, then once a day. The map terrain of saved areas follows on Wi-Fi; the snow and safety alerts are checked
+ * every few hours.
  */
 class OfflineSync(context: Context) {
     private val appContext = context.applicationContext
@@ -51,6 +53,13 @@ class OfflineSync(context: Context) {
             // the first daily run a day later: the one-off run below covers now
             PeriodicWorkRequestBuilder<OfflineSyncWorker>(1, TimeUnit.DAYS).setConstraints(online)
                 .setInitialDelay(1, TimeUnit.DAYS).build(),
+        )
+        // snow and safety alerts: forecasts change through the day
+        work.enqueueUniquePeriodicWork(
+            ALERTS,
+            ExistingPeriodicWorkPolicy.KEEP,
+            PeriodicWorkRequestBuilder<ConditionsAlertWorker>(ALERT_CHECK_HOURS, TimeUnit.HOURS)
+                .setConstraints(online).build(),
         )
         work.enqueueUniqueWork(
             NOW,
@@ -84,6 +93,8 @@ class OfflineSync(context: Context) {
         const val DAILY = "offline_sync_daily"
         const val NOW = "offline_sync_now"
         const val MAPS = "offline_maps"
+        const val ALERTS = "conditions_alerts"
+        const val ALERT_CHECK_HOURS = 6L
     }
 }
 

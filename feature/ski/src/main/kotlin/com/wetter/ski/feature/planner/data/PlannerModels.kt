@@ -85,6 +85,8 @@ data class Resort(
     val lifts: List<LiftStatus>,
     val similarResortIds: List<String> = emptyList(),
     val isFavourite: Boolean = false,
+    /** The wetter.com ski area (matlocq id), for the avalanche level; null when the area is not known there. */
+    val skiAreaId: String? = null,
 )
 
 data class Trip(val resortId: String, val startDate: LocalDate, val days: Int)

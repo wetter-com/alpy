@@ -10,6 +10,8 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 /**
  * Serves the JSON fixtures in `assets/fixtures` (dumped from the web app's mocked responses)
@@ -25,8 +27,12 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
         Regex(""".*/ski-areas/[^/]+/slopes/?$""") to "ski_area_slopes",
         Regex(""".*/ski-areas/?$""") to "ski_areas_page_1",
         Regex(""".*/ski-areas/[^/]+/?$""") to "ski_area_4105",
-        Regex(""".*/weather/ncast/.*""") to "weather_ncast_nearby",
-        Regex(""".*/weather/fcast/.*""") to "weather_fcast_nearby",
+        // the alpine demo scenario (scripts/fixtures/alpine-scenario.mjs), moved to today
+        Regex(""".*/weather/ncast/.*""") to "weather_ncast_alpine",
+        Regex(""".*/weather/fcast/.*""") to "weather_fcast_alpine",
+        Regex(""".*/weather/forecast/[^/]+/[^/]+/texts/?$""") to "forecast_texts_alpine",
+        Regex(""".*/warnings/nearby/.*""") to "warnings_nearby_alpine",
+        Regex(""".*/climate/by-coordinates/.*""") to "climate_nearby",
         Regex(""".*/livecams/nearby/.*""") to "livecams_nearby",
         Regex(""".*/search/autosuggest/[^/]+/?$""") to "search_autosuggest",
         Regex(""".*/locations/[^/]+/?$""") to "location_berlin",
@@ -45,7 +51,11 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
                 .body("""{"error":"no fixture for $path"}""".toResponseBody(JSON)).build()
         } else {
             val raw = context.assets.open("fixtures/$fixture.json").bufferedReader().use { it.readText() }
-            val json = if (fixture == "search_autosuggest") filterSearch(raw, path) else raw
+            val json = when {
+                fixture == "search_autosuggest" -> filterSearch(raw, path)
+                fixture.endsWith("_alpine") -> movedToToday(raw)
+                else -> raw
+            }
             builder.code(HttpURLConnection.HTTP_OK).message("OK").body(json.toResponseBody(JSON)).build()
         }
     }
@@ -63,7 +73,17 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
         return root.put("skiAreas", hits).toString()
     }
 
+    /** The scenario's dates start at [SCENARIO_START]; they move by the same days so its first day is today. */
+    private fun movedToToday(raw: String): String {
+        val days = ChronoUnit.DAYS.between(SCENARIO_START, LocalDate.now())
+        return ISO_DATE.replace(raw) { LocalDate.parse(it.value).plusDays(days).toString() }
+    }
+
     private companion object {
         val JSON = "application/json".toMediaType()
+
+        /** Keep in sync with BASE_DATE in scripts/fixtures/alpine-scenario.mjs. */
+        val SCENARIO_START: LocalDate = LocalDate.of(2025, 1, 10)
+        val ISO_DATE = Regex("""\d{4}-\d{2}-\d{2}(?=T)""")
     }
 }

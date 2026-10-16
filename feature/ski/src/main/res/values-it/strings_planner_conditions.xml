@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- mountain conditions from the wetter.com APIs: forecast, warnings, texts, climate, alerts -->
+    <string name="ski_planner_conditions_title">Condizioni in montagna</string>
+    <string name="ski_planner_conditions_source">Previsioni, allerte e clima: wetter.com</string>
+    <string name="ski_planner_conditions_unavailable">Nessuna previsione wetter.com al momento. Riprova più tardi o controlla la connessione.</string>
+    <string name="ski_planner_avalanche_title">Pericolo valanghe %1$d · %2$s</string>
+    <string name="ski_planner_avalanche_level_1">debole</string>
+    <string name="ski_planner_avalanche_level_2">moderato</string>
+    <string name="ski_planner_avalanche_level_3">marcato</string>
+    <string name="ski_planner_avalanche_level_4">forte</string>
+    <string name="ski_planner_avalanche_level_5">molto forte</string>
+    <string name="ski_planner_avalanche_advice_low">Condizioni generalmente favorevoli sulle piste battute.</string>
+    <string name="ski_planner_avalanche_advice_high">Restate sulle piste battute; fuoripista solo con ARTVA ed esperienza.</string>
+    <string name="ski_planner_warning_until">fino a %1$s</string>
+    <string name="ski_planner_powder_title">Allarme neve fresca: %1$d cm in 48 h</string>
+    <string name="ski_planner_powder_text">La maggior parte il %1$s (%2$d cm). Arriva presto per le prime tracce.</string>
+    <string name="ski_planner_next_snow">Prossima neve: %1$s · %2$d cm</string>
+    <string name="ski_planner_no_snow_week">Nessuna neve fresca nei prossimi 7 giorni</string>
+    <string name="ski_planner_wind_title">Vento il %1$s</string>
+    <string name="ski_planner_wind_period">%1$s–%2$s · raffiche fino a %3$d km/h</string>
+    <string name="ski_planner_wind_some_lifts">Cabinovie e seggiovie possono fermarsi</string>
+    <string name="ski_planner_wind_most_lifts">La maggior parte degli impianti potrebbe chiudere</string>
+    <string name="ski_planner_wind_calm">Abbastanza calmo per tutti gli impianti · raffiche fino a %1$d km/h</string>
+    <string name="ski_planner_snow_title">Neve e piste</string>
+    <string name="ski_planner_snow_line">Quota neve %1$s</string>
+    <string name="ski_planner_rain_below">Pioggia sotto i %1$s, le piste basse saranno bagnate</string>
+    <string name="ski_planner_soft_snow">Neve molle dalle %1$s: scia i pendii al sole la mattina</string>
+    <string name="ski_planner_firm_snow">Abbastanza freddo per neve compatta tutto il giorno</string>
+    <string name="ski_planner_packing_title">Da portare per %1$s</string>
+    <string name="ski_planner_tip_sunscreen">Crema solare e occhiali da sole</string>
+    <string name="ski_planner_tip_goggles">Maschera per luce piatta</string>
+    <string name="ski_planner_tip_face_mask">Passamontagna contro il vento freddo</string>
+    <string name="ski_planner_tip_warm_layers">Strati caldi e scaldamani</string>
+    <string name="ski_planner_tip_shell">Giacca impermeabile</string>
+    <string name="ski_planner_forecast_text_title">Previsioni wetter.com</string>
+    <string name="ski_planner_climate_title">Meteo tipica per mese</string>
+    <string name="ski_planner_climate_subtitle">Ore di sole al giorno e massime · stazione %1$s</string>
+    <string name="ski_planner_climate_sunniest_winter">Mese invernale più soleggiato: %1$s</string>
+    <string name="ski_planner_best_day_title">Miglior giorno di sci della settimana</string>
+    <string name="ski_planner_best_day_subtitle">Tra i tuoi preferiti, secondo le previsioni wetter.com</string>
+    <string name="ski_planner_best_day_snow">%1$d cm di neve fresca</string>
+    <string name="ski_planner_best_day_sun">%1$s h di sole</string>
+    <string name="ski_planner_best_day_calm">Poco vento</string>
+    <string name="ski_planner_livecam_eyebrow">Dai un’occhiata prima di partire</string>
+    <string name="ski_planner_livecam_title">Vista dal vivo · %1$s</string>
+    <string name="ski_planner_alerts_section">Avvisi neve e sicurezza</string>
+    <string name="ski_planner_alerts_powder_title">Allarme neve fresca</string>
+    <string name="ski_planner_alerts_powder_subtitle">Quando sono previsti 15 cm o più di neve fresca in una località salvata</string>
+    <string name="ski_planner_alerts_safety_title">Vento e sicurezza</string>
+    <string name="ski_planner_alerts_safety_subtitle">Fermi per vento, pericolo valanghe 3+ e allerte ufficiali nella località del tuo viaggio</string>
+    <string name="ski_planner_alerts_channel">Avvisi neve e sicurezza</string>
+    <string name="ski_planner_alerts_channel_desc">Allarme neve fresca, fermi per vento, pericolo valanghe e allerte meteo</string>
+    <string name="ski_planner_alert_powder_title">Allarme neve fresca a %1$s</string>
+    <string name="ski_planner_alert_powder_text">%1$d cm di neve fresca in 48 ore, la maggior parte il %2$s</string>
+    <string name="ski_planner_alert_wind_title">Rischio fermo per vento a %1$s</string>
+    <string name="ski_planner_alert_avalanche_title">Pericolo valanghe %1$d a %2$s</string>
+    <string name="ski_planner_alert_warning_title">Allerta meteo per %1$s</string>
+    <plurals name="ski_planner_lifts_at_risk">
+        <item quantity="one">%1$d impianto a rischio</item>
+        <item quantity="many">%1$d impianti a rischio</item>
+        <item quantity="other">%1$d impianti a rischio</item>
+    </plurals>
+</resources>

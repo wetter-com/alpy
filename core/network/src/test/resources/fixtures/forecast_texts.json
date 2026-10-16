@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "date": "mockedDate",
+      "long": [
+        "In Berlin überwiegt am Morgen dichte Bewölkung aber es bleibt trocken und die Temperatur liegt bei 9°C. Im weiteren Tagesverlauf ist es bedeckt und die Temperatur erreicht 13°C. Am Abend bleibt in Berlin die Wolkendecke geschlossen bei Temperaturen von 10 bis 12°C. Nachts ist der Himmel bedeckt bei Tiefstwerten von 9°C.",
+        "Mit Böen zwischen 33 und 49 km/h ist zu rechnen. Die Wahrscheinlichkeit für Niederschläge liegt bei 90% und es ist mit einer maximalen Niederschlagsmenge von 0.42 l/m² zu rechnen. Die gefühlten Temperaturen liegen bei 6 bis 12°C."
+      ],
+      "short": [
+        "In Berlin ist es am Morgen leicht bewölkt und die Temperatur liegt bei 10°C. Im weiteren Tagesverlauf ziehen Wolkenfelder durch bei Höchstwerten von 14°C. Am Abend gibt es in Berlin einen wolkenlosen Himmel bei Temperaturen von 10°C. Nachts ist es klar und die Temperatur fällt auf 6°C. Böen können Geschwindigkeiten zwischen 19 und 40 km/h erreichen."
+      ]
+    }
+  ]
+}

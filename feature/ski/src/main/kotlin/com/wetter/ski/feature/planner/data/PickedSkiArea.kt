@@ -63,6 +63,7 @@ data class PickedSkiArea(
         sunNote = "",
         hourlySummit = emptyList(),
         lifts = emptyList(),
+        skiAreaId = id,
     )
 }
 

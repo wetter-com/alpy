@@ -1,6 +1,8 @@
 package com.wetter.ski.core.network
 
+import com.wetter.ski.core.network.model.ClimateNearbyDto
 import com.wetter.ski.core.network.model.FcastNearbyDto
+import com.wetter.ski.core.network.model.ForecastTextsDto
 import com.wetter.ski.core.network.model.LivecamDto
 import com.wetter.ski.core.network.model.LocationDto
 import com.wetter.ski.core.network.model.NcastNearbyDto
@@ -12,6 +14,7 @@ import com.wetter.ski.core.network.model.SkiAreaLiftsDto
 import com.wetter.ski.core.network.model.SkiAreaSlopesDto
 import com.wetter.ski.core.network.model.SkiAreasDto
 import com.wetter.ski.core.network.model.SkiAreasNearbyDto
+import com.wetter.ski.core.network.model.WarningsNearbyDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -92,6 +95,29 @@ interface MatlocqApi {
 
     @GET("locations/{code}/")
     suspend fun getLocation(@Path("code") code: String): LocationDto
+
+    /** Official weather warnings around a coordinate (the web asks for DACH countries only). */
+    @GET("warnings/nearby/{latitude}/{longitude}/")
+    suspend fun getWarningsNearby(
+        @Path("latitude") latitude: Double,
+        @Path("longitude") longitude: Double,
+    ): WarningsNearbyDto
+
+    /** wetter.com's written forecast for the coming days. */
+    @GET("weather/forecast/{latitude}/{longitude}/texts/")
+    suspend fun getForecastTexts(
+        @Path("latitude") latitude: Double,
+        @Path("longitude") longitude: Double,
+    ): ForecastTextsDto
+
+    /** Monthly climate averages of the stations within [distance] km. */
+    @GET("climate/by-coordinates/{latitude}/{longitude}/")
+    suspend fun getClimateNearby(
+        @Path("latitude") latitude: Double,
+        @Path("longitude") longitude: Double,
+        @Query("limit") limit: Int,
+        @Query("distance") distance: Int,
+    ): ClimateNearbyDto
 
     @GET("playlists/{id}/")
     suspend fun getPlaylist(@Path("id") id: String, @Query("country") country: String): PlaylistDto

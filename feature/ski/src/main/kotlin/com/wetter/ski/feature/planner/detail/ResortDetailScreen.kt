@@ -39,6 +39,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.LiftsNowCard
+import com.wetter.ski.feature.planner.conditions.ResortConditionsSection
+import com.wetter.ski.feature.planner.conditions.rememberResortConditions
 import com.wetter.ski.feature.planner.data.BestMatch
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.data.MockSkiData
@@ -205,6 +207,7 @@ fun ResortDetailScreen(
             com.wetter.ski.feature.planner.data.Freshness.Fallback("Snow report", "2 h old", "TouriSpo"),
             stringResource(R.string.ski_planner_detail_source_snow)
         )
+        ResortConditionsSection(rememberResortConditions(r.id), r)
         SectionHeader(stringResource(R.string.ski_planner_detail_difficulty_mix))
         DifficultyBar(r)
         SimilarResorts(viewModel, r, onOpenResort)

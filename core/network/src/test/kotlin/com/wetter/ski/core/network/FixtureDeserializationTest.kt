@@ -1,6 +1,8 @@
 package com.wetter.ski.core.network
 
+import com.wetter.ski.core.network.model.ClimateNearbyDto
 import com.wetter.ski.core.network.model.FcastNearbyDto
+import com.wetter.ski.core.network.model.ForecastTextsDto
 import com.wetter.ski.core.network.model.LivecamDto
 import com.wetter.ski.core.network.model.LocationDto
 import com.wetter.ski.core.network.model.NcastNearbyDto
@@ -12,6 +14,7 @@ import com.wetter.ski.core.network.model.SkiAreaReviewType
 import com.wetter.ski.core.network.model.SkiAreaSlopesDto
 import com.wetter.ski.core.network.model.SkiAreasDto
 import com.wetter.ski.core.network.model.SkiAreasNearbyDto
+import com.wetter.ski.core.network.model.WarningsNearbyDto
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -78,5 +81,18 @@ class FixtureDeserializationTest {
         assertNotNull(livecams.first().id)
         assertEquals("Berlin", location.name)
         assertTrue(playlist.items.isNotEmpty())
+    }
+
+    @Test
+    fun `warnings, forecast texts and climate`() {
+        val warnings = matlocqJson.decodeFromString<WarningsNearbyDto>(Fixtures.json("warnings_nearby"))
+        val texts = matlocqJson.decodeFromString<ForecastTextsDto>(Fixtures.json("forecast_texts"))
+        val climate = matlocqJson.decodeFromString<ClimateNearbyDto>(Fixtures.json("climate_nearby"))
+        assertEquals("FROST", warnings.highestWarnGroup)
+        assertTrue(warnings.activeWarnings.isNotEmpty())
+        assertNotNull(warnings.activeWarnings.first().headline)
+        assertTrue(texts.items.first()!!.long.isNotEmpty())
+        assertTrue(climate.items.isNotEmpty())
+        assertTrue(climate.items.first().climateData.any { it.sunshineHoursAverage != null })
     }
 }

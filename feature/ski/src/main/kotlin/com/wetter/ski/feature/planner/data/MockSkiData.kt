@@ -277,6 +277,8 @@ object MockSkiData {
         Resort(
             id = "portes-du-soleil",
             name = "Portes du Soleil",
+            // the wetter.com ski area (fixture ski_area_4105)
+            skiAreaId = "4105",
             countryCode = "FR",
             countryName = "France · Switzerland",
             region = "Chablais",

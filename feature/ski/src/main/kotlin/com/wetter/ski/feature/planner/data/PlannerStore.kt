@@ -26,6 +26,9 @@ data class PlannerSettings(
     /** 3D map look: falling snow over the map, and the map style. */
     val mapSnowfall: Boolean = true,
     val mapStyle: MapStyle = MapStyle.WINTER,
+    /** Push alerts: powder alarm at saved resorts; wind holds, avalanche danger and warnings at the trip's resort. */
+    val powderAlerts: Boolean = true,
+    val safetyAlerts: Boolean = true,
 )
 
 /**
@@ -89,6 +92,8 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
                 .associateBy { it.id },
             mapSnowfall = prefs.getBoolean("map_snowfall", true),
             mapStyle = MapStyle.stored(prefs.getString("map_style", null), prefs.getBoolean("map_winter_look", true)),
+            powderAlerts = prefs.getBoolean("alerts_powder", true),
+            safetyAlerts = prefs.getBoolean("alerts_safety", true),
         )
     }
 
@@ -121,6 +126,8 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
             putString("demo_phase", s.demoPhase.name)
             putBoolean("map_snowfall", s.mapSnowfall)
             putString("map_style", s.mapStyle.key)
+            putBoolean("alerts_powder", s.powderAlerts)
+            putBoolean("alerts_safety", s.safetyAlerts)
             remove("map_winter_look")
         }
     }

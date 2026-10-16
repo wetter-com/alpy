@@ -35,6 +35,14 @@ const FIXTURES = {
     livecamsNearby: "livecams_nearby",
     locationBerlin: "location_berlin",
     playlist: "playlist",
+    warningsNearby: "warnings_nearby",
+    forecastTexts: "forecast_texts",
+    climateNearby: "climate_nearby",
+};
+
+// the web fixture of the forecast texts is a single day; the API answers with `items` (types/forecastTexts.ts)
+const RESHAPE = {
+    forecastTexts: (data) => ("items" in data ? data : { items: [data] }),
 };
 
 const outDirs = [
@@ -64,7 +72,8 @@ for (const [name, outName] of Object.entries(FIXTURES)) {
         if (!value || typeof value !== "object" || !("data" in value)) {
             throw new Error("fixture does not expose a .data payload");
         }
-        const json = JSON.stringify(value.data, null, 2) + "\n";
+        const data = RESHAPE[name] ? RESHAPE[name](value.data) : value.data;
+        const json = JSON.stringify(data, null, 2) + "\n";
         for (const dir of outDirs) writeFileSync(resolve(dir, `${outName}.json`), json);
         console.log(`✔ ${name}.ts -> ${outName}.json (${json.length} bytes)`);
     } catch (e) {

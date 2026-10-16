@@ -77,6 +77,8 @@ import com.wetter.ski.feature.planner.MINUTES_PER_HOUR
 import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
 import com.wetter.ski.feature.planner.brief.tomorrowLabel
+import com.wetter.ski.feature.planner.conditions.BestDayCard
+import com.wetter.ski.feature.planner.conditions.rememberBestDay
 import com.wetter.ski.feature.planner.data.BestMatch
 import com.wetter.ski.feature.planner.data.Freshness
 import com.wetter.ski.feature.planner.data.Group
@@ -323,6 +325,14 @@ fun ResortsTab(viewModel: PlannerViewModel, onOpenResort: (String) -> Unit, onOp
             }
         }
         Spacer(Modifier.height(12.dp))
+        // the week's best day among the favourites, from the wetter.com forecast
+        rememberBestDay()?.let { bestDay ->
+            BestDayCard(bestDay, onOpen = {
+                viewModel.track(PlannerEvents.conditionsOpened("best_day", bestDay.resort.id))
+                onOpenResort(bestDay.resort.id)
+            })
+            Spacer(Modifier.height(12.dp))
+        }
         if (ranked.isEmpty()) {
             PlannerCard(Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.ski_planner_resorts_empty), style = MaterialTheme.typography.bodyLarge)

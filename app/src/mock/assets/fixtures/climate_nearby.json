@@ -1,0 +1,164 @@
+{
+  "items": [
+    {
+      "id": 2061,
+      "periodStart": "2015-01-01T00:00:00.000Z",
+      "periodEnd": "2020-12-31T00:00:00.000Z",
+      "location": {
+        "locationCode": "DE8379171",
+        "locationCodeCountry": "EUDE",
+        "locationCodeContinent": "EU",
+        "countryName": "Deutschland",
+        "label": "Friedrichswerder (Berlin)",
+        "slug": "deutschland-berlin-friedrichswerder-DE8379171.html",
+        "latitude": 52.5222,
+        "longitude": 13.3976
+      },
+      "climateData": [
+        {
+          "month": 1,
+          "tempMaxAverage": 4,
+          "tempMinAverage": 0,
+          "tempMaxAbsolute": 13,
+          "tempMinAbsolute": -11,
+          "rainDays": 9.17,
+          "rainMillisAverage": 51,
+          "relativeHumidityAverage": 84,
+          "sunshineHoursAverage": 1
+        },
+        {
+          "month": 2,
+          "tempMaxAverage": 6,
+          "tempMinAverage": 0,
+          "tempMaxAbsolute": 16,
+          "tempMinAbsolute": -12,
+          "rainDays": 6.74,
+          "rainMillisAverage": 30,
+          "relativeHumidityAverage": 77,
+          "sunshineHoursAverage": 3
+        },
+        {
+          "month": 3,
+          "tempMaxAverage": 9,
+          "tempMinAverage": 1,
+          "tempMaxAbsolute": 22,
+          "tempMinAbsolute": -12,
+          "rainDays": 9,
+          "rainMillisAverage": 47,
+          "relativeHumidityAverage": 72,
+          "sunshineHoursAverage": 3
+        },
+        {
+          "month": 4,
+          "tempMaxAverage": 16,
+          "tempMinAverage": 4,
+          "tempMaxAbsolute": 27,
+          "tempMinAbsolute": -2,
+          "rainDays": 5,
+          "rainMillisAverage": 24,
+          "relativeHumidityAverage": 62,
+          "sunshineHoursAverage": 7
+        },
+        {
+          "month": 5,
+          "tempMaxAverage": 20,
+          "tempMinAverage": 8,
+          "tempMaxAbsolute": 32,
+          "tempMinAbsolute": 0,
+          "rainDays": 5,
+          "rainMillisAverage": 24,
+          "relativeHumidityAverage": 62,
+          "sunshineHoursAverage": 7
+        },
+        {
+          "month": 6,
+          "tempMaxAverage": 25,
+          "tempMinAverage": 13,
+          "tempMaxAbsolute": 38,
+          "tempMinAbsolute": 5,
+          "rainDays": 7,
+          "rainMillisAverage": 69,
+          "relativeHumidityAverage": 62,
+          "sunshineHoursAverage": 8
+        },
+        {
+          "month": 7,
+          "tempMaxAverage": 25,
+          "tempMinAverage": 14,
+          "tempMaxAbsolute": 37,
+          "tempMinAbsolute": 8,
+          "rainDays": 7,
+          "rainMillisAverage": 68,
+          "relativeHumidityAverage": 64,
+          "sunshineHoursAverage": 7
+        },
+        {
+          "month": 8,
+          "tempMaxAverage": 26,
+          "tempMinAverage": 14,
+          "tempMaxAbsolute": 37,
+          "tempMinAbsolute": 7,
+          "rainDays": 4,
+          "rainMillisAverage": 39,
+          "relativeHumidityAverage": 63,
+          "sunshineHoursAverage": 7
+        },
+        {
+          "month": 9,
+          "tempMaxAverage": 21,
+          "tempMinAverage": 10,
+          "tempMaxAbsolute": 31,
+          "tempMinAbsolute": 3,
+          "rainDays": 5,
+          "rainMillisAverage": 32,
+          "relativeHumidityAverage": 70,
+          "sunshineHoursAverage": 6
+        },
+        {
+          "month": 10,
+          "tempMaxAverage": 14,
+          "tempMinAverage": 6,
+          "tempMaxAbsolute": 25,
+          "tempMinAbsolute": -3,
+          "rainDays": 8,
+          "rainMillisAverage": 46,
+          "relativeHumidityAverage": 82,
+          "sunshineHoursAverage": 3
+        },
+        {
+          "month": 11,
+          "tempMaxAverage": 9,
+          "tempMinAverage": 3,
+          "tempMaxAbsolute": 20,
+          "tempMinAbsolute": -6,
+          "rainDays": 8,
+          "rainMillisAverage": 40,
+          "relativeHumidityAverage": 85,
+          "sunshineHoursAverage": 1
+        },
+        {
+          "month": 12,
+          "tempMaxAverage": 6,
+          "tempMinAverage": 1,
+          "tempMaxAbsolute": 14,
+          "tempMinAbsolute": -5,
+          "rainDays": 7,
+          "rainMillisAverage": 34,
+          "relativeHumidityAverage": 85,
+          "sunshineHoursAverage": 1
+        }
+      ],
+      "climateTexts": {
+        "default": null,
+        "temperature": "Berlin Mitte hat extreme jahreszeitliche Temperaturschwankungen. Im Januar erreichen die Temperaturen durchschnittlich maximale Werte von 4,3°C und minimale von -0,5°C. Im Juli und August erreichst du die wärmsten Monate mit maximalen Temperaturen von 25,4°C beziehungsweise 26,8°C. Sehenswürdigkeiten wie das Brandenburger Tor oder der Berliner Dom sind zu jeder Jahreszeit einen Besuch wert.",
+        "precipitation": "Berlin Mitte erhält das ganze Jahr über Niederschläge. Während Januar und Juni die feuchtesten Monate mit rund 51 mm und 69 mm sind, sind April und Mai die trockensten mit etwa 25 mm. Bei einem Spaziergang durch den Tiergarten oder entlang der Spree, wirst du stets von einem Regenschauer überrascht werden können.",
+        "rainDays": "Die Regentage sind relativ gleichmäßig über das Jahr verteilt. Der Januar hat rund 19 Regentage, während der Juli nur etwa 14 hat. Ein Besuch in Berlin Mitte kann daher auch im Sommer eine trockene Erfahrung sein. Historische Orte wie der Checkpoint Charlie und Museen wie das Pergamonmuseum sind das ganze Jahr über interessante Ausflugsziele.",
+        "relativeHumidity": "Die relative Luftfeuchtigkeit in Berlin Mitte variiert über das Jahr. Die trockensten Monate sind April und Mai mit rund 62%, während November und Dezember mit ca. 86% die feuchtesten sind. Diese Feuchtigkeit kann besonders im Winter den Aufenthalt unangenehm machen, aber gleichzeitig sorgt sie für ein reichhaltiges Stadtbild, auch im Winter.",
+        "sunHours": "Die Sonnenscheinstunden in Berlin Mitte nehmen im Sommer deutlich zu. Im Juni und Juli genießt du rund 8 Stunden Sonne pro Tag, während du im Dezember nur ca. 1 Stunde Sonnenlicht siehst. Diese starken Schwankungen machen Besichtigungen im Sommer angenehmer, aber auch im Winter gibt es viel zu entdecken, wie die zahlreichen Weihnachtsmärkte und kulturellen Veranstaltungen in der Stadt."
+      },
+      "meta": {
+        "distance": 0.5517846449719659
+      }
+    }
+  ]
+}

@@ -64,6 +64,13 @@ object PlannerEvents {
     /** A home-screen widget was added and set up ("map"). */
     fun widgetAdded(kind: String) = SkiEvent("widget_add", mapOf("kind" to kind))
 
+    fun alertsChanged(powder: Boolean, safety: Boolean) =
+        SkiEvent("alerts_settings", mapOf("powder" to powder, "safety" to safety))
+
+    /** A conditions card was tapped: `best_day`, `livecam`. */
+    fun conditionsOpened(card: String, resortId: String) =
+        SkiEvent("conditions_open", mapOf("card" to card, "resort_id" to resortId))
+
     /** The camera rides along a lift or piste. */
     fun rideStarted(kind: String) = SkiEvent("map_ride", mapOf("kind" to kind))
 }

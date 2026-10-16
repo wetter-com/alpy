@@ -1,0 +1,72 @@
+{
+  "regionId": "711000001",
+  "regionName": "Berlin - Mitte",
+  "highestWarnGroup": "FROST",
+  "highestWarnGroupText": "Frostwarnung",
+  "highestWarnGroupCode": 8,
+  "activeWarnings": [
+    {
+      "id": "12345",
+      "groupCodes": [
+        8
+      ],
+      "groups": [
+        "Frostwarnung"
+      ],
+      "headline": "Amtliche WARNUNG vor FROST",
+      "severity": 1,
+      "severityLabel": "Gewitterwarnung",
+      "onset": "2023-04-04T20:00:00+02:00",
+      "effective": "2023-04-04T10:34:00+02:00",
+      "expires": "2023-04-05T07:00:00+02:00"
+    },
+    {
+      "id": "12345",
+      "groupCodes": [
+        3
+      ],
+      "groups": [
+        "THUNDERSTORM"
+      ],
+      "headline": "Amtliche WARNUNG vor STURM",
+      "severity": 2,
+      "severityLabel": "Wetterwarnungen",
+      "onset": "2023-04-04T20:00:00+02:00",
+      "effective": "2023-04-04T10:34:00+02:00",
+      "expires": "2023-04-05T07:00:00+02:00"
+    },
+    {
+      "id": "12345",
+      "groupCodes": [
+        5
+      ],
+      "groups": [
+        "SCHNEE"
+      ],
+      "headline": "Amtliche WARNUNG vor SCHNEE",
+      "severity": 3,
+      "severityLabel": "Wetterwarnungen",
+      "onset": "2023-04-04T20:00:00+02:00",
+      "effective": "2023-04-04T10:34:00+02:00",
+      "expires": "2023-04-05T07:00:00+02:00"
+    },
+    {
+      "id": "12345",
+      "groupCodes": [
+        1
+      ],
+      "groups": [
+        "GLAETTE"
+      ],
+      "headline": "Amtliche WARNUNG vor GLÄTTE",
+      "severity": 4,
+      "severityLabel": "Wetterwarnungen",
+      "onset": "2023-04-04T20:00:00+02:00",
+      "effective": "2023-04-04T10:34:00+02:00",
+      "expires": "2023-04-05T07:00:00+02:00"
+    }
+  ],
+  "normalized": {
+    "regionName": "berlin-mitte"
+  }
+}

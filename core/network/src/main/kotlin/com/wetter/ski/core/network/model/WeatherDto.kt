@@ -196,6 +196,8 @@ data class ForecastSpaceDto(
 /** `types/forecastHourly.ts` */
 @Serializable
 data class ForecastHourlyDto(
+    /** The hour the values are for (end of the [from]–[to] period), e.g. `2025-04-02T00:00:00+02:00` */
+    val date: String? = null,
     val from: String,
     val to: String,
     val period: Int? = null,

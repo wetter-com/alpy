@@ -148,17 +148,38 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
             }
         }
 
+        SectionHeader(stringResource(R.string.ski_planner_alerts_section))
+        PlannerCard(Modifier.staggeredAppear(index = 3).fillMaxWidth()) {
+            ToggleRow(
+                stringResource(R.string.ski_planner_alerts_powder_title),
+                stringResource(R.string.ski_planner_alerts_powder_subtitle),
+                s.powderAlerts,
+            ) {
+                viewModel.setAlerts(powder = it)
+                if (it) ensurePermission()
+            }
+            HorizontalDivider(color = PlannerColors.outline)
+            ToggleRow(
+                stringResource(R.string.ski_planner_alerts_safety_title),
+                stringResource(R.string.ski_planner_alerts_safety_subtitle),
+                s.safetyAlerts,
+            ) {
+                viewModel.setAlerts(safety = it)
+                if (it) ensurePermission()
+            }
+        }
+
         Spacer(Modifier.height(20.dp))
         MapLookCard(
             look = MapLook(snowfall = s.mapSnowfall, style = s.mapStyle),
             onSnowfall = viewModel::setMapSnowfall,
             onStyle = viewModel::setMapStyle,
-            modifier = Modifier.staggeredAppear(index = 3),
+            modifier = Modifier.staggeredAppear(index = 4),
         )
 
         if (s.favourites.isNotEmpty()) {
             SectionHeader(stringResource(R.string.ski_planner_profile_section_favourites))
-            PlannerCard(Modifier.staggeredAppear(index = 3).fillMaxWidth()) {
+            PlannerCard(Modifier.staggeredAppear(index = 4).fillMaxWidth()) {
                 s.favourites.mapNotNull(viewModel::resort).forEachIndexed { i, r ->
                     if (i > 0) HorizontalDivider(color = PlannerColors.outline)
                     TextButton(onClick = { onOpenResort(r.id) }, modifier = Modifier.fillMaxWidth()) {
@@ -176,7 +197,7 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
         PrivacyCard(consentState, consent)
 
         SectionHeader(stringResource(R.string.ski_planner_profile_section_demo_clock))
-        PlannerCard(Modifier.staggeredAppear(index = 4).fillMaxWidth()) {
+        PlannerCard(Modifier.staggeredAppear(index = 5).fillMaxWidth()) {
             Text(
                 stringResource(R.string.ski_planner_profile_demo_clock_hint),
                 style = MaterialTheme.typography.bodySmall,
@@ -199,7 +220,7 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
         }
 
         SectionHeader(stringResource(R.string.ski_planner_profile_section_data_sources))
-        PlannerCard(Modifier.staggeredAppear(index = 5).fillMaxWidth()) {
+        PlannerCard(Modifier.staggeredAppear(index = 6).fillMaxWidth()) {
             Text(
                 stringResource(R.string.ski_planner_profile_data_sources_hint),
                 style = MaterialTheme.typography.bodySmall,

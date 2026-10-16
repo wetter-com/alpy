@@ -5,6 +5,8 @@ import com.wetter.ski.feature.data.SkiAreaRepository
 import com.wetter.ski.feature.list.SkiAreaCardMapper
 import com.wetter.ski.feature.list.SkiAreaListViewModel
 import com.wetter.ski.feature.planner.PlannerViewModel
+import com.wetter.ski.feature.planner.conditions.ConditionsRepository
+import com.wetter.ski.feature.planner.conditions.ConditionsViewModel
 import com.wetter.ski.feature.planner.data.LivecamRepository
 import com.wetter.ski.feature.planner.data.MockPlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerRepository
@@ -31,6 +33,8 @@ val skiFeatureModule: Module = module {
     single<PlannerRepository> { MockPlannerRepository { get<PlannerStore>().settings.value.pickedSkiAreas.values } }
     single { SkiAreaSearchRepository(get()) }
     single { LivecamRepository(get()) }
+    single { ConditionsRepository(get()) }
+    viewModelOf(::ConditionsViewModel)
     viewModelOf(::SkiAreaSearchViewModel)
     single { PlannerStore(androidContext()) }
     single { BriefScheduler(androidContext()) }

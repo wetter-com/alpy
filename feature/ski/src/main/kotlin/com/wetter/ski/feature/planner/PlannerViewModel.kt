@@ -111,6 +111,12 @@ class PlannerViewModel(
         track(PlannerEvents.mapStyleChanged(style.key))
     }
 
+    /** Snow and safety push alerts on or off (remembered; the alert job checks them on every run). */
+    fun setAlerts(powder: Boolean = settings.value.powderAlerts, safety: Boolean = settings.value.safetyAlerts) {
+        store.update { it.copy(powderAlerts = powder, safetyAlerts = safety) }
+        track(PlannerEvents.alertsChanged(powder, safety))
+    }
+
     fun onNotificationPermission(granted: Boolean) = track(PlannerEvents.notificationPermission(granted))
 
     /** Screens report user actions through here (see [PlannerEvents]). */

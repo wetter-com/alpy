@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- mountain conditions from the wetter.com APIs: forecast, warnings, texts, climate, alerts -->
+    <string name="ski_planner_conditions_title">Mountain conditions</string>
+    <string name="ski_planner_conditions_source">Forecast, warnings and climate: wetter.com</string>
+    <string name="ski_planner_conditions_unavailable">No wetter.com forecast right now. Pull down later or check your connection.</string>
+    <string name="ski_planner_avalanche_title">Avalanche danger %1$d · %2$s</string>
+    <string name="ski_planner_avalanche_level_1">low</string>
+    <string name="ski_planner_avalanche_level_2">moderate</string>
+    <string name="ski_planner_avalanche_level_3">considerable</string>
+    <string name="ski_planner_avalanche_level_4">high</string>
+    <string name="ski_planner_avalanche_level_5">very high</string>
+    <string name="ski_planner_avalanche_advice_low">Generally favourable on marked pistes.</string>
+    <string name="ski_planner_avalanche_advice_high">Stay on marked pistes; off-piste only with avalanche gear and experience.</string>
+    <string name="ski_planner_warning_until">until %1$s</string>
+    <string name="ski_planner_powder_title">Powder alarm: %1$d cm in 48 h</string>
+    <string name="ski_planner_powder_text">Most of it on %1$s (%2$d cm). Be early for first tracks.</string>
+    <string name="ski_planner_next_snow">Next snow: %1$s · %2$d cm</string>
+    <string name="ski_planner_no_snow_week">No new snow in the next 7 days</string>
+    <string name="ski_planner_wind_title">Wind on %1$s</string>
+    <string name="ski_planner_wind_period">%1$s–%2$s · gusts up to %3$d km/h</string>
+    <string name="ski_planner_wind_some_lifts">Gondolas and chairlifts may stop</string>
+    <string name="ski_planner_wind_most_lifts">Most lifts are likely to close</string>
+    <string name="ski_planner_wind_calm">Calm enough for all lifts · gusts up to %1$d km/h</string>
+    <string name="ski_planner_snow_title">Snow and slopes</string>
+    <string name="ski_planner_snow_line">Snow line %1$s</string>
+    <string name="ski_planner_rain_below">Rain below %1$s, the lower runs get wet</string>
+    <string name="ski_planner_soft_snow">Snow turns soft from %1$s: ski the sunny slopes in the morning</string>
+    <string name="ski_planner_firm_snow">Cold enough for firm snow all day</string>
+    <string name="ski_planner_packing_title">Pack for %1$s</string>
+    <string name="ski_planner_tip_sunscreen">Sunscreen and sunglasses</string>
+    <string name="ski_planner_tip_goggles">Goggles for flat light</string>
+    <string name="ski_planner_tip_face_mask">Face mask against the cold wind</string>
+    <string name="ski_planner_tip_warm_layers">Warm layers and hand warmers</string>
+    <string name="ski_planner_tip_shell">Waterproof shell</string>
+    <string name="ski_planner_forecast_text_title">wetter.com forecast</string>
+    <string name="ski_planner_climate_title">Typical weather by month</string>
+    <string name="ski_planner_climate_subtitle">Sun hours per day and highest temperature · station %1$s</string>
+    <string name="ski_planner_climate_sunniest_winter">Sunniest winter month: %1$s</string>
+    <string name="ski_planner_best_day_title">Best ski day this week</string>
+    <string name="ski_planner_best_day_subtitle">Among your favourites, from the wetter.com forecast</string>
+    <string name="ski_planner_best_day_snow">%1$d cm fresh snow</string>
+    <string name="ski_planner_best_day_sun">%1$s h sun</string>
+    <string name="ski_planner_best_day_calm">Little wind</string>
+    <string name="ski_planner_livecam_eyebrow">Look before you go</string>
+    <string name="ski_planner_livecam_title">Live view · %1$s</string>
+    <string name="ski_planner_alerts_section">Snow and safety alerts</string>
+    <string name="ski_planner_alerts_powder_title">Powder alarm</string>
+    <string name="ski_planner_alerts_powder_subtitle">When 15 cm or more of new snow is forecast at a saved resort</string>
+    <string name="ski_planner_alerts_safety_title">Wind and safety</string>
+    <string name="ski_planner_alerts_safety_subtitle">Wind holds, avalanche danger 3+ and official warnings at your trip’s resort</string>
+    <string name="ski_planner_alerts_channel">Snow and safety alerts</string>
+    <string name="ski_planner_alerts_channel_desc">Powder alarm, wind holds, avalanche danger and weather warnings</string>
+    <string name="ski_planner_alert_powder_title">Powder alarm at %1$s</string>
+    <string name="ski_planner_alert_powder_text">%1$d cm of new snow in 48 hours, most of it on %2$s</string>
+    <string name="ski_planner_alert_wind_title">Wind hold risk at %1$s</string>
+    <string name="ski_planner_alert_avalanche_title">Avalanche danger %1$d at %2$s</string>
+    <string name="ski_planner_alert_warning_title">Weather warning for %1$s</string>
+    <plurals name="ski_planner_lifts_at_risk">
+        <item quantity="one">%1$d lift at risk</item>
+        <item quantity="other">%1$d lifts at risk</item>
+    </plurals>
+</resources>
