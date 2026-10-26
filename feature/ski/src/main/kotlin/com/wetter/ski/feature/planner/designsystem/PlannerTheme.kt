@@ -111,6 +111,18 @@ private val AlpyLightScheme = with(AlpyPrimitives) {
         surfaceContainerHighest = slate300,
         surfaceContainerLow = slate100,
         surfaceContainerLowest = slate0,
+        primaryFixed = blue100,
+        primaryFixedDim = blue200,
+        onPrimaryFixed = blue800,
+        onPrimaryFixedVariant = blue700,
+        secondaryFixed = slate200,
+        secondaryFixedDim = slate300,
+        onSecondaryFixed = slate900,
+        onSecondaryFixedVariant = slate700,
+        tertiaryFixed = sun100,
+        tertiaryFixedDim = sun200,
+        onTertiaryFixed = sun900,
+        onTertiaryFixedVariant = sun700,
     )
 }
 
@@ -153,6 +165,18 @@ private val AlpyDarkScheme = with(AlpyPrimitives) {
         surfaceContainerHighest = night600,
         surfaceContainerLow = night850,
         surfaceContainerLowest = night800,
+        primaryFixed = blue100,
+        primaryFixedDim = blue200,
+        onPrimaryFixed = blue800,
+        onPrimaryFixedVariant = blue700,
+        secondaryFixed = slate200,
+        secondaryFixedDim = slate300,
+        onSecondaryFixed = slate900,
+        onSecondaryFixedVariant = slate700,
+        tertiaryFixed = sun100,
+        tertiaryFixedDim = sun200,
+        onTertiaryFixed = sun900,
+        onTertiaryFixedVariant = sun700,
     )
 }
 

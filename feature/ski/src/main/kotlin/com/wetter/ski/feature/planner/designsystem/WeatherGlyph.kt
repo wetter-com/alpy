@@ -79,7 +79,7 @@ fun DrawScope.drawWeatherGlyph(state: WeatherState, palette: PlannerPalette, pha
         }
         WeatherState.HEAVY_SNOW -> {
             cloud(-0.08f, Color(0xFFAFC0D4), drift)
-            flakes(p, 4, phase = phase)
+            flakes(p, 3, phase = phase)
         }
         WeatherState.RAIN -> {
             cloud(-0.08f, Color(0xFFAFC0D4), drift)
@@ -140,7 +140,7 @@ private fun DrawScope.flakes(p: PlannerPalette, n: Int, startIndex: Int = 0, pha
                 p.snow.copy(alpha = 1f - fall * fall),
                 Offset(c.x - cos(a).toFloat() * r, c.y - sin(a).toFloat() * r),
                 Offset(c.x + cos(a).toFloat() * r, c.y + sin(a).toFloat() * r),
-                strokeWidth = w * 0.03f,
+                strokeWidth = w * FLAKE_STROKE,
                 cap = StrokeCap.Round
             )
         }
@@ -227,3 +227,6 @@ private fun WeatherGlyphsPreview() {
         }
     }
 }
+
+/** Alpy 0.3 (step G2): flakes drawn thinner for legibility, stroke 2.2 to 1.6 on the 24 px icon grid. */
+private const val FLAKE_STROKE = 0.03f * 1.6f / 2.2f

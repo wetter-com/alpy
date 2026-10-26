@@ -436,16 +436,18 @@ fun KeyValueRow(
     }
 }
 
-/** Navy switch of the moodboard; off = light grey track (Material's default off state reads pink here). */
+/** Alpy Switch: selected uses the neutral secondary role (blue stays on the one main action). */
 @Composable
-fun plannerSwitchColors() = androidx.compose.material3.SwitchDefaults.colors(
-    checkedTrackColor = PlannerColors.ink,
-    checkedThumbColor = PlannerColors.onPrimary,
-    checkedBorderColor = PlannerColors.ink,
-    uncheckedTrackColor = PlannerColors.primaryContainer,
-    uncheckedThumbColor = PlannerColors.inkFaint,
-    uncheckedBorderColor = PlannerColors.outline,
-)
+fun plannerSwitchColors() = with(MaterialTheme.colorScheme) {
+    androidx.compose.material3.SwitchDefaults.colors(
+        checkedTrackColor = secondary,
+        checkedThumbColor = onSecondary,
+        checkedBorderColor = secondary,
+        uncheckedTrackColor = surfaceContainerHighest,
+        uncheckedThumbColor = onSurfaceVariant,
+        uncheckedBorderColor = outline,
+    )
+}
 
 /** Where the warm top-left glow of a card has faded out. */
 private const val CARD_GLOW_MIDDLE = 0.45f
