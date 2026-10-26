@@ -88,6 +88,7 @@ import com.wetter.ski.feature.planner.designsystem.LiftIcon
 import com.wetter.ski.feature.planner.designsystem.PlannerChip
 import com.wetter.ski.feature.planner.designsystem.PlannerColors
 import com.wetter.ski.feature.planner.designsystem.PlannerIcons
+import com.wetter.ski.feature.planner.designsystem.PlannerType
 import com.wetter.ski.feature.planner.designsystem.PrimaryButton
 import com.wetter.ski.feature.planner.designsystem.RiskNote
 import com.wetter.ski.feature.planner.designsystem.SecondaryButton
@@ -538,7 +539,7 @@ private fun LiftListContent(lifts: List<MapLift>, areaName: String, onPick: (Map
                 item(key = "h-$type") {
                     Text(
                         liftTypeName(type, list.first().liftTypeLabel).uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = PlannerType.eyebrow,
                         color = PlannerColors.inkMuted,
                         modifier = Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp)
                     )

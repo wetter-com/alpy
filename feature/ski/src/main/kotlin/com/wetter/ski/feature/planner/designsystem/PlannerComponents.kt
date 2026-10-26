@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material3.Icon
@@ -31,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,7 +54,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.data.ChangeVerdict
 import com.wetter.ski.feature.planner.data.Freshness
@@ -64,7 +65,7 @@ import com.wetter.ski.feature.planner.preview.PlannerPreview
 fun Eyebrow(text: String, modifier: Modifier = Modifier, color: Color = PlannerColors.eyebrow) {
     Text(
         text.uppercase(),
-        style = MaterialTheme.typography.labelSmall,
+        style = PlannerType.eyebrow,
         color = color,
         modifier = modifier,
         maxLines = 1,
@@ -146,7 +147,7 @@ fun StatCard(
     }
 }
 
-/** Navy pill button ("See day plan"). */
+/** Alpy Button Filled, size M: the one blue main action of a screen ("See day plan"). */
 @Composable
 fun PrimaryButton(
     text: String,
@@ -155,68 +156,53 @@ fun PrimaryButton(
     leading: ImageVector? = null,
     shimmer: Boolean = false,
 ) {
-    Row(
-        modifier.fillMaxWidth().height(56.dp)
-            .shadow(8.dp, RoundedCornerShape(28.dp), spotColor = PlannerColors.buttonShadow)
-            .clip(RoundedCornerShape(28.dp)).background(PlannerColors.primary)
-            .then(if (shimmer) Modifier.shimmerSweep() else Modifier)
-            .clickable(onClick = onClick),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        leading?.let {
-            Icon(
-                it,
-                null,
-                tint = PlannerColors.onPrimary,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(
-            text,
-            style = MaterialTheme.typography.labelLarge,
-            color = PlannerColors.onPrimary,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold
-        )
-    }
+    PlannerButton(
+        text = text,
+        onClick = onClick,
+        modifier = modifier,
+        look = Modifier.clip(CircleShape).background(PlannerColors.action)
+            .then(if (shimmer) Modifier.shimmerSweep() else Modifier),
+        content = PlannerColors.onAction,
+        leading = leading,
+    )
 }
 
-/** White pill button ("Compare resorts"). */
+/** Alpy Button Outlined, size M: secondary actions keep a neutral label ("Compare resorts"). */
 @Composable
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, leading: ImageVector? = null) {
+    PlannerButton(
+        text = text,
+        onClick = onClick,
+        modifier = modifier,
+        look = Modifier.clip(CircleShape).background(PlannerColors.surface)
+            .border(1.dp, PlannerColors.outline, CircleShape),
+        content = PlannerColors.ink,
+        leading = leading,
+    )
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun PlannerButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    look: Modifier,
+    content: Color,
+    leading: ImageVector?,
+) {
     Row(
-        modifier.fillMaxWidth().height(56.dp)
-            .shadow(4.dp, RoundedCornerShape(28.dp), spotColor = PlannerColors.shadowSpot)
-            .clip(
-                RoundedCornerShape(28.dp)
-            ).background(
-                PlannerColors.surface
-            ).border(1.dp, PlannerColors.cardBorder, RoundedCornerShape(28.dp)).clickable(onClick = onClick),
-        horizontalArrangement = Arrangement.Center,
+        modifier.fillMaxWidth().height(56.dp).then(look)
+            .clickable(onClick = onClick).padding(horizontal = 24.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        leading?.let {
-            Icon(
-                it,
-                null,
-                tint = PlannerColors.ink,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(
-            text,
-            style = MaterialTheme.typography.labelLarge,
-            color = PlannerColors.ink,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold
-        )
+        leading?.let { Icon(it, null, tint = content, modifier = Modifier.size(24.dp)) }
+        Text(text, style = MaterialTheme.typography.titleMedium, color = content, maxLines = 1)
     }
 }
 
-/** Filter chip: selected = navy with ×, unselected = white. */
+/** Alpy Filter chip, Flat: selected = neutral container with a check, unselected = outlined. */
 @Suppress("LongParameterList")
 @Composable
 fun PlannerChip(
@@ -228,29 +214,27 @@ fun PlannerChip(
     removable: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
 ) {
+    val shape = RoundedCornerShape(8.dp)
     Row(
-        modifier.height(40.dp).clip(RoundedCornerShape(20.dp))
-            .background(if (selected) PlannerColors.primary else PlannerColors.surface)
-            .border(1.dp, if (selected) PlannerColors.primary else PlannerColors.outline, RoundedCornerShape(20.dp))
-            .clickable(onClick = onClick).padding(horizontal = 14.dp),
+        modifier.minimumInteractiveComponentSize().height(32.dp).clip(shape)
+            .background(if (selected) PlannerColors.primaryContainer else PlannerColors.surface)
+            .then(if (selected) Modifier else Modifier.border(1.dp, PlannerColors.inkFaint, shape))
+            .clickable(onClick = onClick).padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        leading?.invoke()
+        when {
+            leading != null -> leading()
+            selected -> Icon(Icons.Filled.Check, null, tint = PlannerColors.ink, modifier = Modifier.size(18.dp))
+        }
         Text(
             text,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = if (selected) PlannerColors.onPrimary else PlannerColors.ink,
-            maxLines = 1
+            style = MaterialTheme.typography.labelMedium,
+            color = PlannerColors.ink,
+            maxLines = 1,
+            modifier = Modifier.padding(horizontal = 8.dp),
         )
         if (selected && removable) {
-            Icon(
-                Icons.Filled.Close,
-                null,
-                tint = PlannerColors.onPrimary,
-                modifier = Modifier.size(15.dp)
-            )
+            Icon(Icons.Filled.Close, null, tint = PlannerColors.ink, modifier = Modifier.size(18.dp))
         }
         trailing?.invoke()
     }
@@ -271,41 +255,37 @@ fun DataAgeIcon(color: Color = PlannerColors.warn, size: Dp = 13.dp) {
     }
 }
 
-/** Data-freshness label used across the app (journey row "Data risk"). */
+/** Data-freshness label used across the app (journey row "Data risk"): an Alpy Info chip in the tone of the data. */
 @Composable
 fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, glass: Boolean = false) {
     val (text, kind) = freshnessText(freshness)
-    val fg = when (kind) {
-        FreshnessKind.LIVE, FreshnessKind.INFO -> PlannerColors.ink
-        FreshnessKind.WARN -> PlannerColors.warnInk
-        FreshnessKind.BAD -> PlannerColors.bad
-    }
-    val shape = RoundedCornerShape(20.dp)
-    val container = when {
-        glass -> Modifier.glass(shape)
-        kind == FreshnessKind.WARN -> Modifier.clip(
-            shape
-        ).background(PlannerColors.surface).border(1.dp, PlannerColors.warnBorder, shape)
-        kind == FreshnessKind.BAD -> Modifier.clip(shape).background(PlannerColors.badSoft)
-        else -> Modifier.clip(shape).background(PlannerColors.surface).border(1.dp, PlannerColors.outline, shape)
+    val (background, fg) = when {
+        glass -> Color.Transparent to PlannerColors.ink
+        kind == FreshnessKind.LIVE -> PlannerColors.successContainer to PlannerColors.onSuccessContainer
+        kind == FreshnessKind.INFO -> PlannerColors.skyTop to PlannerColors.ink
+        kind == FreshnessKind.WARN -> PlannerColors.warnSoft to PlannerColors.warnInk
+        else -> PlannerColors.badSoft to PlannerColors.bad
     }
     // over a photo it is as tall as the glass buttons next to it (moodboard "Live · 4 min ago")
-    val size = if (glass) {
-        Modifier.heightIn(min = 48.dp).then(container).padding(horizontal = 16.dp)
+    val container = if (glass) {
+        Modifier.heightIn(min = 48.dp).glass(RoundedCornerShape(20.dp)).padding(horizontal = 16.dp)
     } else {
-        container.padding(horizontal = 12.dp, vertical = 7.dp)
+        Modifier.heightIn(min = 32.dp).clip(RoundedCornerShape(8.dp)).background(background)
+            .padding(start = 8.dp, end = 12.dp)
     }
-    Row(modifier.then(size), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        modifier.then(container),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         when (kind) {
-            FreshnessKind.LIVE -> LiveDot(PlannerColors.ink)
-            FreshnessKind.INFO -> Icon(Icons.Outlined.Update, null, tint = fg, modifier = Modifier.size(15.dp))
-            FreshnessKind.WARN, FreshnessKind.BAD -> DataAgeIcon(fg)
+            FreshnessKind.LIVE -> LiveDot(fg)
+            FreshnessKind.INFO -> Icon(Icons.Outlined.Update, null, tint = fg, modifier = Modifier.size(18.dp))
+            FreshnessKind.WARN, FreshnessKind.BAD -> DataAgeIcon(fg, size = 15.dp)
         }
-        Spacer(Modifier.width(7.dp))
         Text(
             text,
             style = if (glass) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
             color = fg,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis

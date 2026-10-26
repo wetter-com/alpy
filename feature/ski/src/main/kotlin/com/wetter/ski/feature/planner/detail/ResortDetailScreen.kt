@@ -285,17 +285,17 @@ private fun DifficultyBar(r: Resort) {
             Text(
                 stringResource(R.string.ski_planner_detail_easy_percent, r.difficulty.easyPercent),
                 style = MaterialTheme.typography.bodySmall,
-                color = PlannerColors.easy
+                color = PlannerColors.ink
             )
             Text(
                 stringResource(R.string.ski_planner_detail_intermediate_percent, r.difficulty.intermediatePercent),
                 style = MaterialTheme.typography.bodySmall,
-                color = PlannerColors.intermediate
+                color = PlannerColors.ink
             )
             Text(
                 stringResource(R.string.ski_planner_detail_difficult_percent, r.difficulty.difficultPercent),
                 style = MaterialTheme.typography.bodySmall,
-                color = PlannerColors.difficult
+                color = PlannerColors.ink
             )
         }
         Text(
