@@ -77,6 +77,8 @@ internal object AlpyPrimitives {
     val chartValleyDark = Color(0xFF9AD7FF)
 
     val ink14 = Color(0x240D243C)
+    val ink40 = Color(0x660D243C)
+    val black60 = Color(0x99000000)
     val white16 = Color(0x29FFFFFF)
     val white95 = Color(0xF2FFFFFF)
     val night95 = Color(0xF2142636)

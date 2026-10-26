@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -70,36 +72,109 @@ private fun alpyStyle(
     color = color,
 )
 
-/** Planner colours and type; follows the system's dark theme unless [darkTheme] says otherwise. */
+/** Alpy colour roles under their Material 3 names (Figma collection Color, mode Light). */
+private val AlpyLightScheme = with(AlpyPrimitives) {
+    lightColorScheme(
+        primary = blue500,
+        onPrimary = slate0,
+        primaryContainer = blue100,
+        onPrimaryContainer = blue800,
+        inversePrimary = blue300,
+        secondary = slate700,
+        onSecondary = slate0,
+        secondaryContainer = slate200,
+        onSecondaryContainer = slate900,
+        tertiary = sun700,
+        onTertiary = slate0,
+        tertiaryContainer = sun100,
+        onTertiaryContainer = sun900,
+        background = slate50,
+        onBackground = slate900,
+        surface = slate50,
+        onSurface = slate900,
+        surfaceVariant = slate300,
+        onSurfaceVariant = slate600,
+        surfaceTint = blue500,
+        inverseSurface = slate900,
+        inverseOnSurface = slate0,
+        error = rust800,
+        onError = slate0,
+        errorContainer = rust50,
+        onErrorContainer = rust800,
+        outline = slate400,
+        outlineVariant = ink14,
+        scrim = ink40,
+        surfaceBright = slate0,
+        surfaceDim = slate200,
+        surfaceContainer = slate150,
+        surfaceContainerHigh = slate200,
+        surfaceContainerHighest = slate300,
+        surfaceContainerLow = slate100,
+        surfaceContainerLowest = slate0,
+    )
+}
+
+/** Alpy colour roles under their Material 3 names (Figma collection Color, mode Dark). */
+private val AlpyDarkScheme = with(AlpyPrimitives) {
+    darkColorScheme(
+        primary = blue300,
+        onPrimary = slate900,
+        primaryContainer = blue700,
+        onPrimaryContainer = blue100,
+        inversePrimary = blue500,
+        secondary = frost200,
+        onSecondary = slate900,
+        secondaryContainer = night700,
+        onSecondaryContainer = frost100,
+        tertiary = sun300,
+        onTertiary = sun900,
+        tertiaryContainer = sun900,
+        onTertiaryContainer = sun100,
+        background = night900,
+        onBackground = frost100,
+        surface = night900,
+        onSurface = frost100,
+        surfaceVariant = night600,
+        onSurfaceVariant = frost300,
+        surfaceTint = blue300,
+        inverseSurface = frost100,
+        inverseOnSurface = slate900,
+        error = rust300,
+        onError = rust900,
+        errorContainer = rust900,
+        onErrorContainer = rust300,
+        outline = frost400,
+        outlineVariant = white16,
+        scrim = black60,
+        surfaceBright = night700,
+        surfaceDim = night950,
+        surfaceContainer = night750,
+        surfaceContainerHigh = night700,
+        surfaceContainerHighest = night600,
+        surfaceContainerLow = night850,
+        surfaceContainerLowest = night800,
+    )
+}
+
+/** Alpy shape scale (Figma Dimensions, Shape/extraSmall to Shape/extraLarge). */
+private val AlpyShapes = Shapes(
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+
+/** Planner colours, type and shapes; follows the system's dark theme unless [darkTheme] says otherwise. */
 @Composable
 fun PlannerTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val palette = if (darkTheme) DarkPalette else LightPalette
     // set during composition so this very frame is drawn with the right colours
     if (PlannerColors.palette !== palette) PlannerColors.palette = palette
-    val scheme = if (darkTheme) darkColorScheme() else lightColorScheme()
     MaterialTheme(
-        colorScheme = scheme.copy(
-            primary = palette.primary,
-            onPrimary = palette.onPrimary,
-            primaryContainer = palette.primaryContainer,
-            onPrimaryContainer = palette.ink,
-            secondary = palette.sun,
-            background = palette.page,
-            onBackground = palette.ink,
-            surface = palette.surface,
-            onSurface = palette.ink,
-            surfaceVariant = palette.surfaceSoft,
-            onSurfaceVariant = palette.inkMuted,
-            outline = palette.outline,
-            outlineVariant = palette.outline,
-            surfaceContainer = palette.surface,
-            surfaceContainerLow = palette.surface,
-            surfaceContainerHigh = palette.surface,
-            surfaceContainerLowest = palette.surface,
-            surfaceContainerHighest = palette.surfaceSoft,
-            error = palette.bad,
-        ),
+        colorScheme = if (darkTheme) AlpyDarkScheme else AlpyLightScheme,
         typography = remember(palette) { plannerTypography(palette.ink, palette.inkMuted) },
+        shapes = AlpyShapes,
         content = content,
     )
 }
