@@ -80,12 +80,15 @@ internal object AlpyPrimitives {
     val ink40 = Color(0x660D243C)
     val black60 = Color(0x99000000)
     val white16 = Color(0x29FFFFFF)
+    val white8 = Color(0x14FFFFFF)
+    val white93 = Color(0xEDFFFFFF)
     val white95 = Color(0xF2FFFFFF)
+    val night93 = Color(0xED142636)
+    val black40 = Color(0x66000000)
+    val blue12 = Color(0x1F17406F)
     val night95 = Color(0xF2142636)
 
-    /** Shadow colour of the Elevation/1 and /3 styles at their alphas. */
-    val elevationAmbient = Color(0x0F0E1A2C)
-    val elevationSpot = Color(0x1F0E1A2C)
+    /** Shadow colour of the Elevation/3 style (the bottom bar) at its alphas. */
     val elevationBarAmbient = Color(0x0D0E1A2C)
     val elevationBarSpot = Color(0x140E1A2C)
 }

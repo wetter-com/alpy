@@ -38,12 +38,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.planner.data.ChangeVerdict
@@ -73,26 +75,32 @@ fun Eyebrow(text: String, modifier: Modifier = Modifier, color: Color = PlannerC
     )
 }
 
-/** Version 3 card: white with a warm glow top-left and a cool one bottom-right, soft shadow, 24 dp corners. */
+/**
+ * Alpy Card Elevated with the float look (0.3.1): translucent surface, light outline and the soft Elevation/Float
+ * shadow, 16 dp corners. [warm] adds the moodboard glow (warm top-left, cool bottom-right).
+ */
 @Suppress("LongParameterList")
 @Composable
 fun PlannerCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    background: Color = PlannerColors.surface,
-    border: Color = PlannerColors.cardBorder,
+    background: Color = PlannerColors.surfaceFloat,
+    border: Color = PlannerColors.outlineFloat,
     contentPadding: Dp = 16.dp,
-    warm: Boolean = true,
+    warm: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier
-            .shadow(10.dp, shape, ambientColor = PlannerColors.shadowAmbient, spotColor = PlannerColors.shadowSpot)
+            .dropShadow(
+                shape,
+                Shadow(radius = 30.dp, offset = DpOffset(0.dp, 10.dp), color = PlannerColors.shadowFloat)
+            )
             .clip(shape)
             .background(background)
             .then(
-                if (warm && background == PlannerColors.surface) {
+                if (warm) {
                     Modifier.drawWithCache {
                         val glow = Brush.linearGradient(
                             0f to PlannerColors.warmTint,
@@ -492,8 +500,8 @@ private fun CardsPreview() {
                 )
                 KeyValueRow("Losfahren bis", "07:45", valueColor = PlannerColors.warnInk)
             }
-            PlannerCard(Modifier.fillMaxWidth(), onClick = {}, warm = false) {
-                Text("Karte ohne Farbverlauf", style = MaterialTheme.typography.titleMedium)
+            PlannerCard(Modifier.fillMaxWidth(), onClick = {}, warm = true) {
+                Text("Karte mit Farbverlauf", style = MaterialTheme.typography.titleMedium)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 StatCard(

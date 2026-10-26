@@ -25,6 +25,9 @@ class PlannerPalette(
     val inkFaint: Color,
     val surface: Color,
     val surfaceSoft: Color,
+    val surfaceFloat: Color,
+    val outlineFloat: Color,
+    val shadowFloat: Color,
     val page: Color,
     val outline: Color,
     val skyTop: Color,
@@ -49,8 +52,6 @@ class PlannerPalette(
     val easy: Color,
     val intermediate: Color,
     val difficult: Color,
-    val shadowAmbient: Color,
-    val shadowSpot: Color,
     val barShadowAmbient: Color,
     val barShadowSpot: Color,
     val bestMatchGlow: Color,
@@ -81,6 +82,9 @@ val LightPalette = with(AlpyPrimitives) {
         inkFaint = slate400, // outline
         surface = slate0, // surfaceContainerLowest: cards
         surfaceSoft = slate100, // surfaceContainerLow
+        surfaceFloat = white93, // surfaceFloat: cards that float on the screen
+        outlineFloat = white95, // outlineFloat
+        shadowFloat = blue12, // shadowFloat (Elevation/Float)
         page = slate50, // surface, background
         outline = ink14, // outlineVariant: dividers and hairlines
         skyTop = slate150, // surfaceContainer
@@ -105,8 +109,6 @@ val LightPalette = with(AlpyPrimitives) {
         easy = pisteBlue, // piste/blue
         intermediate = pisteRed, // piste/red
         difficult = pisteBlack, // piste/black
-        shadowAmbient = elevationAmbient, // Elevation/1
-        shadowSpot = elevationSpot,
         barShadowAmbient = elevationBarAmbient, // Elevation/3
         barShadowSpot = elevationBarSpot,
         bestMatchGlow = sun100, // tertiaryContainer
@@ -138,6 +140,9 @@ val DarkPalette = with(AlpyPrimitives) {
         inkFaint = frost400,
         surface = night800,
         surfaceSoft = night850,
+        surfaceFloat = night93,
+        outlineFloat = white8,
+        shadowFloat = black40,
         page = night900,
         outline = white16,
         skyTop = night750,
@@ -162,8 +167,6 @@ val DarkPalette = with(AlpyPrimitives) {
         easy = pisteBlue,
         intermediate = pisteRed,
         difficult = pisteBlack,
-        shadowAmbient = Color(0x33000000),
-        shadowSpot = Color(0x40000000),
         barShadowAmbient = Color(0x44000000),
         barShadowSpot = Color(0x55000000),
         bestMatchGlow = sun900,
@@ -200,6 +203,9 @@ object PlannerColors {
     val inkFaint: Color get() = palette.inkFaint
     val surface: Color get() = palette.surface
     val surfaceSoft: Color get() = palette.surfaceSoft
+    val surfaceFloat: Color get() = palette.surfaceFloat
+    val outlineFloat: Color get() = palette.outlineFloat
+    val shadowFloat: Color get() = palette.shadowFloat
     val page: Color get() = palette.page
     val outline: Color get() = palette.outline
     val skyTop: Color get() = palette.skyTop
@@ -224,8 +230,6 @@ object PlannerColors {
     val easy: Color get() = palette.easy
     val intermediate: Color get() = palette.intermediate
     val difficult: Color get() = palette.difficult
-    val shadowAmbient: Color get() = palette.shadowAmbient
-    val shadowSpot: Color get() = palette.shadowSpot
     val barShadowAmbient: Color get() = palette.barShadowAmbient
     val barShadowSpot: Color get() = palette.barShadowSpot
     val bestMatchGlow: Color get() = palette.bestMatchGlow
