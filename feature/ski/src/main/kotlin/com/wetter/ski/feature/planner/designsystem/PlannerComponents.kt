@@ -272,7 +272,7 @@ fun FreshnessChip(freshness: Freshness, modifier: Modifier = Modifier, glass: Bo
         kind == FreshnessKind.LIVE -> PlannerColors.successContainer to PlannerColors.onSuccessContainer
         kind == FreshnessKind.INFO -> PlannerColors.skyTop to PlannerColors.ink
         kind == FreshnessKind.WARN -> PlannerColors.warnSoft to PlannerColors.warnInk
-        else -> PlannerColors.badSoft to PlannerColors.bad
+        else -> PlannerColors.badSoft to PlannerColors.onBadSoft
     }
     // over a photo it is as tall as the glass buttons next to it (moodboard "Live · 4 min ago")
     val container = if (glass) {

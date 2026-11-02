@@ -42,6 +42,7 @@ class PlannerPalette(
     val warnInk: Color,
     val bad: Color,
     val badSoft: Color,
+    val onBadSoft: Color,
     val successContainer: Color,
     val onSuccessContainer: Color,
     val snow: Color,
@@ -97,15 +98,16 @@ val LightPalette = with(AlpyPrimitives) {
         warn = amber700, // caution
         warnSoft = amber50, // cautionContainer
         warnInk = amber700, // onCautionContainer
-        bad = rust800, // error, onErrorContainer
-        badSoft = rust50, // errorContainer
+        bad = red700, // error
+        badSoft = red50, // errorContainer
+        onBadSoft = red800, // onErrorContainer
         successContainer = green50, // successContainer
         onSuccessContainer = green700, // onSuccessContainer
         snow = Color(0xFF243A63),
         cloud = Color(0xFFD7DFEA),
         valley = chartValley, // chart/valley
         summit = chartSummit, // chart/summit
-        overLimit = rust800, // error
+        overLimit = red700, // error
         easy = pisteBlue, // piste/blue
         intermediate = pisteRed, // piste/red
         difficult = pisteBlack, // piste/black
@@ -155,15 +157,16 @@ val DarkPalette = with(AlpyPrimitives) {
         warn = amber300,
         warnSoft = amber900,
         warnInk = amber300,
-        bad = rust300,
-        badSoft = rust900,
+        bad = red300,
+        badSoft = red900,
+        onBadSoft = red100,
         successContainer = green900,
         onSuccessContainer = green300,
         snow = Color(0xFFCFE0F7),
         cloud = Color(0xFF8E9DB3),
         valley = chartValleyDark,
         summit = chartSummitDark,
-        overLimit = rust300,
+        overLimit = red300,
         easy = pisteBlue,
         intermediate = pisteRed,
         difficult = pisteBlack,
@@ -220,6 +223,7 @@ object PlannerColors {
     val warnInk: Color get() = palette.warnInk
     val bad: Color get() = palette.bad
     val badSoft: Color get() = palette.badSoft
+    val onBadSoft: Color get() = palette.onBadSoft
     val successContainer: Color get() = palette.successContainer
     val onSuccessContainer: Color get() = palette.onSuccessContainer
     val snow: Color get() = palette.snow

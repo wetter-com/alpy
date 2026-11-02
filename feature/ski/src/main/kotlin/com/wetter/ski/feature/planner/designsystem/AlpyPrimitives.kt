@@ -48,10 +48,13 @@ internal object AlpyPrimitives {
     val sun700 = Color(0xFF7A5A00)
     val sun900 = Color(0xFF3A3214)
 
-    val rust50 = Color(0xFFFBEDE3)
-    val rust300 = Color(0xFFF0A877)
-    val rust800 = Color(0xFF7A3609)
-    val rust900 = Color(0xFF3A2015)
+    val red50 = Color(0xFFFDECEC)
+    val red100 = Color(0xFFFFDAD6)
+    val red300 = Color(0xFFFF8A80)
+    val red700 = Color(0xFFC62828)
+    val red800 = Color(0xFF8E1B1B)
+    val red900 = Color(0xFF5A1414)
+    val red950 = Color(0xFF3B0A0A)
 
     val green50 = Color(0xFFE3F4EA)
     val green300 = Color(0xFF7FD3A2)
