@@ -50,8 +50,10 @@ internal object AlpyPrimitives {
 
     val red50 = Color(0xFFFDECEC)
     val red100 = Color(0xFFFFDAD6)
+    val red200 = Color(0xFFFFA59C)
     val red300 = Color(0xFFFF8A80)
     val red700 = Color(0xFFC62828)
+    val red750 = Color(0xFF9B1C1C)
     val red800 = Color(0xFF8E1B1B)
     val red900 = Color(0xFF5A1414)
     val red950 = Color(0xFF3B0A0A)

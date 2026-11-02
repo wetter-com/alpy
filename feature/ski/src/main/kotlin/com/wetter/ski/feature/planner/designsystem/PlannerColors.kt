@@ -43,6 +43,7 @@ class PlannerPalette(
     val bad: Color,
     val badSoft: Color,
     val onBadSoft: Color,
+    val errorText: Color,
     val successContainer: Color,
     val onSuccessContainer: Color,
     val snow: Color,
@@ -101,6 +102,7 @@ val LightPalette = with(AlpyPrimitives) {
         bad = red700, // error
         badSoft = red50, // errorContainer
         onBadSoft = red800, // onErrorContainer
+        errorText = red750, // errorText: status words in red on surface, 7:1 or more
         successContainer = green50, // successContainer
         onSuccessContainer = green700, // onSuccessContainer
         snow = Color(0xFF243A63),
@@ -160,6 +162,7 @@ val DarkPalette = with(AlpyPrimitives) {
         bad = red300,
         badSoft = red900,
         onBadSoft = red100,
+        errorText = red200,
         successContainer = green900,
         onSuccessContainer = green300,
         snow = Color(0xFFCFE0F7),
@@ -224,6 +227,7 @@ object PlannerColors {
     val bad: Color get() = palette.bad
     val badSoft: Color get() = palette.badSoft
     val onBadSoft: Color get() = palette.onBadSoft
+    val errorText: Color get() = palette.errorText
     val successContainer: Color get() = palette.successContainer
     val onSuccessContainer: Color get() = palette.onSuccessContainer
     val snow: Color get() = palette.snow

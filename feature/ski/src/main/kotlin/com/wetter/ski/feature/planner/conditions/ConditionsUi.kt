@@ -269,7 +269,7 @@ fun WindCard(forecast: MountainForecast, date: LocalDate, lifts: List<LiftStatus
                     },
                 ),
                 style = MaterialTheme.typography.titleSmall,
-                color = if (hold.risk == WindRisk.MOST_LIFTS) PlannerColors.bad else PlannerColors.warnInk,
+                color = if (hold.risk == WindRisk.MOST_LIFTS) PlannerColors.errorText else PlannerColors.warnInk,
                 modifier = Modifier.padding(top = 4.dp),
             )
             Text(

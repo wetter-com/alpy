@@ -340,7 +340,7 @@ fun LiftRow(lift: LiftStatus) {
         LiftState.OPEN -> PlannerColors.inkMuted
         LiftState.OPENS_LATER -> PlannerColors.sunInk
         LiftState.COULD_CLOSE -> PlannerColors.warnInk
-        LiftState.CLOSED -> PlannerColors.bad
+        LiftState.CLOSED -> PlannerColors.errorText
     }
     Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(26.dp)) {
