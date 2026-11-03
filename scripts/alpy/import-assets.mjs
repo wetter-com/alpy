@@ -3,8 +3,8 @@
  * Imports the Alpy handoff assets (design/alpy/) into the ski feature's resources, with the module's `ski_` prefix:
  *  - system and kit icons (one-colour SVG, 24 x 24) as vector drawables `ski_alpy_ic_<name>.xml`
  *  - the WebP raster set of the design system (illustrations with Dark variants) `ski_alpy_<name>.webp`
- *  - screen art and the flat weather icons (SVG with filters and gradients) rasterised at 3x with headless Chrome,
- *    `drawable-xxhdpi/ski_alpy_<name>.png`
+ *  - screen art and the flat weather icons (SVG with filters and gradients) rasterised with headless Chrome at
+ *    every density from mdpi to xxhdpi, `drawable-<density>/ski_alpy_<name>.png`
  * and writes `AlpyWeatherIcons.kt`, the weather code to drawable table.
  *
  * Usage: node scripts/alpy/import-assets.mjs [--icons]   (needs Google Chrome; --icons converts the icons only)
@@ -21,25 +21,23 @@ const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 /** Icons the app uses (file names in design-system/assets/icons, without .svg). */
 const ICONS = [
-    "arrow_back", "arrow_drop_down", "arrow_drop_up", "chairlift", "check", "check_circle", "chevron_right", "close",
+    "arrow_back", "arrow_drop_down", "chairlift", "check", "check_circle", "chevron_right", "close",
     "cloud", "cloud_off", "do_not_disturb_on", "drag_lift", "explore", "favorite", "favorite_filled", "fresh_snow",
-    "gondola", "help", "history", "home", "home_filled", "hut", "image", "info", "live", "location_on",
-    "magic_carpet", "map", "map_filled", "my_location", "notifications", "piste", "play_arrow", "profile",
-    "profile_filled", "refresh", "remove", "resorts", "resorts_filled", "schedule", "search", "shade", "share",
-    "snow_depth", "sort", "summit", "sun", "sunrise", "temperature", "update", "videocam", "warning", "wifi_off",
-    "wind_gust", "cable_car", "funicular", "pause", "valley", "dark_mode",
+    "gondola", "help", "home", "home_filled", "info", "live", "location_on",
+    "magic_carpet", "map", "map_filled", "my_location", "piste", "play_arrow", "profile",
+    "profile_filled", "remove", "resorts", "resorts_filled", "schedule", "search", "shade", "share",
+    "snow_depth", "sort", "summit", "sun", "sunrise", "temperature", "update", "warning",
+    "wind_gust", "cable_car", "pause", "dark_mode",
 ];
 /** Kit icons (part assets), name → file. */
 const KIT_ICONS = { day_score: "icon-day-score.svg", priority_high: "icon-priority-high.svg" };
 /** Illustrations of the WebP set (assets/android, all densities, Dark in drawable-night-*). */
 const ILLUSTRATIONS = [
     "illustration_spot_evening_brief", "illustration_spot_fresh_snow", "illustration_spot_source_offline",
-    "illustration_spot_no_results", "illustration_screen_background",
 ];
 /** Screen art of the part folders, rasterised. */
 const ART = [
     "basemap-tyrol", "area-hero", "story-sunshade", "story-lift-closed", "badge-sun", "spot-sun-shade-light",
-    "spot-no-sun-light", "mark-brief-on-light", "mark-brief-alert-light",
 ];
 
 /** Screen art is spread over the part folders; the first part holding a file wins (newest part first). */
@@ -122,25 +120,32 @@ for (const dir of readdirSync(android)) {
 }
 
 // ---------------------------------------------------------------- rasterised art
-const xxhdpi = resolve(res, "drawable-xxhdpi");
-mkdirSync(xxhdpi, { recursive: true });
-function rasterise(svgFile, out) {
+const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3 };
+for (const d of Object.keys(DENSITIES)) {
+    const dir = resolve(res, `drawable-${d}`);
+    mkdirSync(dir, { recursive: true });
+    for (const f of readdirSync(dir)) if (f.startsWith("ski_alpy_") && f.endsWith(".png")) rmSync(resolve(dir, f));
+}
+function rasterise(svgFile, name) {
+    for (const [d, scale] of Object.entries(DENSITIES)) rasteriseAt(svgFile, resolve(res, `drawable-${d}`, name), scale);
+}
+function rasteriseAt(svgFile, out, scale) {
     const svg = readFileSync(svgFile, "utf8");
     const view = (svg.match(/viewBox="([^"]+)"/) || [])[1]?.split(/\s+/).map(Number);
     const w = Number((svg.match(/<svg[^>]*\bwidth="([\d.]+)"/) || [])[1] ?? view[2]);
     const h = Number((svg.match(/<svg[^>]*\bheight="([\d.]+)"/) || [])[1] ?? view[3]);
     execFileSync(chrome, [
-        "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=3",
+        "--headless=new", "--disable-gpu", "--hide-scrollbars", `--force-device-scale-factor=${scale}`,
         "--default-background-color=00000000", `--window-size=${Math.ceil(w)},${Math.ceil(h)}`,
         `--screenshot=${out}`, `file://${svgFile}`,
     ], { stdio: "ignore" });
 }
 for (const name of ART) {
-    rasterise(inParts(`${name}.svg`), resolve(xxhdpi, `ski_alpy_${snake(name.replace(/-light$/, ""))}.png`));
+    rasterise(inParts(`${name}.svg`), `ski_alpy_${snake(name.replace(/-light$/, ""))}.png`);
 }
 const flat = dirname(inParts("weather-flat/d_100.svg"));
 const codes = readdirSync(flat).filter((f) => f.endsWith(".svg")).map((f) => basename(f, ".svg")).sort();
-for (const code of codes) rasterise(resolve(flat, `${code}.svg`), resolve(xxhdpi, `ski_alpy_weather_${code}.png`));
+for (const code of codes) rasterise(resolve(flat, `${code}.svg`), `ski_alpy_weather_${code}.png`);
 
 writeFileSync(resolve(root, "feature/ski/src/main/kotlin/com/wetter/ski/feature/alpy/theme/AlpyWeatherIcons.kt"),
 `// Generated by scripts/alpy/import-assets.mjs from design/alpy/part-*/assets/weather-flat. Do not edit.

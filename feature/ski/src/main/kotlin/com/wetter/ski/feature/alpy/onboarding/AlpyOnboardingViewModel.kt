@@ -57,7 +57,8 @@ class AlpyOnboardingViewModel(
             delay(TYPING_MILLIS)
             val local = planner.resorts().filter { it.name.contains(text, ignoreCase = true) }
                 .map { AreaChoice(it.id, it.name, "") }
-            val remote = search.search(text).filter { hit -> local.none { it.name.equals(hit.name, ignoreCase = true) } }
+            val remote = search.search(text)
+                .filter { hit -> local.none { it.name.equals(hit.name, ignoreCase = true) } }
                 .onEach { hits[it.id] = it }
                 .map { AreaChoice(it.id, it.name, it.country, it) }
             state.update { it.copy(results = local + remote) }

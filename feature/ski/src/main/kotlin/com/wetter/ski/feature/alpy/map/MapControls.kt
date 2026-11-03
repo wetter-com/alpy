@@ -42,22 +42,41 @@ fun DayPill(day: MapDay, onDay: (MapDay) -> Unit, modifier: Modifier = Modifier)
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space2),
     ) {
-        listOf(MapDay.TODAY to R.string.ski_alpy_today, MapDay.TOMORROW to R.string.ski_alpy_tomorrow).forEach { (d, label) ->
+        listOf(
+            MapDay.TODAY to R.string.ski_alpy_today,
+            MapDay.TOMORROW to R.string.ski_alpy_tomorrow
+        ).forEach { (d, label) ->
             val selected = d == day
             Row(
                 Modifier.height(AlpyDimens.sizeContainerXs).defaultMinSize(minWidth = 58.dp)
                     .clip(AlpyShapes.full)
-                    .background(if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerLowest)
+                    .background(
+                        if (selected) {
+                            MaterialTheme.colorScheme.secondary
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLowest
+                        }
+                    )
                     .selectable(selected, onClick = { onDay(d) }, role = Role.RadioButton)
                     .padding(horizontal = AlpyDimens.space12),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4, Alignment.CenterHorizontally),
             ) {
-                if (selected) AlpyIcon(R.drawable.ski_alpy_ic_check, tint = MaterialTheme.colorScheme.onSecondary, size = 18.dp)
+                if (selected) {
+                    AlpyIcon(
+                        R.drawable.ski_alpy_ic_check,
+                        tint = MaterialTheme.colorScheme.onSecondary,
+                        size = 18.dp
+                    )
+                }
                 Text(
                     stringResource(label),
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (selected) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onSecondary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                 )
             }
         }
@@ -74,7 +93,11 @@ fun LayerPill(layer: MapLayer, onLayer: (MapLayer) -> Unit, modifier: Modifier =
             .background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(AlpyDimens.space4).selectableGroup(),
         verticalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
     ) {
-        LayerItem(R.drawable.ski_alpy_ic_day_score, stringResource(R.string.ski_alpy_layer_scores), layer == MapLayer.SCORES) {
+        LayerItem(
+            R.drawable.ski_alpy_ic_day_score,
+            stringResource(R.string.ski_alpy_layer_scores),
+            layer == MapLayer.SCORES
+        ) {
             onLayer(MapLayer.SCORES)
         }
         LayerItem(R.drawable.ski_alpy_ic_sun, stringResource(R.string.ski_alpy_layer_sun), layer == MapLayer.SUN) {
@@ -87,7 +110,9 @@ fun LayerPill(layer: MapLayer, onLayer: (MapLayer) -> Unit, modifier: Modifier =
 private fun LayerItem(@DrawableRes icon: Int, label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.size(AlpyDimens.sizeContainerS).clip(AlpyShapes.full)
-            .background(if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerLowest)
+            .background(
+                if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerLowest
+            )
             .selectable(selected, onClick = onClick, role = Role.RadioButton)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,

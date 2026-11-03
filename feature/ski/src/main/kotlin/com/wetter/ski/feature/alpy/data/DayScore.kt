@@ -46,9 +46,41 @@ data class DayScore(
  */
 object DayScoreCalculator {
 
+    /** The day strip: one segment per hour, 07 to 18 (D168). */
+    val STRIP_HOURS = FIRST_STRIP_HOUR..LAST_STRIP_HOUR
+
+    private const val FIRST_STRIP_HOUR = 7
+    private const val LAST_STRIP_HOUR = 18
+
+    private const val MAX = 10.0
+    private const val TENTHS = 10.0
+    private const val MINUTES = 60.0
+    private const val PERCENT = 100.0
+    private const val CLEAR_EIGHTHS = 2
+    private const val CLOUD_PENALTY = 0.55
+    private const val PRECIPITATION_PENALTY = 4.0
+    private const val CALM_GUSTS = 35
+    private const val GUST_PENALTY = 0.09
+    private const val BITING_COLD = -15
+    private const val COLD_PENALTY = 0.15
+    private const val SOFT_SNOW = 4
+    private const val SOFT_PENALTY = 0.3
+
+    /** Flat light and cold shade early and late in the winter day (the sun is low before 09 and after 15). */
+    @Suppress("MagicNumber") // hour to penalty
+    private val LIGHT_PENALTY = mapOf(7 to 3.5, 8 to 1.5, 15 to 1.0, 16 to 3.0, 17 to 6.5, 18 to 8.0)
+
     fun score(forecast: MountainForecast, date: LocalDate, liftsFrom: LocalTime, liftsTo: LocalTime): DayScore? {
         val byHour = forecast.hours.filter { it.start.toLocalDate() == date }.associateBy { it.start.hour }
-        val hours = STRIP_HOURS.mapNotNull { h -> byHour[h]?.let { HourScore(h, hourScore(it), ScoreBand.of(hourScore(it))) } }
+        val hours = STRIP_HOURS.mapNotNull { h ->
+            byHour[h]?.let {
+                HourScore(
+                    h,
+                    hourScore(it),
+                    ScoreBand.of(hourScore(it))
+                )
+            }
+        }
         if (hours.size < STRIP_HOURS.count() / 2) return null
         val from = liftsFrom.hour + liftsFrom.minute / MINUTES
         val to = liftsTo.hour + liftsTo.minute / MINUTES
@@ -76,31 +108,14 @@ object DayScoreCalculator {
         val runs = mutableListOf<IntRange>()
         hours.filter { it.band == band }.forEach { h ->
             val last = runs.lastOrNull()
-            if (last != null && last.last + 1 == h.hour) runs[runs.lastIndex] = last.first..h.hour else runs += h.hour..h.hour
+            if (last != null && last.last + 1 == h.hour) {
+                runs[runs.lastIndex] = last.first..h.hour
+            } else {
+                runs += h.hour..h.hour
+            }
         }
         return runs.maxByOrNull { it.count() }
     }
-
-    /** The day strip: one segment per hour, 07 to 18 (D168). */
-    val STRIP_HOURS = 7..18
-
-    private const val MAX = 10.0
-    private const val TENTHS = 10.0
-    private const val MINUTES = 60.0
-    private const val PERCENT = 100.0
-    private const val CLEAR_EIGHTHS = 2
-    private const val CLOUD_PENALTY = 0.55
-    private const val PRECIPITATION_PENALTY = 4.0
-    private const val CALM_GUSTS = 35
-    private const val GUST_PENALTY = 0.09
-    private const val BITING_COLD = -15
-    private const val COLD_PENALTY = 0.15
-    private const val SOFT_SNOW = 4
-    private const val SOFT_PENALTY = 0.3
-
-    /** Flat light and cold shade early and late in the winter day (the sun is low before 09 and after 15). */
-    @Suppress("MagicNumber") // hour to penalty
-    private val LIGHT_PENALTY = mapOf(7 to 3.5, 8 to 1.5, 15 to 1.0, 16 to 3.0, 17 to 6.5, 18 to 8.0)
 }
 
 private const val GREAT_FROM = 7.0

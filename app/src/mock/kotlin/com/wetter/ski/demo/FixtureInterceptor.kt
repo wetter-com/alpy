@@ -11,8 +11,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.time.LocalDate
-import kotlin.math.pow
 import java.time.temporal.ChronoUnit
+import kotlin.math.pow
 
 /**
  * Serves the JSON fixtures in `assets/fixtures` (dumped from the web app's mocked responses)
@@ -47,7 +47,9 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
         val builder = Response.Builder()
             .request(request)
             .protocol(Protocol.HTTP_1_1)
-        places(path)?.let { return builder.code(HttpURLConnection.HTTP_OK).message("OK").body(it.toResponseBody(JSON)).build() }
+        places(
+            path
+        )?.let { return builder.code(HttpURLConnection.HTTP_OK).message("OK").body(it.toResponseBody(JSON)).build() }
         return if (fixture == null) {
             builder.code(HttpURLConnection.HTTP_NOT_FOUND).message("No fixture for $path")
                 .body("""{"error":"no fixture for $path"}""".toResponseBody(JSON)).build()
@@ -90,21 +92,27 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
     }
 
     /** The ski brief's places: nearby codes (closest first) and a place by code, from places_alpine.json. */
-    private fun places(path: String): String? {
-        NEARBY_CODES.find(path)?.let { m ->
-            val lat = m.groupValues[1].toDouble()
-            val lng = m.groupValues[2].toDouble()
-            val codes = JSONArray()
-            placeList().sortedBy { (it.getDouble("latitude") - lat).pow(2) + (it.getDouble("longitude") - lng).pow(2) }
-                .forEach { codes.put(JSONObject().put("code", it.getString("code"))) }
-            return JSONObject().put("items", codes).toString()
-        }
-        val code = PLACE.find(path)?.groupValues?.get(1) ?: return null
+    private fun places(path: String): String? = nearbyCodes(path) ?: place(path)
+
+    private fun nearbyCodes(path: String): String? = NEARBY_CODES.find(path)?.let { m ->
+        val lat = m.groupValues[1].toDouble()
+        val lng = m.groupValues[2].toDouble()
+        val codes = JSONArray()
+        placeList().sortedBy { (it.getDouble("latitude") - lat).pow(2) + (it.getDouble("longitude") - lng).pow(2) }
+            .forEach { codes.put(JSONObject().put("code", it.getString("code"))) }
+        JSONObject().put("items", codes).toString()
+    }
+
+    private fun place(path: String): String? {
+        val code = PLACE.find(path)?.groupValues?.get(1)
         val place = placeList().firstOrNull { it.getString("code") == code } ?: return null
         return JSONObject()
             .put("name", place.getString("name"))
-            .put("code", code)
-            .put("coordinates", JSONObject().put("latitude", place.getDouble("latitude")).put("longitude", place.getDouble("longitude")))
+            .put("code", place.getString("code"))
+            .put(
+                "coordinates",
+                JSONObject().put("latitude", place.getDouble("latitude")).put("longitude", place.getDouble("longitude"))
+            )
             .put("admin1", JSONObject().put("location", JSONObject().put("name", place.getString("admin1"))))
             .toString()
     }

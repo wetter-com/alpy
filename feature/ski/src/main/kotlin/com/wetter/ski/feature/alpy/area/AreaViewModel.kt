@@ -43,19 +43,28 @@ class AreaViewModel(
         viewModelScope.launch {
             store.settings.collect { s ->
                 state.update {
-                    it.copy(favourite = areaId in s.favourites, briefStay = s.alpyBriefStay, briefAreaId = s.alpyBriefAreaId)
+                    it.copy(
+                        favourite = areaId in s.favourites,
+                        briefStay = s.alpyBriefStay,
+                        briefAreaId = s.alpyBriefAreaId
+                    )
                 }
             }
         }
-        repository.area(areaId)?.let { resort ->
-            viewModelScope.launch {
-                val cams = async { livecams.nearby(resort.latitude, resort.longitude, distanceKm = LIVECAM_KM) }
-                val today = LocalDate.now()
-                val tomorrow = repository.day(resort, today.plusDays(1))
-                val now = repository.day(resort, today)
-                state.update { it.copy(tomorrow = tomorrow, today = now, loading = false) }
-                state.update { it.copy(livecams = cams.await().take(MAX_CAMS)) }
-            }
+        load()
+    }
+
+    /** Loads the forecast days and live cams; again after "Try again" on the broken state. */
+    fun load() {
+        val resort = repository.area(areaId) ?: return
+        state.update { it.copy(loading = true) }
+        viewModelScope.launch {
+            val cams = async { livecams.nearby(resort.latitude, resort.longitude, distanceKm = LIVECAM_KM) }
+            val today = LocalDate.now()
+            val tomorrow = repository.day(resort, today.plusDays(1))
+            val now = repository.day(resort, today)
+            state.update { it.copy(tomorrow = tomorrow, today = now, loading = false) }
+            state.update { it.copy(livecams = cams.await().take(MAX_CAMS)) }
         }
     }
 

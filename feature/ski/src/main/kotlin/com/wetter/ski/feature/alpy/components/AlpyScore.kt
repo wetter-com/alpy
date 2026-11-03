@@ -101,7 +101,12 @@ fun DayScorePill(score: DayScore?, noScore: String, modifier: Modifier = Modifie
         horizontalArrangement = Arrangement.spacedBy(if (large) AlpyDimens.space12 else AlpyDimens.space8),
     ) {
         if (score == null) {
-            AlpyIcon(R.drawable.ski_alpy_ic_remove, tint = content, size = AlpyDimens.sizeIconSm)
+            AlpyIcon(
+                R.drawable.ski_alpy_ic_remove,
+                contentDescription = stringResource(R.string.ski_alpy_no_day_score),
+                tint = content,
+                size = AlpyDimens.sizeIconSm,
+            )
             Text(noScore, style = MaterialTheme.typography.titleSmall, color = content)
         } else {
             Text(
@@ -129,10 +134,12 @@ fun DayScoreSquare(score: Double?, modifier: Modifier = Modifier, size: Dp = Alp
         } else {
             Text(
                 "%.1f".format(java.util.Locale.ROOT, score),
-                style = MaterialTheme.typography.titleSmall.merge(AlpyTheme.typography.dataSmall.copy(
-                    fontSize = MaterialTheme.typography.titleSmall.fontSize,
-                    lineHeight = MaterialTheme.typography.titleSmall.lineHeight,
-                )),
+                style = MaterialTheme.typography.titleSmall.merge(
+                    AlpyTheme.typography.dataSmall.copy(
+                        fontSize = MaterialTheme.typography.titleSmall.fontSize,
+                        lineHeight = MaterialTheme.typography.titleSmall.lineHeight,
+                    )
+                ),
                 color = content,
             )
         }
@@ -147,7 +154,11 @@ fun HourBarsMini(hours: List<HourScore>, modifier: Modifier = Modifier, dark: Bo
     } else {
         listOf(ScoreBand.GREAT.color(), ScoreBand.GOOD.color(), ScoreBand.POOR.color())
     }
-    Row(modifier.height(MINI_GREAT), horizontalArrangement = Arrangement.spacedBy(1.dp), verticalAlignment = Alignment.Bottom) {
+    Row(
+        modifier.height(MINI_GREAT),
+        horizontalArrangement = Arrangement.spacedBy(1.dp),
+        verticalAlignment = Alignment.Bottom
+    ) {
         hours.forEach { h ->
             val (height, color) = when (h.band) {
                 ScoreBand.GREAT -> MINI_GREAT to colors[0]
@@ -181,14 +192,26 @@ fun BestSkiingChip(from: Int, to: Int, modifier: Modifier = Modifier) {
 /** Legend: a mini bar of each height and its word (Great · Good · Poor). */
 @Composable
 fun HourLegend(modifier: Modifier = Modifier) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12), verticalAlignment = Alignment.CenterVertically) {
-        listOf(ScoreBand.GREAT to MINI_GREAT, ScoreBand.GOOD to MINI_GOOD, ScoreBand.POOR to MINI_POOR).forEach { (band, h) ->
+    Row(
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        listOf(
+            ScoreBand.GREAT to MINI_GREAT,
+            ScoreBand.GOOD to MINI_GOOD,
+            ScoreBand.POOR to MINI_POOR
+        ).forEach { (band, h) ->
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space6)) {
                 Box(
                     Modifier.padding(bottom = AlpyDimens.space2).width(AlpyDimens.space4).height(h)
                         .clip(AlpyShapes.full).background(band.color()),
                 )
-                Text(band.word(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    band.word(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
@@ -198,6 +221,7 @@ fun HourLegend(modifier: Modifier = Modifier) {
  * The large hour strip (sheets and pages): best chip and legend, one segment per hour 07 to 18 with the best window
  * band behind, the axis every second hour and the lift hours bracket.
  */
+@Suppress("LongMethod")
 @Composable
 fun HourStrip(
     score: DayScore,
@@ -210,7 +234,10 @@ fun HourStrip(
     val first = DayScoreCalculator.STRIP_HOURS.first
     val count = hours.size
     val description = stringResource(R.string.ski_alpy_lifts_from_to, liftsFrom.toString(), liftsTo.toString())
-    Column(modifier.semantics { contentDescription = description }, verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
+    Column(
+        modifier.semantics { contentDescription = description },
+        verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
+    ) {
         Row(Modifier.fillMaxWidth().height(AlpyDimens.space24), verticalAlignment = Alignment.CenterVertically) {
             if (score.bestFrom != null && score.bestTo != null) BestSkiingChip(score.bestFrom, score.bestTo)
             Spacer(Modifier.weight(1f))
@@ -224,11 +251,17 @@ fun HourStrip(
                 val span = (score.bestTo - score.bestFrom).coerceAtLeast(1)
                 Box(
                     Modifier.offset(x = step * from).width(step * span + AlpyDimens.space4).fillMaxHeight()
-                        .padding(bottom = 0.dp).clip(AlpyShapes.small).background(MaterialTheme.colorScheme.tertiaryContainer),
+                        .padding(
+                            bottom = 0.dp
+                        ).clip(AlpyShapes.small).background(MaterialTheme.colorScheme.tertiaryContainer),
                 )
             }
             Row(
-                Modifier.fillMaxSize().padding(start = AlpyDimens.space4, end = AlpyDimens.space4, top = AlpyDimens.space4),
+                Modifier.fillMaxSize().padding(
+                    start = AlpyDimens.space4,
+                    end = AlpyDimens.space4,
+                    top = AlpyDimens.space4
+                ),
                 horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
                 verticalAlignment = Alignment.Bottom,
             ) {
@@ -247,7 +280,10 @@ fun HourStrip(
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = AlpyDimens.space4), horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4)) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = AlpyDimens.space4),
+            horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4)
+        ) {
             DayScoreCalculator.STRIP_HOURS.forEach { h ->
                 Text(
                     if ((h - first) % 2 == 0) hourLabel(h) else "",
@@ -299,7 +335,7 @@ private fun LiftsBracket(from: LocalTime, to: LocalTime, firstHour: Int, hours: 
  * Score marker: white body with the day score and the mini bars, pointer down to the area; [top] is the dark top
  * pick with the name; no score shows `remove` (no number, no bar).
  */
-@Suppress("LongParameterList")
+@Suppress("CyclomaticComplexMethod", "LongMethod", "LongParameterList")
 @Composable
 fun ScoreMarker(
     name: String,
@@ -350,15 +386,28 @@ fun ScoreMarker(
                 )
             }
             if (score == null) {
-                AlpyIcon(R.drawable.ski_alpy_ic_remove, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = AlpyDimens.sizeIconSm)
+                AlpyIcon(
+                    R.drawable.ski_alpy_ic_remove,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    size = AlpyDimens.sizeIconSm
+                )
             } else {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space2)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space2)
+                ) {
                     Text(
                         score.label,
                         style = if (top) MaterialTheme.typography.titleLarge else AlpyTheme.typography.dataSmall,
                         color = valueColor,
                     )
-                    if (favourite) AlpyIcon(R.drawable.ski_alpy_ic_favorite_filled, tint = AlpyTheme.colors.favourite, size = 16.dp)
+                    if (favourite) {
+                        AlpyIcon(
+                            R.drawable.ski_alpy_ic_favorite_filled,
+                            tint = AlpyTheme.colors.favourite,
+                            size = 16.dp
+                        )
+                    }
                 }
                 HourBarsMini(score.hours, dark = dark)
             }

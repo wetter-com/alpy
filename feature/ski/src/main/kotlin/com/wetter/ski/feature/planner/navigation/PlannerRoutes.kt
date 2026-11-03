@@ -38,7 +38,12 @@ sealed interface TabRoute {
 
     @Serializable data class AreaPistes(val areaId: String) : TabRoute
 
-    @Serializable data class Area3d(val areaId: String, val sun: Boolean = false) : TabRoute
+    /** [feature]: a lift (by name) or a piste (by id) to select on arrival. */
+    @Serializable data class Area3d(
+        val areaId: String,
+        val sun: Boolean = false,
+        val feature: String? = null
+    ) : TabRoute
 
     /** A screen the design has not delivered yet (design/alpy PROGRESS.md "Planned"): "Design comes later". */
     @Serializable data class Planned(val title: String) : TabRoute

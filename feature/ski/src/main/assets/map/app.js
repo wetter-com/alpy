@@ -470,6 +470,23 @@ function applyLook() {
   ["stations", "cabins"].forEach((id) => map.setPaintProperty(id, "circle-color", t.ink));
   ["lift-labels", "peaks", "peaks-minor"].forEach((id) => { map.setPaintProperty(id, "text-color", t.ink); map.setPaintProperty(id, "text-halo-color", t.halo); });
   document.documentElement.classList.toggle("dark", state.theme === "dark");
+  if (state.sun) applySun();
+}
+
+// ---------- sun and shade (the Alpy 3D map tab): light from the sun's direction at the chosen hour ----------
+// the key colours of the design (kit map3d: sun-300 glow on the sunny slopes, ice-900 faintly in the shade)
+const SUN_LIGHT = { highlight: "rgba(245,210,91,0.5)", shadow: "rgba(22,58,80,0.6)" };
+function applySun() {
+  if (!map.getLayer("hillshade")) return;
+  const sun = state.sun;
+  map.setPaintProperty("hillshade", "hillshade-illumination-anchor", sun ? "map" : "viewport");
+  map.setPaintProperty("hillshade", "hillshade-illumination-direction", sun ? ((sun.azimuth % 360) + 360) % 360 : 315);
+  try { map.setPaintProperty("hillshade", "hillshade-illumination-altitude", sun ? Math.max(2, Math.min(80, sun.altitude)) : 45); } catch (e) { /* older style spec */ }
+  if (!sun) return;
+  map.setPaintProperty("hillshade", "hillshade-exaggeration", 1);
+  map.setPaintProperty("hillshade", "hillshade-highlight-color", sun.altitude > 0 ? SUN_LIGHT.highlight : "rgba(0,0,0,0)");
+  map.setPaintProperty("hillshade", "hillshade-shadow-color", SUN_LIGHT.shadow);
+  map.setPaintProperty("hillshade", "hillshade-accent-color", SUN_LIGHT.shadow);
 }
 
 // ---------- ambient motion: drifting cloud shadows and moving lift cabins ----------
@@ -632,6 +649,18 @@ window.skiMap = {
     const c = f.geometry.coordinates, b = c.reduce((bb, p) => bb.extend(p), new maplibregl.LngLatBounds(c[0], c[0]));
     map.fitBounds(b, { padding: { top: 160, bottom: 380, left: 40, right: 40 }, pitch: state.is3d ? 62 : 0, bearing: map.getBearing(), duration: 1600, maxZoom: 15.5 });
     map.once("moveend", () => showFeature(f));
+  },
+  /** Sun and shade: the sun's azimuth and altitude in degrees; null turns it off (the style's own shading). */
+  setSun: (azimuth, altitude) => {
+    state.sun = azimuth == null ? null : { azimuth, altitude };
+    if (!map.getLayer("satellite")) return;
+    if (state.sun) applySun(); else { applySun(); applyLook(); }
+  },
+  /** Selects a lift by its name (the official lift list names lifts, the map data has ids). */
+  showLiftNamed: (name) => {
+    const n = String(name).toLowerCase();
+    const f = state.data[state.area]?.features.find((x) => x.properties.kind === "lift" && (x.properties.name || "").toLowerCase() === n);
+    if (f) window.skiMap.showFeature(f.properties.id);
   },
   lifts: () => JSON.stringify((state.data[state.area]?.features || []).filter((f) => f.properties.kind === "lift")
     .map((f) => ({ id: f.properties.id, name: f.properties.name || null, liftType: f.properties.liftType, liftTypeLabel: LIFT_TYPE[f.properties.liftType] || f.properties.liftType, length: f.properties.length }))),

@@ -1,34 +1,36 @@
 package com.wetter.ski.feature.alpy.map
 
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.alpy.components.ScoreMarker
@@ -38,12 +40,13 @@ import com.wetter.ski.feature.alpy.theme.AlpyShapes
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import com.wetter.ski.feature.alpy.theme.alpyShadow
 import com.wetter.ski.feature.planner.data.Resort
+import kotlin.math.roundToInt
 
 /**
  * The basemap of the handoff (Tyrol and Bavaria, kit/basemap.md) with its projection, 360 × 800 dp at the frame
  * width. Placeholder for a map SDK with the Alpy style (see design/alpy/QUESTIONS.md).
  */
-internal object TyrolBasemap {
+private object TyrolBasemap {
     const val WIDTH = 360f
     const val HEIGHT = 800f
     private const val X0 = 40f
@@ -95,7 +98,10 @@ fun ScoreMap(
         fun clampOrigin(o: Offset, z: Float): Offset {
             val w = viewW / (scale * z)
             val h = viewH / (scale * z)
-            return Offset(o.x.coerceIn(0f, (TyrolBasemap.WIDTH - w).coerceAtLeast(0f)), o.y.coerceIn(0f, (TyrolBasemap.HEIGHT - h).coerceAtLeast(0f)))
+            return Offset(
+                o.x.coerceIn(0f, (TyrolBasemap.WIDTH - w).coerceAtLeast(0f)),
+                o.y.coerceIn(0f, (TyrolBasemap.HEIGHT - h).coerceAtLeast(0f))
+            )
         }
         if (!fitted && onMap.isNotEmpty()) {
             val xs = onMap.map { TyrolBasemap.x(it.resort.longitude) }
@@ -120,7 +126,8 @@ fun ScoreMap(
                     val c = Offset(centroid.x / density, centroid.y / density)
                     val newZoom = (zoom * gestureZoom).coerceIn(1f, MAX_ZOOM)
                     val under = origin + c / (scale * zoom)
-                    val moved = under - c / (scale * newZoom) - Offset(pan.x / density, pan.y / density) / (scale * newZoom)
+                    val panned = Offset(pan.x / density, pan.y / density)
+                    val moved = under - c / (scale * newZoom) - panned / (scale * newZoom)
                     zoom = newZoom
                     origin = clampOrigin(moved, newZoom)
                 }
@@ -130,11 +137,23 @@ fun ScoreMap(
                 painterResource(R.drawable.ski_alpy_basemap_tyrol),
                 contentDescription = null,
                 contentScale = ContentScale.FillBounds,
-                modifier = Modifier.offset((-origin.x * k).dp, (-origin.y * k).dp)
+                modifier = Modifier
+                    .offset {
+                        IntOffset(
+                            (-origin.x * k * density).roundToInt(),
+                            (-origin.y * k * density).roundToInt()
+                        )
+                    }
                     .wrapContentSize(Alignment.TopStart, unbounded = true)
                     .requiredWidth((TyrolBasemap.WIDTH * k).dp).requiredHeight((TyrolBasemap.HEIGHT * k).dp),
             )
-            val placed = place(onMap, topPickId, selectedId, favourites) { x, y -> Offset((x - origin.x) * k, (y - origin.y) * k) }
+            val placed =
+                place(
+                    onMap,
+                    topPickId,
+                    selectedId,
+                    favourites
+                ) { x, y -> Offset((x - origin.x) * k, (y - origin.y) * k) }
             placed.sortedBy { -it.kind.ordinal }.forEach { p ->
                 val x = p.x.dp
                 val y = p.y.dp
@@ -171,6 +190,7 @@ private fun place(
     favourites: Set<String>,
     toView: (Float, Float) -> Offset,
 ): List<Placed> {
+    @Suppress("MagicNumber") // marker priority: top pick, selected, favourites, the rest
     val order = onMap.sortedBy {
         when (it.resort.id) {
             topPickId -> 0
@@ -179,13 +199,13 @@ private fun place(
             else -> 3
         }
     }
-    val boxes = mutableListOf<FloatArray>()
+    val boxes = mutableListOf<Rect>()
     return order.map { day ->
         val p = toView(TyrolBasemap.x(day.resort.longitude), TyrolBasemap.y(day.resort.latitude))
         val top = day.resort.id == topPickId
         val (w, h) = if (top) TOP_W to TOP_H else MARKER_W to MARKER_H
-        val box = floatArrayOf(p.x - w / 2 - GAP, p.y - h - GAP, p.x + w / 2 + GAP, p.y + GAP)
-        val free = boxes.none { b -> box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1] }
+        val box = Rect(p.x - w / 2 - GAP, p.y - h - GAP, p.x + w / 2 + GAP, p.y + GAP)
+        val free = boxes.none { it.overlaps(box) }
         if (free) boxes += box
         Placed(day, p.x, p.y, if (!free) MarkerKind.DOT else if (top) MarkerKind.TOP else MarkerKind.MARKER)
     }

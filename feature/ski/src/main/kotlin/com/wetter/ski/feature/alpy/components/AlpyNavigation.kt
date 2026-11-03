@@ -36,7 +36,11 @@ import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import com.wetter.ski.feature.alpy.theme.alpyShadow
 
 /** The global destinations (IA 26 Oct): Home · Map · Resort · Profile. */
-enum class AlpyTab(@param:StringRes val label: Int, @param:DrawableRes val icon: Int, @param:DrawableRes val selectedIcon: Int) {
+enum class AlpyTab(
+    @param:StringRes val label: Int,
+    @param:DrawableRes val icon: Int,
+    @param:DrawableRes val selectedIcon: Int
+) {
     HOME(R.string.ski_alpy_nav_home, R.drawable.ski_alpy_ic_home, R.drawable.ski_alpy_ic_home_filled),
     MAP(R.string.ski_alpy_nav_map, R.drawable.ski_alpy_ic_map, R.drawable.ski_alpy_ic_map_filled),
     RESORT(R.string.ski_alpy_nav_resort, R.drawable.ski_alpy_ic_resorts, R.drawable.ski_alpy_ic_resorts_filled),
@@ -59,7 +63,11 @@ private fun NavInset(modifier: Modifier = Modifier, content: @Composable RowScop
             .background(MaterialTheme.colorScheme.surfaceContainerLowest)
             .windowInsetsPadding(WindowInsets.navigationBars),
     ) {
-        Row(Modifier.fillMaxWidth().height(NAV_HEIGHT), verticalAlignment = Alignment.CenterVertically, content = content)
+        Row(
+            Modifier.fillMaxWidth().height(NAV_HEIGHT),
+            verticalAlignment = Alignment.CenterVertically,
+            content = content
+        )
     }
 }
 
@@ -87,7 +95,11 @@ fun AreaNavigationBar(
 ) {
     NavInset(modifier.semantics { contentDescription = areaName }) {
         NavItem(stringResource(R.string.ski_alpy_nav_home), R.drawable.ski_alpy_ic_home, false, onHome)
-        Box(Modifier.width(AlpyDimens.strokeHairline).height(AlpyDimens.space32).background(MaterialTheme.colorScheme.outlineVariant))
+        Box(
+            Modifier.width(
+                AlpyDimens.strokeHairline
+            ).height(AlpyDimens.space32).background(MaterialTheme.colorScheme.outlineVariant)
+        )
         AreaTab.entries.forEach { tab ->
             NavItem(stringResource(tab.label), tab.icon, tab == selected) { onSelect(tab) }
         }
@@ -105,12 +117,22 @@ private fun RowScope.NavItem(label: String, @DrawableRes icon: Int, selected: Bo
     ) {
         Box(
             Modifier.size(width = 56.dp, height = AlpyDimens.space32).clip(AlpyShapes.full)
-                .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest),
+                .background(
+                    if (selected) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLowest
+                    }
+                ),
             contentAlignment = Alignment.Center,
         ) {
             AlpyIcon(
                 icon,
-                tint = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (selected) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
             )
         }
         Text(

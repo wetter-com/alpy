@@ -30,11 +30,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -45,6 +47,7 @@ import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import com.wetter.ski.feature.alpy.theme.alpyShadow
+import java.util.Locale
 
 /** A one-colour Alpy icon (design-system/assets/icons as vector drawables), tinted with a role. */
 @Composable
@@ -71,7 +74,7 @@ enum class AlpyButtonSize(val height: Dp, val padding: Dp, val icon: Dp) {
  * The library Button: Filled (the one main action, `primary`), Outlined, Text, Elevated (over a map or photo).
  * Corner full at rest, 48 dp touch target.
  */
-@Suppress("LongParameterList")
+@Suppress("LongMethod", "LongParameterList")
 @Composable
 fun AlpyButton(
     text: String,
@@ -99,7 +102,11 @@ fun AlpyButton(
     val disabled = MaterialTheme.colorScheme.onSurface
     when (style) {
         AlpyButtonStyle.FILLED -> Button(
-            onClick, sized, enabled, shape = AlpyShapes.full, contentPadding = padding,
+            onClick,
+            sized,
+            enabled,
+            shape = AlpyShapes.full,
+            contentPadding = padding,
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -115,7 +122,9 @@ fun AlpyButton(
             } else {
                 sized
             },
-            enabled, shape = AlpyShapes.full, contentPadding = padding,
+            enabled,
+            shape = AlpyShapes.full,
+            contentPadding = padding,
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                 contentColor = MaterialTheme.colorScheme.onSurface,
@@ -128,7 +137,11 @@ fun AlpyButton(
             content = content,
         )
         AlpyButtonStyle.TEXT -> TextButton(
-            onClick, sized, enabled, shape = AlpyShapes.full, contentPadding = padding,
+            onClick,
+            sized,
+            enabled,
+            shape = AlpyShapes.full,
+            contentPadding = padding,
             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
             content = content,
         )
@@ -258,7 +271,9 @@ fun ArtBadge(
     words: String? = null,
 ) {
     Row(
-        modifier.height(AlpyDimens.sizeContainerXs + AlpyDimens.space8).alpyShadow(AlpyTheme.elevation.level1, AlpyDimens.space12)
+        modifier.height(
+            AlpyDimens.sizeContainerXs + AlpyDimens.space8
+        ).alpyShadow(AlpyTheme.elevation.level1, AlpyDimens.space12)
             .clip(AlpyShapes.medium).background(AlpyTheme.colors.surfaceFloat)
             .border(AlpyDimens.strokeHairline, AlpyTheme.colors.outlineFloat, AlpyShapes.medium)
             .padding(start = AlpyDimens.space6, end = AlpyDimens.space12),
@@ -266,9 +281,25 @@ fun ArtBadge(
         horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space6),
     ) {
         icon?.let { AlpyIcon(it, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = AlpyDimens.sizeIconSm) }
-        image?.let { androidx.compose.foundation.Image(painterResource(it), null, Modifier.size(AlpyDimens.sizeIconSm)) }
-        Text(strong, style = AlpyTheme.typography.labelSmallProminent.merge(MaterialTheme.typography.labelLarge), color = AlpyTheme.colors.title)
-        words?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = AlpyTheme.colors.onSurfaceSecondary) }
+        image?.let {
+            androidx.compose.foundation.Image(
+                painterResource(it),
+                null,
+                Modifier.size(AlpyDimens.sizeIconSm)
+            )
+        }
+        Text(
+            strong,
+            style = AlpyTheme.typography.labelSmallProminent.merge(MaterialTheme.typography.labelLarge),
+            color = AlpyTheme.colors.title
+        )
+        words?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.labelSmall,
+                color = AlpyTheme.colors.onSurfaceSecondary
+            )
+        }
     }
 }
 
@@ -293,3 +324,8 @@ internal val TileShape = RoundedCornerShape(AlpyDimens.space8)
 
 private const val DISABLED_CONTAINER = 0.10f
 private const val DISABLED_CONTENT = 0.38f
+
+/** The app's language (in-app choice included), read observably for composables. */
+@Composable
+@ReadOnlyComposable
+fun alpyLocale(): Locale = LocalConfiguration.current.locales[0]

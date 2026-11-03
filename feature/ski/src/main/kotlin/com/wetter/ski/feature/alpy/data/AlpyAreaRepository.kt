@@ -64,5 +64,5 @@ private fun time(value: String, fallback: LocalTime): LocalTime = try {
     fallback
 }
 
-private val DEFAULT_FROM: LocalTime = LocalTime.of(8, 30)
-private val DEFAULT_TO: LocalTime = LocalTime.of(16, 30)
+private val DEFAULT_FROM: LocalTime = LocalTime.parse("08:30")
+private val DEFAULT_TO: LocalTime = LocalTime.parse("16:30")

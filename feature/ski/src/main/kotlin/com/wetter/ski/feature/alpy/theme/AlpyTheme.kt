@@ -1,5 +1,8 @@
 package com.wetter.ski.feature.alpy.theme
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -7,15 +10,18 @@ import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
+import androidx.core.view.WindowCompat
 
 /**
  * The Alpy design system (handoff `design/alpy/`, design system 0.3.4) for Compose: Material 3 roles in
@@ -43,11 +49,14 @@ fun AlpyTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable (
 
 object AlpyTheme {
     val colors: AlpyColors
-        @Composable @ReadOnlyComposable get() = LocalAlpyColors.current
+        @Composable @ReadOnlyComposable
+        get() = LocalAlpyColors.current
     val typography: AlpyTypography
-        @Composable @ReadOnlyComposable get() = LocalAlpyTypography.current
+        @Composable @ReadOnlyComposable
+        get() = LocalAlpyTypography.current
     val elevation: AlpyElevation
-        @Composable @ReadOnlyComposable get() = LocalAlpyElevation.current
+        @Composable @ReadOnlyComposable
+        get() = LocalAlpyElevation.current
     val dimens: AlpyDimens get() = AlpyDimens
     val shapes: AlpyShapes get() = AlpyShapes
 }
@@ -99,4 +108,21 @@ fun Modifier.alpyShadow(layers: List<AlpyShadow>, corner: Dp): Modifier = drawBe
             canvas.nativeCanvas.drawRoundRect(0f, 0f, size.width, size.height, radius, radius, paint)
         }
     }
+}
+
+/** Dark status bar icons: the Alpy screens are light only for now (Dark is a draft), also in the system's dark mode. */
+@Composable
+fun AlpyStatusBar() {
+    val view = LocalView.current
+    if (view.isInEditMode) return
+    SideEffect {
+        val window = view.context.findActivity()?.window ?: return@SideEffect
+        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
+    }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

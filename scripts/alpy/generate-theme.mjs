@@ -148,6 +148,7 @@ data class AlpyTypography(
 ${typeStyles.map((s) => `    val ${s.name}: TextStyle,`).join("\n")}
 )
 
+@Suppress("LongMethod") // one entry per text style of tokens.json
 internal fun alpyTypography(family: FontFamily) = AlpyTypography(
 ${typeStyles.map((s) => `    ${s.name} = ${s.code},`).join("\n")}
 )

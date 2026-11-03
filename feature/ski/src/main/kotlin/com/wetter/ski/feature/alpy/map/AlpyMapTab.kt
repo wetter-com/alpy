@@ -41,8 +41,8 @@ import com.wetter.ski.feature.alpy.components.AlpyIcon
 import com.wetter.ski.feature.alpy.components.DayScorePill
 import com.wetter.ski.feature.alpy.components.DayScoreSquare
 import com.wetter.ski.feature.alpy.components.FactChip
-import com.wetter.ski.feature.alpy.components.FreshnessLine
 import com.wetter.ski.feature.alpy.components.Freshness
+import com.wetter.ski.feature.alpy.components.FreshnessLine
 import com.wetter.ski.feature.alpy.components.HourStrip
 import com.wetter.ski.feature.alpy.components.word
 import com.wetter.ski.feature.alpy.data.AreaDay
@@ -51,6 +51,7 @@ import com.wetter.ski.feature.alpy.data.liftsFrom
 import com.wetter.ski.feature.alpy.data.liftsTo
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
+import com.wetter.ski.feature.alpy.theme.AlpyStatusBar
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import org.koin.androidx.compose.koinViewModel
 import java.time.format.DateTimeFormatter
@@ -66,6 +67,7 @@ fun AlpyMapTab(
     onAddFavourites: (() -> Unit)? = null,
     viewModel: AlpyMapViewModel = koinViewModel(),
 ) {
+    AlpyStatusBar()
     val state by viewModel.ui.collectAsStateWithLifecycle()
     AlpyMapContent(
         state = state,
@@ -124,13 +126,23 @@ fun AlpyMapContent(
                 onMarker = onMarker,
                 modifier = Modifier.fillMaxSize(),
                 belowTopPick = if (!state.coachSeen && top?.score != null) {
-                    { modifier -> CoachMark(top.score.label, onDismissCoach, modifier.padding(horizontal = AlpyDimens.space16)) }
+                    { modifier ->
+                        CoachMark(
+                            top.score.label,
+                            onDismissCoach,
+                            modifier.padding(horizontal = AlpyDimens.space16)
+                        )
+                    }
                 } else {
                     null
                 },
             )
             Row(
-                Modifier.fillMaxWidth().statusBarsPadding().padding(start = AlpyDimens.space16, end = AlpyDimens.space16, top = AlpyDimens.space8),
+                Modifier.fillMaxWidth().statusBarsPadding().padding(
+                    start = AlpyDimens.space16,
+                    end = AlpyDimens.space16,
+                    top = AlpyDimens.space8
+                ),
                 verticalAlignment = Alignment.Top,
             ) {
                 DayPill(state.day, onDay)
@@ -145,7 +157,12 @@ fun AlpyMapContent(
 
 @Suppress("LongMethod")
 @Composable
-private fun MapSheetContent(state: MapUiState, shown: AreaDay, onOpenArea: (String) -> Unit, onAddFavourites: (() -> Unit)?) {
+private fun MapSheetContent(
+    state: MapUiState,
+    shown: AreaDay,
+    onOpenArea: (String) -> Unit,
+    onAddFavourites: (() -> Unit)?
+) {
     val tomorrow = state.day == MapDay.TOMORROW
     val favourite = shown.resort.id in state.favourites
     val context = when {
@@ -168,7 +185,9 @@ private fun MapSheetContent(state: MapUiState, shown: AreaDay, onOpenArea: (Stri
         Text(shown.resort.name, style = MaterialTheme.typography.titleLarge, color = AlpyTheme.colors.title)
         DayScorePill(
             shown.score,
-            stringResource(if (tomorrow) R.string.ski_alpy_no_forecast_tomorrow else R.string.ski_alpy_no_forecast_today),
+            stringResource(
+                if (tomorrow) R.string.ski_alpy_no_forecast_tomorrow else R.string.ski_alpy_no_forecast_today
+            ),
         )
     }
     shown.score?.let { HourStrip(it, shown.resort.liftsFrom, shown.resort.liftsTo) }
@@ -201,17 +220,33 @@ private fun MapSheetContent(state: MapUiState, shown: AreaDay, onOpenArea: (Stri
 @Composable
 private fun ExpandedSheet(state: MapUiState, shown: AreaDay) {
     val day = shown.forecast?.day(shown.score?.date ?: return)
-    Row(horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8), modifier = Modifier.padding(top = AlpyDimens.space8)) {
-        day?.freshSnowCm?.takeIf { it > 0 }?.let { FactChip(stringResource(R.string.ski_alpy_fact_fresh, it), R.drawable.ski_alpy_ic_fresh_snow) }
-        day?.tempMax?.let { FactChip(stringResource(R.string.ski_alpy_fact_summit, it), R.drawable.ski_alpy_ic_temperature) }
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
+        modifier = Modifier.padding(top = AlpyDimens.space8)
+    ) {
+        day?.freshSnowCm?.takeIf {
+            it > 0
+        }?.let { FactChip(stringResource(R.string.ski_alpy_fact_fresh, it), R.drawable.ski_alpy_ic_fresh_snow) }
+        day?.tempMax?.let {
+            FactChip(
+                stringResource(R.string.ski_alpy_fact_summit, it),
+                R.drawable.ski_alpy_ic_temperature
+            )
+        }
         FactChip(
-            stringResource(R.string.ski_alpy_fact_lifts, "%02d".format(shown.resort.liftsFrom.hour), "%02d".format(shown.resort.liftsTo.hour)),
+            stringResource(
+                R.string.ski_alpy_fact_lifts,
+                "%02d".format(shown.resort.liftsFrom.hour),
+                "%02d".format(shown.resort.liftsTo.hour)
+            ),
             R.drawable.ski_alpy_ic_gondola,
         )
     }
     var explainer by remember { mutableStateOf(false) }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = AlpyDimens.sizeTouchTarget).clip(AlpyShapes.full).clickable { explainer = !explainer },
+        Modifier.fillMaxWidth().heightIn(min = AlpyDimens.sizeTouchTarget).clip(AlpyShapes.full).clickable {
+            explainer = !explainer
+        },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
     ) {
@@ -220,21 +255,33 @@ private fun ExpandedSheet(state: MapUiState, shown: AreaDay) {
         AlpyIcon(R.drawable.ski_alpy_ic_chevron_right, size = AlpyDimens.sizeIconSm)
     }
     if (explainer) ScoreExplainer { explainer = false }
-    val favourites = state.areas.filter { it.resort.id in state.favourites }.sortedByDescending { it.score?.value ?: -1.0 }
+    val favourites = state.areas.filter { it.resort.id in state.favourites }
+        .sortedByDescending { it.score?.value ?: -1.0 }
     if (favourites.isNotEmpty()) {
-        Text(stringResource(R.string.ski_alpy_your_areas_tomorrow), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            stringResource(R.string.ski_alpy_your_areas_tomorrow),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         favourites.forEach { AreaRow(it) }
     }
     val poor = state.areas.filter { it.score?.band == ScoreBand.POOR }
     if (poor.isNotEmpty()) {
-        Text(stringResource(R.string.ski_alpy_where_not_tomorrow), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            stringResource(R.string.ski_alpy_where_not_tomorrow),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         poor.forEach { AreaRow(it) }
     }
 }
 
 @Composable
 private fun AreaRow(day: AreaDay) {
-    Row(Modifier.fillMaxWidth().heightIn(min = AlpyDimens.sizeTouchTarget), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = AlpyDimens.sizeTouchTarget),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         DayScoreSquare(day.score?.value)
         Spacer(Modifier.width(AlpyDimens.space12))
         Column(Modifier.weight(1f)) {
@@ -263,8 +310,15 @@ fun ScoreExplainer(onClose: () -> Unit) {
             Text(stringResource(R.string.ski_alpy_explainer_title), style = MaterialTheme.typography.titleSmall)
             Text(stringResource(R.string.ski_alpy_explainer_text), style = MaterialTheme.typography.bodySmall)
         }
-        Box(Modifier.size(AlpyDimens.space24).clip(AlpyShapes.full).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
-            AlpyIcon(R.drawable.ski_alpy_ic_close, size = AlpyDimens.sizeIconSm, contentDescription = stringResource(R.string.ski_alpy_close))
+        Box(
+            Modifier.size(AlpyDimens.space24).clip(AlpyShapes.full).clickable(onClick = onClose),
+            contentAlignment = Alignment.Center
+        ) {
+            AlpyIcon(
+                R.drawable.ski_alpy_ic_close,
+                size = AlpyDimens.sizeIconSm,
+                contentDescription = stringResource(R.string.ski_alpy_close)
+            )
         }
     }
 }
@@ -274,7 +328,11 @@ fun ScoreExplainer(onClose: () -> Unit) {
 fun ForecastFreshness(day: AreaDay, modifier: Modifier = Modifier) {
     val at = day.fetchedAt?.format(TIME)
     when {
-        day.score == null -> FreshnessLine(stringResource(R.string.ski_alpy_forecast_broken), modifier, Freshness.BROKEN)
+        day.score == null -> FreshnessLine(
+            stringResource(R.string.ski_alpy_forecast_broken),
+            modifier,
+            Freshness.BROKEN
+        )
         at != null -> FreshnessLine(stringResource(R.string.ski_alpy_forecast_at, at), modifier)
     }
 }
@@ -294,14 +352,30 @@ private fun SheetHandle() {
 private fun CoachMark(score: String, onClose: () -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier.fillMaxWidth().clip(AlpyShapes.medium).background(MaterialTheme.colorScheme.inverseSurface)
-            .padding(start = AlpyDimens.space16, top = AlpyDimens.space12, bottom = AlpyDimens.space12, end = AlpyDimens.space4),
+            .padding(
+                start = AlpyDimens.space16,
+                top = AlpyDimens.space12,
+                bottom = AlpyDimens.space12,
+                end = AlpyDimens.space4
+            ),
         verticalAlignment = Alignment.Top,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.ski_alpy_coach_title, score), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.inverseOnSurface)
-            Text(stringResource(R.string.ski_alpy_coach_text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.inverseOnSurface)
+            Text(
+                stringResource(R.string.ski_alpy_coach_title, score),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.inverseOnSurface
+            )
+            Text(
+                stringResource(R.string.ski_alpy_coach_text),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.inverseOnSurface
+            )
         }
-        Box(Modifier.size(AlpyDimens.sizeTouchTarget).clip(AlpyShapes.full).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(AlpyDimens.sizeTouchTarget).clip(AlpyShapes.full).clickable(onClick = onClose),
+            contentAlignment = Alignment.Center
+        ) {
             AlpyIcon(
                 R.drawable.ski_alpy_ic_close,
                 tint = MaterialTheme.colorScheme.inverseOnSurface,

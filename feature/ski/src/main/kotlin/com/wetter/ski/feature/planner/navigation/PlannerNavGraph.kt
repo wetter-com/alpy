@@ -75,7 +75,6 @@ import com.wetter.ski.feature.planner.designsystem.PlannerTheme
 import com.wetter.ski.feature.planner.detail.ResortDetailScreen
 import com.wetter.ski.feature.planner.insights.InsightsScreen
 import com.wetter.ski.feature.planner.map.MapBridge
-import com.wetter.ski.feature.planner.map.MapTab
 import com.wetter.ski.feature.planner.notify.BriefNotifications
 import com.wetter.ski.feature.planner.offline.OfflineBadge
 import com.wetter.ski.feature.planner.offline.rememberOnline
@@ -88,14 +87,15 @@ import com.wetter.ski.feature.planner.resorts.ResortsTab
 import com.wetter.ski.feature.planner.widget.PlannerWidgets
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
-import java.time.LocalDate
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
+import java.time.LocalDate
 
 /**
  * Entry point of the ski planner. [deepLink] is [BriefNotifications.EXTRA_DESTINATION] from a tapped
  * notification; [onDeepLinkHandled] clears it so it is applied once.
  */
+@Suppress("LongMethod")
 @Composable
 fun PlannerApp(
     navController: NavHostController,
@@ -173,7 +173,7 @@ fun PlannerApp(
 }
 
 /** Main screen: one back stack per tab, the floating glass tab bar, and the shared 3D map. */
-@Suppress("CyclomaticComplexMethod", "LongMethod")
+@Suppress("CyclomaticComplexMethod", "LongMethod", "LongParameterList")
 @Composable
 private fun MainScreen(
     viewModel: PlannerViewModel,
@@ -228,8 +228,7 @@ private fun MainScreen(
     }
     fun openMap(resortId: String) {
         viewModel.track(PlannerEvents.mapOpened(viewModel.resort(resortId)?.mapArea, resortId))
-        mapBridge.requestFocus(resortId)
-        nav.navigate(TabRoute.Area3d(resortId))
+        nav.navigate(TabRoute.Area3d(resortId, sun = true))
     }
     fun openArea(areaId: String) {
         viewModel.track(PlannerEvents.resortOpened(areaId, viewModel.resort(areaId)?.isLive == true, "map"))
@@ -250,7 +249,12 @@ private fun MainScreen(
             // the area's tabs replace each other above the area page
             nav.navigate(route) { popUpTo<TabRoute.AreaPage> { inclusive = false } }
         },
-        onShowOn3d = { openMap(areaId) },
+        onShowOn3d = { feature ->
+            viewModel.track(PlannerEvents.mapOpened(viewModel.resort(areaId)?.mapArea, areaId))
+            nav.navigate(TabRoute.Area3d(areaId, sun = feature == null, feature = feature)) {
+                popUpTo<TabRoute.AreaPage> { inclusive = false }
+            }
+        },
         onOpenBrief = { nav.navigate(TabRoute.Planned(briefTitle)) },
         onWebcam = { nav.navigate(TabRoute.Planned(webcamTitle)) },
     )
@@ -326,8 +330,8 @@ private fun MainScreen(
                         // the map sheet rests on the navigation bar
                         Box(Modifier.padding(bottom = navInset)) {
                             AlpyMapTab(
-                            onOpenArea = ::openArea,
-                            onSunMap = { nav.navigate(TabRoute.Area3d(it, sun = true)) },
+                                onOpenArea = ::openArea,
+                                onSunMap = { nav.navigate(TabRoute.Area3d(it, sun = true)) },
                                 onAddFavourites = if (mapEntry == MapEntry.SKIPPED) onAddFavourites else null,
                             )
                         }
@@ -358,8 +362,9 @@ private fun MainScreen(
                 }
                 composable<TabRoute.Area3d> { entry ->
                     val route = entry.toRoute<TabRoute.Area3d>()
-                    LaunchedEffect(route.areaId) { mapBridge.requestFocus(route.areaId) }
-                    Area3dScreen(route.areaId, route.sun, areaActions(route.areaId)) { MapTab(viewModel, mapBridge) }
+                    AlpyTheme(darkTheme = false) {
+                        Area3dScreen(route.areaId, route.sun, route.feature, areaActions(route.areaId), mapBridge)
+                    }
                 }
                 composable<TabRoute.Profile> {
                     ProfileTab(
@@ -405,9 +410,9 @@ private fun MainScreen(
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = navInset + 8.dp),
                 )
                 val inArea = currentEntry?.destination?.let { d ->
-                    d.hasRoute<TabRoute.AreaPage>() || d.hasRoute<TabRoute.Planned>() || d.hasRoute<TabRoute.AreaWeather>() ||
-                        d.hasRoute<TabRoute.AreaLifts>() || d.hasRoute<TabRoute.AreaPistes>() ||
-                        d.hasRoute<TabRoute.Area3d>()
+                    d.hasRoute<TabRoute.AreaPage>() || d.hasRoute<TabRoute.Planned>() ||
+                        d.hasRoute<TabRoute.AreaWeather>() || d.hasRoute<TabRoute.AreaLifts>() ||
+                        d.hasRoute<TabRoute.AreaPistes>() || d.hasRoute<TabRoute.Area3d>()
                 } == true
                 if (!inArea) {
                     AlpyTheme(darkTheme = false) {

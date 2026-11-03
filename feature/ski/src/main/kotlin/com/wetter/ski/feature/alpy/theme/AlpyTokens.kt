@@ -372,6 +372,7 @@ data class AlpyTypography(
     val dataSmall: TextStyle,
 )
 
+@Suppress("LongMethod") // one entry per text style of tokens.json
 internal fun alpyTypography(family: FontFamily) = AlpyTypography(
     displayLarge = TextStyle(
         fontFamily = family,
@@ -558,9 +559,21 @@ data class AlpyElevation(
 )
 
 internal fun alpyElevation(colors: AlpyColors) = AlpyElevation(
-    level1 = listOf(AlpyShadow(offsetY = 1.dp, blur = 3.dp, color = Color(0x1F0E1A2C)), AlpyShadow(offsetY = 4.dp, blur = 12.dp, color = Color(0x0F0E1A2C))),
-    level2 = listOf(AlpyShadow(offsetY = 2.dp, blur = 6.dp, color = Color(0x240E1A2C)), AlpyShadow(offsetY = 8.dp, blur = 22.dp, color = Color(0x140E1A2C))),
-    level3 = listOf(AlpyShadow(offsetY = -1.dp, blur = 0.dp, color = Color(0x140E1A2C)), AlpyShadow(offsetY = -6.dp, blur = 16.dp, color = Color(0x0D0E1A2C))),
-    level4 = listOf(AlpyShadow(offsetY = 12.dp, blur = 32.dp, color = Color(0x290E1A2C)), AlpyShadow(offsetY = 2.dp, blur = 8.dp, color = Color(0x140E1A2C))),
+    level1 = listOf(
+        AlpyShadow(offsetY = 1.dp, blur = 3.dp, color = Color(0x1F0E1A2C)),
+        AlpyShadow(offsetY = 4.dp, blur = 12.dp, color = Color(0x0F0E1A2C))
+    ),
+    level2 = listOf(
+        AlpyShadow(offsetY = 2.dp, blur = 6.dp, color = Color(0x240E1A2C)),
+        AlpyShadow(offsetY = 8.dp, blur = 22.dp, color = Color(0x140E1A2C))
+    ),
+    level3 = listOf(
+        AlpyShadow(offsetY = -1.dp, blur = 0.dp, color = Color(0x140E1A2C)),
+        AlpyShadow(offsetY = -6.dp, blur = 16.dp, color = Color(0x0D0E1A2C))
+    ),
+    level4 = listOf(
+        AlpyShadow(offsetY = 12.dp, blur = 32.dp, color = Color(0x290E1A2C)),
+        AlpyShadow(offsetY = 2.dp, blur = 8.dp, color = Color(0x140E1A2C))
+    ),
     float = listOf(AlpyShadow(offsetY = 10.dp, blur = 30.dp, color = colors.shadowFloat)),
 )

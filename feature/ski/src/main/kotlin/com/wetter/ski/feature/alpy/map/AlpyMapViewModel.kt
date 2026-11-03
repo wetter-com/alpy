@@ -49,7 +49,14 @@ class AlpyMapViewModel(
     init {
         load(MapDay.TOMORROW)
         viewModelScope.launch {
-            store.settings.collect { s -> state.update { it.copy(favourites = s.favourites, coachSeen = s.alpyCoachSeen) } }
+            store.settings.collect { s ->
+                state.update {
+                    it.copy(
+                        favourites = s.favourites,
+                        coachSeen = s.alpyCoachSeen
+                    )
+                }
+            }
         }
     }
 

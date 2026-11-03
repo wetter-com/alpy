@@ -1,10 +1,5 @@
 package com.wetter.ski.feature.alpy.area
 
-import java.time.LocalTime
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.Snackbar
 import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,8 +22,13 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,6 +51,7 @@ import com.wetter.ski.feature.alpy.components.AreaTab
 import com.wetter.ski.feature.alpy.components.DayScorePill
 import com.wetter.ski.feature.alpy.components.HourStrip
 import com.wetter.ski.feature.alpy.components.NAV_HEIGHT
+import com.wetter.ski.feature.alpy.components.alpyLocale
 import com.wetter.ski.feature.alpy.components.hourLabel
 import com.wetter.ski.feature.alpy.components.verdict
 import com.wetter.ski.feature.alpy.data.AreaDay
@@ -64,8 +65,8 @@ import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.format.TextStyle
-import java.util.Locale
 
 /** The area's ViewModel, shared by its page and tabs within a navigation entry. */
 @Composable
@@ -100,7 +101,8 @@ fun AreaPageScreen(areaId: String, actions: AreaActions) {
         SnackbarHost(
             snackbar,
             Modifier.fillMaxSize().padding(
-                bottom = NAV_HEIGHT + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + AlpyDimens.space12,
+                bottom = NAV_HEIGHT + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
+                    AlpyDimens.space12,
                 start = AlpyDimens.space16,
                 end = AlpyDimens.space16,
             ),
@@ -138,8 +140,10 @@ fun AreaPageContent(
 ) {
     val resort = state.resort ?: return
     val scroll = rememberScrollState()
+    val scrolled by remember { derivedStateOf { scroll.value > 0 } }
     val tomorrow = LocalDate.now().plusDays(1)
-    val bottom = NAV_HEIGHT + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + AlpyDimens.space32
+    val bottom = NAV_HEIGHT + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
+        AlpyDimens.space32
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
             AreaHero()
@@ -147,7 +151,10 @@ fun AreaPageContent(
                 Modifier.padding(start = AlpyDimens.space16, end = AlpyDimens.space16, bottom = bottom),
                 verticalArrangement = Arrangement.spacedBy(AlpyDimens.space16),
             ) {
-                Column(Modifier.padding(horizontal = AlpyDimens.space4), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(
+                    Modifier.padding(horizontal = AlpyDimens.space4),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     Text(resort.name, style = MaterialTheme.typography.headlineLarge, color = AlpyTheme.colors.title)
                     Text(
                         stringResource(R.string.ski_alpy_area_subtitle, resort.region, resort.countryName),
@@ -170,7 +177,11 @@ fun AreaPageContent(
                             color = AlpyTheme.colors.title,
                             modifier = Modifier.padding(start = AlpyDimens.space4, top = AlpyDimens.space4),
                         )
-                        LiveCamsRow(state.livecams, onOpen = { onWebcam() }, modifier = Modifier.bleed(AlpyDimens.space16))
+                        LiveCamsRow(
+                            state.livecams,
+                            onOpen = { onWebcam() },
+                            modifier = Modifier.bleed(AlpyDimens.space16)
+                        )
                     }
                 }
                 Spacer(Modifier.height(AlpyDimens.space8))
@@ -181,7 +192,7 @@ fun AreaPageContent(
             }
         }
         AreaTopBar(
-            scrolled = scroll.value > 0,
+            scrolled = scrolled,
             favourite = state.favourite,
             onBack = actions.onBack,
             onFavourite = onFavourite,
@@ -194,13 +205,20 @@ fun AreaPageContent(
 @Composable
 private fun DayCard(day: AreaDay?, date: LocalDate) {
     var explainer by remember { mutableStateOf(false) }
-    PageCard(padding = androidx.compose.foundation.layout.PaddingValues(start = AlpyDimens.space16, end = AlpyDimens.space16, top = AlpyDimens.space16, bottom = AlpyDimens.space8)) {
+    PageCard(
+        padding = androidx.compose.foundation.layout.PaddingValues(
+            start = AlpyDimens.space16,
+            end = AlpyDimens.space16,
+            top = AlpyDimens.space16,
+            bottom = AlpyDimens.space8
+        )
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(
                     R.string.ski_alpy_context_day,
                     stringResource(R.string.ski_alpy_tomorrow),
-                    date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()),
+                    date.dayOfWeek.getDisplayName(TextStyle.FULL, alpyLocale()),
                 ),
                 style = AlpyTheme.typography.labelSmallProminent,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -211,7 +229,9 @@ private fun DayCard(day: AreaDay?, date: LocalDate) {
         DayScorePill(day?.score, stringResource(R.string.ski_alpy_no_forecast_tomorrow), large = true)
         day?.score?.let { HourStrip(it, day.resort.liftsFrom, day.resort.liftsTo) }
         Row(
-            Modifier.heightIn(min = AlpyDimens.sizeTouchTarget).clip(AlpyShapes.full).clickable { explainer = !explainer },
+            Modifier.heightIn(
+                min = AlpyDimens.sizeTouchTarget
+            ).clip(AlpyShapes.full).clickable { explainer = !explainer },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
         ) {
@@ -238,7 +258,11 @@ private fun AreaHero() {
             alignment = Alignment.Center,
             modifier = Modifier.fillMaxSize(),
         )
-        Box(Modifier.fillMaxWidth().height(AlpyDimens.space64).background(Brush.verticalGradient(listOf(page.copy(alpha = VEIL), Color.Transparent))))
+        Box(
+            Modifier.fillMaxWidth().height(
+                AlpyDimens.space64
+            ).background(Brush.verticalGradient(listOf(page.copy(alpha = VEIL), Color.Transparent)))
+        )
         Box(
             Modifier.fillMaxWidth().height(AlpyDimens.space64).align(Alignment.BottomCenter)
                 .background(Brush.verticalGradient(listOf(Color.Transparent, page))),
@@ -248,13 +272,19 @@ private fun AreaHero() {
 
 /** Pinned small top app bar: Back, favourite, Share; transparent at rest, white once scrolled. */
 @Composable
-private fun AreaTopBar(scrolled: Boolean, favourite: Boolean, onBack: () -> Unit, onFavourite: () -> Unit, share: AreaDay?) {
+private fun AreaTopBar(
+    scrolled: Boolean,
+    favourite: Boolean,
+    onBack: () -> Unit,
+    onFavourite: () -> Unit,
+    share: AreaDay?
+) {
     val context = LocalContext.current
     val shareText = share?.score?.let { s ->
         stringResource(
             R.string.ski_alpy_share_text,
             share.resort.name,
-            s.band.verdict().lowercase(Locale.getDefault()),
+            s.band.verdict().lowercase(alpyLocale()),
             s.label,
             s.bestFrom?.let(::hourLabel).orEmpty(),
             s.bestTo?.let(::hourLabel).orEmpty(),
@@ -277,7 +307,10 @@ private fun AreaTopBar(scrolled: Boolean, favourite: Boolean, onBack: () -> Unit
         if (shareText != null) {
             BarIcon(R.drawable.ski_alpy_ic_share, stringResource(R.string.ski_alpy_share), {
                 context.startActivity(
-                    Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText), null),
+                    Intent.createChooser(
+                        Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText),
+                        null
+                    ),
                 )
             })
         }
@@ -285,8 +318,17 @@ private fun AreaTopBar(scrolled: Boolean, favourite: Boolean, onBack: () -> Unit
 }
 
 @Composable
-internal fun BarIcon(icon: Int, description: String, onClick: () -> Unit, tint: Color = MaterialTheme.colorScheme.onSurface, size: Dp = AlpyDimens.sizeTouchTarget) {
-    Box(Modifier.size(size).clip(AlpyShapes.full).clickable(onClickLabel = description, onClick = onClick), contentAlignment = Alignment.Center) {
+internal fun BarIcon(
+    icon: Int,
+    description: String,
+    onClick: () -> Unit,
+    tint: Color = MaterialTheme.colorScheme.onSurface,
+    size: Dp = AlpyDimens.sizeTouchTarget
+) {
+    Box(
+        Modifier.size(size).clip(AlpyShapes.full).clickable(onClickLabel = description, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
         AlpyIcon(icon, tint = tint, contentDescription = description)
     }
 }

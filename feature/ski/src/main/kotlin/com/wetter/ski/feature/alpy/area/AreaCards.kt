@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -45,6 +46,7 @@ import com.wetter.ski.feature.alpy.components.DataState
 import com.wetter.ski.feature.alpy.components.DataStateBanner
 import com.wetter.ski.feature.alpy.components.Freshness
 import com.wetter.ski.feature.alpy.components.FreshnessLine
+import com.wetter.ski.feature.alpy.components.alpyLocale
 import com.wetter.ski.feature.alpy.data.AreaDay
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
@@ -57,7 +59,7 @@ import com.wetter.ski.feature.planner.data.Resort
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.util.Locale
+import kotlin.math.roundToInt
 import com.wetter.ski.feature.planner.data.Freshness as ResortFreshness
 
 /** Page card: white, no edge, Elevation/1, corner 16 (Alpy's own data: forecast, score). */
@@ -102,7 +104,11 @@ fun LinkCardHead(@DrawableRes icon: Int, title: String, hint: String) {
             modifier = Modifier.padding(start = AlpyDimens.space8).weight(1f),
         )
         Text(hint, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        AlpyIcon(R.drawable.ski_alpy_ic_chevron_right, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = AlpyDimens.space4))
+        AlpyIcon(
+            R.drawable.ski_alpy_ic_chevron_right,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = AlpyDimens.space4)
+        )
     }
 }
 
@@ -171,7 +177,11 @@ fun SplashSurface(modifier: Modifier = Modifier, content: @Composable ColumnScop
         modifier.fillMaxWidth().alpyShadow(AlpyTheme.elevation.level1, AlpyDimens.space16).clip(AlpyShapes.large)
             .background(
                 Brush.linearGradient(
-                    listOf(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.surfaceContainerLowest, AlpyTheme.colors.ice),
+                    listOf(
+                        MaterialTheme.colorScheme.tertiaryContainer,
+                        MaterialTheme.colorScheme.surfaceContainerLowest,
+                        AlpyTheme.colors.ice
+                    ),
                 ),
             )
             .padding(AlpyDimens.space16),
@@ -181,34 +191,70 @@ fun SplashSurface(modifier: Modifier = Modifier, content: @Composable ColumnScop
 }
 
 /** Weather card: summary line with the weather icon, Sun / Feels like / Gusts, Freshness; opens the forecast. */
+@Suppress("LongMethod")
 @Composable
 fun WeatherCard(day: AreaDay?, date: LocalDate, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val forecastDay = day?.forecast?.day(date)
     PageCard(modifier, onClick = onOpen) {
-        LinkCardHead(R.drawable.ski_alpy_ic_cloud, stringResource(R.string.ski_alpy_weather_title), stringResource(R.string.ski_alpy_weather_hint))
+        LinkCardHead(
+            R.drawable.ski_alpy_ic_cloud,
+            stringResource(R.string.ski_alpy_weather_title),
+            stringResource(R.string.ski_alpy_weather_hint)
+        )
         if (day?.forecast == null || forecastDay == null) {
-            DataStateBanner(DataState.BROKEN, stringResource(R.string.ski_alpy_weather_broken, day?.resort?.name.orEmpty()))
+            DataStateBanner(
+                DataState.BROKEN,
+                stringResource(R.string.ski_alpy_weather_broken, day?.resort?.name.orEmpty())
+            )
             FreshnessLine(stringResource(R.string.ski_alpy_forecast_broken), status = Freshness.BROKEN)
             return@PageCard
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12)) {
-            weatherIcon(forecastDay.iconCode)?.let { Image(painterResource(it), null, Modifier.size(AlpyDimens.space48)) }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12)
+        ) {
+            weatherIcon(
+                forecastDay.iconCode
+            )?.let { Image(painterResource(it), null, Modifier.size(AlpyDimens.space48)) }
             Column {
                 Text(
-                    date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()),
+                    date.dayOfWeek.getDisplayName(TextStyle.FULL, alpyLocale()),
                     style = AlpyTheme.typography.labelSmallProminent,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(weatherLine(day.forecast, date), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                Text(
+                    weatherLine(day.forecast, date),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
             }
         }
         val liftHours = day.forecast.hours.filter { it.start.toLocalDate() == date && it.start.hour in LIFT_HOURS }
         Row(horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
-            StatCell(R.drawable.ski_alpy_ic_sun, stringResource(R.string.ski_alpy_stat_sun), stringResource(R.string.ski_alpy_value_hours, forecastDay.sunHours.toInt()), Modifier.weight(1f))
+            StatCell(
+                R.drawable.ski_alpy_ic_sun,
+                stringResource(R.string.ski_alpy_stat_sun),
+                stringResource(R.string.ski_alpy_value_hours, forecastDay.sunHours.toInt()),
+                Modifier.weight(1f)
+            )
             val feels = liftHours.mapNotNull { it.windchill ?: it.temperature }.minOrNull() ?: forecastDay.windchillMin
-            StatCell(R.drawable.ski_alpy_ic_temperature, stringResource(R.string.ski_alpy_stat_feels), feels?.let { stringResource(R.string.ski_alpy_value_degrees, it) } ?: "–", Modifier.weight(1f))
+            StatCell(
+                R.drawable.ski_alpy_ic_temperature,
+                stringResource(R.string.ski_alpy_stat_feels),
+                feels?.let {
+                    stringResource(R.string.ski_alpy_value_degrees, it)
+                } ?: "–",
+                Modifier.weight(1f)
+            )
             val gusts = liftHours.mapNotNull { it.gustsKmh }.maxOrNull() ?: forecastDay.gustsKmh
-            StatCell(R.drawable.ski_alpy_ic_wind_gust, stringResource(R.string.ski_alpy_stat_gusts), gusts?.let { stringResource(R.string.ski_alpy_value_kmh, it) } ?: "–", Modifier.weight(1f))
+            StatCell(
+                R.drawable.ski_alpy_ic_wind_gust,
+                stringResource(R.string.ski_alpy_stat_gusts),
+                gusts?.let {
+                    stringResource(R.string.ski_alpy_value_kmh, it)
+                } ?: "–",
+                Modifier.weight(1f)
+            )
         }
         day.fetchedAt?.let { FreshnessLine(stringResource(R.string.ski_alpy_forecast_at, it.format(TIME))) }
     }
@@ -218,12 +264,25 @@ fun WeatherCard(day: AreaDay?, date: LocalDate, onOpen: () -> Unit, modifier: Mo
 private fun StatCell(@DrawableRes icon: Int, label: String, value: String, modifier: Modifier = Modifier) {
     Column(
         modifier.clip(AlpyShapes.medium).background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(start = AlpyDimens.space12, end = AlpyDimens.space8, top = AlpyDimens.space8, bottom = AlpyDimens.space8),
+            .padding(
+                start = AlpyDimens.space12,
+                end = AlpyDimens.space8,
+                top = AlpyDimens.space8,
+                bottom = AlpyDimens.space8
+            ),
         verticalArrangement = Arrangement.spacedBy(AlpyDimens.space2),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4)
+        ) {
             AlpyIcon(icon, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = AlpyDimens.space16)
-            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1
+            )
         }
         Text(value, style = AlpyTheme.typography.dataSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
     }
@@ -233,13 +292,17 @@ private fun StatCell(@DrawableRes icon: Int, label: String, value: String, modif
 @Composable
 fun weatherLine(forecast: MountainForecast, date: LocalDate): String {
     val hours = forecast.hours.filter { it.start.toLocalDate() == date && it.start.hour in LIFT_HOURS }
-    val snow = forecast.day(date)?.freshSnowCm ?: 0
+    // snow that falls while the lifts run; overnight snow is in the fresh snow figure and Next snow
+    val snow = hours.sumOf { it.snowCm }.roundToInt()
     val sunny = hours.map { (it.cloudsEighths ?: 0) <= SUNNY_EIGHTHS }
     return when {
         snow > 0 -> stringResource(R.string.ski_alpy_weather_snow, snow)
         hours.isEmpty() || sunny.all { !it } -> stringResource(R.string.ski_alpy_weather_cloudy)
         sunny.all { it } -> stringResource(R.string.ski_alpy_weather_sunny_all_day)
-        sunny.first() -> stringResource(R.string.ski_alpy_weather_sunny_until, hourTime(hours[sunny.indexOf(false)].start.hour))
+        sunny.first() -> stringResource(
+            R.string.ski_alpy_weather_sunny_until,
+            hourTime(hours[sunny.indexOf(false)].start.hour)
+        )
         else -> stringResource(R.string.ski_alpy_weather_sun_from, hourTime(hours[sunny.indexOf(true)].start.hour))
     }
 }
@@ -247,7 +310,9 @@ fun weatherLine(forecast: MountainForecast, date: LocalDate): String {
 private fun hourTime(hour: Int) = "%02d:00".format(hour)
 
 /** The flat weather icon for a wetter.com icon code ("d_110"); unknown codes fall back to the day's base icon. */
-fun weatherIcon(code: String?): Int? = code?.let { AlpyWeatherIcons[it] ?: AlpyWeatherIcons[it.take(3) + "0"] }
+fun weatherIcon(
+    code: String?
+): Int? = code?.let { AlpyWeatherIcons[it] ?: AlpyWeatherIcons[it.take(ICON_BASE_LENGTH) + "0"] }
 
 /** Live cams row: tiles 140 wide, 16:10 photo with the Live badge, the place caption; bleeds to the edges. */
 @Composable
@@ -267,9 +332,13 @@ private fun LiveCamTile(cam: MapLivecamItem, onClick: () -> Unit) {
     Column(
         Modifier.width(CAM_WIDTH).padding(vertical = AlpyDimens.space4)
             .alpyShadow(AlpyTheme.elevation.level1, AlpyDimens.space16).clip(AlpyShapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest).clickable(onClickLabel = description, onClick = onClick),
+            .background(
+                MaterialTheme.colorScheme.surfaceContainerLowest
+            ).clickable(onClickLabel = description, onClick = onClick),
     ) {
-        Box(Modifier.fillMaxWidth().aspectRatio(CAM_ASPECT).background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(CAM_ASPECT).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        ) {
             AsyncImage(
                 model = cam.thumbnail.replace("<<WIDTH>>", "400").replace("<<HEIGHT>>", "250"),
                 contentDescription = cam.title,
@@ -278,11 +347,21 @@ private fun LiveCamTile(cam: MapLivecamItem, onClick: () -> Unit) {
             )
             Row(
                 Modifier.padding(AlpyDimens.space8).height(AlpyDimens.space24).clip(AlpyShapes.full)
-                    .background(MaterialTheme.colorScheme.inverseSurface).padding(start = AlpyDimens.space4, end = AlpyDimens.space8),
+                    .background(
+                        MaterialTheme.colorScheme.inverseSurface
+                    ).padding(start = AlpyDimens.space4, end = AlpyDimens.space8),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                AlpyIcon(R.drawable.ski_alpy_ic_play_arrow, tint = MaterialTheme.colorScheme.inverseOnSurface, size = AlpyDimens.space16)
-                Text(stringResource(R.string.ski_alpy_live), style = AlpyTheme.typography.labelSmallProminent, color = MaterialTheme.colorScheme.inverseOnSurface)
+                AlpyIcon(
+                    R.drawable.ski_alpy_ic_play_arrow,
+                    tint = MaterialTheme.colorScheme.inverseOnSurface,
+                    size = AlpyDimens.space16
+                )
+                Text(
+                    stringResource(R.string.ski_alpy_live),
+                    style = AlpyTheme.typography.labelSmallProminent,
+                    color = MaterialTheme.colorScheme.inverseOnSurface
+                )
             }
         }
         Text(
@@ -291,7 +370,12 @@ private fun LiveCamTile(cam: MapLivecamItem, onClick: () -> Unit) {
             style = MaterialTheme.typography.titleSmall,
             color = AlpyTheme.colors.title,
             maxLines = 1,
-            modifier = Modifier.padding(start = AlpyDimens.space12, end = AlpyDimens.space12, top = AlpyDimens.space8, bottom = AlpyDimens.space12),
+            modifier = Modifier.padding(
+                start = AlpyDimens.space12,
+                end = AlpyDimens.space12,
+                top = AlpyDimens.space8,
+                bottom = AlpyDimens.space12
+            ),
         )
     }
 }
@@ -300,15 +384,33 @@ private fun LiveCamTile(cam: MapLivecamItem, onClick: () -> Unit) {
 @Composable
 fun LiftsCard(resort: Resort, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     OfficialCard(modifier, onOpen) {
-        LinkCardHead(R.drawable.ski_alpy_ic_gondola, stringResource(R.string.ski_alpy_lifts_title), stringResource(R.string.ski_alpy_lifts_hint))
+        LinkCardHead(
+            R.drawable.ski_alpy_ic_gondola,
+            stringResource(R.string.ski_alpy_lifts_title),
+            stringResource(R.string.ski_alpy_lifts_hint)
+        )
         if (resort.isLive) {
-            OfficialFigure("${resort.liftsOpen}", stringResource(R.string.ski_alpy_lifts_open_today, resort.liftsTotal))
-            val closed = resort.lifts.filter { it.state == com.wetter.ski.feature.planner.data.LiftState.CLOSED }.map { it.name }
+            OfficialFigure(
+                "${resort.liftsOpen}",
+                pluralStringResource(R.plurals.ski_alpy_lifts_open_today, resort.liftsTotal, resort.liftsTotal)
+            )
+            val closed = resort.lifts
+                .filter { it.state == com.wetter.ski.feature.planner.data.LiftState.CLOSED }
+                .map { it.name }
             OfficialLine(
-                if (closed.isEmpty()) stringResource(R.string.ski_alpy_lifts_all_open) else stringResource(R.string.ski_alpy_lifts_closed_list, closed.joinToString()),
+                if (closed.isEmpty()) {
+                    stringResource(
+                        R.string.ski_alpy_lifts_all_open
+                    )
+                } else {
+                    stringResource(R.string.ski_alpy_lifts_closed_list, closed.joinToString())
+                },
             )
         } else {
-            OfficialFigure("", stringResource(R.string.ski_alpy_lifts_count, resort.liftsTotal))
+            OfficialFigure(
+                "",
+                pluralStringResource(R.plurals.ski_alpy_lifts_count, resort.liftsTotal, resort.liftsTotal)
+            )
             OfficialLine(stringResource(R.string.ski_alpy_lifts_no_live))
         }
         OfficialSource(resort.freshness)
@@ -319,9 +421,16 @@ fun LiftsCard(resort: Resort, onOpen: () -> Unit, modifier: Modifier = Modifier)
 @Composable
 fun PistesCard(resort: Resort, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     OfficialCard(modifier, onOpen) {
-        LinkCardHead(R.drawable.ski_alpy_ic_piste, stringResource(R.string.ski_alpy_pistes_title), stringResource(R.string.ski_alpy_pistes_hint))
+        LinkCardHead(
+            R.drawable.ski_alpy_ic_piste,
+            stringResource(R.string.ski_alpy_pistes_title),
+            stringResource(R.string.ski_alpy_pistes_hint)
+        )
         if (resort.isLive) {
-            OfficialFigure("${resort.pistesOpenKm}", stringResource(R.string.ski_alpy_pistes_open_today, resort.pistesTotalKm))
+            OfficialFigure(
+                "${resort.pistesOpenKm}",
+                stringResource(R.string.ski_alpy_pistes_open_today, resort.pistesTotalKm)
+            )
         } else {
             OfficialFigure("", stringResource(R.string.ski_alpy_pistes_km, resort.pistesTotalKm))
         }
@@ -339,31 +448,63 @@ fun PistesCard(resort: Resort, onOpen: () -> Unit, modifier: Modifier = Modifier
 @Composable
 private fun OfficialFigure(value: String, unit: String) {
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4)) {
-        if (value.isNotEmpty()) Text(value, style = AlpyTheme.typography.dataMedium, color = MaterialTheme.colorScheme.onSurface)
-        Text(unit, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(bottom = AlpyDimens.space4))
+        if (value.isNotEmpty()) {
+            Text(
+                value,
+                style = AlpyTheme.typography.dataMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+        Text(
+            unit,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(bottom = AlpyDimens.space4)
+        )
     }
 }
 
 @Composable
 private fun OfficialLine(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = AlpyTheme.colors.onSurfaceSecondary, maxLines = 2, modifier = Modifier.offset(y = -AlpyDimens.space4))
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = AlpyTheme.colors.onSurfaceSecondary,
+        maxLines = 2,
+        modifier = Modifier.offset(y = -AlpyDimens.space4)
+    )
 }
 
 /** The resort's source and age: the official signal (D174). */
 @Composable
 fun OfficialSource(freshness: ResortFreshness) {
     when (freshness) {
-        is ResortFreshness.Live -> FreshnessLine(stringResource(R.string.ski_alpy_source_live, freshness.minutesAgo), status = Freshness.LIVE)
+        is ResortFreshness.Live -> FreshnessLine(
+            stringResource(R.string.ski_alpy_source_live, freshness.minutesAgo),
+            status = Freshness.LIVE
+        )
         is ResortFreshness.Updated -> FreshnessLine(stringResource(R.string.ski_alpy_source_resort, freshness.time))
-        is ResortFreshness.Fallback -> FreshnessLine("${freshness.what} ${freshness.age} · ${freshness.source}", status = Freshness.DEGRADED)
-        is ResortFreshness.NoLiveStatus -> FreshnessLine(stringResource(R.string.ski_alpy_source_tourispo), status = Freshness.FALLBACK)
-        is ResortFreshness.Degraded -> FreshnessLine("${freshness.reason} · ${freshness.age}", status = Freshness.DEGRADED)
+        is ResortFreshness.Fallback -> FreshnessLine(
+            "${freshness.what} ${freshness.age} · ${freshness.source}",
+            status = Freshness.DEGRADED
+        )
+        is ResortFreshness.NoLiveStatus -> FreshnessLine(
+            stringResource(R.string.ski_alpy_source_tourispo),
+            status = Freshness.FALLBACK
+        )
+        is ResortFreshness.Degraded -> FreshnessLine(
+            "${freshness.reason} · ${freshness.age}",
+            status = Freshness.DEGRADED
+        )
         is ResortFreshness.CouldChange -> FreshnessLine(freshness.reason, status = Freshness.DEGRADED)
     }
 }
 
 private val TIME = DateTimeFormatter.ofPattern("HH:mm")
-private val LIFT_HOURS = 8..15
+private const val FIRST_LIFT_HOUR = 8
+private const val LAST_LIFT_HOUR = 15
+private val LIFT_HOURS = FIRST_LIFT_HOUR..LAST_LIFT_HOUR
+private const val ICON_BASE_LENGTH = 3
 private const val SUNNY_EIGHTHS = 3
 private val SPOT = 88.dp
 private val CAM_WIDTH = 140.dp
@@ -372,6 +513,8 @@ private const val CAM_ASPECT = 1.6f
 /** Lets a row reach past the page margin to the screen edges ([margin] on each side), as the live cams do. */
 fun Modifier.bleed(margin: androidx.compose.ui.unit.Dp) = layout { measurable, constraints ->
     val extra = (margin * 2).roundToPx()
-    val p = measurable.measure(constraints.copy(minWidth = constraints.maxWidth + extra, maxWidth = constraints.maxWidth + extra))
+    val p = measurable.measure(
+        constraints.copy(minWidth = constraints.maxWidth + extra, maxWidth = constraints.maxWidth + extra)
+    )
     layout(constraints.maxWidth, p.height) { p.place(-margin.roundToPx(), 0) }
 }

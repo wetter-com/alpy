@@ -125,7 +125,8 @@ class StayViewModel(
         }
     }
 
-    fun withinReach(place: Place) = distanceKm(place.latitude, place.longitude, resort.latitude, resort.longitude) <= REACH_KM
+    fun withinReach(place: Place) =
+        distanceKm(place.latitude, place.longitude, resort.latitude, resort.longitude) <= REACH_KM
 
     private companion object {
         const val MIN_QUERY = 2
@@ -163,7 +164,11 @@ fun BriefActivation(
             null
         },
     ) {
-        Column(Modifier.padding(horizontal = AlpyDimens.space24).navigationBarsPadding().padding(bottom = AlpyDimens.space24)) {
+        Column(
+            Modifier.padding(
+                horizontal = AlpyDimens.space24
+            ).navigationBarsPadding().padding(bottom = AlpyDimens.space24)
+        ) {
             when (step) {
                 BriefStep.STAY -> StayStep(state, resort, viewModel) { onStep(BriefStep.OPTIN) }
                 BriefStep.OPTIN -> OptInStep(
@@ -186,14 +191,23 @@ fun BriefActivation(
 @Composable
 private fun SheetHandle() {
     Box(Modifier.fillMaxWidth().height(AlpyDimens.sizeTouchTarget), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(width = AlpyDimens.space32, height = AlpyDimens.space4).clip(AlpyShapes.full).background(MaterialTheme.colorScheme.onSurfaceVariant))
+        Box(
+            Modifier.size(
+                width = AlpyDimens.space32,
+                height = AlpyDimens.space4
+            ).clip(AlpyShapes.full).background(MaterialTheme.colorScheme.onSurfaceVariant)
+        )
     }
 }
 
 @Suppress("LongMethod")
 @Composable
 private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewModel, onContinue: () -> Unit) {
-    Text(stringResource(R.string.ski_alpy_stay_title), style = MaterialTheme.typography.headlineSmall, color = AlpyTheme.colors.title)
+    Text(
+        stringResource(R.string.ski_alpy_stay_title),
+        style = MaterialTheme.typography.headlineSmall,
+        color = AlpyTheme.colors.title
+    )
     Text(
         stringResource(R.string.ski_alpy_stay_text),
         style = MaterialTheme.typography.bodyLarge,
@@ -203,7 +217,11 @@ private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewMode
     Spacer(Modifier.height(AlpyDimens.space24))
     SearchBar(state.query, stringResource(R.string.ski_alpy_stay_search), viewModel::query)
     Spacer(Modifier.height(AlpyDimens.space16))
-    AlpyButton(stringResource(R.string.ski_alpy_stay_use_location), { viewModel.useLocation() }, icon = R.drawable.ski_alpy_ic_my_location)
+    AlpyButton(
+        stringResource(R.string.ski_alpy_stay_use_location),
+        { viewModel.useLocation() },
+        icon = R.drawable.ski_alpy_ic_my_location
+    )
     if (state.locationDenied) {
         Text(
             stringResource(R.string.ski_alpy_stay_location_denied),
@@ -220,7 +238,13 @@ private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewMode
         else -> state.nearby
     }
     Text(
-        if (results != null) stringResource(R.string.ski_alpy_stay_results) else stringResource(R.string.ski_alpy_stay_near, resort.name),
+        if (results != null) {
+            stringResource(
+                R.string.ski_alpy_stay_results
+            )
+        } else {
+            stringResource(R.string.ski_alpy_stay_near, resort.name)
+        },
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = AlpyDimens.space4, bottom = AlpyDimens.space8),
@@ -241,7 +265,10 @@ private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewMode
                     place = place,
                     meta = when {
                         !inReach -> stringResource(R.string.ski_alpy_stay_too_far, resort.name)
-                        place == state.located -> listOf(stringResource(R.string.ski_alpy_stay_your_location), place.region).filter { it.isNotBlank() }.joinToString(" · ")
+                        place == state.located -> listOf(
+                            stringResource(R.string.ski_alpy_stay_your_location),
+                            place.region
+                        ).filter { it.isNotBlank() }.joinToString(" · ")
                         else -> place.region
                     },
                     selected = place == state.picked,
@@ -264,14 +291,24 @@ private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewMode
 @Composable
 private fun SearchBar(value: String, placeholder: String, onValue: (String) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(AlpyDimens.sizeContainerM).alpyShadow(AlpyTheme.elevation.level2, AlpyDimens.sizeContainerM / 2)
-            .clip(AlpyShapes.full).background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(horizontal = AlpyDimens.space16),
+        Modifier.fillMaxWidth().height(
+            AlpyDimens.sizeContainerM
+        ).alpyShadow(AlpyTheme.elevation.level2, AlpyDimens.sizeContainerM / 2)
+            .clip(
+                AlpyShapes.full
+            ).background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(horizontal = AlpyDimens.space16),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space16),
     ) {
         AlpyIcon(R.drawable.ski_alpy_ic_search)
         Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) Text(placeholder, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (value.isEmpty()) {
+                Text(
+                    placeholder,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             BasicTextField(
                 value,
                 onValue,
@@ -285,6 +322,7 @@ private fun SearchBar(value: String, placeholder: String, onValue: (String) -> U
 }
 
 /** Place tile: outlined, glyph disc, name and meta; selected = 2 dp secondary outline, filled disc and the check. */
+@Suppress("LongMethod")
 @Composable
 private fun PlaceTile(place: Place, meta: String, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val alpha = if (enabled) 1f else DISABLED
@@ -303,23 +341,42 @@ private fun PlaceTile(place: Place, meta: String, selected: Boolean, enabled: Bo
     ) {
         Box(
             Modifier.size(AlpyDimens.sizeContainerS).clip(AlpyShapes.full)
-                .background(if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerLow),
+                .background(
+                    if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerLow
+                ),
             contentAlignment = Alignment.Center,
         ) {
+            val colors = MaterialTheme.colorScheme
+            val iconTint = if (selected) colors.onSecondary else colors.onSurfaceVariant
             AlpyIcon(
                 R.drawable.ski_alpy_ic_location_on,
-                tint = (if (selected) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurfaceVariant).copy(alpha = alpha),
+                tint = iconTint.copy(alpha = alpha),
                 size = AlpyDimens.sizeIconSm,
             )
         }
         Column(Modifier.weight(1f)) {
-            Text(place.name, style = MaterialTheme.typography.titleMedium, color = AlpyTheme.colors.title.copy(alpha = alpha), maxLines = 1)
+            Text(
+                place.name,
+                style = MaterialTheme.typography.titleMedium,
+                color = AlpyTheme.colors.title.copy(alpha = alpha),
+                maxLines = 1
+            )
             if (meta.isNotBlank()) {
-                Text(meta, style = MaterialTheme.typography.bodyMedium, color = AlpyTheme.colors.onSurfaceSecondary.copy(alpha = alpha), maxLines = 1)
+                Text(
+                    meta,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AlpyTheme.colors.onSurfaceSecondary.copy(alpha = alpha),
+                    maxLines = 1
+                )
             }
         }
         if (selected) {
-            Box(Modifier.size(AlpyDimens.sizeIcon).clip(AlpyShapes.full).background(MaterialTheme.colorScheme.secondary), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier.size(
+                    AlpyDimens.sizeIcon
+                ).clip(AlpyShapes.full).background(MaterialTheme.colorScheme.secondary),
+                contentAlignment = Alignment.Center
+            ) {
                 AlpyIcon(R.drawable.ski_alpy_ic_check, tint = MaterialTheme.colorScheme.onSecondary, size = 18.dp)
             }
         }
@@ -330,8 +387,17 @@ private fun PlaceTile(place: Place, meta: String, selected: Boolean, enabled: Bo
 private fun OptInStep(stay: String, onTurnOn: () -> Unit, onNotNow: () -> Unit) {
     Spacer(Modifier.height(AlpyDimens.space32))
     Box(Modifier.fillMaxWidth().height(OPTIN_HERO)) {
-        Image(painterResource(R.drawable.ski_alpy_spot_evening_brief), null, Modifier.size(OPTIN_HERO).align(Alignment.TopCenter))
-        ArtBadge("19:00", Modifier.offset(y = AlpyDimens.space64), icon = R.drawable.ski_alpy_ic_dark_mode, words = stringResource(R.string.ski_alpy_optin_evening))
+        Image(
+            painterResource(R.drawable.ski_alpy_spot_evening_brief),
+            null,
+            Modifier.size(OPTIN_HERO).align(Alignment.TopCenter)
+        )
+        ArtBadge(
+            "19:00",
+            Modifier.offset(y = AlpyDimens.space64),
+            icon = R.drawable.ski_alpy_ic_dark_mode,
+            words = stringResource(R.string.ski_alpy_optin_evening)
+        )
         ArtBadge(
             "06:30",
             Modifier.align(Alignment.BottomEnd).offset(y = AlpyDimens.space32),
@@ -340,7 +406,11 @@ private fun OptInStep(stay: String, onTurnOn: () -> Unit, onNotNow: () -> Unit) 
         )
     }
     Spacer(Modifier.height(AlpyDimens.space48))
-    Text(stringResource(R.string.ski_alpy_optin_title), style = MaterialTheme.typography.headlineSmall, color = AlpyTheme.colors.title)
+    Text(
+        stringResource(R.string.ski_alpy_optin_title),
+        style = MaterialTheme.typography.headlineSmall,
+        color = AlpyTheme.colors.title
+    )
     Text(
         stringResource(R.string.ski_alpy_optin_text, stay),
         style = MaterialTheme.typography.bodyLarge,
@@ -348,15 +418,27 @@ private fun OptInStep(stay: String, onTurnOn: () -> Unit, onNotNow: () -> Unit) 
         modifier = Modifier.padding(top = AlpyDimens.space8),
     )
     Spacer(Modifier.height(AlpyDimens.space24))
-    AlpyButton(stringResource(R.string.ski_alpy_optin_turn_on), onTurnOn, size = AlpyButtonSize.M, modifier = Modifier.fillMaxWidth())
+    AlpyButton(
+        stringResource(R.string.ski_alpy_optin_turn_on),
+        onTurnOn,
+        size = AlpyButtonSize.M,
+        modifier = Modifier.fillMaxWidth()
+    )
     Spacer(Modifier.height(AlpyDimens.space4))
-    AlpyButton(stringResource(R.string.ski_alpy_not_now), onNotNow, style = AlpyButtonStyle.TEXT, size = AlpyButtonSize.M, modifier = Modifier.fillMaxWidth())
+    AlpyButton(
+        stringResource(R.string.ski_alpy_not_now),
+        onNotNow,
+        style = AlpyButtonStyle.TEXT,
+        size = AlpyButtonSize.M,
+        modifier = Modifier.fillMaxWidth()
+    )
 }
 
 /**
  * The brief card after activation (brief-on.md): on (after 19:00 with the link, before 19:00 without), or
  * notifications denied with the way to turn them on.
  */
+@Suppress("LongMethod")
 @Composable
 fun BriefOnCard(stay: String, onOpenBrief: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -368,7 +450,13 @@ fun BriefOnCard(stay: String, onOpenBrief: () -> Unit, modifier: Modifier = Modi
                 Row(horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
                     StatusDisc(on = notifications, modifier = Modifier.padding(top = 2.dp))
                     Text(
-                        stringResource(if (notifications) R.string.ski_alpy_brief_on_title else R.string.ski_alpy_brief_denied_title),
+                        stringResource(
+                            if (notifications) {
+                                R.string.ski_alpy_brief_on_title
+                            } else {
+                                R.string.ski_alpy_brief_denied_title
+                            }
+                        ),
                         style = MaterialTheme.typography.titleLarge,
                         color = AlpyTheme.colors.title,
                     )
@@ -383,14 +471,20 @@ fun BriefOnCard(stay: String, onOpenBrief: () -> Unit, modifier: Modifier = Modi
                     color = AlpyTheme.colors.onSurfaceSecondary,
                 )
             }
-            Image(painterResource(R.drawable.ski_alpy_spot_evening_brief), null, Modifier.width(AlpyDimens.space64).padding(start = AlpyDimens.space8))
+            Image(
+                painterResource(R.drawable.ski_alpy_spot_evening_brief),
+                null,
+                Modifier.width(AlpyDimens.space64).padding(start = AlpyDimens.space8)
+            )
         }
         if (!notifications) {
             AlpyButton(
                 stringResource(R.string.ski_alpy_brief_turn_on_notifications),
                 {
                     context.startActivity(
-                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                        Intent(
+                            Settings.ACTION_APP_NOTIFICATION_SETTINGS
+                        ).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     )
                 },
@@ -402,14 +496,23 @@ fun BriefOnCard(stay: String, onOpenBrief: () -> Unit, modifier: Modifier = Modi
         ScheduleRow(R.drawable.ski_alpy_ic_dark_mode, "19:00", stringResource(R.string.ski_alpy_brief_schedule_evening))
         ScheduleRow(R.drawable.ski_alpy_ic_sunrise, "06:30", stringResource(R.string.ski_alpy_brief_schedule_morning))
         if (!beforeBrief) {
-            AlpyButton(stringResource(R.string.ski_alpy_brief_open), onOpenBrief, style = AlpyButtonStyle.TEXT, icon = null, modifier = Modifier.offset(x = -AlpyDimens.space12))
+            AlpyButton(
+                stringResource(R.string.ski_alpy_brief_open),
+                onOpenBrief,
+                style = AlpyButtonStyle.TEXT,
+                icon = null,
+                modifier = Modifier.offset(x = -AlpyDimens.space12)
+            )
         }
     }
 }
 
 @Composable
 private fun ScheduleRow(icon: Int, time: String, what: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
+    ) {
         AlpyIcon(icon, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = AlpyDimens.sizeIconSm)
         Text(time, style = MaterialTheme.typography.titleSmall, color = AlpyTheme.colors.title)
         Text(what, style = MaterialTheme.typography.bodyMedium, color = AlpyTheme.colors.onSurfaceSecondary)
@@ -433,7 +536,7 @@ private fun StatusDisc(on: Boolean, modifier: Modifier = Modifier) {
 }
 
 /** When the brief for tomorrow is ready (19:00). */
-val BRIEF_TIME: LocalTime = LocalTime.of(19, 0)
+val BRIEF_TIME: LocalTime = LocalTime.parse("19:00")
 
 private val TILE = 72.dp
 private val OPTIN_HERO = 168.dp

@@ -104,7 +104,7 @@ private fun mountainDay(day: DailyForecastDto): MountainDay? {
             precProbability = summary.prec.probability.rounded(),
             rainMm = summary.prec.rain ?: 0.0,
             weatherText = summary.weatherAggregated.text,
-        iconCode = iconCode(summary.weatherAggregated.iconUrl),
+            iconCode = iconCode(summary.weatherAggregated.iconUrl),
         )
     }
 }
@@ -131,4 +131,8 @@ private const val SNOW_MM_PER_CM = 10.0
 
 /** ".../iconsv2/d110/icon.svg" or ".../n_60.svg" → "d_110" / "n_60". */
 internal fun iconCode(url: String?): String? =
-    url?.let { Regex("""/([dn])_?(\d+)(?:/icon)?\.svg""").find(it) }?.let { "${it.groupValues[1]}_${it.groupValues[2]}" }
+    url?.let {
+        Regex(
+            """/([dn])_?(\d+)(?:/icon)?\.svg"""
+        ).find(it)
+    }?.let { "${it.groupValues[1]}_${it.groupValues[2]}" }
