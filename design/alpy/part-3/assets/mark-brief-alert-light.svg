@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+<!-- Your 19:00 brief can't reach you (caution: sun-300 / amber-300 / sun-700 disc, amber-700 mark). Alpy status mark in the spot style (D178, D226): soft disc lit from the top left (warm, as the spot faces), symbol raised by a soft offset, snow ground, sparkle out of the disc.
+     Raw hex = DS primitive values only (tokens.css): see kit/brief-on.md. Proposed DS addition (session asset). -->
+<defs>
+<linearGradient id="al_ground" x1="16" y1="27" x2="16" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#DCEBFA"/><stop offset="1" stop-color="#B9D6F4"/></linearGradient>
+<linearGradient id="al_disc" x1="7" y1="4.5" x2="25" y2="25.5" gradientUnits="userSpaceOnUse"><stop stop-color="#F5D25B"/><stop offset="0.5" stop-color="#F2C46B"/><stop offset="1" stop-color="#7A5A00"/></linearGradient>
+<radialGradient id="al_light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10.5 8.5) rotate(45) scale(11 9)"><stop stop-color="#FFF5D2" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF5D2" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="translate(-2.5 -1.8)">
+<ellipse cx="16" cy="28.2" rx="9.5" ry="1.6" fill="url(#al_ground)"/>
+<circle cx="16" cy="15" r="12.5" fill="url(#al_disc)"/>
+<circle cx="16" cy="15" r="12.5" fill="url(#al_light)"/>
+<path d="M26.2 19.6A11.2 11.2 0 0 1 19.6 25.6" stroke="#DCEBFA" stroke-opacity="0.32" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M16 8.8V15.2" transform="translate(0.3 1)" stroke="#7A5A00" stroke-opacity="0.35" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="16.3" cy="21.1" r="1.75" fill="#7A5A00" fill-opacity="0.35"/>
+<path d="M16 8.8V15.2" stroke="#6A4600" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="16" cy="20.1" r="1.75" fill="#6A4600"/>
+</g>
+</svg>

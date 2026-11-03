@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><filter id="filter385_d_121_246" x="182.393" y="4002.92" width="34.0478" height="30.5598" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="1.6" />
+<feGaussianBlur stdDeviation="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.08 0 0 0 0 0.14 0 0 0 0 0.24 0 0 0 0.14 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_121_246" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_121_246" result="shape" />
+</filter>
+<linearGradient id="paint1019_linear_121_246" x1="199.417" y1="4003.5" x2="199.417" y2="4030.79" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDC9A3" />
+<stop offset="0.55" stop-color="#FBA566" />
+<stop offset="1" stop-color="#FBA566" />
+</linearGradient>
+<linearGradient id="paint1020_linear_121_246" x1="199.417" y1="4003.5" x2="199.417" y2="4030.79" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.7" />
+<stop offset="0.42" stop-color="white" stop-opacity="0" />
+</linearGradient>
+</defs><g transform="scale(1.318681) translate(-181.242 -3999.450)"><g>
+<g filter="url(#filter385_d_121_246)">
+<path d="M197.445 4004.71C197.645 4004.36 197.932 4004.07 198.278 4003.87C198.624 4003.67 199.017 4003.57 199.417 4003.57C199.816 4003.57 200.209 4003.67 200.555 4003.87C200.901 4004.07 201.188 4004.36 201.388 4004.71L214.278 4027C214.478 4027.35 214.583 4027.74 214.583 4028.14C214.583 4028.54 214.477 4028.93 214.278 4029.28C214.078 4029.62 213.79 4029.91 213.444 4030.11C213.098 4030.31 212.706 4030.41 212.307 4030.41H186.526C186.127 4030.41 185.735 4030.31 185.389 4030.11C185.043 4029.91 184.755 4029.62 184.555 4029.28C184.356 4028.93 184.25 4028.54 184.25 4028.14C184.25 4027.74 184.355 4027.35 184.555 4027L197.445 4004.71Z" fill="url(#paint1019_linear_121_246)" stroke="#17406F" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round" />
+<path d="M197.445 4004.71C197.645 4004.36 197.932 4004.07 198.278 4003.87C198.624 4003.67 199.017 4003.57 199.417 4003.57C199.816 4003.57 200.209 4003.67 200.555 4003.87C200.901 4004.07 201.188 4004.36 201.388 4004.71L214.278 4027C214.478 4027.35 214.583 4027.74 214.583 4028.14C214.583 4028.54 214.477 4028.93 214.278 4029.28C214.078 4029.62 213.79 4029.91 213.444 4030.11C213.098 4030.31 212.706 4030.41 212.307 4030.41H186.526C186.127 4030.41 185.735 4030.31 185.389 4030.11C185.043 4029.91 184.755 4029.62 184.555 4029.28C184.356 4028.93 184.25 4028.54 184.25 4028.14C184.25 4027.74 184.355 4027.35 184.555 4027L197.445 4004.71Z" fill="url(#paint1020_linear_121_246)" />
+</g>
+<g>
+<path d="M191.739 4022.83H193.635H195.151M195.151 4022.83V4024.73M195.151 4022.83H197.805M207.094 4022.83H204.914M204.914 4022.83H197.805M204.914 4022.83L203.587 4024.54M195.151 4024.73L192.592 4027.1L190.886 4026.62M195.151 4024.73L196.004 4026.15M201.123 4026.62L199.606 4024.54L197.805 4022.83M196.004 4026.15L197.805 4025.67L199.606 4024.54M196.004 4026.15L195.531 4027.57M201.123 4026.62L203.587 4024.54M201.123 4026.62V4027.57M207.947 4026.15L205.388 4025.2L203.587 4024.54M205.388 4025.2L204.061 4027.57" stroke="#623818" stroke-width="1.13736" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M199.322 4019.04C200.369 4019.04 201.217 4018.19 201.217 4017.14C201.217 4016.1 200.369 4015.25 199.322 4015.25C198.275 4015.25 197.426 4016.1 197.426 4017.14C197.426 4018.19 198.275 4019.04 199.322 4019.04Z" fill="#623818" />
+<path d="M199.417 4013.35V4013.83M199.417 4020.93V4020.46" stroke="#623818" stroke-width="1.23214" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M202.07 4014.39L201.691 4014.77M196.668 4019.8L197.047 4019.42" stroke="#623818" stroke-width="1.23214" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M196.668 4014.39L197.047 4014.77M202.07 4019.8L201.691 4019.42" stroke="#623818" stroke-width="1.23214" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M195.625 4017.14H196.099M203.208 4017.14H202.734" stroke="#623818" stroke-width="1.23214" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+</g></svg>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpy Tokens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; font-family: var(--alpy-font); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; }
+  .theme { padding: var(--alpy-space-24); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--alpy-space-8); margin-bottom: var(--alpy-space-24); }
+  .sw { border-radius: var(--md-sys-shape-corner-medium); padding: var(--alpy-space-8); min-height: 56px; border: 1px solid var(--md-sys-color-outline-variant); }
+  .sw span { display: block; }
+  .row { display: flex; gap: var(--alpy-space-16); flex-wrap: wrap; margin-bottom: var(--alpy-space-24); }
+  .shape { width: 72px; height: 48px; background: var(--md-sys-color-primary-container); display: grid; place-items: center; }
+  .elev { width: 120px; height: 72px; background: var(--alpy-surface-float); border-radius: var(--md-sys-shape-corner-large); display: grid; place-items: center; }
+  h2 { margin: 0 0 var(--alpy-space-12); }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+const roles = [
+  ['primary','on-primary'],['primary-container','on-primary-container'],['secondary','on-secondary'],['secondary-container','on-secondary-container'],
+  ['tertiary','on-tertiary'],['tertiary-container','on-tertiary-container'],['error','on-error'],['error-container','on-error-container'],
+  ['surface','on-surface'],['surface-container-lowest','on-surface'],['surface-container','on-surface-variant'],['surface-container-highest','on-surface'],
+  ['inverse-surface','inverse-on-surface']];
+const alpy = [['alpy-success-container','alpy-on-success-container'],['alpy-caution-container','alpy-on-caution-container'],['alpy-ice','alpy-title'],['alpy-sun','md-sys-color-on-surface'],
+  ['alpy-piste-blue','alpy-on-piste'],['alpy-piste-red','alpy-on-piste'],['alpy-piste-black','alpy-on-piste'],['alpy-piste-route','alpy-on-piste-route']];
+const type = ['display-small','headline-large','headline-small','title-large','title-medium','body-large','body-medium','label-large','label-small','brand-eyebrow','brand-freshness','data-large','data-medium','data-small'];
+const shapes = ['extra-small','small','medium','large','large-increased','extra-large','extra-large-increased','full'];
+function panel(theme) {
+  let h = `<div class="theme" ${theme==='dark'?'data-theme="dark"':''}><h2 class="alpy-title-large" style="color:var(--alpy-title)">${theme}</h2><div class="grid">`;
+  for (const [bg, fg] of roles) h += `<div class="sw alpy-label-small" style="background:var(--md-sys-color-${bg});color:var(--md-sys-color-${fg})"><span>${bg}</span><span>${fg}</span></div>`;
+  for (const [bg, fg] of alpy) h += `<div class="sw alpy-label-small" style="background:var(--${bg});color:var(--${fg})"><span>${bg}</span><span>${fg}</span></div>`;
+  h += `</div><div style="margin-bottom:24px">`;
+  for (const t of type) h += `<div class="alpy-${t}" style="color:${t.startsWith('brand-eyebrow')?'var(--alpy-eyebrow)':'inherit'}">${t} 08:30 -4°</div>`;
+  h += `</div><div class="row">`;
+  for (const s of shapes) h += `<div class="shape alpy-label-small" style="border-radius:var(--md-sys-shape-corner-${s})">${s}</div>`;
+  h += `</div><div class="row">`;
+  for (const e of ['1','2','3','4','float']) h += `<div class="elev alpy-label-medium" style="box-shadow:var(--alpy-elevation-${e})">Elevation ${e}</div>`;
+  return h + `</div></div>`;
+}
+document.getElementById('wrap').innerHTML = panel('light') + panel('dark');
+</script>
+</body>
+</html>

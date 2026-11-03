@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>areas-a · Onboarding · Favourite ski area · A</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+</head>
+<!-- Variant A, rework (D170): one crisp ski-area illustration on top (story 2 art, lifts, huts, snow), plain top bar, two full-width popular rows (the same shape as search results), Kitzbuehel picked so Skip is gone. Skip = skipped when nothing is picked. -->
+<body class="kit-stage">
+<div class="kit-frame kit-page-onboarding" data-screen="areas-a" data-c="kit-frame onboarding">
+  <div class="kit-hero kit-hero--ski-area" aria-hidden="true" data-c="kit-hero ski-area"><img src="../assets/story-sunshade.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>17:41</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <!-- Skip (Text button, data-to="skipped") shows only while nothing is picked; hidden in this picked state -->
+    </div>
+  </header>
+  <div class="kit-page-scroll" data-c="kit-page-scroll">
+    <div class="kit-page-body kit-page-body--under-hero-s" data-c="kit-page-body">
+      <header class="alpy-screen-header" data-c="alpy-screen-header">
+        <h1 class="alpy-screen-header__title">What's your favourite ski area?</h1>
+        <p class="alpy-screen-header__subtitle">Pick one or more. We score them for tomorrow.</p>
+      </header>
+      <div class="alpy-search-bar" role="search" style="margin-top: var(--alpy-space-20)" data-c="alpy-search-bar"><span class="alpy-icon alpy-icon--search"></span><span class="alpy-search-bar__placeholder">Search ski areas or villages</span></div>
+      <h2 class="kit-section-label" style="margin: var(--alpy-space-24) 0 var(--alpy-space-12)" data-c="kit-section-label">Popular</h2>
+      <ul class="kit-area-list" aria-label="Popular ski areas" data-c="kit-area-list">
+        <li><button class="kit-area-card kit-area-card--glyph" role="checkbox" aria-checked="false" aria-label="Hintertux, Glacier, skiing all year" data-state-description="Not a favourite" data-c="kit-area-card glyph">
+          <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--resorts"></span></span>
+          <span class="kit-area-card__text"><span class="kit-area-card__name">Hintertux</span><span class="kit-area-card__meta">Glacier, skiing all year</span></span>
+          <span class="kit-area-card__select" aria-hidden="true"><span class="alpy-icon alpy-icon--favorite"></span><span class="alpy-icon alpy-icon--favorite-filled"></span></span>
+        </button></li>
+        <li><button class="kit-area-card kit-area-card--glyph is-selected" role="checkbox" aria-checked="true" aria-label="Kitzbühel, Home of the Streif" data-state-description="Favourite" data-c="kit-area-card glyph selected">
+          <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--resorts"></span></span>
+          <span class="kit-area-card__text"><span class="kit-area-card__name">Kitzbühel</span><span class="kit-area-card__meta">Home of the Streif</span></span>
+          <span class="kit-area-card__select" aria-hidden="true"><span class="alpy-icon alpy-icon--favorite"></span><span class="alpy-icon alpy-icon--favorite-filled"></span></span>
+        </button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="kit-action-bar" data-c="kit-action-bar">
+    <button class="alpy-button alpy-button--filled alpy-button--m" data-to="mapfirst" data-c="alpy-button filled m">Show 1 on the map</button>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="240" viewBox="0 0 300 240">
+<!-- Area vignette, First Sun style: Hintertuxer Gletscher, a broad glacier massif in the sun, light from the left. -->
+<defs>
+<linearGradient id="aht-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE7F9"/><stop offset="0.55" stop-color="#EBF7FE"/><stop offset="1" stop-color="#FCF5DE"/></linearGradient>
+<radialGradient id="aht-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF3C7" stop-opacity="0.85"/><stop offset="1" stop-color="#FFF3C7" stop-opacity="0"/></radialGradient>
+<linearGradient id="aht-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6CE"/><stop offset="1" stop-color="#F1C842"/></linearGradient>
+<linearGradient id="aht-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7E0F1"/><stop offset="1" stop-color="#E1EFF9"/></linearGradient>
+<linearGradient id="aht-lit" x1="0.7" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#FCE69B"/><stop offset="0.45" stop-color="#FFF6DA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="aht-sh" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#5D8CBB"/><stop offset="0.6" stop-color="#83ABD3"/><stop offset="1" stop-color="#B9D3EA"/></linearGradient>
+<linearGradient id="aht-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D7F1FF"/></linearGradient>
+<linearGradient id="aht-ice-sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6E3FA"/><stop offset="1" stop-color="#8ED0F2"/></linearGradient>
+<linearGradient id="aht-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EBF7FF"/></linearGradient>
+</defs>
+<rect width="300" height="240" fill="url(#aht-sky)"/>
+<circle cx="52" cy="58" r="58" fill="url(#aht-glow)"/>
+<circle cx="52" cy="58" r="15" fill="url(#aht-sun)"/>
+<polygon points="0,136 40,118 80,128 120,110 170,124 220,106 262,120 300,112 300,200 0,200" fill="url(#aht-far)"/>
+<!-- the massif -->
+<polygon points="196,34 30,190 206,200" fill="url(#aht-lit)"/>
+<polygon points="196,34 206,200 300,184 300,112 252,70" fill="url(#aht-sh)"/>
+<!-- glacier: a broad ice cap over the upper slopes -->
+<path d="M196 34L150 78C162 84 176 80 188 88C200 96 214 90 226 98C238 106 252 100 264 108L252 70Z" fill="url(#aht-ice)"/>
+<path d="M206 92C214 90 226 98 238 104C250 110 260 106 270 112L300 132V112L252 70L230 82Z" fill="url(#aht-ice-sh)" opacity="0.85"/>
+<path d="M162 84C172 90 184 88 192 96M178 76C188 82 198 80 206 88M214 96C224 100 232 104 242 106M226 86C236 90 246 92 256 96" fill="none" stroke="#8ED0F2" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="196,34 186,48 192,46 197,53 202,46 208,50" fill="#FFFFFF"/>
+<path d="M196 34L206 200" stroke="#FFFFFF" stroke-width="1.2" opacity="0.6"/>
+<!-- glacier gondola -->
+<path d="M60 206L182 102" stroke="#17406F" stroke-width="1.2" opacity="0.9"/>
+<path d="M104 168V186M99 169H109" fill="none" stroke="#17406F" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+<path d="M146 132V150M141 133H151" fill="none" stroke="#17406F" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+<rect x="176" y="96" width="14" height="9" rx="2.5" fill="#17406F"/>
+<path d="M126 149V156" stroke="#17406F" stroke-width="1.2"/>
+<rect x="119" y="156" width="14" height="12" rx="3.5" fill="#17406F"/>
+<rect x="121.5" y="158.5" width="9" height="4.5" rx="1.2" fill="#D7F1FF"/>
+<!-- snow ground -->
+<path d="M0 196C60 184 130 194 200 198S270 186 300 190V240H0Z" fill="url(#aht-hill)"/>
+<path d="M0 214C70 206 150 212 220 210S280 206 300 208V240H0Z" fill="#FFFFFF"/>
+<g fill="#17406F"><polygon points="24,186 19,198 29,198"/><polygon points="24,193 17,206 31,206"/><polygon points="268,190 264,200 272,200"/><polygon points="268,196 262,207 274,207"/></g>
+<g fill="#256494"><polygon points="24,186 19,198 24,198"/><polygon points="24,193 17,206 24,206"/><polygon points="268,190 264,200 268,200"/><polygon points="268,196 262,207 268,207"/></g>
+</svg>

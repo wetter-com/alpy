@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><filter id="filter122_d_121_246" x="602.041" y="1278.09" width="39.4284" height="39.4284" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="1.6" />
+<feGaussianBlur stdDeviation="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.0862745 0 0 0 0 0.14902 0 0 0 0 0.247059 0 0 0 0.14 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_121_246" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_121_246" result="shape" />
+</filter>
+<filter id="filter123_d_121_246" x="606.998" y="1282.26" width="30.2147" height="32.2195" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="1.6" />
+<feGaussianBlur stdDeviation="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.08 0 0 0 0 0.14 0 0 0 0 0.24 0 0 0 0.14 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_121_246" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_121_246" result="shape" />
+</filter>
+<linearGradient id="paint338_linear_121_246" x1="608.865" y1="1282.94" x2="608.865" y2="1300.38" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.97" />
+<stop offset="1" stop-color="#C5E0F3" stop-opacity="0.85" />
+</linearGradient>
+<linearGradient id="paint339_linear_121_246" x1="608.865" y1="1282.94" x2="608.865" y2="1300.38" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.8" />
+<stop offset="0.5" stop-color="white" stop-opacity="0" />
+</linearGradient>
+</defs><g transform="scale(1.318681) translate(-603.633 -1278.550)"><g filter="url(#filter122_d_121_246)">
+<g filter="url(#filter123_d_121_246)">
+<g>
+<path d="M614.173 1300.38C612.808 1300.3 611.519 1299.85 610.533 1298.94C609.547 1297.95 608.941 1296.74 608.865 1295.37C608.789 1294.08 609.168 1292.72 610.002 1291.66C610.836 1290.67 612.049 1289.99 613.414 1289.76C613.566 1288.02 614.324 1286.35 615.613 1285.14C616.826 1283.85 618.419 1283.09 620.238 1282.94C621.982 1282.79 623.726 1283.17 625.167 1284.15C626.608 1285.14 627.745 1286.65 628.2 1288.32C629.034 1288.17 629.868 1288.17 630.702 1288.4C631.536 1288.55 632.294 1288.93 632.977 1289.46C633.659 1289.99 634.19 1290.6 634.645 1291.35C635.024 1292.11 635.252 1292.87 635.327 1293.71C635.403 1294.54 635.327 1295.45 635.024 1296.21C634.797 1297.04 634.342 1297.72 633.811 1298.41C633.204 1299.01 632.522 1299.47 631.764 1299.85C631.005 1300.15 630.171 1300.38 629.337 1300.38H614.173Z" fill="url(#paint338_linear_121_246)" stroke="#17406F" stroke-opacity="0.16" stroke-width="0.9" />
+<path d="M614.173 1300.38C612.808 1300.3 611.519 1299.85 610.533 1298.94C609.547 1297.95 608.941 1296.74 608.865 1295.37C608.789 1294.08 609.168 1292.72 610.002 1291.66C610.836 1290.67 612.049 1289.99 613.414 1289.76C613.566 1288.02 614.324 1286.35 615.613 1285.14C616.826 1283.85 618.419 1283.09 620.238 1282.94C621.982 1282.79 623.726 1283.17 625.167 1284.15C626.608 1285.14 627.745 1286.65 628.2 1288.32C629.034 1288.17 629.868 1288.17 630.702 1288.4C631.536 1288.55 632.294 1288.93 632.977 1289.46C633.659 1289.99 634.19 1290.6 634.645 1291.35C635.024 1292.11 635.252 1292.87 635.327 1293.71C635.403 1294.54 635.327 1295.45 635.024 1296.21C634.797 1297.04 634.342 1297.72 633.811 1298.41C633.204 1299.01 632.522 1299.47 631.764 1299.85C631.005 1300.15 630.171 1300.38 629.337 1300.38H614.173Z" fill="url(#paint339_linear_121_246)" />
+</g>
+<path d="M616.523 1304.32L614.612 1308.87M631.385 1304.32L629.474 1308.87" stroke="#8DBBEB" stroke-width="1.81977" stroke-linecap="round" />
+<path d="M622.134 1306.6V1311.14M620.163 1310.01L624.105 1307.73M620.163 1307.73L624.105 1310.01" stroke="#8DBBEB" stroke-width="1.21318" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+</g></svg>

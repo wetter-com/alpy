@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><filter id="filter210_d_121_246" x="895.128" y="1985.91" width="30.2146" height="32.7588" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="1.6" />
+<feGaussianBlur stdDeviation="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.08 0 0 0 0 0.14 0 0 0 0 0.24 0 0 0 0.14 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_121_246" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_121_246" result="shape" />
+</filter>
+<linearGradient id="paint582_linear_121_246" x1="896.995" y1="1986.58" x2="896.995" y2="2004.02" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CADEED" stop-opacity="0.9" />
+<stop offset="1" stop-color="#648DAF" stop-opacity="0.9" />
+</linearGradient>
+<linearGradient id="paint583_linear_121_246" x1="906.352" y1="2005.16" x2="916.329" y2="2012.66" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF6CF" />
+<stop offset="1" stop-color="#EFC43B" />
+</linearGradient>
+</defs><g transform="scale(1.318681) translate(-891.800 -1982.283)"><g>
+<g>
+<g>
+<path d="M902.303 2004.02C900.938 2003.95 899.649 2003.49 898.663 2002.58C897.678 2001.6 897.071 2000.38 896.995 1999.02C896.919 1997.73 897.299 1996.36 898.133 1995.3C898.967 1994.32 900.18 1993.63 901.545 1993.41C901.696 1991.66 902.455 1989.99 903.744 1988.78C904.957 1987.49 906.549 1986.73 908.369 1986.58C910.113 1986.43 911.857 1986.81 913.297 1987.8C914.738 1988.78 915.875 1990.3 916.33 1991.97C917.164 1991.81 917.998 1991.81 918.832 1992.04C919.667 1992.19 920.425 1992.57 921.107 1993.1C921.79 1993.63 922.32 1994.24 922.775 1995C923.154 1995.76 923.382 1996.52 923.458 1997.35C923.534 1998.18 923.458 1999.09 923.154 1999.85C922.927 2000.69 922.472 2001.37 921.941 2002.05C921.335 2002.66 920.652 2003.11 919.894 2003.49C919.136 2003.79 918.302 2004.02 917.468 2004.02H902.303Z" fill="url(#paint582_linear_121_246)" stroke="#17406F" stroke-opacity="0.12" stroke-width="0.9" />
+</g>
+<g>
+<path d="M910.916 2005.16L906.352 2011.35H909.612L907.656 2015.59L914.177 2008.75H910.721L912.873 2005.16H910.916Z" fill="url(#paint583_linear_121_246)" stroke="#17406F" stroke-opacity="0.14" stroke-width="0.903" stroke-linejoin="round" />
+</g>
+<path d="M903.289 2008.12L901.507 2012.36M920.273 2008.12L918.491 2012.36" stroke="#065588" stroke-width="1.81977" stroke-linecap="round" />
+</g>
+</g>
+</g></svg>

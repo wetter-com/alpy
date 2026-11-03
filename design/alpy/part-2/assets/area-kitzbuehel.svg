@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="240" viewBox="0 0 300 240">
+<!-- Area vignette, First Sun style: Kitzbuehel, the Hahnenkamm with the Streif winding down through the forest to the town; the Wilder Kaiser far behind. Light from the left. -->
+<defs>
+<linearGradient id="akb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE7F9"/><stop offset="0.5" stop-color="#EBF7FE"/><stop offset="1" stop-color="#FCF5DE"/></linearGradient>
+<radialGradient id="akb-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF3C7" stop-opacity="0.85"/><stop offset="1" stop-color="#FFF3C7" stop-opacity="0"/></radialGradient>
+<linearGradient id="akb-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6CE"/><stop offset="1" stop-color="#F1C842"/></linearGradient>
+<linearGradient id="akb-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9D6F4"/><stop offset="1" stop-color="#E1EFF9"/></linearGradient>
+<linearGradient id="akb-lit" x1="0.8" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#FCE69B"/><stop offset="0.5" stop-color="#FFF6DA"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="akb-sh" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#7FA7CE"/><stop offset="1" stop-color="#C3DDF1"/></linearGradient>
+<linearGradient id="akb-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EBF7FF"/></linearGradient>
+<g id="akb-t"><polygon points="0,0 -4,9 0,9" fill="#256494"/><polygon points="0,0 0,9 4,9" fill="#17406F"/><polygon points="0,6 -5.5,15 0,15" fill="#256494"/><polygon points="0,6 0,15 5.5,15" fill="#17406F"/></g>
+</defs>
+<rect width="300" height="240" fill="url(#akb-sky)"/>
+<circle cx="56" cy="52" r="56" fill="url(#akb-glow)"/>
+<circle cx="56" cy="52" r="14" fill="url(#akb-sun)"/>
+<!-- Wilder Kaiser, jagged and far -->
+<path d="M150 118L172 74L182 92L196 62L208 88L222 70L236 98L252 80L272 112L300 104V200H150Z" fill="url(#akb-far)" opacity="0.9"/>
+<path d="M196 62L190 74L195 72L198 77L203 72Z M222 70L217 80L222 78L226 82Z" fill="#FFFFFF"/>
+<!-- the Hahnenkamm, a rounded mountain -->
+<path d="M0 150C30 120 70 74 120 70C150 68 172 84 196 110C214 130 238 146 270 156L300 162V230H0Z" fill="url(#akb-lit)"/>
+<path d="M120 70C150 68 172 84 196 110C214 130 238 146 270 156L300 162V230H170C168 180 150 120 120 70Z" fill="url(#akb-sh)"/>
+<!-- the Streif: a white ribbon winding down -->
+<path d="M124 76C132 92 116 100 120 114C124 128 142 128 140 144C138 160 112 162 114 178C116 194 136 198 132 214" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M124 76C132 92 116 100 120 114C124 128 142 128 140 144C138 160 112 162 114 178C116 194 136 198 132 214" fill="none" stroke="#D7F1FF" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 6" opacity="0.9"/>
+<!-- start hut on top -->
+<polygon points="114,70 122,63 130,70" fill="#17406F"/><rect x="116" y="69" width="12" height="7" fill="#FFFFFF"/><rect x="120" y="71" width="4" height="5" rx="1" fill="#17406F"/>
+<!-- forest bands -->
+<g>
+<use href="#akb-t" x="70" y="118"/><use href="#akb-t" x="82" y="124"/><use href="#akb-t" x="94" y="116"/><use href="#akb-t" x="58" y="134"/><use href="#akb-t" x="76" y="140"/>
+<use href="#akb-t" x="150" y="126"/><use href="#akb-t" x="162" y="138"/><use href="#akb-t" x="176" y="132"/><use href="#akb-t" x="154" y="150"/><use href="#akb-t" x="188" y="146"/>
+<use href="#akb-t" x="88" y="160"/><use href="#akb-t" x="98" y="170"/><use href="#akb-t" x="150" y="168"/><use href="#akb-t" x="162" y="176"/><use href="#akb-t" x="206" y="160"/>
+</g>
+<!-- snow ground and the town -->
+<path d="M0 198C70 188 150 196 220 200S280 192 300 196V240H0Z" fill="url(#akb-hill)"/>
+<path d="M0 216C70 208 150 214 220 212S280 208 300 210V240H0Z" fill="#FFFFFF"/>
+<g fill="#17406F">
+<rect x="186" y="186" width="16" height="12"/><polygon points="184,187 194,179 204,187"/>
+<rect x="208" y="180" width="6" height="18"/><path d="M211 168C207 172 207 176 211 180C215 176 215 172 211 168Z"/><rect x="210.3" y="164" width="1.4" height="5"/>
+<rect x="220" y="188" width="14" height="10"/><polygon points="218,189 227,182 236,189"/>
+</g>
+<g fill="#D7F1FF"><rect x="190" y="190" width="3" height="3"/><rect x="196" y="190" width="3" height="3"/><rect x="224" y="191" width="3" height="3"/><rect x="229" y="191" width="3" height="3"/></g>
+</svg>

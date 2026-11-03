@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>map · Map tab · returning visit</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+</head>
+<!-- Flow: Map tab, returning visit, Friday 19:20, Tomorrow (Saturday) selected. No coach mark (shown once on mapfirst). Low detent sheet: top pick tomorrow. Every marker opens its area sheet; the canvas follows Hochzillertal (area). Sun layer = sun3d. Open Hintertux opens the Hintertux ski area page (same template as page, shown for Hochzillertal), so it carries no connector. -->
+<body class="kit-stage">
+<div class="kit-frame" data-screen="map" data-c="kit-frame app">
+  <svg class="kit-basemap" viewBox="0 78 360 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-c="kit-basemap tyrol"><!--basemap:start-->
+<defs><filter id="kit-map-soften" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect class="kit-map-land" width="360" height="800"/>
+<path class="kit-map-land-alt" d="M-30.4 251.8 Q-30.4 251.8 -10.6 264.8 Q9.2 277.8 22.4 281.0 Q35.6 284.2 53.2 284.2 Q70.8 284.2 91.7 272.9 Q112.6 261.6 131.3 242.9 Q150.0 224.3 169.8 224.3 Q189.6 224.3 211.6 218.6 Q233.6 213.0 252.3 213.0 Q271.0 213.0 279.8 203.2 Q288.6 193.5 310.6 193.5 Q332.6 193.5 349.1 195.1 Q365.6 196.8 393.1 188.7 Q420.6 180.6 420.6 38.0 Q420.6 -104.6 195.1 -104.6 L-30.4 -104.6 Z"/>
+<path class="kit-map-land-alt" d="M-30.4 465.7 Q-30.4 465.7 2.6 451.1 Q35.6 436.5 59.8 428.4 Q84.0 420.3 104.9 417.1 Q125.8 413.8 137.9 415.5 Q150.0 417.1 164.3 420.3 Q178.6 423.6 206.1 410.6 Q233.6 397.6 255.6 392.8 Q277.6 387.9 299.6 400.9 Q321.6 413.8 343.6 436.5 Q365.6 459.2 393.1 485.1 Q420.6 511.0 420.6 689.2 Q420.6 867.4 195.1 867.4 L-30.4 867.4 Z"/>
+<g class="kit-map-terrain" filter="url(#kit-map-soften)">
+<ellipse class="kit-map-terrain--2" cx="128.0" cy="274.5" rx="36" ry="8" transform="rotate(-6 128.0 274.5)"/>
+<ellipse class="kit-map-terrain--3" cx="211.6" cy="394.4" rx="56" ry="12" transform="rotate(-12 211.6 394.4)"/>
+<ellipse class="kit-map-terrain--1" cx="150.0" cy="345.8" rx="30" ry="10" transform="rotate(-10 150.0 345.8)"/>
+<ellipse class="kit-map-terrain--2" cx="53.2" cy="387.9" rx="30" ry="18" transform="rotate(20 53.2 387.9)"/>
+<ellipse class="kit-map-terrain--1" cx="277.6" cy="303.7" rx="36" ry="9" transform="rotate(-4 277.6 303.7)"/>
+<ellipse class="kit-map-terrain--2" cx="304.0" cy="230.8" rx="14" ry="4" transform="rotate(-4 304.0 230.8)"/>
+<ellipse class="kit-map-terrain--1" cx="211.6" cy="208.1" rx="34" ry="6" transform="rotate(0 211.6 208.1)"/>
+<ellipse class="kit-map-terrain--1" cx="29.0" cy="281.0" rx="22" ry="5" transform="rotate(0 29.0 281.0)"/>
+<ellipse class="kit-map-terrain--2" cx="332.6" cy="375.0" rx="40" ry="11" transform="rotate(-10 332.6 375.0)"/>
+<ellipse class="kit-map-terrain--1" cx="90.6" cy="459.2" rx="40" ry="16" transform="rotate(0 90.6 459.2)"/>
+<ellipse class="kit-map-terrain--1" cx="244.6" cy="459.2" rx="40" ry="14" transform="rotate(0 244.6 459.2)"/>
+<ellipse class="kit-map-terrain--2" cx="222.6" cy="556.4" rx="46" ry="20" transform="rotate(0 222.6 556.4)"/>
+<ellipse class="kit-map-terrain--1" cx="13.6" cy="608.2" rx="40" ry="22" transform="rotate(0 13.6 608.2)"/>
+</g>
+<ellipse class="kit-map-water" cx="169.8" cy="264.8" rx="3" ry="13" transform="rotate(12 169.8 264.8)"/>
+<ellipse class="kit-map-water" cx="178.6" cy="183.8" rx="4" ry="10" transform="rotate(0 178.6 183.8)"/>
+<ellipse class="kit-map-water" cx="202.8" cy="177.3" rx="2.6" ry="6" transform="rotate(0 202.8 177.3)"/>
+<ellipse class="kit-map-water" cx="209.4" cy="198.4" rx="1.8" ry="2.2" transform="rotate(0 209.4 198.4)"/>
+<ellipse class="kit-map-water" cx="134.6" cy="227.5" rx="7" ry="2.2" transform="rotate(-12 134.6 227.5)"/>
+<ellipse class="kit-map-water" cx="332.6" cy="132.0" rx="26" ry="15" transform="rotate(0 332.6 132.0)"/>
+<ellipse class="kit-map-water" cx="86.2" cy="222.7" rx="8" ry="4.6" transform="rotate(-8 86.2 222.7)"/>
+<ellipse class="kit-map-water" cx="95.0" cy="203.2" rx="4" ry="3" transform="rotate(0 95.0 203.2)"/>
+<ellipse class="kit-map-water" cx="167.6" cy="399.3" rx="5" ry="1.8" transform="rotate(-20 167.6 399.3)"/>
+<ellipse class="kit-map-water" cx="277.6" cy="225.9" rx="1.8" ry="1.8" transform="rotate(0 277.6 225.9)"/>
+<path class="kit-map-river" d="M125.8 413.8 Q125.8 413.8 119.2 426.8 Q112.6 439.8 110.4 446.2 Q108.2 452.7 121.4 468.9 Q134.6 485.1 146.7 494.8 Q158.8 504.6 150.0 524.0 Q141.2 543.4 121.4 559.6 Q101.6 575.8 93.9 583.9 L86.2 592.0" stroke-width="2.0"/>
+<path class="kit-map-river" d="M277.6 491.6 Q277.6 491.6 249.0 486.7 Q220.4 481.9 202.8 485.1 Q185.2 488.4 172.0 496.5 L158.8 504.6" stroke-width="1.6"/>
+<path class="kit-map-river" d="M2.6 517.5 Q2.6 517.5 25.7 519.1 Q48.8 520.8 62.0 540.2 Q75.2 559.6 80.7 575.8 Q86.2 592.0 71.9 640.6 Q57.6 689.2 48.8 729.7 L40.0 770.2" stroke-width="2.4"/>
+<path class="kit-map-river" d="M-19.4 336.1 Q-19.4 336.1 4.8 326.4 Q29.0 316.6 47.7 321.5 Q66.4 326.4 82.9 326.4 Q99.4 326.4 113.7 324.7 Q128.0 323.1 148.9 311.8 Q169.8 300.4 178.6 292.3 Q187.4 284.2 199.5 277.8 Q211.6 271.3 230.3 263.2 Q249.0 255.1 260.0 240.5 Q271.0 225.9 272.1 209.7 Q273.2 193.5 266.6 164.4 Q260.0 135.2 264.4 96.3 Q268.8 57.4 273.2 8.8 L277.6 -39.8" stroke-width="3.2"/>
+<path class="kit-map-river" d="M194.0 284.2 Q194.0 284.2 197.3 294.0 Q200.6 303.7 202.8 313.4 Q205.0 323.1 206.1 331.2 Q207.2 339.3 205.0 349.0 Q202.8 358.8 196.2 370.1 Q189.6 381.4 186.3 391.2 L183.0 400.9" stroke-width="1.8"/>
+<path class="kit-map-river" d="M202.8 358.8 Q202.8 358.8 194.0 362.0 Q185.2 365.2 179.7 368.5 Q174.2 371.7 168.7 376.6 L163.2 381.4" stroke-width="1.2"/>
+<path class="kit-map-river" d="M99.4 326.4 Q99.4 326.4 102.7 339.3 Q106.0 352.3 110.4 363.6 Q114.8 375.0 120.3 392.8 L125.8 410.6" stroke-width="1.6"/>
+<path class="kit-map-river" d="M103.8 352.3 Q103.8 352.3 98.3 358.8 Q92.8 365.2 87.3 371.7 Q81.8 378.2 69.7 387.9 Q57.6 397.6 49.9 405.7 L42.2 413.8" stroke-width="1.2"/>
+<path class="kit-map-river" d="M249.0 255.1 Q249.0 255.1 257.8 261.6 Q266.6 268.0 285.3 269.7 Q304.0 271.3 311.7 269.7 Q319.4 268.0 322.7 256.7 Q326.0 245.4 331.5 229.2 Q337.0 213.0 340.3 187.0 L343.6 161.1" stroke-width="1.6"/>
+<path class="kit-map-river" d="M73.0 287.5 Q73.0 287.5 71.9 277.8 Q70.8 268.0 78.5 258.3 Q86.2 248.6 102.7 237.3 Q119.2 225.9 129.1 216.2 Q139.0 206.5 139.0 187.0 Q139.0 167.6 140.1 136.8 Q141.2 106.0 143.4 49.3 L145.6 -7.4" stroke-width="2.0"/>
+<path class="kit-map-river" d="M299.6 329.6 Q299.6 329.6 327.1 324.7 Q354.6 319.9 382.1 316.6 L409.6 313.4" stroke-width="2.0"/>
+<path class="kit-map-border" d="M-30.4 251.8 Q-30.4 251.8 -10.6 264.8 Q9.2 277.8 22.4 281.0 Q35.6 284.2 53.2 284.2 Q70.8 284.2 91.7 272.9 Q112.6 261.6 131.3 242.9 Q150.0 224.3 169.8 224.3 Q189.6 224.3 211.6 218.6 Q233.6 213.0 252.3 213.0 Q271.0 213.0 279.8 203.2 Q288.6 193.5 310.6 193.5 Q332.6 193.5 349.1 195.1 Q365.6 196.8 393.1 188.7 L420.6 180.6" stroke-width="1.2" stroke-dasharray="6 3 1.5 3"/>
+<path class="kit-map-border" d="M-30.4 465.7 Q-30.4 465.7 2.6 451.1 Q35.6 436.5 59.8 428.4 Q84.0 420.3 104.9 417.1 Q125.8 413.8 137.9 415.5 Q150.0 417.1 164.3 420.3 Q178.6 423.6 206.1 410.6 Q233.6 397.6 255.6 392.8 Q277.6 387.9 299.6 400.9 Q321.6 413.8 343.6 436.5 Q365.6 459.2 393.1 485.1 L420.6 511.0" stroke-width="1.2" stroke-dasharray="6 3 1.5 3"/>
+<path class="kit-map-rail-casing" d="M180.8 287.5 Q180.8 287.5 189.6 294.0 Q198.4 300.4 201.2 310.2 Q203.9 319.9 205.0 329.6 Q206.1 339.3 203.9 349.0 L201.7 358.8" stroke-width="2.4"/><path class="kit-map-rail" d="M180.8 287.5 Q180.8 287.5 189.6 294.0 Q198.4 300.4 201.2 310.2 Q203.9 319.9 205.0 329.6 Q206.1 339.3 203.9 349.0 L201.7 358.8" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="kit-map-rail-casing" d="M-19.4 337.7 Q-19.4 337.7 4.8 328.0 Q29.0 318.3 64.2 321.5 Q99.4 324.7 134.6 313.4 Q169.8 302.1 192.9 285.9 Q216.0 269.7 232.5 263.2 Q249.0 256.7 259.5 240.5 Q269.9 224.3 270.5 205.7 Q271.0 187.0 265.5 161.1 L260.0 135.2" stroke-width="2.4"/><path class="kit-map-rail" d="M-19.4 337.7 Q-19.4 337.7 4.8 328.0 Q29.0 318.3 64.2 321.5 Q99.4 324.7 134.6 313.4 Q169.8 302.1 192.9 285.9 Q216.0 269.7 232.5 263.2 Q249.0 256.7 259.5 240.5 Q269.9 224.3 270.5 205.7 Q271.0 187.0 265.5 161.1 L260.0 135.2" stroke-width="1" stroke-dasharray="4 3"/>
+<path class="kit-map-road-casing" d="M189.6 281.0 Q189.6 281.0 195.1 292.3 Q200.6 303.7 202.8 313.4 Q205.0 323.1 206.1 332.8 Q207.2 342.6 205.0 350.7 Q202.8 358.8 188.5 365.2 Q174.2 371.7 168.7 376.6 L163.2 381.4" stroke-width="3.6"/><path class="kit-map-road" d="M189.6 281.0 Q189.6 281.0 195.1 292.3 Q200.6 303.7 202.8 313.4 Q205.0 323.1 206.1 332.8 Q207.2 342.6 205.0 350.7 Q202.8 358.8 188.5 365.2 Q174.2 371.7 168.7 376.6 L163.2 381.4" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M207.2 339.3 Q207.2 339.3 220.4 337.7 Q233.6 336.1 246.8 339.3 Q260.0 342.6 279.8 336.1 Q299.6 329.6 327.1 324.7 L354.6 319.9" stroke-width="3.6"/><path class="kit-map-road" d="M207.2 339.3 Q207.2 339.3 220.4 337.7 Q233.6 336.1 246.8 339.3 Q260.0 342.6 279.8 336.1 Q299.6 329.6 327.1 324.7 L354.6 319.9" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M249.0 251.8 Q249.0 251.8 257.8 259.1 Q266.6 266.4 285.3 268.0 Q304.0 269.7 311.7 268.8 Q319.4 268.0 323.8 256.7 Q328.2 245.4 333.7 229.2 Q339.2 213.0 341.4 183.8 L343.6 154.6" stroke-width="3.6"/><path class="kit-map-road" d="M249.0 251.8 Q249.0 251.8 257.8 259.1 Q266.6 266.4 285.3 268.0 Q304.0 269.7 311.7 268.8 Q319.4 268.0 323.8 256.7 Q328.2 245.4 333.7 229.2 Q339.2 213.0 341.4 183.8 L343.6 154.6" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M319.4 268.0 Q319.4 268.0 321.6 282.6 Q323.8 297.2 324.9 308.5 L326.0 319.9" stroke-width="3.6"/><path class="kit-map-road" d="M319.4 268.0 Q319.4 268.0 321.6 282.6 Q323.8 297.2 324.9 308.5 L326.0 319.9" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M103.8 352.3 Q103.8 352.3 92.8 365.2 Q81.8 378.2 64.2 394.4 L46.6 410.6" stroke-width="3.6"/><path class="kit-map-road" d="M103.8 352.3 Q103.8 352.3 92.8 365.2 Q81.8 378.2 64.2 394.4 L46.6 410.6" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M187.4 284.2 Q187.4 284.2 179.7 272.9 Q172.0 261.6 168.7 248.6 Q165.4 235.6 166.5 224.3 Q167.6 213.0 173.1 200.0 Q178.6 187.0 173.1 157.9 L167.6 128.7" stroke-width="3.6"/><path class="kit-map-road" d="M187.4 284.2 Q187.4 284.2 179.7 272.9 Q172.0 261.6 168.7 248.6 Q165.4 235.6 166.5 224.3 Q167.6 213.0 173.1 200.0 Q178.6 187.0 173.1 157.9 L167.6 128.7" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M202.8 177.3 Q202.8 177.3 205.0 183.8 Q207.2 190.3 208.3 194.3 L209.4 198.4" stroke-width="3.6"/><path class="kit-map-road" d="M202.8 177.3 Q202.8 177.3 205.0 183.8 Q207.2 190.3 208.3 194.3 L209.4 198.4" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M99.4 326.4 Q99.4 326.4 82.9 323.1 Q66.4 319.9 60.9 313.4 Q55.4 306.9 63.1 289.1 Q70.8 271.3 53.2 263.2 Q35.6 255.1 35.6 221.1 L35.6 187.0" stroke-width="3.6"/><path class="kit-map-road" d="M99.4 326.4 Q99.4 326.4 82.9 323.1 Q66.4 319.9 60.9 313.4 Q55.4 306.9 63.1 289.1 Q70.8 271.3 53.2 263.2 Q35.6 255.1 35.6 221.1 L35.6 187.0" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M139.0 206.5 Q139.0 206.5 137.9 187.0 Q136.8 167.6 139.0 136.8 L141.2 106.0" stroke-width="3.6"/><path class="kit-map-road" d="M139.0 206.5 Q139.0 206.5 137.9 187.0 Q136.8 167.6 139.0 136.8 L141.2 106.0" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M249.0 251.8 Q249.0 251.8 241.3 268.0 Q233.6 284.2 227.0 287.5 L220.4 290.7" stroke-width="3.6"/><path class="kit-map-road" d="M249.0 251.8 Q249.0 251.8 241.3 268.0 Q233.6 284.2 227.0 287.5 L220.4 290.7" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M158.8 504.6 Q158.8 504.6 189.6 493.2 Q220.4 481.9 249.0 486.7 Q277.6 491.6 305.1 494.8 L332.6 498.1" stroke-width="3.6"/><path class="kit-map-road" d="M158.8 504.6 Q158.8 504.6 189.6 493.2 Q220.4 481.9 249.0 486.7 Q277.6 491.6 305.1 494.8 L332.6 498.1" stroke-width="2"/>
+<path class="kit-map-road-casing" d="M86.2 585.6 Q86.2 585.6 67.5 553.2 Q48.8 520.8 25.7 519.1 L2.6 517.5" stroke-width="3.6"/><path class="kit-map-road" d="M86.2 585.6 Q86.2 585.6 67.5 553.2 Q48.8 520.8 25.7 519.1 L2.6 517.5" stroke-width="2"/>
+<path class="kit-map-motorway-casing" d="M-19.4 332.8 Q-19.4 332.8 4.8 322.3 Q29.0 311.8 47.7 316.6 Q66.4 321.5 82.9 325.5 Q99.4 329.6 113.7 325.5 Q128.0 321.5 148.9 309.3 Q169.8 297.2 179.7 289.1 Q189.6 281.0 202.8 273.7 Q216.0 266.4 232.5 259.1 Q249.0 251.8 260.0 236.4 Q271.0 221.1 273.2 204.0 Q275.4 187.0 269.9 162.7 L264.4 138.4" stroke-width="5.4"/><path class="kit-map-motorway" d="M-19.4 332.8 Q-19.4 332.8 4.8 322.3 Q29.0 311.8 47.7 316.6 Q66.4 321.5 82.9 325.5 Q99.4 329.6 113.7 325.5 Q128.0 321.5 148.9 309.3 Q169.8 297.2 179.7 289.1 Q189.6 281.0 202.8 273.7 Q216.0 266.4 232.5 259.1 Q249.0 251.8 260.0 236.4 Q271.0 221.1 273.2 204.0 Q275.4 187.0 269.9 162.7 L264.4 138.4" stroke-width="3.2"/>
+<path class="kit-map-motorway-casing" d="M365.6 141.7 Q365.6 141.7 343.6 139.2 Q321.6 136.8 293.0 137.6 Q264.4 138.4 238.0 136.8 Q211.6 135.2 189.6 132.0 Q167.6 128.7 158.8 109.3 Q150.0 89.8 147.8 57.4 L145.6 25.0" stroke-width="5.4"/><path class="kit-map-motorway" d="M365.6 141.7 Q365.6 141.7 343.6 139.2 Q321.6 136.8 293.0 137.6 Q264.4 138.4 238.0 136.8 Q211.6 135.2 189.6 132.0 Q167.6 128.7 158.8 109.3 Q150.0 89.8 147.8 57.4 L145.6 25.0" stroke-width="3.2"/>
+<path class="kit-map-motorway-casing" d="M99.4 329.6 Q99.4 329.6 103.8 342.6 Q108.2 355.5 111.5 365.2 Q114.8 375.0 119.2 389.5 Q123.6 404.1 117.0 425.2 Q110.4 446.2 122.5 464.1 Q134.6 481.9 145.6 496.5 Q156.6 511.0 147.8 530.5 Q139.0 549.9 118.1 564.5 Q97.2 579.1 79.6 626.1 Q62.0 673.0 52.1 721.6 L42.2 770.2" stroke-width="5.4"/><path class="kit-map-motorway" d="M99.4 329.6 Q99.4 329.6 103.8 342.6 Q108.2 355.5 111.5 365.2 Q114.8 375.0 119.2 389.5 Q123.6 404.1 117.0 425.2 Q110.4 446.2 122.5 464.1 Q134.6 481.9 145.6 496.5 Q156.6 511.0 147.8 530.5 Q139.0 549.9 118.1 564.5 Q97.2 579.1 79.6 626.1 Q62.0 673.0 52.1 721.6 L42.2 770.2" stroke-width="3.2"/>
+<g class="kit-map-labels">
+<text class="kit-map-country-label kit-map-label--hidden" x="146" y="113" text-anchor="middle">DEUTSCHLAND</text>
+<text class="kit-map-country-label" x="306" y="338" text-anchor="middle">ÖSTERREICH</text>
+<text class="kit-map-country-label kit-map-label--hidden" x="245" y="524" text-anchor="middle">ITALIA</text>
+<text class="kit-map-water-label kit-map-label--hidden" x="3" y="344">Inn</text>
+<circle class="kit-map-town kit-map-town--2" cx="99.4" cy="326.4" r="3.8" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--2 kit-map-label--hidden" x="93.4" y="330.4" text-anchor="end">Innsbruck</text>
+<circle class="kit-map-town kit-map-town--1" cx="271.0" cy="225.9" r="3" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--1 kit-map-label--hidden" x="265.0" y="229.9" text-anchor="end">Kufstein</text>
+<circle class="kit-map-town kit-map-town--0" cx="169.8" cy="300.4" r="2.4" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--0 kit-map-label--hidden" x="163.8" y="304.4" text-anchor="end">Schwaz</text>
+<circle class="kit-map-town kit-map-town--0" cx="249.0" cy="255.1" r="2.4" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--0 kit-map-label--hidden" x="243.0" y="259.1" text-anchor="end">Wörgl</text>
+<circle class="kit-map-town kit-map-town--0" cx="202.8" cy="358.8" r="2.4" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--0 kit-map-label--hidden" x="208.8" y="362.8" text-anchor="start">Mayrhofen</text>
+<circle class="kit-map-town kit-map-town--1" cx="260.0" cy="135.2" r="3" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--1 kit-map-label--hidden" x="266.0" y="139.2" text-anchor="start">Rosenheim</text>
+<circle class="kit-map-town kit-map-town--0" cx="136.8" cy="167.6" r="2.4" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--0" x="130.8" y="171.6" text-anchor="end">Bad Tölz</text>
+<circle class="kit-map-town kit-map-town--1" cx="35.6" cy="255.1" r="3" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--1" x="41.6" y="259.1" text-anchor="start">Garmisch</text>
+<circle class="kit-map-town kit-map-town--0" cx="108.2" cy="447.9" r="2.4" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--0" x="102.2" y="451.9" text-anchor="end">Sterzing</text>
+<circle class="kit-map-town kit-map-town--0" cx="158.8" cy="504.6" r="2.4" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--0 kit-map-label--hidden" x="164.8" y="508.6" text-anchor="start">Brixen</text>
+<circle class="kit-map-town kit-map-town--0" cx="220.4" cy="481.9" r="2.4" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--0 kit-map-label--hidden" x="226.4" y="485.9" text-anchor="start">Bruneck</text>
+<circle class="kit-map-town kit-map-town--2" cx="90.6" cy="575.8" r="3.8" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--2 kit-map-label--hidden" x="96.6" y="579.8" text-anchor="start">Bozen</text>
+<circle class="kit-map-town kit-map-town--1" cx="48.8" cy="520.8" r="3" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--1 kit-map-label--hidden" x="42.8" y="524.8" text-anchor="end">Meran</text>
+<circle class="kit-map-town kit-map-town--0" cx="125.8" cy="413.8" r="2.4" stroke-width="1.4"/>
+<text class="kit-map-town-label kit-map-town-label--0" x="131.8" y="417.8" text-anchor="start">Brenner</text>
+</g>
+<!--basemap:end--></svg>
+  <span class="kit-map-dot" style="--x: 168px; --y: 181px" data-c="kit-map-dot" aria-hidden="true"></span>
+  <span class="kit-map-dot" style="--x: 245px; --y: 275px" data-c="kit-map-dot" aria-hidden="true"></span>
+  <button class="kit-score-marker" style="--x: 209px; --y: 148px" aria-label="Spitzingsee: poor ski day tomorrow, 3.4" data-c="kit-score-marker default">
+    <span class="kit-score-marker__body"><span class="kit-score-marker__value">3.4</span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span></span>
+  </button>
+  <button class="kit-score-marker" style="--x: 319px; --y: 206px" aria-label="Kitzbühel, your area: great ski day tomorrow, 7.8" data-c="kit-score-marker favourite">
+    <span class="kit-score-marker__body"><span class="kit-score-marker__value">7.8<span class="alpy-icon alpy-icon--favorite-filled kit-score-marker__fav" data-c="alpy-icon favorite-filled"></span></span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span></span>
+  </button>
+  <button class="kit-score-marker" style="--x: 234px; --y: 236px" data-to="area" aria-label="Hochzillertal, your area: great ski day tomorrow, 8.2, best from 09 to 13" data-c="kit-score-marker favourite">
+    <span class="kit-score-marker__body"><span class="kit-score-marker__value">8.2<span class="alpy-icon alpy-icon--favorite-filled kit-score-marker__fav" data-c="alpy-icon favorite-filled"></span></span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span></span>
+  </button>
+  <button class="kit-score-marker" style="--x: 46px; --y: 300px" aria-label="Stubaier Gletscher: good ski day tomorrow, 6.1" data-c="kit-score-marker default">
+    <span class="kit-score-marker__body"><span class="kit-score-marker__value">6.1</span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span></span>
+  </button>
+  <button class="kit-score-marker kit-score-marker--top" style="--x: 158px; --y: 298px" aria-label="Top pick tomorrow: Hintertux, great ski day, 9.0, best from 08 to 13" data-c="kit-score-marker top">
+    <span class="kit-score-marker__body" data-theme="dark"><span class="kit-score-marker__name">Hintertux</span><span class="kit-score-marker__value">9.0</span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span></span>
+  </button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:20</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact" data-c="kit-map-control compact">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill" role="radiogroup" aria-label="Map layer" data-c="kit-map-layer-pill">
+    <button class="is-selected" role="radio" aria-checked="true" aria-label="Day scores" title="Day scores" data-c="kit-map-layer-pill item selected"><span class="alpy-icon kit-icon--day-score"></span></button>
+    <button role="radio" aria-checked="false" aria-label="Sun and shade" title="Sun and shade" data-to="sun3d" data-c="kit-map-layer-pill item"><span class="alpy-icon alpy-icon--sun"></span></button>
+  </div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact" aria-labelledby="map-pick" data-c="alpy-bottom-sheet standard + kit-map-sheet">
+    <div class="alpy-bottom-sheet__handle" data-c="alpy-bottom-sheet handle"></div>
+    <div class="kit-map-sheet__content">
+      <div class="kit-top-pick kit-top-pick--stack" data-c="kit-top-pick stack">
+        <div class="kit-top-pick__row"><span class="kit-top-pick__context">Top pick tomorrow</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <h2 class="kit-top-pick__name" id="map-pick">Hintertux</h2>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--great" style="align-self: flex-start" data-c="kit-day-score pill great"><span class="kit-day-score__value">9.0</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      </div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hintertux, 07 to 18: good at 07, great 08 to 13, good 13 to 16, poor from 16. Lifts run 08:30 to 16:30." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 08 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.0833333; --span: 0.416667"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.666667"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:30</span></div>
+      </div>
+      <div class="kit-map-sheet__actions">
+        <button class="alpy-button alpy-button--filled alpy-button--s" data-c="alpy-button filled s">Open Hintertux</button>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar" aria-label="Main" data-c="alpy-nav-bar">
+      <a class="alpy-nav-item" data-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--map-filled"></span></span>Map</a>
+      <a class="alpy-nav-item" data-to="resorts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--resorts"></span></span>Resort</a>
+      <a class="alpy-nav-item" data-to="profile" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--profile"></span></span>Profile</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+</div>
+</body>
+</html>

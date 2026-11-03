@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Row 3 kit parts (review)</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* Review layout only (tokens only, plus zoom for the 4x art check) */
+  body { margin: 0; padding: var(--alpy-space-32); background: var(--md-sys-color-surface-container-lowest); font-family: var(--alpy-font); color: var(--md-sys-color-on-surface); width: max-content; }
+  h2 { margin: 0 0 var(--alpy-space-4); font: var(--alpy-type-title-medium); color: var(--alpy-title); }
+  .note { margin: 0 0 var(--alpy-space-16); font: var(--alpy-type-body-medium); color: var(--alpy-on-surface-secondary); max-width: 900px; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--alpy-space-32); align-items: flex-end; margin-bottom: var(--alpy-space-40); }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-8); }
+  figcaption { font: var(--alpy-type-label-medium); color: var(--alpy-on-surface-secondary); }
+  .x4 { zoom: 4; display: inline-flex; }
+  .spot64 { width: var(--alpy-space-64); }
+  .dark { padding: var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-low); display: flex; gap: var(--alpy-space-16); align-items: center; }
+</style>
+</head>
+<!-- REVIEW ONLY: kit parts of row 3, round 6 (D228). Spec: kit/brief-on.md (Status marks, variants). The navy Filled button (D225) is withdrawn (D227: "Use my location" is the library Filled S);
+     the glossy 3D marks of round 5 are rejected (D228). Variant A chosen (D229); B (badge on the spot, review/marks-b.html) rejected. -->
+<body>
+<h2>Status disc (kit-status-disc) · proposed DS addition, in the title before the words (chosen, D229)</h2>
+<p class="note">Flat disc in the status colour with a DS line glyph (check; the DS exclamation alone, kit icon priority-high). No gloss, highlight, sparkle, bevel or shadow. Decorative: the title words carry the status.</p>
+<div class="row">
+  <figure><span class="kit-status-disc" aria-hidden="true" data-c="kit-status-disc on"><span class="alpy-icon alpy-icon--check"></span></span><figcaption>On · 24</figcaption></figure>
+  <figure><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true" data-c="kit-status-disc alert"><span class="alpy-icon kit-icon--priority-high"></span></span><figcaption>Alert · 24</figcaption></figure>
+  <figure><span class="x4"><span class="kit-status-disc" aria-hidden="true"><span class="alpy-icon alpy-icon--check"></span></span></span><figcaption>On · 4x</figcaption></figure>
+  <figure><span class="x4"><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true"><span class="alpy-icon kit-icon--priority-high"></span></span></span><figcaption>Alert · 4x</figcaption></figure>
+  <figure><div class="dark" data-theme="dark"><span class="kit-status-disc" aria-hidden="true"><span class="alpy-icon alpy-icon--check"></span></span><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true"><span class="alpy-icon kit-icon--priority-high"></span></span></div><figcaption>Dark (draft): success and caution roles of the dark theme</figcaption></figure>
+</div>
+<h2>In use: brief card title (kit-brief-cta__status)</h2>
+<div class="row">
+  <figure><h3 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status on"><span class="kit-status-disc" aria-hidden="true"><span class="alpy-icon alpy-icon--check"></span></span>Ski brief on</h3><figcaption>On</figcaption></figure>
+  <figure><h3 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status alert"><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true"><span class="alpy-icon kit-icon--priority-high"></span></span>Your 19:00 brief can't reach you</h3><figcaption>Alert</figcaption></figure>
+</div>
+</body>
+</html>

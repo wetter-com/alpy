@@ -1,0 +1,913 @@
+/* Alpy components, library 0.3.4, rebuilt from the Figma library (values read 2026-10-26).
+ * Needs tokens.css and icons.css (or load alpy.css, which imports all three).
+ * Every colour is a token; fixed geometry from Figma (for example sample widths, the weather icon drop shadow) stays in px. Class pattern: .alpy-<component> plus modifiers --<style> / --<size>.
+ * States: real :hover, :active, :focus-visible and :disabled, plus static classes for mockups:
+ * .is-hovered .is-pressed .is-focused .is-disabled .is-selected (aria-pressed="true" and aria-selected="true" work too).
+ * Spec per component: components/*.md. Figma names in brackets. */
+
+/* ---------- Shared interaction model (M3 state layers) ----------
+ * --_hover / --_press: state layer colour of the component (on-primary layers on dark containers).
+ * --_r / --_r-pressed: corner radius at rest and pressed (M3 Expressive shape morph). */
+:where(.alpy-button, .alpy-icon-button, .alpy-toggle-button, .alpy-connected-button, .alpy-icon-toggle,
+       .alpy-fab, .alpy-extended-fab, .alpy-chip, .alpy-list-item--interactive, .alpy-nav-item, .alpy-tab,
+       .alpy-menu-item, .alpy-expandable__header, .alpy-card--interactive) {
+  --_hover: var(--alpy-state-hover-layer);
+  --_press: var(--alpy-state-pressed-layer);
+  --_state: transparent;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  font-family: var(--alpy-font);
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-radius 150ms cubic-bezier(.2, 0, 0, 1), box-shadow 150ms linear;
+}
+:where(.alpy-button, .alpy-icon-button, .alpy-toggle-button, .alpy-connected-button, .alpy-icon-toggle,
+       .alpy-fab, .alpy-extended-fab, .alpy-chip, .alpy-list-item--interactive, .alpy-nav-item, .alpy-tab,
+       .alpy-menu-item, .alpy-expandable__header, .alpy-card--interactive)::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--_bw, 0px) * -1);
+  border-radius: inherit;
+  background: var(--_state);
+  pointer-events: none;
+  z-index: -1;
+}
+:where(.alpy-button, .alpy-icon-button, .alpy-toggle-button, .alpy-connected-button, .alpy-icon-toggle,
+       .alpy-fab, .alpy-extended-fab, .alpy-chip, .alpy-list-item--interactive, .alpy-nav-item, .alpy-tab,
+       .alpy-menu-item, .alpy-expandable__header, .alpy-card--interactive):is(:hover, .is-hovered):not(:disabled, .is-disabled) { --_state: var(--_hover); }
+:where(.alpy-button, .alpy-icon-button, .alpy-toggle-button, .alpy-connected-button, .alpy-icon-toggle,
+       .alpy-fab, .alpy-extended-fab, .alpy-chip, .alpy-list-item--interactive, .alpy-nav-item, .alpy-tab,
+       .alpy-menu-item, .alpy-expandable__header, .alpy-card--interactive):is(:active, .is-pressed, :focus-visible, .is-focused):not(:disabled, .is-disabled) { --_state: var(--_press); }
+:where(.alpy-button, .alpy-icon-button, .alpy-toggle-button, .alpy-connected-button, .alpy-icon-toggle,
+       .alpy-fab, .alpy-extended-fab):is(:active, .is-pressed):not(:disabled, .is-disabled) { border-radius: var(--_r-pressed, var(--_r)); }
+/* Focus ring [Focus ring]: 3 dp, focus colour, 2 dp outside the container */
+:where(.alpy-button, .alpy-icon-button, .alpy-toggle-button, .alpy-connected-button, .alpy-icon-toggle,
+       .alpy-fab, .alpy-extended-fab, .alpy-chip, .alpy-list-item--interactive, .alpy-nav-item, .alpy-tab,
+       .alpy-menu-item, .alpy-expandable__header, .alpy-card--interactive,
+       .alpy-slider__handle, .alpy-search-bar):is(:focus-visible, .is-focused) {
+  outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator);
+  outline-offset: 2px;
+}
+:where(.alpy-button, .alpy-icon-button, .alpy-toggle-button, .alpy-connected-button, .alpy-icon-toggle,
+       .alpy-fab, .alpy-extended-fab, .alpy-chip):is(:disabled, .is-disabled) { cursor: default; box-shadow: none; }
+
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+/* ---------- Button [Button 26:110] ----------
+ * <button class="alpy-button alpy-button--filled alpy-button--s"><span class="alpy-icon alpy-icon--add"></span>Label</button>
+ * Styles: --filled (default) --outlined --text --elevated. Sizes: --xs --s (default) --m --l --xl. */
+.alpy-button {
+  --_h: var(--alpy-size-container-s); --_px: var(--alpy-space-16); --_gap: var(--alpy-space-8);
+  --_icon: var(--alpy-size-icon-sm); --_type: var(--alpy-type-label-large); --_track: var(--alpy-tracking-label-large);
+  --_r: var(--md-sys-shape-corner-full); --_r-pressed: var(--md-sys-shape-corner-small); --_ow: var(--alpy-stroke-hairline);
+  --_hover: var(--alpy-state-hover-layer-on-primary); --_press: var(--alpy-state-pressed-layer-on-primary);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--_gap);
+  height: var(--_h); min-width: var(--alpy-size-button-min-width); padding: 0 var(--_px);
+  border-radius: var(--_r); font: var(--_type); letter-spacing: var(--_track); white-space: nowrap;
+  background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
+}
+.alpy-button > .alpy-icon { --alpy-icon-size: var(--_icon); }
+.alpy-button--xs { --_h: var(--alpy-size-container-xs); --_px: var(--alpy-space-12); --_gap: var(--alpy-space-4); --_icon: var(--alpy-size-icon-sm); --_type: var(--alpy-type-label-medium); --_track: var(--alpy-tracking-label-medium); }
+.alpy-button--m  { --_h: var(--alpy-size-container-m); --_px: var(--alpy-space-24); --_icon: var(--alpy-size-icon); --_type: var(--alpy-type-title-medium); --_track: var(--alpy-tracking-title-medium); --_r-pressed: var(--md-sys-shape-corner-medium); }
+.alpy-button--l  { --_h: var(--alpy-size-container-l); --_px: var(--alpy-space-48); --_gap: var(--alpy-space-12); --_icon: var(--alpy-size-icon-lg); --_type: var(--alpy-type-headline-small); --_track: var(--alpy-tracking-headline-small); --_r-pressed: var(--md-sys-shape-corner-large); --_ow: var(--alpy-stroke-outline-l); }
+.alpy-button--xl { --_h: var(--alpy-size-container-xl); --_px: var(--alpy-space-64); --_gap: var(--alpy-space-16); --_icon: var(--alpy-size-icon-xl); --_type: var(--alpy-type-headline-large); --_track: var(--alpy-tracking-headline-large); --_r-pressed: var(--md-sys-shape-corner-large); --_ow: var(--alpy-stroke-outline-xl); }
+.alpy-button--outlined {
+  --_hover: var(--alpy-state-hover-layer); --_press: var(--alpy-state-pressed-layer); --_bw: var(--_ow);
+  background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface);
+  border: var(--_ow) solid var(--md-sys-color-outline-variant);
+}
+.alpy-button--text { --_hover: var(--alpy-state-hover-layer); --_press: var(--alpy-state-pressed-layer); background: transparent; color: var(--md-sys-color-on-surface); }
+.alpy-button--elevated {
+  --_hover: var(--alpy-state-hover-layer); --_press: var(--alpy-state-pressed-layer);
+  background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); box-shadow: var(--alpy-elevation-1);
+}
+.alpy-button--elevated:is(:hover, .is-hovered):not(:disabled, .is-disabled) { box-shadow: var(--alpy-elevation-2); }
+.alpy-button:is(:disabled, .is-disabled) { background: var(--alpy-state-disabled-container); color: var(--alpy-state-disabled-content); }
+.alpy-button--text:is(:disabled, .is-disabled) { background: transparent; }
+.alpy-button--elevated:is(:disabled, .is-disabled) { box-shadow: none; }
+
+/* ---------- Icon button [Icon button 26:169] ----------
+ * <button class="alpy-icon-button" aria-label="Back"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+ * Styles: --standard (default) --on-photo --filled --outlined. Sizes: --xs --s (default) --m --l --xl. */
+.alpy-icon-button {
+  --_size: var(--alpy-size-container-s); --_icon: var(--alpy-size-icon); --_ow: var(--alpy-stroke-hairline);
+  --_r: var(--md-sys-shape-corner-full); --_r-pressed: var(--md-sys-shape-corner-small);
+  display: inline-grid; place-items: center; width: var(--_size); height: var(--_size); padding: 0;
+  border-radius: var(--_r); color: var(--md-sys-color-on-surface);
+}
+.alpy-icon-button > .alpy-icon { --alpy-icon-size: var(--_icon); }
+.alpy-icon-button--xs { --_size: var(--alpy-size-container-xs); --_icon: var(--alpy-size-icon-sm); }
+.alpy-icon-button--m  { --_size: var(--alpy-size-container-m); --_r-pressed: var(--md-sys-shape-corner-medium); }
+.alpy-icon-button--l  { --_size: var(--alpy-size-container-l); --_icon: var(--alpy-size-icon-lg); --_r-pressed: var(--md-sys-shape-corner-large); --_ow: var(--alpy-stroke-outline-l); }
+.alpy-icon-button--xl { --_size: var(--alpy-size-container-xl); --_icon: var(--alpy-size-icon-xl); --_r-pressed: var(--md-sys-shape-corner-large); --_ow: var(--alpy-stroke-outline-xl); }
+.alpy-icon-button--on-photo { background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-2); }
+.alpy-icon-button--filled { --_hover: var(--alpy-state-hover-layer-on-primary); --_press: var(--alpy-state-pressed-layer-on-primary); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.alpy-icon-button--outlined { --_bw: var(--_ow); border: var(--_ow) solid var(--md-sys-color-outline-variant); }
+.alpy-icon-button:is(:disabled, .is-disabled) { color: var(--alpy-state-disabled-content); }
+.alpy-icon-button--filled:is(:disabled, .is-disabled) { background: var(--alpy-state-disabled-container); }
+.alpy-icon-button--on-photo:is(:disabled, .is-disabled) { box-shadow: var(--alpy-elevation-2); }
+
+/* ---------- Toggle button [Toggle button 80:607] ----------
+ * <button class="alpy-toggle-button" aria-pressed="false"><span class="alpy-icon alpy-icon--favorite"></span>Label</button>
+ * Selected: aria-pressed="true" or .is-selected, and swap to the filled icon (favorite_filled).
+ * Styles: --tonal (default) --outlined. Sizes: --xs --s (default) --m. */
+.alpy-toggle-button {
+  --_h: var(--alpy-size-container-s); --_px: var(--alpy-space-16); --_gap: var(--alpy-space-8); --_icon: var(--alpy-size-icon-sm);
+  --_type: var(--alpy-type-label-large); --_track: var(--alpy-tracking-label-large);
+  --_r: var(--md-sys-shape-corner-full); --_r-on: var(--md-sys-shape-corner-medium); --_r-pressed: var(--md-sys-shape-corner-small);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--_gap);
+  height: var(--_h); min-width: var(--alpy-size-button-min-width); padding: 0 var(--_px); border-radius: var(--_r);
+  font: var(--_type); letter-spacing: var(--_track); white-space: nowrap;
+  background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+}
+.alpy-toggle-button > .alpy-icon { --alpy-icon-size: var(--_icon); }
+.alpy-toggle-button--xs { --_h: var(--alpy-size-container-xs); --_px: var(--alpy-space-12); --_gap: var(--alpy-space-4); --_type: var(--alpy-type-label-medium); --_track: var(--alpy-tracking-label-medium); }
+.alpy-toggle-button--m  { --_h: var(--alpy-size-container-m); --_px: var(--alpy-space-24); --_icon: var(--alpy-size-icon); --_type: var(--alpy-type-title-medium); --_track: var(--alpy-tracking-title-medium); --_r-on: var(--md-sys-shape-corner-large); --_r-pressed: var(--md-sys-shape-corner-medium); }
+.alpy-toggle-button:is([aria-pressed="true"], .is-selected) {
+  --_r: var(--_r-on); --_hover: var(--alpy-state-hover-layer-on-primary); --_press: var(--alpy-state-pressed-layer-on-primary);
+  background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary);
+}
+.alpy-toggle-button--outlined { --_bw: var(--alpy-stroke-hairline); background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.alpy-toggle-button--outlined:is([aria-pressed="true"], .is-selected) { --_bw: 0px; border: 0; background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); }
+.alpy-toggle-button:is(:disabled, .is-disabled) { background: var(--alpy-state-disabled-container); color: var(--alpy-state-disabled-content); }
+
+/* ---------- Button group [Button group 81:1122] and Connected button [Connected button 81:787] ----------
+ * <div class="alpy-button-group" role="radiogroup">
+ *   <button class="alpy-connected-button is-selected" role="radio" aria-checked="true"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Today</button>
+ *   <button class="alpy-connected-button" role="radio" aria-checked="false"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+ * </div>
+ * Connected (default): 2 dp gap, corners set by position (first, middle, last). --standard: tonal toggle buttons, gap S 12, M 8.
+ * Sizes: --s (default) --m on the group. The check shows only when selected. */
+.alpy-button-group { display: inline-flex; align-items: stretch; gap: var(--alpy-space-2); }
+.alpy-button-group--standard { gap: var(--alpy-space-12); }
+.alpy-button-group--standard.alpy-button-group--m { gap: var(--alpy-space-8); }
+.alpy-connected-button {
+  --_h: var(--alpy-size-container-s); --_px: var(--alpy-space-16); --_gap: var(--alpy-space-8); --_icon: var(--alpy-size-icon-sm);
+  --_type: var(--alpy-type-label-large); --_track: var(--alpy-tracking-label-large);
+  --_outer: var(--md-sys-shape-corner-large-increased); --_inner: var(--md-sys-shape-corner-small); --_inner-pressed: var(--md-sys-shape-corner-extra-small);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--_gap);
+  height: var(--_h); min-width: var(--alpy-size-touch-target); padding: 0 var(--_px);
+  border-radius: var(--_inner); font: var(--_type); letter-spacing: var(--_track); white-space: nowrap;
+  background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+}
+.alpy-connected-button > .alpy-icon { --alpy-icon-size: var(--_icon); }
+.alpy-button-group--m > .alpy-connected-button, .alpy-connected-button--m {
+  --_h: var(--alpy-size-container-m); --_px: var(--alpy-space-24); --_icon: var(--alpy-size-icon);
+  --_type: var(--alpy-type-title-medium); --_track: var(--alpy-tracking-title-medium); --_outer: var(--md-sys-shape-corner-extra-large);
+}
+.alpy-connected-button:first-child { border-radius: var(--_outer) var(--_inner) var(--_inner) var(--_outer); }
+.alpy-connected-button:last-child { border-radius: var(--_inner) var(--_outer) var(--_outer) var(--_inner); }
+.alpy-connected-button:first-child:is(:active, .is-pressed) { border-radius: var(--_outer) var(--_inner-pressed) var(--_inner-pressed) var(--_outer); }
+.alpy-connected-button:last-child:is(:active, .is-pressed) { border-radius: var(--_inner-pressed) var(--_outer) var(--_outer) var(--_inner-pressed); }
+.alpy-connected-button:not(:first-child):not(:last-child):is(:active, .is-pressed) { border-radius: var(--_inner-pressed); }
+.alpy-connected-button__check { display: none; }
+.alpy-connected-button:is([aria-checked="true"], [aria-pressed="true"], .is-selected) {
+  --_hover: var(--alpy-state-hover-layer-on-primary); --_press: var(--alpy-state-pressed-layer-on-primary);
+  border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary);
+}
+.alpy-connected-button:is([aria-checked="true"], [aria-pressed="true"], .is-selected) > .alpy-connected-button__check { display: inline-block; }
+.alpy-connected-button:is([aria-checked="true"], [aria-pressed="true"], .is-selected):not(:first-child):not(:last-child):is(:active, .is-pressed) { border-radius: var(--_outer) var(--_inner-pressed) var(--_inner-pressed) var(--_outer); }
+.alpy-connected-button:is(:disabled, .is-disabled) { background: var(--alpy-state-disabled-container); color: var(--alpy-state-disabled-content); }
+.alpy-button-group > .alpy-toggle-button { flex: none; }
+
+/* ---------- Icon toggle button [Icon toggle button 85:930] ----------
+ * <button class="alpy-icon-toggle" aria-pressed="false" aria-label="Favorite"><span class="alpy-icon alpy-icon--favorite"></span></button>
+ * Selected: aria-pressed="true" / .is-selected, filled icon, square corners. Styles: --standard (default) --tonal --outlined. Sizes: --s (default) --m. */
+.alpy-icon-toggle {
+  --_size: var(--alpy-size-container-s); --_r: var(--md-sys-shape-corner-full); --_r-on: var(--md-sys-shape-corner-medium); --_r-pressed: var(--md-sys-shape-corner-small);
+  display: inline-grid; place-items: center; width: var(--_size); height: var(--_size); padding: 0;
+  border-radius: var(--_r); color: var(--md-sys-color-on-surface-variant);
+}
+.alpy-icon-toggle > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); }
+.alpy-icon-toggle--m { --_size: var(--alpy-size-container-m); --_r-on: var(--md-sys-shape-corner-large); --_r-pressed: var(--md-sys-shape-corner-medium); }
+.alpy-icon-toggle:is([aria-pressed="true"], .is-selected) { --_r: var(--_r-on); color: var(--md-sys-color-on-surface); }
+.alpy-icon-toggle--tonal { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.alpy-icon-toggle--tonal:is([aria-pressed="true"], .is-selected) { --_hover: var(--alpy-state-hover-layer-on-primary); --_press: var(--alpy-state-pressed-layer-on-primary); background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); }
+.alpy-icon-toggle--outlined { --_bw: var(--alpy-stroke-hairline); border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.alpy-icon-toggle--outlined:is([aria-pressed="true"], .is-selected) { --_bw: 0px; --_hover: var(--alpy-state-hover-layer-on-primary); --_press: var(--alpy-state-pressed-layer-on-primary); border: 0; background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); }
+.alpy-icon-toggle:is(:disabled, .is-disabled) { color: var(--alpy-state-disabled-content); }
+.alpy-icon-toggle--tonal:is(:disabled, .is-disabled), .alpy-icon-toggle--outlined:is([aria-pressed="true"], .is-selected):is(:disabled, .is-disabled) { background: var(--alpy-state-disabled-container); }
+
+/* ---------- FAB [FAB 85:1075] ----------
+ * <button class="alpy-fab" aria-label="My location"><span class="alpy-icon alpy-icon--my-location"></span></button>
+ * Sizes: default 56, --medium 80, --large 96. Style: secondary (default), --primary. Elevation/2, hovered Elevation/4. */
+.alpy-fab {
+  --_size: var(--alpy-size-container-m); --_icon: var(--alpy-size-icon);
+  display: inline-grid; place-items: center; width: var(--_size); height: var(--_size); padding: 0;
+  border-radius: var(--md-sys-shape-corner-large); box-shadow: var(--alpy-elevation-2);
+  background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+}
+.alpy-fab > .alpy-icon { --alpy-icon-size: var(--_icon); }
+.alpy-fab--medium { --_size: var(--alpy-size-container-fab-m); --_icon: var(--alpy-size-icon-fab-m); border-radius: var(--md-sys-shape-corner-large-increased); }
+.alpy-fab--large { --_size: var(--alpy-size-container-l); --_icon: var(--alpy-size-icon-lg); border-radius: var(--md-sys-shape-corner-extra-large); }
+:is(.alpy-fab, .alpy-extended-fab):is(:hover, .is-hovered) { box-shadow: var(--alpy-elevation-4); }
+:is(.alpy-fab, .alpy-extended-fab).alpy-fab--primary { --_hover: var(--alpy-state-hover-layer-on-primary); --_press: var(--alpy-state-pressed-layer-on-primary); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+
+/* ---------- Extended FAB [Extended FAB 85:1268] ----------
+ * <button class="alpy-extended-fab"><span class="alpy-icon alpy-icon--share"></span>Share plan</button>
+ * Sizes: default small 56, --medium 80, --large 96. Style: secondary (default), alpy-fab--primary. */
+.alpy-extended-fab {
+  --_icon: var(--alpy-size-icon);
+  display: inline-flex; align-items: center; gap: var(--alpy-space-8);
+  height: var(--alpy-size-container-m); padding: 0 var(--alpy-space-16);
+  border-radius: var(--md-sys-shape-corner-large); box-shadow: var(--alpy-elevation-2);
+  font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); white-space: nowrap;
+  background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+}
+.alpy-extended-fab > .alpy-icon { --alpy-icon-size: var(--_icon); }
+.alpy-extended-fab--medium { --_icon: var(--alpy-size-icon-fab-m); height: var(--alpy-size-container-fab-m); padding: 0 var(--alpy-size-fab-extended-m-padding); gap: var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-large-increased); font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); }
+.alpy-extended-fab--large { --_icon: var(--alpy-size-icon-lg); height: var(--alpy-size-container-l); padding: 0 var(--alpy-size-fab-extended-l-padding); gap: var(--alpy-space-20); border-radius: var(--md-sys-shape-corner-extra-large); font: var(--alpy-type-headline-small); letter-spacing: var(--alpy-tracking-headline-small); }
+
+
+/* ==========================================================================
+   CHIPS AND BADGES
+   ========================================================================== */
+
+/* ---------- Chips: shared shape. 32 dp high (48 dp target in code), Shape/small, Label/Medium, icons 18 ---------- */
+.alpy-chip {
+  --_bw: var(--alpy-stroke-hairline);
+  display: inline-flex; align-items: center; height: var(--alpy-size-container-xs); padding: 0 var(--alpy-space-8);
+  border-radius: var(--md-sys-shape-corner-small); border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface);
+  font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); white-space: nowrap;
+}
+.alpy-chip > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-xs); }
+.alpy-chip__label { padding: 0 var(--alpy-space-8); }
+.alpy-chip--elevated { --_bw: 0px; border: 0; box-shadow: var(--alpy-elevation-1); }
+.alpy-chip--elevated:is(:hover, .is-hovered):not(:disabled, .is-disabled) { box-shadow: var(--alpy-elevation-2); }
+.alpy-chip:is(:disabled, .is-disabled) { --_bw: 0px; border: 0; background: var(--alpy-state-disabled-container); color: var(--alpy-state-disabled-content); }
+
+/* ---------- Assist chip [Assist chip 139:373] ----------
+ * <button class="alpy-chip alpy-chip--assist"><span class="alpy-icon alpy-icon--videocam"></span><span class="alpy-chip__label">Webcam</span></button>
+ * --elevated over the map or photos. Without the icon the label slot gives 16 dp on both sides. */
+/* (uses the shared chip; no extra rules) */
+
+/* ---------- Suggestion chip [Suggestion chip 139:412] ----------
+ * <button class="alpy-chip alpy-chip--suggestion"><span class="alpy-chip__label">Sunny slopes now</span></button> */
+
+/* ---------- Filter chip [Filter chip 28:30] ----------
+ * <button class="alpy-chip alpy-chip--filter" aria-pressed="false"><span class="alpy-icon alpy-icon--check alpy-chip__check"></span><span class="alpy-chip__label">Open now</span></button>
+ * Off: Outline/outline border (3:1 control boundary). On (aria-pressed="true" / .is-selected): secondaryContainer, leading check.
+ * Optional leading icon (Off only) and trailing arrow_drop_down for a chip that opens a menu. */
+.alpy-chip--filter { border-color: var(--md-sys-color-outline); }
+.alpy-chip--filter .alpy-chip__check { display: none; }
+.alpy-chip--filter:is([aria-pressed="true"], .is-selected) { --_bw: 0px; border: 0; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.alpy-chip--filter:is([aria-pressed="true"], .is-selected) .alpy-chip__check { display: inline-block; }
+.alpy-chip--filter:is([aria-pressed="true"], .is-selected) .alpy-chip__lead { display: none; }
+.alpy-chip--filter.alpy-chip--elevated { border: 0; }
+.alpy-chip--filter:is([aria-pressed="true"], .is-selected):is(:disabled, .is-disabled) { background: var(--alpy-state-disabled-container); color: var(--alpy-state-disabled-content); }
+
+/* ---------- Input chip [Input chip 28:53] ----------
+ * <span class="alpy-chip alpy-chip--input"><span class="alpy-chip__label">Austria</span><button class="alpy-chip__remove" aria-label="Remove Austria"><span class="alpy-icon alpy-icon--close"></span></button></span>
+ * Leading: none (start 4), --with-icon (icon 18, start 8), --with-avatar (24 dp avatar, start 4). Selected: .is-selected. */
+.alpy-chip--input { padding: 0 var(--alpy-space-8) 0 var(--alpy-space-4); cursor: default; }
+.alpy-chip--input.alpy-chip--with-icon { padding-left: var(--alpy-space-8); }
+.alpy-chip--input > .alpy-icon { color: var(--md-sys-color-on-surface-variant); }
+.alpy-chip__remove { display: inline-grid; place-items: center; width: var(--alpy-size-icon-xs); height: var(--alpy-size-icon-xs); padding: 0; border: 0; background: none; color: var(--md-sys-color-on-surface-variant); cursor: pointer; position: relative; }
+.alpy-chip__remove::after { content: ""; position: absolute; inset: -15px; } /* 48 dp target */
+.alpy-chip__remove > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-xs); }
+.alpy-chip__avatar { width: var(--alpy-size-icon); height: var(--alpy-size-icon); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); display: inline-grid; place-items: center; overflow: hidden; flex: none; }
+.alpy-chip__avatar > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-xs); }
+.alpy-chip__avatar > img { width: 100%; height: 100%; object-fit: cover; }
+.alpy-chip--input.is-selected { --_bw: 0px; border: 0; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.alpy-chip--input.is-selected > .alpy-chip__remove, .alpy-chip--input.is-selected > .alpy-icon { color: var(--md-sys-color-on-secondary-container); }
+.alpy-chip--input.is-disabled > .alpy-chip__remove, .alpy-chip--input.is-disabled > .alpy-icon { color: var(--alpy-state-disabled-content); }
+
+/* ---------- Info chip [Info chip 28:80] ----------
+ * <span class="alpy-info-chip alpy-info-chip--sun"><span class="alpy-icon alpy-icon--sun"></span>Sun from 11:00</span>
+ * Not interactive. Tones: --sun --shade --live --warning --neutral --could-change. Always icon plus text. */
+.alpy-info-chip {
+  display: inline-flex; align-items: center; gap: var(--alpy-space-6); box-sizing: border-box;
+  height: var(--alpy-size-container-xs); padding: 0 var(--alpy-space-12) 0 var(--alpy-space-8); border-radius: var(--md-sys-shape-corner-small);
+  font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); white-space: nowrap;
+  background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-surface);
+}
+.alpy-info-chip > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-xs); }
+.alpy-info-chip--shade { background: var(--md-sys-color-surface-container-lowest); border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.alpy-info-chip--live { background: var(--alpy-success-container); color: var(--alpy-on-success-container); }
+.alpy-info-chip--warning { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+.alpy-info-chip--neutral { background: var(--md-sys-color-surface-container); }
+.alpy-info-chip--could-change { background: var(--alpy-caution-container); color: var(--alpy-on-caution-container); }
+
+/* ---------- Badge [Badge 141:435] ----------
+ * <span class="alpy-badge"></span> (6 dp dot) · <span class="alpy-badge alpy-badge--large">3</span> · max 4 characters (999+).
+ * Place it on the top end of an icon with .alpy-badge-anchor (position: relative) around the icon. */
+.alpy-badge { display: inline-block; box-sizing: border-box; width: var(--alpy-size-badge-small); height: var(--alpy-size-badge-small); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-error); }
+.alpy-badge--large { width: auto; min-width: var(--alpy-size-badge-large); height: var(--alpy-size-badge-large); padding: 0 var(--alpy-space-4); color: var(--md-sys-color-on-error); font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); text-align: center; }
+.alpy-badge-anchor { position: relative; display: inline-flex; }
+.alpy-badge-anchor > .alpy-badge { position: absolute; top: 0; left: calc(100% - var(--alpy-size-badge-small)); }
+.alpy-badge-anchor > .alpy-badge--large { top: -2px; left: calc(100% - 12px); }
+
+/* ---------- Piste badge [Piste badge 141:478] ----------
+ * <span class="alpy-piste-badge alpy-piste-badge--intermediate" role="img" aria-label="Piste 12, intermediate">12</span>
+ * Difficulty: --easy --intermediate --difficult --route. Sizes: S 20 (default), --m 24, --l 32. Same in Light and Dark. */
+.alpy-piste-badge {
+  --_size: var(--alpy-size-icon-sm);
+  position: relative; display: inline-grid; place-items: center; flex: none; box-sizing: border-box; width: var(--_size); height: var(--_size);
+  border-radius: var(--md-sys-shape-corner-full); background: var(--alpy-piste-blue); color: var(--alpy-on-piste);
+  font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); isolation: isolate;
+}
+.alpy-piste-badge--m { --_size: var(--alpy-size-icon); font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.alpy-piste-badge--l { --_size: var(--alpy-size-icon-lg); font: var(--alpy-type-label-large); letter-spacing: var(--alpy-tracking-label-large); }
+.alpy-piste-badge--intermediate { background: var(--alpy-piste-red); }
+.alpy-piste-badge--difficult { background: var(--alpy-piste-black); box-shadow: 0 0 0 var(--alpy-stroke-piste-outline) var(--alpy-on-piste); }
+.alpy-piste-badge--route { background: none; color: var(--alpy-on-piste-route); }
+.alpy-piste-badge--route::before { content: ""; position: absolute; z-index: -1; width: 70.71%; height: 70.71%; box-sizing: border-box; transform: rotate(45deg); background: var(--alpy-piste-route); border: var(--alpy-stroke-hairline) solid var(--alpy-on-piste-route); }
+
+/* ---------- Piste chip [Piste chip 141:508] ----------
+ * <span class="alpy-piste-chip"><span class="alpy-piste-badge alpy-piste-badge--easy">12</span>Easy</span> */
+.alpy-piste-chip {
+  display: inline-flex; align-items: center; gap: var(--alpy-space-8); box-sizing: border-box;
+  height: var(--alpy-size-container-xs); padding: 0 var(--alpy-space-12) 0 var(--alpy-space-6);
+  border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface);
+  font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   SELECTION
+   Native inputs inside a label; the input is visually hidden but keeps keyboard and screen reader support.
+   Static mockup classes: .is-checked .is-indeterminate .is-error .is-selected .is-pressed .is-hovered .is-focused .is-disabled
+   ========================================================================== */
+.alpy-checkbox, .alpy-radio, .alpy-switch { position: relative; display: inline-grid; place-items: center; flex: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(.alpy-checkbox, .alpy-radio, .alpy-switch) > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+:is(.alpy-checkbox, .alpy-radio):is(.is-focused, :has(> input:focus-visible))::before { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: 2px; }
+.alpy-switch:is(.is-focused, :has(> input:focus-visible)) .alpy-switch__track { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: 2px; }
+:is(.alpy-checkbox, .alpy-radio, .alpy-switch):has(> input:focus-visible):not(*) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: -2px; border-radius: var(--md-sys-shape-corner-full); }
+/* 40 dp round state layer, centred on the control (the switch moves it onto the handle) */
+:is(.alpy-checkbox, .alpy-radio)::before { content: ""; position: absolute; width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); border-radius: var(--md-sys-shape-corner-full); background: var(--_state, transparent); pointer-events: none; }
+:is(.alpy-checkbox, .alpy-radio, .alpy-switch):is(:hover, .is-hovered):not(.is-disabled, :has(> input:disabled)) { --_state: var(--alpy-state-hover-layer); }
+:is(.alpy-checkbox, .alpy-radio, .alpy-switch):is(:active, .is-pressed, .is-focused, :has(> input:focus-visible)):not(.is-disabled, :has(> input:disabled)) { --_state: var(--alpy-state-pressed-layer); }
+:is(.alpy-checkbox, .alpy-radio, .alpy-switch):is(.is-disabled, :has(> input:disabled)) { cursor: default; }
+
+/* ---------- Checkbox [Checkbox 149:364] ----------
+ * <label class="alpy-checkbox"><input type="checkbox"><span class="alpy-checkbox__box"></span></label>
+ * 48 dp target, 18 dp box, 2 dp outline. Checked and indeterminate: secondary. Error (.is-error): error. */
+.alpy-checkbox { width: var(--alpy-size-touch-target); height: var(--alpy-size-touch-target); }
+.alpy-checkbox__box { position: relative; box-sizing: border-box; width: var(--alpy-size-checkbox); height: var(--alpy-size-checkbox); border-radius: var(--alpy-shape-extraextrasmall); border: var(--alpy-stroke-control) solid var(--md-sys-color-on-surface-variant); }
+.alpy-checkbox__box::after { content: ""; position: absolute; inset: calc(var(--alpy-stroke-control) * -1); background: var(--md-sys-color-on-secondary); -webkit-mask: url("assets/icons/check.svg") center / contain no-repeat; mask: url("assets/icons/check.svg") center / contain no-repeat; display: none; }
+.alpy-checkbox:is(.is-checked, .is-indeterminate, :has(> input:checked), :has(> input:indeterminate)) .alpy-checkbox__box { border: 0; background: var(--md-sys-color-secondary); }
+.alpy-checkbox:is(.is-checked, .is-indeterminate, :has(> input:checked), :has(> input:indeterminate)) .alpy-checkbox__box::after { display: block; inset: 0; }
+.alpy-checkbox:is(.is-indeterminate, :has(> input:indeterminate)) .alpy-checkbox__box::after { -webkit-mask-image: url("assets/icons/remove.svg"); mask-image: url("assets/icons/remove.svg"); }
+.alpy-checkbox.is-error .alpy-checkbox__box { border-color: var(--md-sys-color-error); }
+.alpy-checkbox.is-error:is(.is-checked, .is-indeterminate, :has(> input:checked), :has(> input:indeterminate)) .alpy-checkbox__box { background: var(--md-sys-color-error); }
+.alpy-checkbox.is-error .alpy-checkbox__box::after { background: var(--md-sys-color-on-error); }
+.alpy-checkbox:is(.is-disabled, :has(> input:disabled)) .alpy-checkbox__box { border-color: var(--alpy-state-disabled-content); }
+.alpy-checkbox:is(.is-disabled, :has(> input:disabled)):is(.is-checked, .is-indeterminate, :has(> input:checked), :has(> input:indeterminate)) .alpy-checkbox__box { background: var(--alpy-state-disabled-content); }
+.alpy-checkbox:is(.is-disabled, :has(> input:disabled)) .alpy-checkbox__box::after { background: var(--md-sys-color-surface); }
+
+/* ---------- Radio button [Radio button 149:398] ----------
+ * <label class="alpy-radio"><input type="radio" name="unit"><span class="alpy-radio__ring"></span></label>
+ * 20 dp ring, 2 dp outline, 10 dp dot. Selected: secondary. */
+.alpy-radio { width: var(--alpy-size-touch-target); height: var(--alpy-size-touch-target); }
+.alpy-radio__ring { box-sizing: border-box; display: grid; place-items: center; width: var(--alpy-size-icon-sm); height: var(--alpy-size-icon-sm); border-radius: var(--md-sys-shape-corner-full); border: var(--alpy-stroke-control) solid var(--md-sys-color-on-surface-variant); }
+.alpy-radio__ring::after { content: ""; width: var(--alpy-size-radio-dot); height: var(--alpy-size-radio-dot); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-secondary); display: none; }
+.alpy-radio:is(.is-selected, :has(> input:checked)) .alpy-radio__ring { border-color: var(--md-sys-color-secondary); }
+.alpy-radio:is(.is-selected, :has(> input:checked)) .alpy-radio__ring::after { display: block; }
+.alpy-radio:is(.is-disabled, :has(> input:disabled)) .alpy-radio__ring { border-color: var(--alpy-state-disabled-content); }
+.alpy-radio:is(.is-disabled, :has(> input:disabled)) .alpy-radio__ring::after { background: var(--alpy-state-disabled-content); }
+
+/* ---------- Switch [Switch 149:495] ----------
+ * <label class="alpy-switch"><input type="checkbox" role="switch"><span class="alpy-switch__track"><span class="alpy-switch__handle"></span></span></label>
+ * Track 52 x 32 in a 48 dp high target. Handle 16 off, 24 on or with icons (--icons), 28 pressed. */
+.alpy-switch { width: var(--alpy-size-switch-track-width); height: var(--alpy-size-touch-target); }
+.alpy-switch__track { position: relative; box-sizing: border-box; width: var(--alpy-size-switch-track-width); height: var(--alpy-size-container-xs); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-highest); border: var(--alpy-stroke-control) solid var(--md-sys-color-outline); }
+.alpy-switch__handle { --_hs: var(--alpy-size-switch-handle); --_x: 8px; position: absolute; top: calc((var(--alpy-size-container-xs) - var(--_hs)) / 2 - var(--alpy-stroke-control)); left: calc(var(--_x) - var(--alpy-stroke-control)); width: var(--_hs); height: var(--_hs); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-surface-variant); display: grid; place-items: center; transition: left 150ms cubic-bezier(.2, 0, 0, 1), width 100ms, height 100ms, top 100ms; }
+.alpy-switch__handle::before { content: ""; position: absolute; width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); border-radius: var(--md-sys-shape-corner-full); background: var(--_state, transparent); }
+.alpy-switch__handle::after { content: ""; position: relative; width: var(--alpy-size-switch-icon); height: var(--alpy-size-switch-icon); background: var(--md-sys-color-surface-container-highest); -webkit-mask: url("assets/icons/close.svg") center / contain no-repeat; mask: url("assets/icons/close.svg") center / contain no-repeat; display: none; }
+.alpy-switch--icons .alpy-switch__handle { --_hs: var(--alpy-size-switch-handle-selected); --_x: 4px; }
+.alpy-switch--icons .alpy-switch__handle::after { display: block; }
+.alpy-switch:is(.is-selected, :has(> input:checked)) .alpy-switch__track { border: 0; background: var(--md-sys-color-secondary); }
+.alpy-switch:is(.is-selected, :has(> input:checked)) .alpy-switch__handle { --_hs: var(--alpy-size-switch-handle-selected); --_x: 24px; top: calc((var(--alpy-size-container-xs) - var(--_hs)) / 2); left: var(--_x); background: var(--md-sys-color-on-secondary); }
+.alpy-switch:is(.is-selected, :has(> input:checked)) .alpy-switch__handle::after { background: var(--md-sys-color-secondary); -webkit-mask-image: url("assets/icons/check.svg"); mask-image: url("assets/icons/check.svg"); }
+.alpy-switch:is(:active, .is-pressed):not(.is-disabled, :has(> input:disabled)) .alpy-switch__handle { --_hs: var(--alpy-size-switch-handle-pressed); --_x: 2px; }
+.alpy-switch:is(.is-selected, :has(> input:checked)):is(:active, .is-pressed):not(.is-disabled, :has(> input:disabled)) .alpy-switch__handle { --_x: 22px; }
+.alpy-switch:is(.is-disabled, :has(> input:disabled)) .alpy-switch__track { background: var(--alpy-state-disabled-container); border-color: var(--alpy-state-disabled-container); }
+.alpy-switch:is(.is-disabled, :has(> input:disabled)) .alpy-switch__handle { background: var(--alpy-state-disabled-content); }
+.alpy-switch:is(.is-disabled, :has(> input:disabled)):is(.is-selected, :has(> input:checked)) .alpy-switch__handle { background: var(--md-sys-color-surface); }
+
+/* ---------- Slider [Slider 150:714] ----------
+ * <div class="alpy-slider" style="--value: .4" role="slider" aria-valuenow="40" tabindex="0">
+ *   <span class="alpy-slider__active"></span><span class="alpy-slider__handle"><span class="alpy-slider__bubble">40</span></span><span class="alpy-slider__inactive"></span>
+ * </div>
+ * Sizes: XS (default: track 16, handle 4 x 44), --m (track 40, handle 4 x 52, optional inset icon in the active track).
+ * --discrete adds stop dots (<span class="alpy-slider__stops"> with <i></i> per step). --range: see components/selection.md.
+ * Value indicator: add --value-indicator (shown while pressed or dragged in code). Pressed: handle narrows to 2 dp. */
+.alpy-slider {
+  --value: .4; --_track: var(--alpy-size-slider-track-xs); --_handle-h: var(--alpy-size-slider-handle-xs);
+  --_outer: var(--md-sys-shape-corner-small); --_inner: var(--alpy-shape-extraextrasmall); --_end-pad: var(--alpy-space-6);
+  --_handles: 1;
+  position: relative; display: flex; align-items: center; gap: var(--alpy-space-6); width: 100%; height: var(--_handle-h); box-sizing: border-box;
+}
+.alpy-slider--m { --_track: var(--alpy-size-slider-track-m); --_handle-h: var(--alpy-size-slider-handle-m); --_outer: var(--md-sys-shape-corner-medium); --_end-pad: var(--alpy-space-16); }
+.alpy-slider__active, .alpy-slider__inactive, .alpy-slider__inactive-start { box-sizing: border-box; height: var(--_track); display: flex; align-items: center; }
+.alpy-slider__active { flex: 0 0 calc((100% - var(--_handles) * (var(--alpy-size-slider-handle-width) + 2 * var(--alpy-space-6))) * var(--value)); padding-left: var(--alpy-space-8); border-radius: var(--_outer) var(--_inner) var(--_inner) var(--_outer); background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); }
+.alpy-slider__inactive { flex: 1 1 0; justify-content: flex-end; padding-right: var(--_end-pad); border-radius: var(--_inner) var(--_outer) var(--_outer) var(--_inner); background: var(--md-sys-color-secondary-container); }
+.alpy-slider__inactive::after, .alpy-slider__inactive-start::before { content: ""; width: var(--alpy-size-slider-stop); height: var(--alpy-size-slider-stop); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-secondary-container); }
+.alpy-slider__active > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); }
+.alpy-slider__handle { position: relative; flex: none; width: var(--alpy-size-slider-handle-width); height: var(--_handle-h); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-secondary); }
+.alpy-slider:is(:active, .is-pressed) .alpy-slider__handle { width: var(--alpy-size-slider-handle-width-pressed); margin: 0 1px; }
+.alpy-slider__bubble { display: none; position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); box-sizing: border-box; height: var(--alpy-size-slider-value-indicator); padding: 0 var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); font: var(--alpy-type-label-large); letter-spacing: var(--alpy-tracking-label-large); align-items: center; white-space: nowrap; }
+.alpy-slider--value-indicator .alpy-slider__bubble { display: flex; }
+.alpy-slider__stops { position: absolute; left: 0; right: 0; top: calc(50% - var(--alpy-size-slider-stop) / 2); display: flex; justify-content: space-between; padding: 0 var(--_end-pad); pointer-events: none; }
+.alpy-slider__stops > i { width: var(--alpy-size-slider-stop); height: var(--alpy-size-slider-stop); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-secondary-container); }
+.alpy-slider__stops > i.is-active { background: var(--md-sys-color-secondary-container); }
+.alpy-slider__stops > i.is-under { visibility: hidden; }
+.alpy-slider--discrete .alpy-slider__inactive::after { display: none; }
+/* Range: inactive start, handle, active, handle, inactive end. --start and --end as fractions. */
+.alpy-slider--range { --_handles: 2; --start: .21; --end: .68; }
+.alpy-slider--range .alpy-slider__inactive-start { flex: 0 0 calc((100% - 2 * (var(--alpy-size-slider-handle-width) + 2 * var(--alpy-space-6))) * var(--start)); padding-left: var(--_end-pad); border-radius: var(--_outer) var(--_inner) var(--_inner) var(--_outer); background: var(--md-sys-color-secondary-container); }
+.alpy-slider--range .alpy-slider__active { flex-basis: calc((100% - 2 * (var(--alpy-size-slider-handle-width) + 2 * var(--alpy-space-6))) * (var(--end) - var(--start))); padding-left: 0; border-radius: var(--_inner); }
+.alpy-slider:is(.is-disabled, [aria-disabled="true"]) :is(.alpy-slider__active, .alpy-slider__handle) { background: var(--alpy-state-disabled-content); }
+.alpy-slider:is(.is-disabled, [aria-disabled="true"]) :is(.alpy-slider__inactive, .alpy-slider__inactive-start) { background: var(--alpy-state-disabled-container); }
+.alpy-slider:is(.is-disabled, [aria-disabled="true"]) :is(.alpy-slider__inactive, .alpy-slider__inactive-start)::after,
+.alpy-slider:is(.is-disabled, [aria-disabled="true"]) .alpy-slider__inactive-start::before,
+.alpy-slider:is(.is-disabled, [aria-disabled="true"]) .alpy-slider__stops > i { background: var(--alpy-state-disabled-content); }
+.alpy-slider:is(.is-disabled, [aria-disabled="true"]) .alpy-slider__stops > i.is-active { background: var(--md-sys-color-surface); }
+
+
+/* ==========================================================================
+   TEXT INPUTS
+   ========================================================================== */
+
+/* ---------- Text field [Text field 153:528] and Dropdown field [Dropdown field 153:680] ----------
+ * <div class="alpy-text-field">                                   (--outlined; states .is-focused .is-error .is-disabled; .is-filled for mockups)
+ *   <label class="alpy-text-field__field">
+ *     <span class="alpy-text-field__content">
+ *       <span class="alpy-text-field__label">Where are you staying?</span>
+ *       <span class="alpy-text-field__row"><input class="alpy-text-field__input" placeholder="Village or hotel"></span>
+ *     </span>
+ *     <span class="alpy-icon alpy-icon--error alpy-text-field__error-icon"></span>
+ *   </label>
+ *   <div class="alpy-text-field__supporting"><span>Supporting text</span></div>
+ * </div>
+ * The label floats (Body/Large to Body/Small) when the field is focused or has a value. Optional: leading or trailing
+ * .alpy-icon inside the field, .alpy-text-field__affix (prefix €, suffix cm) inside the row, .alpy-text-field__counter.
+ * Dropdown: add --dropdown and .is-filled, a trailing alpy-icon--arrow-drop-down (arrow-drop-up when .is-expanded). */
+.alpy-text-field {
+  --_line: var(--md-sys-color-on-surface-variant); --_lw: var(--alpy-stroke-hairline); --_label: var(--md-sys-color-on-surface-variant);
+  display: inline-flex; flex-direction: column; min-width: var(--alpy-size-text-field-min-width); font-family: var(--alpy-font);
+}
+.alpy-text-field__field {
+  position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-12);
+  height: var(--alpy-size-container-m); padding: 0 var(--alpy-space-12);
+  border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0 0;
+  background: var(--md-sys-color-surface-container); box-shadow: inset 0 calc(var(--_lw) * -1) 0 0 var(--_line); cursor: text;
+}
+.alpy-text-field__field > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); color: var(--md-sys-color-on-surface-variant); }
+.alpy-text-field__content { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--alpy-space-4); }
+.alpy-text-field__label { color: var(--_label); font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); white-space: nowrap; }
+.alpy-text-field__row { display: none; align-items: center; gap: var(--alpy-space-2); font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); color: var(--md-sys-color-on-surface); }
+.alpy-text-field__input { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; caret-color: var(--alpy-focus-indicator); }
+.alpy-text-field__input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+.alpy-text-field__affix { color: var(--md-sys-color-on-surface-variant); }
+.alpy-text-field__supporting { box-sizing: border-box; display: flex; justify-content: space-between; gap: var(--alpy-space-16); padding: var(--alpy-space-4) var(--alpy-space-16) 0; color: var(--md-sys-color-on-surface-variant); font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); }
+.alpy-text-field__error-icon { display: none; }
+/* floating label: focused or filled */
+.alpy-text-field:is(.is-filled, .is-focused, :focus-within, :has(.alpy-text-field__input:not(:placeholder-shown))) .alpy-text-field__label { font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); }
+.alpy-text-field:is(.is-filled, .is-focused, :focus-within, :has(.alpy-text-field__input:not(:placeholder-shown))) .alpy-text-field__row { display: flex; }
+.alpy-text-field:is(.is-focused, .is-expanded, :focus-within) { --_line: var(--alpy-focus-indicator); --_lw: var(--alpy-stroke-indicator); --_label: var(--alpy-focus-indicator); }
+.alpy-text-field.is-error { --_line: var(--md-sys-color-error); --_lw: var(--alpy-stroke-hairline); --_label: var(--md-sys-color-error); }
+.alpy-text-field.is-error .alpy-text-field__supporting > :first-child { color: var(--md-sys-color-error); }
+.alpy-text-field.is-error .alpy-text-field__error-icon { display: inline-block; color: var(--md-sys-color-error); }
+.alpy-text-field.is-error .alpy-text-field__field > .alpy-icon:not(.alpy-text-field__error-icon):last-child { display: none; }
+.alpy-text-field.is-error.alpy-text-field--dropdown .alpy-text-field__field > .alpy-icon { display: inline-block; color: var(--md-sys-color-error); }
+.alpy-text-field.is-disabled { --_line: var(--alpy-state-disabled-content); --_label: var(--alpy-state-disabled-content); pointer-events: none; }
+.alpy-text-field.is-disabled .alpy-text-field__field { background: var(--alpy-state-disabled-container); }
+.alpy-text-field.is-disabled :is(.alpy-text-field__row, .alpy-text-field__affix, .alpy-text-field__supporting, .alpy-text-field__field > .alpy-icon) { color: var(--alpy-state-disabled-content); }
+/* Outlined: white field, 1 dp outline (2 dp focus), the floating label sits in a notch on the outline */
+.alpy-text-field--outlined { --_line: var(--md-sys-color-outline); }
+.alpy-text-field--outlined .alpy-text-field__field { border-radius: var(--md-sys-shape-corner-extra-small); background: var(--md-sys-color-surface-container-lowest); box-shadow: inset 0 0 0 var(--_lw) var(--_line); padding: 0 calc(var(--alpy-space-12) + var(--_lw)); }
+.alpy-text-field--outlined.is-disabled { --_line: var(--alpy-state-disabled-container); }
+.alpy-text-field--outlined.is-disabled .alpy-text-field__field { background: var(--md-sys-color-surface-container-lowest); }
+.alpy-text-field--outlined:is(.is-filled, .is-focused, :focus-within, :has(.alpy-text-field__input:not(:placeholder-shown))) .alpy-text-field__label {
+  position: absolute; left: var(--alpy-space-12); top: calc(var(--alpy-space-8) * -1); padding: 0 var(--alpy-space-4); background: var(--md-sys-color-surface-container-lowest);
+}
+.alpy-text-field--dropdown .alpy-text-field__field { cursor: pointer; }
+
+/* ---------- Search bar [Search bar 30:350] ----------
+ * <div class="alpy-search-bar" role="search"><span class="alpy-icon alpy-icon--search"></span><input class="alpy-search-bar__input" placeholder="Search resorts or towns"></div>
+ * Optional trailing: an Icon button (S) or <span class="alpy-search-bar__avatar"> (30 dp). With a trailing item the end padding is 4. */
+.alpy-search-bar {
+  --_state: transparent;
+  position: relative; isolation: isolate; box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-12);
+  height: var(--alpy-size-container-m); padding: 0 var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-2); color: var(--md-sys-color-on-surface);
+  font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large);
+}
+.alpy-search-bar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--_state); z-index: -1; pointer-events: none; }
+.alpy-search-bar:is(:hover, .is-hovered) { --_state: var(--alpy-state-hover-layer); }
+.alpy-search-bar.is-pressed { --_state: var(--alpy-state-pressed-layer); }
+.alpy-search-bar:has(> :last-child:is(.alpy-icon-button, .alpy-search-bar__avatar)) { padding-right: var(--alpy-space-4); }
+.alpy-search-bar__input, .alpy-search-bar__placeholder { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; caret-color: var(--alpy-focus-indicator); }
+.alpy-search-bar__placeholder, .alpy-search-bar__input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+.alpy-search-bar:has(.alpy-search-bar__input:focus-visible) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: 2px; }
+.alpy-search-bar__avatar { width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); display: grid; place-items: center; flex: none; }
+.alpy-search-bar__avatar > span, .alpy-search-bar__avatar > img { width: var(--alpy-size-search-avatar); height: var(--alpy-size-search-avatar); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); display: grid; place-items: center; object-fit: cover; }
+.alpy-search-bar__avatar .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); }
+
+/* ---------- Search view [Search view 155:448] ----------
+ * <div class="alpy-search-view">                      (--docked on wide screens)
+ *   <div class="alpy-search-view__header"><button class="alpy-icon-button" aria-label="Back">…</button><input class="alpy-search-view__input" value="Hoch"><button class="alpy-icon-button" aria-label="Clear">…</button></div>
+ *   <div class="alpy-search-view__results"> List items </div>
+ * </div> */
+.alpy-search-view { display: flex; flex-direction: column; width: 100%; background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); }
+.alpy-search-view__header { box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-4); height: var(--alpy-size-search-view-header); padding: 0 var(--alpy-space-4); border-bottom: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline); }
+.alpy-search-view__input { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--md-sys-color-on-surface); font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); caret-color: var(--alpy-focus-indicator); }
+.alpy-search-view__results { padding: var(--alpy-space-8) 0; }
+.alpy-search-view--docked { border-radius: var(--md-sys-shape-corner-extra-large); box-shadow: var(--alpy-elevation-2); overflow: hidden; }
+.alpy-search-view--docked .alpy-search-view__header { height: var(--alpy-size-container-m); }
+
+
+/* ==========================================================================
+   FEEDBACK
+   ========================================================================== */
+
+/* ---------- Snackbar [Snackbar 161:284] ----------
+ * <div class="alpy-snackbar" role="status"><span class="alpy-snackbar__message">Plan shared with your group</span><button class="alpy-snackbar__action">Undo</button></div>
+ * --two-lines for a two-line message. Optional close: an Icon button with alpy-icon--close. Max width 600. */
+.alpy-snackbar {
+  box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-8);
+  min-height: var(--alpy-size-snackbar-single-line); max-width: var(--alpy-size-snackbar-max-width); padding: var(--alpy-space-4) var(--alpy-space-8) var(--alpy-space-4) var(--alpy-space-16);
+  border-radius: var(--md-sys-shape-corner-extra-small); background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); box-shadow: var(--alpy-elevation-4);
+}
+.alpy-snackbar--two-lines { min-height: var(--alpy-size-snackbar-two-lines); }
+.alpy-snackbar__message { flex: 1 1 auto; min-width: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.alpy-snackbar--two-lines .alpy-snackbar__message { -webkit-line-clamp: 2; }
+.alpy-snackbar__action { flex: none; height: var(--alpy-size-container-s); padding: 0 var(--alpy-space-12); border: 0; border-radius: var(--md-sys-shape-corner-full); background: none; color: var(--md-sys-color-inverse-primary); font: var(--alpy-type-label-large); letter-spacing: var(--alpy-tracking-label-large); cursor: pointer; }
+.alpy-snackbar > .alpy-icon-button { color: var(--md-sys-color-inverse-on-surface); }
+
+/* ---------- Tooltip [Tooltip 161:299] ----------
+ * Plain: <span class="alpy-tooltip" role="tooltip">Sun from 10:40 to 15:10</span>
+ * Rich:  <div class="alpy-tooltip alpy-tooltip--rich"><span class="alpy-tooltip__title">Why Penken first</span><p class="alpy-tooltip__body">…</p><div class="alpy-tooltip__actions"><button class="alpy-button alpy-button--text">Got it</button></div></div> */
+.alpy-tooltip { box-sizing: border-box; display: inline-flex; align-items: center; min-height: var(--alpy-size-tooltip-plain-min-height); max-width: var(--alpy-size-tooltip-plain-max-width); padding: var(--alpy-space-4) var(--alpy-space-8); border-radius: var(--md-sys-shape-corner-extra-small); background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface); font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); }
+.alpy-tooltip--rich { display: flex; flex-direction: column; align-items: stretch; gap: var(--alpy-space-4); max-width: var(--alpy-size-tooltip-rich-max-width); padding: var(--alpy-space-12) var(--alpy-space-16) var(--alpy-space-8); border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); box-shadow: var(--alpy-elevation-2); }
+.alpy-tooltip__title { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); }
+.alpy-tooltip__body { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface-variant); }
+.alpy-tooltip__actions { display: flex; padding-top: var(--alpy-space-4); }
+
+/* ---------- Progress indicator [Progress indicator 161:314] ----------
+ * Linear: <div class="alpy-progress" role="progressbar" aria-valuenow="60" style="--value: .6"></div>
+ *   indeterminate: <div class="alpy-progress alpy-progress--indeterminate" role="progressbar"><i></i><i></i><i></i><i></i></div> (animate in code)
+ * Circular: <div class="alpy-progress-circular" role="progressbar" style="--value: .6"></div>           (--indeterminate)
+ * Secondary on secondaryContainer; primary only when it belongs to the main action (--primary). */
+.alpy-progress { --value: .6; --_c: var(--md-sys-color-secondary); --_t: var(--md-sys-color-secondary-container); position: relative; height: var(--alpy-size-progress-track); display: flex; gap: var(--alpy-space-4); }
+.alpy-progress::before { content: ""; flex: 0 0 calc((100% - var(--alpy-space-4)) * var(--value)); border-radius: var(--md-sys-shape-corner-full); background: var(--_c); }
+.alpy-progress::after { content: ""; flex: 1 1 0; border-radius: var(--md-sys-shape-corner-full); background: radial-gradient(circle at calc(100% - 2px) 50%, var(--_c) 1.9px, transparent 2.1px), var(--_t); }
+.alpy-progress--indeterminate::before, .alpy-progress--indeterminate::after { display: none; }
+.alpy-progress--indeterminate > i { flex: 96 1 0; border-radius: var(--md-sys-shape-corner-full); background: var(--_c); }
+.alpy-progress--indeterminate > i:nth-child(2) { flex-grow: 60; background: var(--_t); }
+.alpy-progress--indeterminate > i:nth-child(3) { flex-grow: 48; }
+.alpy-progress--indeterminate > i:nth-child(4) { flex-grow: 24; background: var(--_t); }
+.alpy-progress-circular { --value: .6; --_c: var(--md-sys-color-secondary); --_t: var(--md-sys-color-secondary-container); --_a: calc(var(--value) * 360deg);
+  width: var(--alpy-size-progress-circular); height: var(--alpy-size-progress-circular); border-radius: 50%;
+  background: conic-gradient(var(--_c) 0 var(--_a), transparent var(--_a) calc(var(--_a) + 14deg), var(--_t) calc(var(--_a) + 14deg) 346deg, transparent 346deg);
+  -webkit-mask: radial-gradient(circle, transparent calc(50% - var(--alpy-size-progress-track)), #000 calc(50% - var(--alpy-size-progress-track) + .5px)); mask: radial-gradient(circle, transparent calc(50% - var(--alpy-size-progress-track)), #000 calc(50% - var(--alpy-size-progress-track) + .5px)); }
+.alpy-progress-circular--indeterminate { background: conic-gradient(transparent 0 17deg, var(--_c) 17deg 118deg, transparent 118deg); animation: alpy-spin 1.2s linear infinite; }
+:is(.alpy-progress, .alpy-progress-circular).alpy-progress--primary { --_c: var(--md-sys-color-primary); --_t: var(--md-sys-color-primary-container); }
+@keyframes alpy-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Loading indicator [Loading indicator 161:319] ----------
+ * <span class="alpy-loading" role="progressbar" aria-label="Loading"></span>   (--contained on top of content, pull to refresh) */
+.alpy-loading { display: inline-grid; place-items: center; width: var(--alpy-size-loading-indicator); height: var(--alpy-size-loading-indicator); border-radius: var(--md-sys-shape-corner-full); }
+.alpy-loading::before { content: ""; width: var(--alpy-size-loading-indicator-shape); height: var(--alpy-size-loading-indicator-shape); background: var(--md-sys-color-secondary); -webkit-mask: url("assets/shapes/loading-indicator.svg") center / contain no-repeat; mask: url("assets/shapes/loading-indicator.svg") center / contain no-repeat; animation: alpy-spin 2s linear infinite; }
+.alpy-loading--contained { background: var(--md-sys-color-secondary-container); }
+.alpy-loading--contained::before { background: var(--md-sys-color-on-secondary-container); }
+@media (prefers-reduced-motion: reduce) { .alpy-loading::before, .alpy-progress-circular--indeterminate { animation: none; } }
+
+/* ---------- Skeleton [Skeleton 161:332] ----------
+ * <span class="alpy-skeleton" style="width:240px"></span> (line) · --block · --avatar · <div class="alpy-skeleton-card">…</div> */
+.alpy-skeleton { display: block; width: 240px; height: var(--alpy-size-skeleton-line); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-high); position: relative; overflow: hidden; }
+.alpy-skeleton--block { height: 120px; border-radius: var(--md-sys-shape-corner-medium); }
+.alpy-skeleton--avatar { width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); flex: none; }
+.alpy-skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 55%, transparent), transparent); animation: alpy-shimmer 1.5s ease-in-out infinite; }
+@keyframes alpy-shimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .alpy-skeleton::after { animation: none; display: none; } }
+.alpy-skeleton-card { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--alpy-space-12); width: 358px; padding: var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-1); }
+.alpy-skeleton-card__header { display: flex; align-items: center; gap: var(--alpy-space-12); }
+.alpy-skeleton-card__lines { display: flex; flex-direction: column; gap: var(--alpy-space-8); }
+
+/* ---------- Menu [Menu 162:546] and Menu item [Menu item 162:449] ----------
+ * <div class="alpy-menu" role="menu">
+ *   <button class="alpy-menu-item" role="menuitem"><span class="alpy-icon alpy-icon--share"></span><span class="alpy-menu-item__label">Share plan</span></button>
+ * </div>
+ * Item: .is-selected (check at the end: <span class="alpy-icon alpy-icon--check alpy-menu-item__check">), trailing text <span class="alpy-menu-item__trailing">,
+ * divider below: <hr class="alpy-menu__divider">. Vertical (grouped) menu: <div class="alpy-menu alpy-menu--vertical"><div class="alpy-menu__group">…</div>…</div>. */
+.alpy-menu { box-sizing: border-box; display: flex; flex-direction: column; min-width: var(--alpy-size-menu-min-width); max-width: var(--alpy-size-menu-max-width); width: 224px; padding: var(--alpy-space-8) 0; border-radius: var(--md-sys-shape-corner-extra-small); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-2); }
+.alpy-menu--vertical { padding: 0; gap: 2px; border-radius: 0; background: none; box-shadow: none; }
+.alpy-menu__group { display: flex; flex-direction: column; padding: var(--alpy-space-4); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-2); overflow: hidden; }
+.alpy-menu__divider { margin: var(--alpy-space-8) 0; border: 0; height: var(--alpy-stroke-hairline); background: var(--md-sys-color-outline-variant); }
+.alpy-menu-item {
+  box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-12); width: 100%; min-height: var(--alpy-size-touch-target); padding: 0 var(--alpy-space-12);
+  border-radius: 0; text-align: left; color: var(--md-sys-color-on-surface); font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large);
+}
+.alpy-menu-item > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); color: var(--md-sys-color-on-surface-variant); }
+.alpy-menu-item__label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alpy-menu-item__trailing { flex: none; color: var(--md-sys-color-on-surface-variant); font: var(--alpy-type-label-large); letter-spacing: var(--alpy-tracking-label-large); }
+.alpy-menu-item__check { display: none; }
+.alpy-menu__group > .alpy-menu-item { border-radius: var(--md-sys-shape-corner-extra-small); }
+.alpy-menu__group > .alpy-menu-item:first-child { border-top-left-radius: var(--md-sys-shape-corner-medium); border-top-right-radius: var(--md-sys-shape-corner-medium); }
+.alpy-menu__group > .alpy-menu-item:last-child { border-bottom-left-radius: var(--md-sys-shape-corner-medium); border-bottom-right-radius: var(--md-sys-shape-corner-medium); }
+.alpy-menu-item:is(.is-selected, [aria-checked="true"]) { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.alpy-menu-item:is(.is-selected, [aria-checked="true"]) > :is(.alpy-icon, .alpy-menu-item__trailing) { color: var(--md-sys-color-on-secondary-container); }
+.alpy-menu-item:is(.is-selected, [aria-checked="true"]) > .alpy-menu-item__check { display: inline-block; }
+.alpy-menu-item:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: calc(var(--alpy-stroke-focus) * -1); }
+.alpy-menu-item:is(:disabled, .is-disabled) { cursor: default; color: var(--alpy-state-disabled-content); }
+.alpy-menu-item:is(:disabled, .is-disabled) > :is(.alpy-icon, .alpy-menu-item__trailing) { color: var(--alpy-state-disabled-content); }
+.alpy-menu-item:is(:disabled, .is-disabled):is(.is-selected, [aria-checked="true"]) { background: var(--alpy-state-disabled-container); }
+
+/* ---------- Dialog [Dialog 164:449] ----------
+ * <div class="alpy-dialog" role="dialog" aria-labelledby="t"><h2 class="alpy-dialog__headline" id="t">Turn on the evening brief?</h2><p class="alpy-dialog__body">…</p>
+ *   <div class="alpy-dialog__actions"><button class="alpy-button alpy-button--text">Not now</button><button class="alpy-button">Turn on</button></div></div>
+ * --icon: <span class="alpy-icon alpy-icon--notifications"></span> first, centred headline. Full-screen: see components/feedback.md. Scrim: .alpy-scrim. */
+.alpy-dialog { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--alpy-space-16); width: 312px; min-width: var(--alpy-size-dialog-min-width); max-width: var(--alpy-size-dialog-max-width); padding: var(--alpy-space-24); border-radius: var(--md-sys-shape-corner-extra-large); background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); box-shadow: var(--alpy-elevation-4); }
+.alpy-dialog__headline { margin: 0; font: var(--alpy-type-headline-small); letter-spacing: var(--alpy-tracking-headline-small); color: var(--md-sys-color-on-surface); }
+.alpy-dialog__body { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface-variant); }
+.alpy-dialog__actions { display: flex; justify-content: flex-end; gap: var(--alpy-space-8); padding-top: var(--alpy-space-8); }
+.alpy-dialog--icon { align-items: center; }
+.alpy-dialog--icon > .alpy-icon { color: var(--md-sys-color-secondary); }
+.alpy-dialog--icon .alpy-dialog__headline { text-align: center; }
+.alpy-dialog--icon > :is(.alpy-dialog__body, .alpy-dialog__actions) { align-self: stretch; }
+.alpy-dialog-fullscreen { display: flex; flex-direction: column; width: 100%; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); }
+.alpy-dialog-fullscreen__header { box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-8); min-height: var(--alpy-size-top-app-bar); padding: 0 var(--alpy-space-8) 0 var(--alpy-space-12); }
+.alpy-dialog-fullscreen__title { flex: 1 1 auto; margin: 0; font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); color: var(--alpy-title); }
+.alpy-dialog-fullscreen__content { display: flex; flex-direction: column; gap: var(--alpy-space-16); padding: var(--alpy-space-8) var(--alpy-space-16) var(--alpy-space-16); }
+.alpy-scrim { background: var(--md-sys-color-scrim); }
+
+/* ---------- Bottom sheet [Bottom sheet 164:651] ----------
+ * <section class="alpy-bottom-sheet"><div class="alpy-bottom-sheet__handle"></div>
+ *   <header class="alpy-bottom-sheet__header"><h2 class="alpy-bottom-sheet__title">Mayrhofen · Penken</h2> Freshness line </header>
+ *   <div class="alpy-bottom-sheet__content"> List items </div></section>
+ * Standard (default, Elevation/3 upward) or --modal (Elevation/4, over .alpy-scrim). Peek height 112. Top corners 28. */
+.alpy-bottom-sheet { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; max-width: var(--alpy-size-sheet-max-width); border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); box-shadow: var(--alpy-elevation-3); overflow: hidden; }
+.alpy-bottom-sheet--modal { box-shadow: var(--alpy-elevation-4); }
+.alpy-bottom-sheet--peek { height: 112px; }
+.alpy-bottom-sheet__handle { flex: none; height: var(--alpy-size-touch-target); display: grid; place-items: center; }
+.alpy-bottom-sheet__handle::before { content: ""; width: var(--alpy-size-drag-handle-width); height: var(--alpy-size-drag-handle-height); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-surface-variant); }
+.alpy-bottom-sheet__header { display: flex; flex-direction: column; gap: var(--alpy-space-4); padding: 0 var(--alpy-space-16) var(--alpy-space-8); }
+.alpy-bottom-sheet__title { margin: 0; font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); color: var(--alpy-title); }
+.alpy-bottom-sheet__content { display: flex; flex-direction: column; }
+
+/* ---------- Data state banner [Data state banner 165:581] ----------
+ * <div class="alpy-data-banner alpy-data-banner--degraded" role="status"><span class="alpy-icon alpy-icon--warning"></span>
+ *   <p class="alpy-data-banner__message">Hochzillertal's lift page hasn't answered since 06:10…</p><button class="alpy-data-banner__action">Retry</button></div>
+ * Status: --degraded (warning icon) --fallback (info) --broken (cloud_off) --could-change (help) --offline (wifi_off). Healthy: no banner. */
+.alpy-data-banner { --_c: var(--alpy-on-caution-container); box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-12); min-height: var(--alpy-size-touch-target); padding: var(--alpy-space-4) var(--alpy-space-8) var(--alpy-space-4) var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-medium); background: var(--alpy-caution-container); color: var(--_c); }
+.alpy-data-banner > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); }
+.alpy-data-banner__message { flex: 1 1 auto; margin: 0; padding: var(--alpy-space-8) 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.alpy-data-banner__action { flex: none; height: var(--alpy-size-container-s); padding: 0 var(--alpy-space-12); border: 0; border-radius: var(--md-sys-shape-corner-full); background: none; color: var(--_c); font: var(--alpy-type-label-large); letter-spacing: var(--alpy-tracking-label-large); cursor: pointer; }
+.alpy-data-banner--fallback { --_c: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface-container); }
+.alpy-data-banner--fallback > .alpy-icon { color: var(--md-sys-color-on-surface-variant); }
+.alpy-data-banner--broken { --_c: var(--md-sys-color-on-error-container); background: var(--md-sys-color-error-container); }
+.alpy-data-banner--offline { --_c: var(--md-sys-color-inverse-on-surface); background: var(--md-sys-color-inverse-surface); }
+
+/* ---------- Empty state [Empty state 165:709] ----------
+ * <div class="alpy-empty-state"><img src="assets/illustrations/spot-no-results-light.svg" alt="" width="240" height="180">
+ *   <div class="alpy-empty-state__text"><h3 class="alpy-empty-state__headline">No matches for Kitzbühl</h3><p class="alpy-empty-state__body">…</p></div>
+ *   <button class="alpy-button alpy-button--outlined">Clear search</button></div>
+ * In Dark use the -dark spot file. */
+.alpy-empty-state { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: var(--alpy-space-16); width: 320px; padding: var(--alpy-space-24); text-align: center; }
+.alpy-empty-state > img { width: 240px; height: 180px; }
+.alpy-empty-state__text { display: flex; flex-direction: column; gap: var(--alpy-space-8); }
+.alpy-empty-state__headline { margin: 0; font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); color: var(--alpy-title); }
+.alpy-empty-state__body { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+
+
+/* ==========================================================================
+   LISTS AND CARDS
+   ========================================================================== */
+
+/* ---------- List item [List item 32:116] ----------
+ * <div class="alpy-list-item">                                   (--two, --three; --interactive for a tappable row; --segmented)
+ *   <span class="alpy-icon alpy-icon--lift"></span>               leading slot: icon 24, .alpy-list-item__avatar 40, .alpy-list-item__image 56, Checkbox or Radio
+ *   <div class="alpy-list-item__text"><span class="alpy-list-item__overline">…</span><span class="alpy-list-item__headline">Panoramabahn</span><span class="alpy-list-item__supporting">Gondola · opens 08:30</span></div>
+ *   <span class="alpy-list-item__trailing-text">08:30</span>        trailing slot: text, icon (chevron_right), Switch or Checkbox
+ * </div>
+ * Rows 56 / 72 / 88. Standard rows carry an inset divider (omit with --no-divider); segmented rows sit in .alpy-list--segmented. */
+.alpy-list-item {
+  position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-16); width: 100%;
+  min-height: var(--alpy-size-container-m); padding: var(--alpy-space-8) var(--alpy-space-16);
+  background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); text-align: left;
+}
+.alpy-list-item--two { min-height: var(--alpy-size-list-item-two-line); }
+.alpy-list-item--three { min-height: var(--alpy-size-list-item-three-line); padding-top: var(--alpy-space-12); padding-bottom: var(--alpy-space-12); align-items: flex-start; }
+.alpy-list-item::after { content: ""; position: absolute; left: var(--alpy-space-16); right: 0; bottom: 0; height: var(--alpy-stroke-hairline); background: var(--md-sys-color-outline-variant); }
+.alpy-list-item:is(.alpy-list-item--no-divider, :last-child)::after, .alpy-list--segmented .alpy-list-item::after, .alpy-bottom-sheet__content .alpy-list-item::after { display: none; }
+.alpy-list-item > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); color: var(--md-sys-color-on-surface-variant); }
+.alpy-list-item__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.alpy-list-item__overline { color: var(--md-sys-color-on-surface-variant); font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alpy-list-item__headline { font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alpy-list-item__supporting { color: var(--alpy-on-surface-secondary); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alpy-list-item--three .alpy-list-item__supporting { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.alpy-list-item__trailing-text { flex: none; color: var(--md-sys-color-on-surface-variant); font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); }
+.alpy-list-item__avatar { flex: none; width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); display: grid; place-items: center; overflow: hidden; }
+.alpy-list-item__image { flex: none; width: var(--alpy-size-container-m); height: var(--alpy-size-container-m); border-radius: var(--md-sys-shape-corner-small); background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); display: grid; place-items: center; overflow: hidden; object-fit: cover; }
+.alpy-list-item > :is(.alpy-checkbox, .alpy-radio) { margin: -12px; }
+.alpy-list-item--interactive { cursor: pointer; }
+.alpy-list-item:is(.is-disabled) { color: var(--alpy-state-disabled-content); }
+.alpy-list-item.is-disabled :is(.alpy-list-item__supporting, .alpy-list-item__overline, .alpy-list-item__trailing-text, > .alpy-icon) { color: var(--alpy-state-disabled-content); }
+.alpy-list--segmented { display: flex; flex-direction: column; gap: 2px; }
+.alpy-list--segmented > .alpy-list-item { border-radius: var(--md-sys-shape-corner-extra-small); }
+.alpy-list--segmented > .alpy-list-item:first-child { border-top-left-radius: var(--md-sys-shape-corner-large); border-top-right-radius: var(--md-sys-shape-corner-large); }
+.alpy-list--segmented > .alpy-list-item:last-child { border-bottom-left-radius: var(--md-sys-shape-corner-large); border-bottom-right-radius: var(--md-sys-shape-corner-large); }
+
+/* ---------- Divider [Divider 173:394] ----------
+ * <hr class="alpy-divider">  --inset (16 start) --middle (16 both sides) --vertical */
+.alpy-divider { box-sizing: content-box; height: var(--alpy-stroke-hairline); margin: 0; border: 0; background: var(--md-sys-color-outline-variant); background-clip: content-box; }
+.alpy-divider--inset { padding-left: var(--alpy-space-16); }
+.alpy-divider--middle { padding: 0 var(--alpy-space-16); }
+.alpy-divider--vertical { width: var(--alpy-stroke-hairline); height: 48px; padding: 0; align-self: stretch; }
+
+/* ---------- Card [Card 32:37] ----------
+ * <article class="alpy-card">                                    (--elevated default float look, --filled, --outlined, --splash)
+ *   [<div class="alpy-card__media"><img …></div>]                 160 high, full bleed
+ *   <div class="alpy-card__content"><h3 class="alpy-card__title">Hochzillertal</h3><p class="alpy-card__body">…</p>
+ *     [<div class="alpy-card__actions"><button class="alpy-button alpy-button--text">…</button><button class="alpy-button">…</button></div>]</div>
+ * </article>
+ * Radius and padding 16. One Filled main action plus an optional Text button; no Outlined or tonal buttons in cards. */
+.alpy-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--md-sys-shape-corner-large); background: var(--alpy-surface-float); border: var(--alpy-stroke-hairline) solid var(--alpy-outline-float); box-shadow: var(--alpy-elevation-float); color: var(--md-sys-color-on-surface); isolation: isolate; }
+.alpy-card--filled { background: var(--md-sys-color-surface-container); border: 0; box-shadow: none; }
+.alpy-card--outlined { background: var(--md-sys-color-surface-container-lowest); border-color: var(--md-sys-color-outline-variant); box-shadow: none; }
+.alpy-card--splash { background: var(--md-sys-color-surface-container-lowest); border: 0; box-shadow: var(--alpy-elevation-1); }
+.alpy-card--splash::before, .alpy-card--splash::after, .alpy-promo-card::before, .alpy-promo-card::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(48px); pointer-events: none; }
+.alpy-card--splash::before, .alpy-promo-card::before { left: 200px; top: 60px; width: 260px; height: 220px; background: var(--alpy-ice); }
+.alpy-card--splash::after, .alpy-promo-card::after { left: -60px; top: -70px; width: 220px; height: 180px; background: var(--md-sys-color-tertiary-container); }
+.alpy-card__media { height: var(--alpy-size-card-media); display: grid; place-items: center; overflow: hidden; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); }
+.alpy-card__media > img { width: 100%; height: 100%; object-fit: cover; }
+.alpy-card__media--illustration { background: none; }
+.alpy-card__media--illustration > img { width: auto; height: 100%; object-fit: contain; }
+.alpy-card__media > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-lg); }
+.alpy-card__content { display: flex; flex-direction: column; gap: var(--alpy-space-8); padding: var(--alpy-space-16); }
+.alpy-card__title { margin: 0; color: var(--alpy-title); font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }
+.alpy-card__body { margin: 0; color: var(--alpy-on-surface-secondary); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.alpy-card__actions { display: flex; gap: var(--alpy-space-8); }
+
+/* ---------- Promo card [Promo card 32:38] ----------
+ * <article class="alpy-promo-card"><img class="alpy-promo-card__art" src="assets/weather/light/d_100.svg" alt=""><span class="alpy-promo-card__eyebrow">New · Morning update</span>
+ *   <h3 class="alpy-promo-card__title">Every ski morning at 06:30</h3><p class="alpy-promo-card__body">…</p><button class="alpy-button alpy-button--text">Understood</button></article> */
+.alpy-promo-card { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-8); padding: 20px 20px var(--alpy-space-12); border-radius: var(--md-sys-shape-corner-extra-large); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-2); }
+.alpy-promo-card__art { position: absolute; right: 20px; top: 16px; width: 56px; height: 56px; } /* the weather SVG carries its own glass shadow */
+.alpy-promo-card__eyebrow { color: var(--alpy-eyebrow); font: var(--alpy-type-brand-eyebrow); letter-spacing: var(--alpy-tracking-brand-eyebrow); text-transform: uppercase; }
+.alpy-promo-card__title { margin: 0; max-width: 240px; color: var(--alpy-title); font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); }
+.alpy-promo-card__body { margin: 0; color: var(--alpy-on-surface-secondary); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+
+/* ---------- Expandable section [Expandable section 176:338] ----------
+ * <details class="alpy-expandable"><summary class="alpy-expandable__header"><span class="alpy-expandable__title">Opening hours</span><span class="alpy-icon alpy-icon--expand-more"></span></summary>
+ *   <div class="alpy-expandable__content">Lifts 08:30 to 16:30. Last run to the valley 16:45.</div></details> */
+.alpy-expandable { border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); }
+.alpy-expandable__header { box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-16); min-height: var(--alpy-size-container-m); padding: var(--alpy-space-8) var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-large); list-style: none; }
+.alpy-expandable__header::-webkit-details-marker { display: none; }
+.alpy-expandable__header > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); color: var(--md-sys-color-on-surface-variant); }
+.alpy-expandable__title { flex: 1 1 auto; min-width: 0; color: var(--alpy-title); font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }
+.alpy-expandable[open] .alpy-expandable__header > .alpy-icon:last-child { --alpy-icon: url("assets/icons/expand_less.svg"); }
+.alpy-expandable__content { padding: 0 var(--alpy-space-16) var(--alpy-space-16); color: var(--alpy-on-surface-secondary); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.alpy-expandable.is-disabled :is(.alpy-expandable__title, .alpy-expandable__content, .alpy-icon) { color: var(--alpy-state-disabled-content); }
+
+/* ---------- Brief card [Brief card 218:1245] ----------
+ * May change with the lighter brief (22 Oct, part 2). Float card, padding 16, gap 12. --compact: eyebrow, resort and plan line only.
+ * <article class="alpy-brief-card"><div class="alpy-brief-card__top"><span class="alpy-brief-card__eyebrow">Tomorrow</span></div>
+ *   <h3 class="alpy-brief-card__resort">Hochzillertal</h3><div class="alpy-brief-card__plan"><span class="alpy-brief-card__time">08:30</span><span class="alpy-brief-card__step">Be at the Kristallbahn</span></div>
+ *   <hr class="alpy-divider"><div class="alpy-brief-card__row"><span class="alpy-icon alpy-icon--sun"></span>East side gets sun first…</div>
+ *   <div class="alpy-brief-card__row alpy-brief-card__row--avoid"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Skip Hintertux: …</div></article> */
+.alpy-brief-card, .alpy-brief-timeline, .alpy-brief-note--condition { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--alpy-space-12); padding: var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-large); background: var(--alpy-surface-float); border: var(--alpy-stroke-hairline) solid var(--alpy-outline-float); box-shadow: var(--alpy-elevation-float); color: var(--md-sys-color-on-surface); }
+.alpy-brief-card__top { display: flex; justify-content: space-between; align-items: center; gap: var(--alpy-space-8); }
+.alpy-brief-card__eyebrow { color: var(--alpy-eyebrow); font: var(--alpy-type-brand-eyebrow); letter-spacing: var(--alpy-tracking-brand-eyebrow); text-transform: uppercase; }
+.alpy-brief-card__resort { margin: 0; color: var(--alpy-title); font: var(--alpy-type-headline-medium); letter-spacing: var(--alpy-tracking-headline-medium); }
+.alpy-brief-card__plan { display: flex; align-items: baseline; gap: var(--alpy-space-12); }
+.alpy-brief-card__time { font: var(--alpy-type-data-large); letter-spacing: var(--alpy-tracking-data-large); font-variant-numeric: tabular-nums; }
+.alpy-brief-card__step { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }
+.alpy-brief-card__row { display: flex; align-items: flex-start; gap: var(--alpy-space-12); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.alpy-brief-card__row > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); color: var(--md-sys-color-on-surface-variant); }
+.alpy-brief-card__row--avoid > .alpy-icon { color: var(--md-sys-color-error); }
+.alpy-brief-card__chips { display: flex; flex-wrap: wrap; gap: var(--alpy-space-8); }
+
+/* ---------- Brief timeline [Brief timeline 234:1356] ----------
+ * <article class="alpy-brief-timeline" style="--sun-start: .125; --sun-end: .5; --start: .0625">   (fractions of the 08 to 16 lift day)
+ *   <div class="alpy-brief-timeline__bar"><span class="alpy-brief-timeline__window">Sun 9 to 12</span><span class="alpy-brief-timeline__marker"></span></div>
+ *   <div class="alpy-brief-timeline__hours"><span>08</span><span>10</span><span>12</span><span>14</span><span>16</span></div>
+ *   <div class="alpy-brief-timeline__row"><span class="alpy-brief-timeline__time">08:10</span><span>Leave Kaltenbach by car</span></div> …</article>
+ * No sun: put <span class="alpy-brief-timeline__empty">No sun window tomorrow</span> in the bar instead of the window. */
+.alpy-brief-timeline__block { display: flex; flex-direction: column; gap: var(--alpy-space-4); }
+.alpy-brief-timeline__bar { position: relative; height: 32px; border-radius: var(--md-sys-shape-corner-medium); background: var(--alpy-ice); }
+.alpy-brief-timeline__window { position: absolute; top: 0; bottom: 0; left: calc(var(--sun-start, .125) * 100%); width: calc((var(--sun-end, .5) - var(--sun-start, .125)) * 100%); display: grid; place-items: center; border-radius: var(--md-sys-shape-corner-medium); background: var(--alpy-sun); color: var(--md-sys-color-on-primary-fixed); font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); white-space: nowrap; }
+.alpy-brief-timeline__marker { position: absolute; top: -4px; left: calc(var(--start, .0625) * 100% - 1.5px); width: 3px; height: 40px; border-radius: var(--alpy-shape-extraextrasmall); background: var(--alpy-on-surface-secondary); }
+.alpy-brief-timeline__empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--alpy-on-surface-secondary); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); }
+.alpy-brief-timeline__hours { display: flex; justify-content: space-between; color: var(--md-sys-color-on-surface-variant); font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); }
+.alpy-brief-timeline__row { display: flex; gap: var(--alpy-space-12); font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); }
+.alpy-brief-timeline__time { flex: none; width: 48px; font: var(--alpy-type-data-small); letter-spacing: var(--alpy-tracking-data-small); font-variant-numeric: tabular-nums; }
+
+/* ---------- Brief note [Brief note 234:1396] ----------
+ * Condition: <div class="alpy-brief-note alpy-brief-note--condition"><div class="alpy-brief-note__row"><img src="assets/weather/light/d_420.svg" alt="" width="28" height="28">11 cm fresh snow overnight</div></div>
+ * Skip / Could change: <div class="alpy-brief-note alpy-brief-note--skip"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span><p><b>Skip Hintertux.</b> Summit wind…</p></div> */
+.alpy-brief-note { box-sizing: border-box; display: flex; gap: var(--alpy-space-12); padding: var(--alpy-space-12) var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-large); border: var(--alpy-stroke-hairline) solid var(--alpy-outline-float); color: var(--md-sys-color-on-surface); font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); }
+.alpy-brief-note--condition { padding: var(--alpy-space-12) var(--alpy-space-16); }
+.alpy-brief-note__row { display: flex; align-items: center; gap: var(--alpy-space-12); }
+.alpy-brief-note__row > img { flex: none; width: 28px; height: 28px; }
+.alpy-brief-note > p { margin: 0; }
+.alpy-brief-note b { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }
+.alpy-brief-note--skip { --_c: var(--md-sys-color-on-error-container); background: var(--md-sys-color-error-container); }
+.alpy-brief-note--could-change { --_c: var(--alpy-on-caution-container); background: var(--alpy-caution-container); }
+:is(.alpy-brief-note--skip, .alpy-brief-note--could-change) > .alpy-icon, :is(.alpy-brief-note--skip, .alpy-brief-note--could-change) b { color: var(--_c); }
+
+
+/* ==========================================================================
+   NAVIGATION AND STRUCTURE
+   ========================================================================== */
+
+/* ---------- Freshness line [Freshness line 30:30] ----------
+ * <span class="alpy-freshness alpy-freshness--live"><span class="alpy-icon alpy-icon--live"></span>Live · lifts checked 4 min ago</span>
+ * Status: --live (live icon) --updated (default, update icon) --degraded (warning) --fallback (info) --broken (do_not_disturb_on). Never in the evening brief. */
+.alpy-freshness { display: inline-flex; align-items: center; gap: var(--alpy-space-6); color: var(--alpy-on-surface-secondary); font: var(--alpy-type-brand-freshness); letter-spacing: var(--alpy-tracking-brand-freshness); }
+.alpy-freshness > .alpy-icon { --alpy-icon-size: 16px; }
+.alpy-freshness--live > .alpy-icon { color: var(--alpy-success); }
+.alpy-freshness--degraded { color: var(--alpy-caution); }
+.alpy-freshness--fallback { color: var(--md-sys-color-on-surface-variant); }
+.alpy-freshness--broken { color: var(--alpy-error-text); }
+.alpy-freshness--broken > .alpy-icon { color: var(--md-sys-color-error); }
+
+/* ---------- Navigation bar [Navigation bar 30:322] and Navigation item [Navigation item 30:209] ----------
+ * <nav class="alpy-nav-bar">
+ *   <a class="alpy-nav-item is-selected" aria-current="page"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home-filled"></span></span>Home</a>
+ *   <a class="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--map"></span></span>Map</a> …
+ * </nav>
+ * 3 to 5 items, equal width, 64 high. Selected: filled icon on a secondaryContainer pill. Badge: .alpy-badge inside the indicator. */
+.alpy-nav-bar { box-sizing: border-box; display: flex; width: 100%; height: var(--alpy-size-navigation-bar); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-3); }
+.alpy-nav-item {
+  flex: 1 1 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--alpy-space-4);
+  min-width: 0; height: var(--alpy-size-navigation-bar); padding: var(--alpy-space-4) 0; text-decoration: none;
+  color: var(--md-sys-color-on-surface-variant); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); white-space: nowrap;
+}
+.alpy-nav-item::before { display: none; }
+.alpy-nav-item__indicator { position: relative; display: grid; place-items: center; width: var(--alpy-size-nav-indicator-width); height: var(--alpy-size-nav-indicator-height); border-radius: var(--md-sys-shape-corner-full); }
+.alpy-nav-item__indicator::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--_state); }
+.alpy-nav-item__indicator > .alpy-icon { position: relative; --alpy-icon-size: var(--alpy-size-icon); }
+.alpy-nav-item__indicator > .alpy-badge { position: absolute; left: 34px; top: 4px; }
+.alpy-nav-item__indicator > .alpy-badge--large { left: 30px; top: 0; }
+.alpy-nav-item:is(.is-selected, [aria-current="page"]) { color: var(--md-sys-color-on-surface); }
+.alpy-nav-item:is(.is-selected, [aria-current="page"]) .alpy-nav-item__indicator { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.alpy-nav-item:is(:disabled, .is-disabled) { color: var(--alpy-state-disabled-content); cursor: default; }
+.alpy-nav-item:is(:disabled, .is-disabled).is-selected .alpy-nav-item__indicator { background: var(--alpy-state-disabled-container); color: var(--alpy-state-disabled-content); }
+.alpy-nav-item:is(:focus-visible, .is-focused) { outline: 0; }
+.alpy-nav-item:is(:focus-visible, .is-focused) .alpy-nav-item__indicator { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: 2px; }
+
+/* ---------- Top app bar [Top app bar 30:433] ----------
+ * <header class="alpy-top-app-bar">                           (--center, --medium, --large, --on-photo, --search; .is-scrolled)
+ *   <div class="alpy-top-app-bar__row"><button class="alpy-icon-button" aria-label="Back">…</button>
+ *     <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1> [Freshness line] </div>
+ *     <button class="alpy-icon-button" aria-label="More options">…</button></div>
+ *   (--medium and --large: <div class="alpy-top-app-bar__headline">[eyebrow] <h1 class="alpy-top-app-bar__title">…</h1> [Freshness line]</div> after the row)
+ * </header>
+ * Transparent at rest; .is-scrolled = surfaceContainerLowest with an outlineVariant line. Back first, max 2 trailing icon buttons. */
+.alpy-top-app-bar { display: flex; flex-direction: column; width: 100%; color: var(--md-sys-color-on-surface); }
+.alpy-top-app-bar.is-scrolled { background: var(--md-sys-color-surface-container-lowest); box-shadow: inset 0 calc(var(--alpy-stroke-hairline) * -1) 0 var(--md-sys-color-outline-variant); padding-bottom: var(--alpy-stroke-hairline); }
+.alpy-top-app-bar__row { box-sizing: border-box; display: flex; align-items: center; gap: var(--alpy-space-8); height: var(--alpy-size-top-app-bar); padding: 0 var(--alpy-space-4); }
+.alpy-top-app-bar__titles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.alpy-top-app-bar__spacer { flex: 1 1 auto; }
+.alpy-top-app-bar__title { margin: 0; color: var(--alpy-title); font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alpy-top-app-bar--center .alpy-top-app-bar__titles { align-items: center; text-align: center; }
+.alpy-top-app-bar--medium { min-height: var(--alpy-size-top-app-bar-medium); }
+.alpy-top-app-bar--large { min-height: var(--alpy-size-top-app-bar-large); }
+.alpy-top-app-bar__headline { margin-top: auto; display: flex; flex-direction: column; gap: var(--alpy-space-4); padding: 0 var(--alpy-space-16) var(--alpy-space-12); }
+.alpy-top-app-bar__eyebrow { color: var(--alpy-eyebrow); font: var(--alpy-type-brand-eyebrow); letter-spacing: var(--alpy-tracking-brand-eyebrow); text-transform: uppercase; }
+.alpy-top-app-bar--medium .alpy-top-app-bar__headline .alpy-top-app-bar__title { font: var(--alpy-type-headline-medium); letter-spacing: var(--alpy-tracking-headline-medium); white-space: normal; }
+.alpy-top-app-bar--large .alpy-top-app-bar__headline .alpy-top-app-bar__title { font: var(--alpy-type-display-small); letter-spacing: var(--alpy-tracking-display-small); white-space: normal; }
+.alpy-top-app-bar--search .alpy-top-app-bar__row { padding: 0 var(--alpy-space-16); }
+.alpy-top-app-bar--search .alpy-search-bar { flex: 1 1 auto; }
+
+/* ---------- Tabs [Tab 28:100] and Tab row [Tab row 28:133] ----------
+ * <div class="alpy-tab-row" role="tablist">                    (--primary for icon and label tabs)
+ *   <button class="alpy-tab is-selected" role="tab" aria-selected="true"><span class="alpy-tab__content">Lifts</span></button> …</div>
+ * Primary tab content: <span class="alpy-tab__content"><span class="alpy-icon alpy-icon--lift"></span>Lifts</span>.
+ * Selected: primary colour plus the indicator (2 dp full width in secondary tabs, 3 dp under the content in primary tabs). */
+.alpy-tab-row { display: flex; width: 100%; background: var(--md-sys-color-surface-container-lowest); box-shadow: inset 0 calc(var(--alpy-stroke-hairline) * -1) 0 var(--md-sys-color-outline-variant); padding-bottom: var(--alpy-stroke-hairline); }
+.alpy-tab {
+  flex: 1 1 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 var(--alpy-space-16);
+  background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface-variant); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium);
+}
+.alpy-tab__content { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.alpy-tab:is(.is-selected, [aria-selected="true"]) { color: var(--md-sys-color-primary); font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); box-shadow: inset 0 calc(var(--alpy-stroke-indicator) * -1) 0 var(--md-sys-color-primary); }
+.alpy-tab-row--primary .alpy-tab { height: var(--alpy-size-tab-with-icon); font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.alpy-tab-row--primary .alpy-tab:is(.is-selected, [aria-selected="true"]) { box-shadow: none; }
+.alpy-tab-row--primary .alpy-tab:is(.is-selected, [aria-selected="true"]) .alpy-tab__content::after { content: ""; position: absolute; left: calc(50% - var(--_iw, 17.5px)); right: calc(50% - var(--_iw, 17.5px)); bottom: -9px; height: var(--alpy-stroke-indicator-primary); border-radius: var(--alpy-shape-extraextrasmall) var(--alpy-shape-extraextrasmall) 0 0; background: var(--md-sys-color-primary); }
+.alpy-tab-row--primary .alpy-tab .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); }
+.alpy-tab:is(:disabled, .is-disabled) { color: var(--alpy-state-disabled-content); cursor: default; }
+
+/* ---------- Screen header [Screen header 231:1002] ----------
+ * <header class="alpy-screen-header"><div class="alpy-screen-header__eyebrow-row"><span class="alpy-screen-header__eyebrow">What lands at 19:00</span> [Info chip]</div>
+ *   <h1 class="alpy-screen-header__title">Hochzillertal</h1><p class="alpy-screen-header__subtitle">First lift 08:30 at the Kristallbahn</p> [Freshness line]</header>
+ * Inset 4 inside the 16 dp page margin, gap 6. */
+.alpy-screen-header { display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-6); padding: 0 var(--alpy-space-4); }
+.alpy-screen-header__eyebrow-row { display: flex; align-items: center; gap: var(--alpy-space-8); }
+.alpy-screen-header__eyebrow { color: var(--alpy-eyebrow); font: var(--alpy-type-brand-eyebrow); letter-spacing: var(--alpy-tracking-brand-eyebrow); text-transform: uppercase; }
+.alpy-screen-header__title { margin: 0; color: var(--alpy-title); font: var(--alpy-type-headline-large); letter-spacing: var(--alpy-tracking-headline-large); }
+.alpy-screen-header__subtitle { margin: 0; color: var(--alpy-on-surface-secondary); font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); }
+.alpy-screen-header__subtitle b { color: var(--md-sys-color-on-surface); font-weight: 700; }

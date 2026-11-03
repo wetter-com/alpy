@@ -1,0 +1,4 @@
+/* Alpy design system 0.3.2: one stylesheet for HTML screens. Load this file; it brings tokens, icons and components. */
+@import url('tokens.css');
+@import url('icons.css');
+@import url('components.css');

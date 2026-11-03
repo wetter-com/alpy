@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><filter id="filter192_d_121_246" x="57.0271" y="1982.65" width="32.8639" height="35.1357" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="1.6" />
+<feGaussianBlur stdDeviation="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.08 0 0 0 0 0.14 0 0 0 0 0.24 0 0 0 0.14 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_121_246" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_121_246" result="shape" />
+</filter>
+<linearGradient id="paint528_linear_121_246" x1="64.6019" y1="1989.01" x2="75.2172" y2="1999.62" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF6CF" />
+<stop offset="1" stop-color="#EFC43B" />
+</linearGradient>
+<linearGradient id="paint529_linear_121_246" x1="64.6019" y1="1989.01" x2="64.6019" y2="1999.62" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.8" />
+<stop offset="0.5" stop-color="white" stop-opacity="0" />
+</linearGradient>
+<linearGradient id="paint530_linear_121_246" x1="64.7232" y1="1988.77" x2="64.7232" y2="2004.11" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CADEED" stop-opacity="0.9" />
+<stop offset="1" stop-color="#648DAF" stop-opacity="0.9" />
+</linearGradient>
+<linearGradient id="paint531_linear_121_246" x1="72.8515" y1="2005.25" x2="81.9003" y2="2012.05" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF6CF" />
+<stop offset="1" stop-color="#EFC43B" />
+</linearGradient>
+</defs><g transform="scale(1.318681) translate(-57.633 -1982.283)"><g>
+<g>
+<g>
+<mask style="mask-type:luminance" maskUnits="userSpaceOnUse" x="57" y="1982" width="38" height="37">
+<g>
+<path d="M94.0215 1982.03H57.6261V2018.43H94.0215V1982.03Z" fill="white" />
+<g>
+<path d="M69.3939 2004.11C68.1929 2004.05 67.0585 2003.65 66.1911 2002.85C65.3237 2001.98 64.7899 2000.91 64.7232 1999.71C64.6564 1998.58 64.9901 1997.37 65.724 1996.44C66.458 1995.57 67.5256 1994.97 68.7267 1994.77C68.8601 1993.24 69.5274 1991.77 70.6617 1990.7C71.7293 1989.57 73.1305 1988.9 74.7319 1988.77C76.2666 1988.63 77.8013 1988.97 79.069 1989.83C80.3368 1990.7 81.3377 1992.04 81.738 1993.5C82.472 1993.37 83.206 1993.37 83.9399 1993.57C84.6739 1993.7 85.3412 1994.04 85.9417 1994.5C86.5422 1994.97 87.0093 1995.51 87.4096 1996.17C87.7433 1996.84 87.9434 1997.51 88.0102 1998.24C88.0769 1998.98 88.0102 1999.78 87.7433 2000.44C87.5431 2001.18 87.1427 2001.78 86.6757 2002.38C86.1419 2002.91 85.5413 2003.31 84.8741 2003.65C84.2068 2003.91 83.4729 2004.11 82.7389 2004.11H69.3939Z" fill="black" stroke="black" stroke-width="4.9984" stroke-linejoin="round" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask123_121_246)">
+<g>
+<path d="M64.6019 1994.32C64.6019 1995.72 65.1611 1997.07 66.1564 1998.07C67.1518 1999.07 68.5018 1999.62 69.9095 1999.62C71.3172 1999.62 72.6672 1999.07 73.6626 1998.07C74.658 1997.07 75.2172 1995.72 75.2172 1994.32C75.2172 1992.91 74.658 1991.56 73.6626 1990.56C72.6672 1989.57 71.3172 1989.01 69.9095 1989.01C68.5018 1989.01 67.1518 1989.57 66.1564 1990.56C65.1611 1991.56 64.6019 1992.91 64.6019 1994.32Z" fill="url(#paint528_linear_121_246)" stroke="#17406F" stroke-opacity="0.16" stroke-width="0.9" />
+<path d="M64.6019 1994.32C64.6019 1995.72 65.1611 1997.07 66.1564 1998.07C67.1518 1999.07 68.5018 1999.62 69.9095 1999.62C71.3172 1999.62 72.6672 1999.07 73.6626 1998.07C74.658 1997.07 75.2172 1995.72 75.2172 1994.32C75.2172 1992.91 74.658 1991.56 73.6626 1990.56C72.6672 1989.57 71.3172 1989.01 69.9095 1989.01C68.5018 1989.01 67.1518 1989.57 66.1564 1990.56C65.1611 1991.56 64.6019 1992.91 64.6019 1994.32Z" fill="url(#paint529_linear_121_246)" />
+<path d="M69.9095 1986.51V1983.86M64.3895 1988.8L62.5167 1986.92M62.1073 1994.32H59.4534M75.4295 1988.8L77.3023 1986.92" stroke="#E0B10D" stroke-width="1.81977" stroke-linecap="round" />
+</g>
+</g>
+</g>
+<g>
+<path d="M69.3939 2004.11C68.1929 2004.05 67.0585 2003.65 66.1911 2002.85C65.3237 2001.98 64.7899 2000.91 64.7232 1999.71C64.6564 1998.58 64.9901 1997.37 65.724 1996.44C66.458 1995.57 67.5256 1994.97 68.7267 1994.77C68.8601 1993.24 69.5274 1991.77 70.6617 1990.7C71.7293 1989.57 73.1305 1988.9 74.7319 1988.77C76.2666 1988.63 77.8013 1988.97 79.069 1989.83C80.3368 1990.7 81.3377 1992.04 81.738 1993.5C82.472 1993.37 83.206 1993.37 83.9399 1993.57C84.6739 1993.7 85.3412 1994.04 85.9417 1994.5C86.5422 1994.97 87.0093 1995.51 87.4096 1996.17C87.7433 1996.84 87.9434 1997.51 88.0102 1998.24C88.0769 1998.98 88.0102 1999.78 87.7433 2000.44C87.5431 2001.18 87.1427 2001.78 86.6757 2002.38C86.1419 2002.91 85.5413 2003.31 84.8741 2003.65C84.2068 2003.91 83.4729 2004.11 82.7389 2004.11H69.3939Z" fill="url(#paint530_linear_121_246)" stroke="#17406F" stroke-opacity="0.12" stroke-width="0.8976" />
+</g>
+<g>
+<path d="M76.9915 2005.25L72.8515 2010.87H75.8086L74.0343 2014.71L79.9486 2008.5H76.814L78.7657 2005.25H76.9915Z" fill="url(#paint531_linear_121_246)" stroke="#17406F" stroke-opacity="0.14" stroke-width="0.897" stroke-linejoin="round" />
+</g>
+<path d="M85.3927 2008.21L83.6033 2012.45" stroke="#065588" stroke-width="1.81977" stroke-linecap="round" />
+</g>
+</g>
+</g></svg>

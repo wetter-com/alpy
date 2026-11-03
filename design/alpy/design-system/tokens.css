@@ -1,0 +1,486 @@
+/* Alpy design tokens
+   Source: Figma library EkGBbNG05BpkGpj7Ay2aBs, version 0.3.4, read 2026-10-21 (all variables, text styles, effect styles);
+   0.3.2 (2026-10-26): red primitives added, Error roles moved from rust to red. 0.3.4: a role for red status words (7:1).
+   Variable names are the Web code syntax set in Figma. Values are exact, not guessed.
+   Light is the default. Dark (draft values) applies inside any element with data-theme="dark".
+   Primitives are for reference: use the roles (--md-sys-color-*, --alpy-*) in designs. */
+
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ---------- Primitives (92) ---------- */
+  --alpy-prim-blue-50: #eef5fc;
+  --alpy-prim-blue-100: #dcebfa;
+  --alpy-prim-blue-200: #b9d6f4;
+  --alpy-prim-blue-300: #8dbbeb;
+  --alpy-prim-blue-400: #5a98dc;
+  --alpy-prim-blue-500: #1f68bc;
+  --alpy-prim-blue-600: #245a8c;
+  --alpy-prim-blue-700: #17406f;
+  --alpy-prim-blue-800: #133150;
+  --alpy-prim-slate-0: #ffffff;
+  --alpy-prim-slate-50: #f1f5f8;
+  --alpy-prim-slate-100: #eaf0f4;
+  --alpy-prim-slate-150: #e3e9ee;
+  --alpy-prim-slate-200: #dce3e8;
+  --alpy-prim-slate-300: #c2cdd7;
+  --alpy-prim-slate-400: #798d9e;
+  --alpy-prim-slate-500: #5e7488;
+  --alpy-prim-slate-600: #44637d;
+  --alpy-prim-slate-700: #27465f;
+  --alpy-prim-slate-800: #183449;
+  --alpy-prim-slate-900: #0d243c;
+  --alpy-prim-night-950: #07111b;
+  --alpy-prim-night-900: #0b1622;
+  --alpy-prim-night-850: #0f1c2a;
+  --alpy-prim-night-800: #142636;
+  --alpy-prim-night-750: #1a2e40;
+  --alpy-prim-night-700: #223a4f;
+  --alpy-prim-night-600: #2e4a63;
+  --alpy-prim-frost-100: #e8f0f7;
+  --alpy-prim-frost-200: #c5d3df;
+  --alpy-prim-frost-300: #9fb2c3;
+  --alpy-prim-frost-400: #7e93a6;
+  --alpy-prim-ice-50: #eef9ff;
+  --alpy-prim-ice-100: #d7f1ff;
+  --alpy-prim-ice-200: #b6e3fa;
+  --alpy-prim-ice-300: #8ed0f2;
+  --alpy-prim-ice-900: #163a50;
+  --alpy-prim-sun-50: #fffae8;
+  --alpy-prim-sun-100: #fff5d2;
+  --alpy-prim-sun-200: #fce7a0;
+  --alpy-prim-sun-300: #f5d25b;
+  --alpy-prim-sun-400: #e4b828;
+  --alpy-prim-sun-700: #7a5a00;
+  --alpy-prim-sun-900: #3a3214;
+  --alpy-prim-rust-50: #fbede3;
+  --alpy-prim-rust-100: #f6d9c4;
+  --alpy-prim-rust-300: #f0a877;
+  --alpy-prim-rust-700: #9a4b12;
+  --alpy-prim-rust-800: #7a3609;
+  --alpy-prim-rust-900: #3a2015;
+  --alpy-prim-red-50: #fdecec;
+  --alpy-prim-red-100: #ffdad6;
+  --alpy-prim-red-200: #ffa59c;
+  --alpy-prim-red-300: #ff8a80;
+  --alpy-prim-red-700: #c62828;
+  --alpy-prim-red-750: #9b1c1c;
+  --alpy-prim-red-800: #8e1b1b;
+  --alpy-prim-red-900: #5a1414;
+  --alpy-prim-red-950: #3b0a0a;
+  --alpy-prim-green-50: #e3f4ea;
+  --alpy-prim-green-300: #7fd3a2;
+  --alpy-prim-green-700: #155a39;
+  --alpy-prim-green-900: #12301f;
+  --alpy-prim-amber-50: #fff1d6;
+  --alpy-prim-amber-300: #f2c46b;
+  --alpy-prim-amber-700: #6a4600;
+  --alpy-prim-amber-900: #33260a;
+  --alpy-prim-piste-blue: #1d5fc4;
+  --alpy-prim-piste-red: #d22f3a;
+  --alpy-prim-piste-black: #111111;
+  --alpy-prim-piste-route: #f7ba0b;
+  --alpy-prim-chart-summit: #005c95;
+  --alpy-prim-chart-valley: #3aaaf0;
+  --alpy-prim-chart-shade: #3b9fe2;
+  --alpy-prim-chart-summit-dark: #6fb6f0;
+  --alpy-prim-chart-valley-dark: #9ad7ff;
+  --alpy-prim-alpha-ink-8: #0d243c14;
+  --alpy-prim-alpha-ink-10: #0d243c1a;
+  --alpy-prim-alpha-ink-14: #0d243c24;
+  --alpy-prim-alpha-ink-38: #0d243c61;
+  --alpy-prim-alpha-ink-40: #0d243c66;
+  --alpy-prim-alpha-white-8: #ffffff14;
+  --alpy-prim-alpha-white-10: #ffffff1a;
+  --alpy-prim-alpha-white-12: #ffffff1f;
+  --alpy-prim-alpha-white-16: #ffffff29;
+  --alpy-prim-alpha-white-38: #ffffff61;
+  --alpy-prim-alpha-white-93: #ffffffed;
+  --alpy-prim-alpha-white-95: #fffffff2;
+  --alpy-prim-alpha-black-40: #00000066;
+  --alpy-prim-alpha-black-60: #00000099;
+  --alpy-prim-alpha-night-93: #142636ed;
+  --alpy-prim-alpha-blue-12: #17406f1f;
+
+  /* ---------- Dimensions (96, px = dp) ---------- */
+  --alpy-space-0: 0px;
+  --alpy-space-2: 2px;
+  --alpy-space-4: 4px;
+  --alpy-space-6: 6px;
+  --alpy-space-8: 8px;
+  --alpy-space-12: 12px;
+  --alpy-space-16: 16px;
+  --alpy-space-20: 20px;
+  --alpy-space-24: 24px;
+  --alpy-space-32: 32px;
+  --alpy-space-40: 40px;
+  --alpy-space-48: 48px;
+  --alpy-space-64: 64px;
+
+  --md-sys-shape-corner-none: 0px;
+  --alpy-shape-extraextrasmall: 2px; /* Shape/extraExtraSmall (Web name as set in Figma) */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 999px;
+
+  --alpy-stroke-hairline: 1px;
+  --alpy-stroke-indicator: 2px;
+  --alpy-stroke-focus: 3px;
+  --alpy-stroke-outline-l: 2px;
+  --alpy-stroke-outline-xl: 3px;
+  --alpy-stroke-piste-outline: 1.5px;
+  --alpy-stroke-control: 2px;
+  --alpy-stroke-indicator-primary: 3px;
+
+  --alpy-size-touch-target: 48px;
+  --alpy-size-icon-xs: 18px;
+  --alpy-size-icon-sm: 20px;
+  --alpy-size-icon: 24px;
+  --alpy-size-icon-fab-m: 28px;
+  --alpy-size-icon-lg: 32px;
+  --alpy-size-icon-xl: 40px;
+  --alpy-size-container-xs: 32px;
+  --alpy-size-container-s: 40px;
+  --alpy-size-container-m: 56px;
+  --alpy-size-container-fab-m: 80px;
+  --alpy-size-container-l: 96px;
+  --alpy-size-container-xl: 136px;
+  --alpy-size-button-min-width: 58px;
+  --alpy-size-fab-extended-m-padding: 26px;
+  --alpy-size-fab-extended-l-padding: 28px;
+  --alpy-size-badge-small: 6px;
+  --alpy-size-badge-large: 16px;
+  --alpy-size-checkbox: 18px;
+  --alpy-size-radio-dot: 10px;
+  --alpy-size-switch-track-width: 52px;
+  --alpy-size-switch-handle: 16px;
+  --alpy-size-switch-handle-selected: 24px;
+  --alpy-size-switch-handle-pressed: 28px;
+  --alpy-size-switch-icon: 16px;
+  --alpy-size-slider-track-xs: 16px;
+  --alpy-size-slider-track-m: 40px;
+  --alpy-size-slider-handle-width: 4px;
+  --alpy-size-slider-handle-width-pressed: 2px;
+  --alpy-size-slider-handle-xs: 44px;
+  --alpy-size-slider-handle-m: 52px;
+  --alpy-size-slider-stop: 4px;
+  --alpy-size-slider-value-indicator: 44px;
+  --alpy-size-text-field-min-width: 280px;
+  --alpy-size-search-avatar: 30px;
+  --alpy-size-search-view-header: 72px;
+  --alpy-size-snackbar-single-line: 48px;
+  --alpy-size-snackbar-two-lines: 68px;
+  --alpy-size-snackbar-max-width: 600px;
+  --alpy-size-dialog-min-width: 280px;
+  --alpy-size-dialog-max-width: 560px;
+  --alpy-size-sheet-max-width: 640px;
+  --alpy-size-drag-handle-width: 32px;
+  --alpy-size-drag-handle-height: 4px;
+  --alpy-size-menu-min-width: 112px;
+  --alpy-size-menu-max-width: 280px;
+  --alpy-size-tooltip-plain-min-height: 24px;
+  --alpy-size-tooltip-plain-max-width: 200px;
+  --alpy-size-tooltip-rich-max-width: 320px;
+  --alpy-size-progress-track: 4px;
+  --alpy-size-progress-circular: 40px;
+  --alpy-size-loading-indicator: 48px;
+  --alpy-size-loading-indicator-shape: 38px;
+  --alpy-size-skeleton-line: 12px;
+  --alpy-size-top-app-bar: 64px;
+  --alpy-size-top-app-bar-medium: 112px;
+  --alpy-size-top-app-bar-large: 120px;
+  --alpy-size-list-item-two-line: 72px;
+  --alpy-size-list-item-three-line: 88px;
+  --alpy-size-card-media: 160px;
+  --alpy-size-nav-indicator-width: 56px;
+  --alpy-size-nav-indicator-height: 32px;
+  --alpy-size-navigation-bar: 64px;
+  --alpy-size-tab-with-icon: 64px;
+
+  /* ---------- Type ---------- */
+  --alpy-font: 'Figtree', system-ui, sans-serif;
+}
+
+/* ---------- Color roles (85), Light ---------- */
+:root {
+  color-scheme: light;
+  /* Primary */
+  --md-sys-color-primary: var(--alpy-prim-blue-500);
+  --md-sys-color-on-primary: var(--alpy-prim-slate-0);
+  --md-sys-color-primary-container: var(--alpy-prim-blue-100);
+  --md-sys-color-on-primary-container: var(--alpy-prim-blue-800);
+  --md-sys-color-inverse-primary: var(--alpy-prim-blue-300);
+  --md-sys-color-primary-fixed: var(--alpy-prim-blue-100);
+  --md-sys-color-primary-fixed-dim: var(--alpy-prim-blue-200);
+  --md-sys-color-on-primary-fixed: var(--alpy-prim-blue-800);
+  --md-sys-color-on-primary-fixed-variant: var(--alpy-prim-blue-700);
+  /* Secondary */
+  --md-sys-color-secondary: var(--alpy-prim-slate-700);
+  --md-sys-color-on-secondary: var(--alpy-prim-slate-0);
+  --md-sys-color-secondary-container: var(--alpy-prim-slate-200);
+  --md-sys-color-on-secondary-container: var(--alpy-prim-slate-900);
+  --md-sys-color-secondary-fixed: var(--alpy-prim-slate-200);
+  --md-sys-color-secondary-fixed-dim: var(--alpy-prim-slate-300);
+  --md-sys-color-on-secondary-fixed: var(--alpy-prim-slate-900);
+  --md-sys-color-on-secondary-fixed-variant: var(--alpy-prim-slate-700);
+  /* Tertiary */
+  --md-sys-color-tertiary: var(--alpy-prim-sun-700);
+  --md-sys-color-on-tertiary: var(--alpy-prim-slate-0);
+  --md-sys-color-tertiary-container: var(--alpy-prim-sun-100);
+  --md-sys-color-on-tertiary-container: var(--alpy-prim-sun-900);
+  --md-sys-color-tertiary-fixed: var(--alpy-prim-sun-100);
+  --md-sys-color-tertiary-fixed-dim: var(--alpy-prim-sun-200);
+  --md-sys-color-on-tertiary-fixed: var(--alpy-prim-sun-900);
+  --md-sys-color-on-tertiary-fixed-variant: var(--alpy-prim-sun-700);
+  /* Error */
+  --md-sys-color-error: var(--alpy-prim-red-700);
+  --md-sys-color-on-error: var(--alpy-prim-slate-0);
+  --md-sys-color-error-container: var(--alpy-prim-red-50);
+  --md-sys-color-on-error-container: var(--alpy-prim-red-800);
+  --alpy-error-text: var(--alpy-prim-red-750); /* status words in red on light surfaces, 7:1+ */
+  /* Surface */
+  --md-sys-color-surface: var(--alpy-prim-slate-50);
+  --md-sys-color-surface-dim: var(--alpy-prim-slate-200);
+  --md-sys-color-surface-bright: var(--alpy-prim-slate-0);
+  --md-sys-color-surface-container-lowest: var(--alpy-prim-slate-0);
+  --md-sys-color-surface-container-low: var(--alpy-prim-slate-100);
+  --md-sys-color-surface-container: var(--alpy-prim-slate-150);
+  --md-sys-color-surface-container-high: var(--alpy-prim-slate-200);
+  --md-sys-color-surface-container-highest: var(--alpy-prim-slate-300);
+  --md-sys-color-surface-variant: var(--alpy-prim-slate-300);
+  --md-sys-color-on-surface: var(--alpy-prim-slate-900);
+  --md-sys-color-on-surface-variant: var(--alpy-prim-slate-600);
+  --md-sys-color-inverse-surface: var(--alpy-prim-slate-900);
+  --md-sys-color-inverse-on-surface: var(--alpy-prim-slate-0);
+  --md-sys-color-surface-tint: var(--alpy-prim-blue-500);
+  --md-sys-color-background: var(--alpy-prim-slate-50);
+  --md-sys-color-on-background: var(--alpy-prim-slate-900);
+  /* Outline and utility */
+  --md-sys-color-outline: var(--alpy-prim-slate-400);
+  --md-sys-color-outline-variant: var(--alpy-prim-alpha-ink-14);
+  --md-sys-color-scrim: var(--alpy-prim-alpha-ink-40);
+  --md-sys-color-shadow: var(--alpy-prim-slate-900);
+  /* Alpy */
+  --alpy-title: var(--alpy-prim-blue-700);
+  --alpy-eyebrow: var(--alpy-prim-blue-600);
+  --alpy-on-surface-secondary: var(--alpy-prim-slate-700);
+  --alpy-on-image: var(--alpy-prim-slate-0);
+  --alpy-focus-indicator: var(--alpy-prim-blue-500);
+  --alpy-ice: var(--alpy-prim-ice-100);
+  --alpy-sun: var(--alpy-prim-sun-300);
+  --alpy-success: var(--alpy-prim-green-700);
+  --alpy-on-success: var(--alpy-prim-slate-0);
+  --alpy-success-container: var(--alpy-prim-green-50);
+  --alpy-on-success-container: var(--alpy-prim-green-700);
+  --alpy-caution: var(--alpy-prim-amber-700);
+  --alpy-on-caution: var(--alpy-prim-slate-0);
+  --alpy-caution-container: var(--alpy-prim-amber-50);
+  --alpy-on-caution-container: var(--alpy-prim-amber-700);
+  --alpy-surface-float: var(--alpy-prim-alpha-white-93);
+  --alpy-outline-float: var(--alpy-prim-alpha-white-95);
+  --alpy-shadow-float: var(--alpy-prim-alpha-blue-12);
+  /* Alpy piste (same in Light and Dark; always with number and label) */
+  --alpy-piste-blue: var(--alpy-prim-piste-blue);
+  --alpy-piste-red: var(--alpy-prim-piste-red);
+  --alpy-piste-black: var(--alpy-prim-piste-black);
+  --alpy-piste-route: var(--alpy-prim-piste-route);
+  --alpy-on-piste: var(--alpy-prim-slate-0);
+  --alpy-on-piste-route: var(--alpy-prim-slate-900);
+  /* Alpy chart */
+  --alpy-chart-summit: var(--alpy-prim-chart-summit);
+  --alpy-chart-valley: var(--alpy-prim-chart-valley);
+  --alpy-chart-sun: var(--alpy-prim-sun-400);
+  --alpy-chart-shade: var(--alpy-prim-chart-shade);
+  --alpy-chart-grid: var(--alpy-prim-slate-150);
+  --alpy-chart-axis: var(--alpy-prim-slate-600);
+  /* State layers */
+  --alpy-state-hover-layer: var(--alpy-prim-alpha-ink-8);
+  --alpy-state-hover-layer-on-primary: var(--alpy-prim-alpha-white-8);
+  --alpy-state-pressed-layer: var(--alpy-prim-alpha-ink-10);
+  --alpy-state-pressed-layer-on-primary: var(--alpy-prim-alpha-white-10);
+  --alpy-state-disabled-container: var(--alpy-prim-alpha-ink-10);
+  --alpy-state-disabled-content: var(--alpy-prim-alpha-ink-38);
+}
+
+/* ---------- Color roles, Dark (draft values) ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Primary */
+  --md-sys-color-primary: var(--alpy-prim-blue-300);
+  --md-sys-color-on-primary: var(--alpy-prim-slate-900);
+  --md-sys-color-primary-container: var(--alpy-prim-blue-700);
+  --md-sys-color-on-primary-container: var(--alpy-prim-blue-100);
+  --md-sys-color-inverse-primary: var(--alpy-prim-blue-500);
+  --md-sys-color-primary-fixed: var(--alpy-prim-blue-100);
+  --md-sys-color-primary-fixed-dim: var(--alpy-prim-blue-200);
+  --md-sys-color-on-primary-fixed: var(--alpy-prim-blue-800);
+  --md-sys-color-on-primary-fixed-variant: var(--alpy-prim-blue-700);
+  /* Secondary */
+  --md-sys-color-secondary: var(--alpy-prim-frost-200);
+  --md-sys-color-on-secondary: var(--alpy-prim-slate-900);
+  --md-sys-color-secondary-container: var(--alpy-prim-night-700);
+  --md-sys-color-on-secondary-container: var(--alpy-prim-frost-100);
+  --md-sys-color-secondary-fixed: var(--alpy-prim-slate-200);
+  --md-sys-color-secondary-fixed-dim: var(--alpy-prim-slate-300);
+  --md-sys-color-on-secondary-fixed: var(--alpy-prim-slate-900);
+  --md-sys-color-on-secondary-fixed-variant: var(--alpy-prim-slate-700);
+  /* Tertiary */
+  --md-sys-color-tertiary: var(--alpy-prim-sun-300);
+  --md-sys-color-on-tertiary: var(--alpy-prim-sun-900);
+  --md-sys-color-tertiary-container: var(--alpy-prim-sun-900);
+  --md-sys-color-on-tertiary-container: var(--alpy-prim-sun-100);
+  --md-sys-color-tertiary-fixed: var(--alpy-prim-sun-100);
+  --md-sys-color-tertiary-fixed-dim: var(--alpy-prim-sun-200);
+  --md-sys-color-on-tertiary-fixed: var(--alpy-prim-sun-900);
+  --md-sys-color-on-tertiary-fixed-variant: var(--alpy-prim-sun-700);
+  /* Error */
+  --md-sys-color-error: var(--alpy-prim-red-300);
+  --md-sys-color-on-error: var(--alpy-prim-red-950);
+  --md-sys-color-error-container: var(--alpy-prim-red-900);
+  --md-sys-color-on-error-container: var(--alpy-prim-red-100);
+  --alpy-error-text: var(--alpy-prim-red-200);
+  /* Surface */
+  --md-sys-color-surface: var(--alpy-prim-night-900);
+  --md-sys-color-surface-dim: var(--alpy-prim-night-950);
+  --md-sys-color-surface-bright: var(--alpy-prim-night-700);
+  --md-sys-color-surface-container-lowest: var(--alpy-prim-night-800);
+  --md-sys-color-surface-container-low: var(--alpy-prim-night-850);
+  --md-sys-color-surface-container: var(--alpy-prim-night-750);
+  --md-sys-color-surface-container-high: var(--alpy-prim-night-700);
+  --md-sys-color-surface-container-highest: var(--alpy-prim-night-600);
+  --md-sys-color-surface-variant: var(--alpy-prim-night-600);
+  --md-sys-color-on-surface: var(--alpy-prim-frost-100);
+  --md-sys-color-on-surface-variant: var(--alpy-prim-frost-300);
+  --md-sys-color-inverse-surface: var(--alpy-prim-frost-100);
+  --md-sys-color-inverse-on-surface: var(--alpy-prim-slate-900);
+  --md-sys-color-surface-tint: var(--alpy-prim-blue-300);
+  --md-sys-color-background: var(--alpy-prim-night-900);
+  --md-sys-color-on-background: var(--alpy-prim-frost-100);
+  /* Outline and utility */
+  --md-sys-color-outline: var(--alpy-prim-frost-400);
+  --md-sys-color-outline-variant: var(--alpy-prim-alpha-white-16);
+  --md-sys-color-scrim: var(--alpy-prim-alpha-black-60);
+  --md-sys-color-shadow: var(--alpy-prim-night-950);
+  /* Alpy */
+  --alpy-title: var(--alpy-prim-blue-100);
+  --alpy-eyebrow: var(--alpy-prim-blue-200);
+  --alpy-on-surface-secondary: var(--alpy-prim-frost-200);
+  --alpy-on-image: var(--alpy-prim-slate-0);
+  --alpy-focus-indicator: var(--alpy-prim-blue-300);
+  --alpy-ice: var(--alpy-prim-ice-900);
+  --alpy-sun: var(--alpy-prim-sun-400);
+  --alpy-success: var(--alpy-prim-green-300);
+  --alpy-on-success: var(--alpy-prim-green-900);
+  --alpy-success-container: var(--alpy-prim-green-900);
+  --alpy-on-success-container: var(--alpy-prim-green-300);
+  --alpy-caution: var(--alpy-prim-amber-300);
+  --alpy-on-caution: var(--alpy-prim-amber-900);
+  --alpy-caution-container: var(--alpy-prim-amber-900);
+  --alpy-on-caution-container: var(--alpy-prim-amber-300);
+  --alpy-surface-float: var(--alpy-prim-alpha-night-93);
+  --alpy-outline-float: var(--alpy-prim-alpha-white-8);
+  --alpy-shadow-float: var(--alpy-prim-alpha-black-40);
+  /* Alpy chart */
+  --alpy-chart-summit: var(--alpy-prim-chart-summit-dark);
+  --alpy-chart-valley: var(--alpy-prim-chart-valley-dark);
+  --alpy-chart-sun: var(--alpy-prim-sun-300);
+  --alpy-chart-shade: var(--alpy-prim-blue-300);
+  --alpy-chart-grid: var(--alpy-prim-night-700);
+  --alpy-chart-axis: var(--alpy-prim-frost-300);
+  /* State layers */
+  --alpy-state-hover-layer: var(--alpy-prim-alpha-white-8);
+  --alpy-state-hover-layer-on-primary: var(--alpy-prim-alpha-ink-8);
+  --alpy-state-pressed-layer: var(--alpy-prim-alpha-white-10);
+  --alpy-state-pressed-layer-on-primary: var(--alpy-prim-alpha-ink-10);
+  --alpy-state-disabled-container: var(--alpy-prim-alpha-white-10);
+  --alpy-state-disabled-content: var(--alpy-prim-alpha-white-38);
+}
+
+/* ---------- Elevation (5 effect styles) ----------
+   Elevation/1 to 4 use a raw shadow color #0e1a2c in Figma (not a variable).
+   Elevation/Float binds its color to Alpy/shadowFloat, so it follows the theme. */
+:root {
+  --alpy-elevation-1: 0 1px 3px 0 #0e1a2c1f, 0 4px 12px 0 #0e1a2c0f;   /* cards (Splash), elevated buttons, chips */
+  --alpy-elevation-2: 0 2px 6px 0 #0e1a2c24, 0 8px 22px 0 #0e1a2c14;   /* search, raised */
+  --alpy-elevation-3: 0 -1px 0 0 #0e1a2c14, 0 -6px 16px 0 #0e1a2c0d;   /* upward: navigation bar */
+  --alpy-elevation-4: 0 12px 32px 0 #0e1a2c29, 0 2px 8px 0 #0e1a2c14;  /* sheets, dialogs, snackbar */
+  --alpy-elevation-float: 0 10px 30px 0 var(--alpy-shadow-float);    /* float cards (mood board V2) */
+}
+
+/* ---------- Text styles (21), Figtree ----------
+   Weights: Regular 400, Medium 500, SemiBold 600, Bold 700, ExtraBold 800.
+   Letter spacing in Figma is % of the font size, here in em. */
+/* Text styles as variables, for component CSS (same values as the classes below):
+   font: var(--alpy-type-label-large); letter-spacing: var(--alpy-tracking-label-large); */
+:root {
+  --alpy-type-display-large: 800 57px/64px var(--alpy-font);
+  --alpy-tracking-display-large: -0.02em;
+  --alpy-type-display-medium: 800 45px/52px var(--alpy-font);
+  --alpy-tracking-display-medium: -0.02em;
+  --alpy-type-display-small: 800 36px/44px var(--alpy-font);
+  --alpy-tracking-display-small: -0.02em;
+  --alpy-type-headline-large: 800 32px/36px var(--alpy-font);
+  --alpy-tracking-headline-large: -0.02em;
+  --alpy-type-headline-medium: 800 28px/32px var(--alpy-font);
+  --alpy-tracking-headline-medium: -0.015em;
+  --alpy-type-headline-small: 700 24px/30px var(--alpy-font);
+  --alpy-tracking-headline-small: -0.01em;
+  --alpy-type-title-large: 700 22px/28px var(--alpy-font);
+  --alpy-tracking-title-large: -0.005em;
+  --alpy-type-title-medium: 700 16px/24px var(--alpy-font);
+  --alpy-tracking-title-medium: 0;
+  --alpy-type-title-small: 700 14px/20px var(--alpy-font);
+  --alpy-tracking-title-small: 0;
+  --alpy-type-body-large: 400 16px/24px var(--alpy-font);
+  --alpy-tracking-body-large: 0;
+  --alpy-type-body-medium: 400 14px/20px var(--alpy-font);
+  --alpy-tracking-body-medium: 0;
+  --alpy-type-body-small: 400 12px/16px var(--alpy-font);
+  --alpy-tracking-body-small: 0;
+  --alpy-type-label-large: 700 16px/24px var(--alpy-font);
+  --alpy-tracking-label-large: 0;
+  --alpy-type-label-medium: 600 14px/20px var(--alpy-font);
+  --alpy-tracking-label-medium: 0;
+  --alpy-type-label-small: 500 12px/16px var(--alpy-font);
+  --alpy-tracking-label-small: 0;
+  --alpy-type-label-small-prominent: 700 12px/16px var(--alpy-font);
+  --alpy-tracking-label-small-prominent: 0;
+  --alpy-type-brand-eyebrow: 800 12px/16px var(--alpy-font);
+  --alpy-tracking-brand-eyebrow: 0.08em;
+  --alpy-type-brand-freshness: 600 13px/18px var(--alpy-font);
+  --alpy-tracking-brand-freshness: 0;
+  --alpy-type-data-large: 800 44px/44px var(--alpy-font);
+  --alpy-tracking-data-large: -0.02em;
+  --alpy-type-data-medium: 800 28px/32px var(--alpy-font);
+  --alpy-tracking-data-medium: -0.01em;
+  --alpy-type-data-small: 700 16px/24px var(--alpy-font);
+  --alpy-tracking-data-small: 0;
+}
+
+.alpy-display-large   { font: 800 57px/64px var(--alpy-font); letter-spacing: -0.02em; }
+.alpy-display-medium  { font: 800 45px/52px var(--alpy-font); letter-spacing: -0.02em; }
+.alpy-display-small   { font: 800 36px/44px var(--alpy-font); letter-spacing: -0.02em; }
+.alpy-headline-large  { font: 800 32px/36px var(--alpy-font); letter-spacing: -0.02em; }
+.alpy-headline-medium { font: 800 28px/32px var(--alpy-font); letter-spacing: -0.015em; }
+.alpy-headline-small  { font: 700 24px/30px var(--alpy-font); letter-spacing: -0.01em; }
+.alpy-title-large     { font: 700 22px/28px var(--alpy-font); letter-spacing: -0.005em; }
+.alpy-title-medium    { font: 700 16px/24px var(--alpy-font); letter-spacing: 0; }
+.alpy-title-small     { font: 700 14px/20px var(--alpy-font); letter-spacing: 0; }
+.alpy-body-large      { font: 400 16px/24px var(--alpy-font); letter-spacing: 0; }
+.alpy-body-medium     { font: 400 14px/20px var(--alpy-font); letter-spacing: 0; }
+.alpy-body-small      { font: 400 12px/16px var(--alpy-font); letter-spacing: 0; }
+.alpy-label-large     { font: 700 16px/24px var(--alpy-font); letter-spacing: 0; }
+.alpy-label-medium    { font: 600 14px/20px var(--alpy-font); letter-spacing: 0; }
+.alpy-label-small     { font: 500 12px/16px var(--alpy-font); letter-spacing: 0; }
+.alpy-label-small-prominent { font: 700 12px/16px var(--alpy-font); letter-spacing: 0; }
+.alpy-brand-eyebrow   { font: 800 12px/16px var(--alpy-font); letter-spacing: 0.08em; text-transform: uppercase; }
+.alpy-brand-freshness { font: 600 13px/18px var(--alpy-font); letter-spacing: 0; }
+.alpy-data-large      { font: 800 44px/44px var(--alpy-font); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.alpy-data-medium     { font: 800 28px/32px var(--alpy-font); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.alpy-data-small      { font: 700 16px/24px var(--alpy-font); letter-spacing: 0; font-variant-numeric: tabular-nums; }

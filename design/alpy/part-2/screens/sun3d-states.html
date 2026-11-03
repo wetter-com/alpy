@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D map, Hochzillertal · data states (review)</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* Review layout only (tokens only) */
+  body { margin: 0; padding: var(--alpy-space-40); background: var(--md-sys-color-surface-container-high); font-family: var(--alpy-font); -webkit-font-smoothing: antialiased; }
+  .kit-states-note { max-width: calc(var(--kit-frame-width) * 4 + var(--alpy-space-40) * 3); margin: 0 0 var(--alpy-space-24); font: var(--alpy-type-body-medium); color: var(--alpy-on-surface-secondary); }
+  .kit-states-note b { font: var(--alpy-type-title-small); color: var(--md-sys-color-on-surface); }
+  .kit-states { display: grid; grid-template-columns: repeat(4, var(--kit-frame-width)); gap: var(--alpy-space-40); align-items: start; }
+  .kit-states__cell { margin: 0; display: flex; flex-direction: column; gap: var(--alpy-space-16); }
+  .kit-states__cap { max-width: var(--kit-frame-width); font: var(--alpy-type-body-medium); color: var(--alpy-on-surface-secondary); }
+  .kit-states__cap b { font: var(--alpy-type-title-small); color: var(--md-sys-color-on-surface); }
+</style>
+</head>
+<!-- REVIEW ONLY: states of screens/sun3d.html (healthy = Sun and shade mode, sheet collapsed). "Could change" and Today have no frame: see kit/sun-map.md. -->
+<body>
+<p class="kit-states-note"><b>3D map, Hochzillertal · data states.</b> The healthy frame is screens/sun3d.html (Sun and shade, sheet collapsed). Map image in every frame: a stand-in crop of Muhammad's 3D build (reference/muhammad-3d), not our art and not labelled on the screens (D200). The sun/shade edge is a stand-in curve; in the build it follows the ridges. Round 5: the map tint is a soft glow and a light cooling (D204); the lift and piste sheets show no source line while the data is healthy (D205).</p>
+<div class="kit-states">
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-expanded" role="region" aria-label="3D map, Hochzillertal (Sheet expanded)" data-c="kit-frame app · 3D map tab · sun3d expanded">
+  <div class="kit-map3d" role="img" aria-label="3D map of Hochzillertal, sun and shade tomorrow at 11:00: Kristallhütte in the sun, Wedelhütte in the shade" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><defs><filter id="m3d-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs><path class="kit-map3d__shade" filter="url(#m3d-soft)" d="M236 0 H360 V624 H0 V276 C72 268 140 240 168 186 C196 132 222 64 236 0 Z"/><clipPath id="m3d-sun-clip"><path d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/></clipPath><path class="kit-map3d__sun" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__sun-wash" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__line-on-top kit-map3d__piste-selected--intermediate" clip-path="url(#m3d-sun-clip)" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--sun is-selected" style="--x: 104px; --y: 214px" aria-pressed="true" aria-label="Kristallhütte, in the sun at 11:00. Its sun hours are shown below" data-c="kit-map3d-pin sun selected (followed by the time strip) · content · tap = the strip's subject"><span class="kit-map3d-pin__body"><span class="alpy-icon alpy-icon--sun"></span>Kristallhütte</span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--shade" style="--x: 150px; --y: 352px" aria-pressed="false" aria-label="Wedelhütte, in the shade at 11:00. Show its sun hours" data-c="kit-map3d-pin shade · content · tap = the strip's subject"><span class="kit-map3d-pin__body"><span class="alpy-icon alpy-icon--shade"></span>Wedelhütte</span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed today. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="" role="radio" aria-checked="false" aria-label="Day scores" data-c="kit-map-layer-pill item"><span class="alpy-icon kit-icon--day-score"></span></button><button class="is-selected" role="radio" aria-checked="true" aria-label="Sun and shade" data-c="kit-map-layer-pill item selected"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="sun-hour" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · sun and shade expanded">
+    <button class="alpy-bottom-sheet__handle kit-map3d-sheet__handle" aria-expanded="true" aria-label="Collapse sun and shade panel" data-c="alpy-bottom-sheet handle · button (collapse)"></button>
+    <div class="kit-map-sheet__content">
+      <div class="kit-top-pick__row" data-c="kit-top-pick row · map key + freshness"><ul class="kit-map3d-key" aria-label="Map key" data-c="kit-map3d-key · passive, not a filter"><li class="kit-map3d-key__item"><i class="kit-map3d-key__swatch kit-map3d-key__swatch--sun" aria-hidden="true" data-c="kit-map3d-key swatch sun + DS sun icon (= the sun pins)"><span class="alpy-icon alpy-icon--sun"></span></i>Sun</li><li class="kit-map3d-key__item"><i class="kit-map3d-key__swatch kit-map3d-key__swatch--shade" aria-hidden="true" data-c="kit-map3d-key swatch shade + DS shade icon (= the shade pins)"><span class="alpy-icon alpy-icon--shade"></span></i>Shade</li></ul><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+      <div class="kit-sun-time" data-c="kit-sun-time · hour + sun tag | kit-sun-strip | play (D199)">
+        <p class="kit-sun-time__now" id="sun-hour" data-c="kit-sun-time now"><span class="kit-sun-time__value">11:00</span><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the state at the chosen hour"><span class="alpy-icon alpy-icon--sun"></span>Sun</span></p>
+        <div class="kit-sun-strip" style="--n: 9; --at: 3" role="slider" tabindex="0" aria-label="Hour on Saturday, sun and shade at Kristallhütte" aria-valuemin="8" aria-valuemax="16" aria-valuenow="11" aria-valuetext="11:00, Kristallhütte in the sun. Sun 09 to 14" data-c="kit-sun-strip · one cell per hour 08 to 16, sun or shade at Kristallhütte · lens thumb · drives the map, pins and cloud shadows">
+          <span class="kit-sun-strip__label" aria-hidden="true" data-c="kit-sun-strip label · the subject + its sun hours in words">Kristallhütte · Sun 09 to 14</span>
+          <span class="kit-sun-strip__track" aria-hidden="true" data-c="kit-sun-strip track"><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><span class="kit-sun-strip__thumb" data-c="kit-sun-strip thumb (lens)"></span></span>
+          <span class="kit-sun-strip__axis" aria-hidden="true" data-c="kit-sun-strip axis · every hour"><span>08</span><span>09</span><span>10</span><span class="is-current">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></span>
+        </div>
+        <button class="alpy-icon-button alpy-icon-button--outlined" aria-label="Play Saturday, 08:00 to 16:00" data-c="alpy-icon-button outlined s · play (not the main action)"><span class="alpy-icon alpy-icon--play-arrow"></span></button>
+      </div>
+      <div class="kit-sun-panel__huts" role="radiogroup" aria-label="Show the sun hours of" data-c="kit-sun-panel huts · alpy-list-item one-line">
+        <div class="alpy-list-item alpy-list-item--interactive is-selected" role="radio" aria-checked="true" tabindex="0" aria-label="Kristallhütte: sun 09 to 14 tomorrow" data-c="alpy-list-item one-line interactive + kit selected · hut → the strip follows it, the map flies to it"><span class="alpy-icon alpy-icon--hut"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Kristallhütte</span></div><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the hut's sun hours (same yellow as key and pins)"><span class="alpy-icon alpy-icon--sun"></span>Sun 09 to 14</span></div>
+        <div class="alpy-list-item alpy-list-item--interactive" role="radio" aria-checked="false" tabindex="-1" aria-label="Wedelhütte: sun 12 to 14 tomorrow" data-c="alpy-list-item one-line interactive · hut → the strip follows it, the map flies to it"><span class="alpy-icon alpy-icon--hut"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Wedelhütte</span></div><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the hut's sun hours (same yellow as key and pins)"><span class="alpy-icon alpy-icon--sun"></span>Sun 12 to 14</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Sheet expanded</b> · drag the handle up. The huts choose what the strip shows (selected row = the strip = the ringed pin; the camera flies there). Their sun hours wear the same yellow tag as the key and pins.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-cached" role="region" aria-label="3D map, Hochzillertal (Forecast saved, offline)" data-c="kit-frame app · 3D map tab · sun3d cached">
+  <div class="kit-map3d" role="img" aria-label="3D map of Hochzillertal, sun and shade tomorrow at 11:00: Kristallhütte in the sun, Wedelhütte in the shade, from the cached forecast of 06:30" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><defs><filter id="m3d-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs><path class="kit-map3d__shade" filter="url(#m3d-soft)" d="M236 0 H360 V624 H0 V276 C72 268 140 240 168 186 C196 132 222 64 236 0 Z"/><clipPath id="m3d-sun-clip"><path d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/></clipPath><path class="kit-map3d__sun" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__sun-wash" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__line-on-top kit-map3d__piste-selected--intermediate" clip-path="url(#m3d-sun-clip)" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--sun is-selected" style="--x: 104px; --y: 214px" aria-pressed="true" aria-label="Kristallhütte, in the sun at 11:00. Its sun hours are shown below" data-c="kit-map3d-pin sun selected (followed by the time strip) · content · tap = the strip's subject"><span class="kit-map3d-pin__body"><span class="alpy-icon alpy-icon--sun"></span>Kristallhütte</span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--shade" style="--x: 150px; --y: 352px" aria-pressed="false" aria-label="Wedelhütte, in the shade at 11:00. Show its sun hours" data-c="kit-map3d-pin shade · content · tap = the strip's subject"><span class="kit-map3d-pin__body"><span class="alpy-icon alpy-icon--shade"></span>Wedelhütte</span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed as of 06:30. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed as of 06:30</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="" role="radio" aria-checked="false" aria-label="Day scores" data-c="kit-map-layer-pill item"><span class="alpy-icon kit-icon--day-score"></span></button><button class="is-selected" role="radio" aria-checked="true" aria-label="Sun and shade" data-c="kit-map-layer-pill item selected"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet kit-map3d-sheet--collapsed" aria-labelledby="sun-hour" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · sun and shade · cached collapsed">
+    <button class="alpy-bottom-sheet__handle kit-map3d-sheet__handle" aria-expanded="false" aria-label="Expand sun and shade panel" data-c="alpy-bottom-sheet handle · button (expand)"></button>
+    <div class="kit-map-sheet__content">
+      <div class="kit-top-pick__row kit-map3d-keyrow--wrap" data-c="kit-top-pick row · map key + freshness (wraps: the offline line is long)"><ul class="kit-map3d-key" aria-label="Map key" data-c="kit-map3d-key · passive, not a filter"><li class="kit-map3d-key__item"><i class="kit-map3d-key__swatch kit-map3d-key__swatch--sun" aria-hidden="true" data-c="kit-map3d-key swatch sun + DS sun icon (= the sun pins)"><span class="alpy-icon alpy-icon--sun"></span></i>Sun</li><li class="kit-map3d-key__item"><i class="kit-map3d-key__swatch kit-map3d-key__swatch--shade" aria-hidden="true" data-c="kit-map3d-key swatch shade + DS shade icon (= the shade pins)"><span class="alpy-icon alpy-icon--shade"></span></i>Shade</li></ul><span class="alpy-freshness alpy-freshness--fallback" data-c="alpy-freshness fallback · cached: reason + saved time, never reads as the chosen hour"><span class="alpy-icon alpy-icon--history"></span>Offline · saved forecast from 06:30</span></div>
+      <div class="kit-sun-time" data-c="kit-sun-time · hour + sun tag | kit-sun-strip | play (D199)">
+        <p class="kit-sun-time__now" id="sun-hour" data-c="kit-sun-time now"><span class="kit-sun-time__value">11:00</span><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the state at the chosen hour"><span class="alpy-icon alpy-icon--sun"></span>Sun</span></p>
+        <div class="kit-sun-strip" style="--n: 9; --at: 3" role="slider" tabindex="0" aria-label="Hour on Saturday, sun and shade at Kristallhütte" aria-valuemin="8" aria-valuemax="16" aria-valuenow="11" aria-valuetext="11:00, Kristallhütte in the sun. Sun 09 to 14" data-c="kit-sun-strip · one cell per hour 08 to 16, sun or shade at Kristallhütte · lens thumb · drives the map, pins and cloud shadows">
+          <span class="kit-sun-strip__label" aria-hidden="true" data-c="kit-sun-strip label · the subject + its sun hours in words">Kristallhütte · Sun 09 to 14</span>
+          <span class="kit-sun-strip__track" aria-hidden="true" data-c="kit-sun-strip track"><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><span class="kit-sun-strip__thumb" data-c="kit-sun-strip thumb (lens)"></span></span>
+          <span class="kit-sun-strip__axis" aria-hidden="true" data-c="kit-sun-strip axis · every hour"><span>08</span><span>09</span><span>10</span><span class="is-current">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></span>
+        </div>
+        <button class="alpy-icon-button alpy-icon-button--outlined" aria-label="Play Saturday, 08:00 to 16:00" data-c="alpy-icon-button outlined s · play (not the main action)"><span class="alpy-icon alpy-icon--play-arrow"></span></button>
+      </div>
+      <div class="kit-sun-panel__huts" role="radiogroup" aria-label="Show the sun hours of" data-c="kit-sun-panel huts · alpy-list-item one-line">
+        <div class="alpy-list-item alpy-list-item--interactive is-selected" role="radio" aria-checked="true" tabindex="0" aria-label="Kristallhütte: sun 09 to 14 tomorrow" data-c="alpy-list-item one-line interactive + kit selected · hut → the strip follows it, the map flies to it"><span class="alpy-icon alpy-icon--hut"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Kristallhütte</span></div><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the hut's sun hours (same yellow as key and pins)"><span class="alpy-icon alpy-icon--sun"></span>Sun 09 to 14</span></div>
+        <div class="alpy-list-item alpy-list-item--interactive" role="radio" aria-checked="false" tabindex="-1" aria-label="Wedelhütte: sun 12 to 14 tomorrow" data-c="alpy-list-item one-line interactive · hut → the strip follows it, the map flies to it"><span class="alpy-icon alpy-icon--hut"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Wedelhütte</span></div><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the hut's sun hours (same yellow as key and pins)"><span class="alpy-icon alpy-icon--sun"></span>Sun 12 to 14</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Forecast saved, offline</b> · "Offline · saved forecast from 06:30": the reason plus the time it was saved, on its own line under the key, so it never reads as the chosen hour. Sun, shade and the strip still shown.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-nosun" role="region" aria-label="3D map, Hochzillertal (No sun tomorrow)" data-c="kit-frame app · 3D map tab · sun3d nosun">
+  <div class="kit-map3d kit-map3d--overcast" role="img" aria-label="3D map of Hochzillertal tomorrow: cloudy, no sun" data-c="kit-map3d overcast · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><defs><filter id="m3d-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter></defs><ellipse class="kit-map3d__cloud" cx="70" cy="90" rx="120" ry="60" filter="url(#m3d-soft)"/><ellipse class="kit-map3d__cloud" cx="250" cy="210" rx="140" ry="70" filter="url(#m3d-soft)"/><ellipse class="kit-map3d__cloud" cx="120" cy="330" rx="150" ry="64" filter="url(#m3d-soft)"/><ellipse class="kit-map3d__cloud" cx="300" cy="460" rx="120" ry="60" filter="url(#m3d-soft)"/><ellipse class="kit-map3d__cloud" cx="60" cy="520" rx="110" ry="56" filter="url(#m3d-soft)"/><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed today. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="" role="radio" aria-checked="false" aria-label="Day scores" data-c="kit-map-layer-pill item"><span class="alpy-icon kit-icon--day-score"></span></button><button class="is-selected" role="radio" aria-checked="true" aria-label="Sun and shade" data-c="kit-map-layer-pill item selected"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="sun-hour" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · no sun expanded">
+    <button class="alpy-bottom-sheet__handle kit-map3d-sheet__handle" aria-expanded="true" aria-label="Collapse no sun tomorrow panel" data-c="alpy-bottom-sheet handle · button (collapse)"></button>
+    <div class="kit-map-sheet__content">
+      <div class="kit-top-pick__row" data-c="kit-top-pick row"><span class="kit-top-pick__context">Sun and shade tomorrow</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+      <div class="kit-brief-cta__top kit-sun-panel__nosun" role="status" data-c="kit-sun-panel no sun · kit-brief-cta top + spot-no-sun (D183)">
+        <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="sun-hour">No sun tomorrow</h2><p class="kit-brief-cta__body">Cloudy all day. Next sun on Monday.</p></div>
+        <img class="kit-brief-cta__art" src="../assets/spot-no-sun-light.svg" alt="" data-c="illustration spot-no-sun (session, D183)">
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>No sun tomorrow</b> · cloudy all day: cloud shadows on the map, no strip, no hut pins, the no-sun spot. The closed lift stays (map content).</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-broken" role="region" aria-label="3D map, Hochzillertal (Broken)" data-c="kit-frame app · 3D map tab · sun3d broken">
+  <div class="kit-map3d" aria-hidden="true" data-c="kit-map3d · view not loading (surface-container-high)"></div>
+  <div class="kit-map-empty" data-c="kit-map-empty · alpy-empty-state source offline">
+    <div class="alpy-empty-state kit-empty-state--page" role="status" data-c="alpy-empty-state source offline">
+      <img src="../../design-system/assets/illustrations/spot-source-offline-light.svg" alt="" width="240" height="180">
+      <div class="alpy-empty-state__text"><h2 class="alpy-empty-state__headline">3D map not loading</h2><p class="alpy-empty-state__body">The huts still have their sun hours below.</p></div>
+      <button class="alpy-button alpy-button--outlined alpy-button--m" data-c="alpy-button outlined m"><span class="alpy-icon alpy-icon--refresh"></span>Try again</button>
+    </div>
+  </div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="sun-hour" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · broken (huts only) expanded">
+    <button class="alpy-bottom-sheet__handle kit-map3d-sheet__handle" aria-expanded="true" aria-label="Collapse huts in the sun panel" data-c="alpy-bottom-sheet handle · button (collapse)"></button>
+    <div class="kit-map-sheet__content">
+      <div class="kit-top-pick__row" data-c="kit-top-pick row"><span class="kit-top-pick__context" id="sun-hour">Huts in the sun tomorrow</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+      <div class="kit-sun-panel__huts kit-sun-panel__huts--info" role="list" aria-label="Huts in the sun tomorrow" data-c="kit-sun-panel huts · alpy-list-item one-line">
+        <div class="alpy-list-item" role="listitem" aria-label="Kristallhütte: sun 09 to 14 tomorrow" data-c="alpy-list-item one-line · hut (information)"><span class="alpy-icon alpy-icon--hut"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Kristallhütte</span></div><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the hut's sun hours (same yellow as key and pins)"><span class="alpy-icon alpy-icon--sun"></span>Sun 09 to 14</span></div>
+        <div class="alpy-list-item" role="listitem" aria-label="Wedelhütte: sun 12 to 14 tomorrow" data-c="alpy-list-item one-line · hut (information)"><span class="alpy-icon alpy-icon--hut"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Wedelhütte</span></div><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the hut's sun hours (same yellow as key and pins)"><span class="alpy-icon alpy-icon--sun"></span>Sun 12 to 14</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Broken</b> · the 3D view does not load. Hut sun hours stay (forecast, another source). No controls.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-scores" role="region" aria-label="3D map, Hochzillertal (Day scores mode)" data-c="kit-frame app · 3D map tab · sun3d scores">
+  <div class="kit-map3d" role="img" aria-label="3D map of Hochzillertal, day scores per piste tomorrow" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--score kit-map3d-pin--great kit-map3d-pin--top" style="--x: 134px; --y: 314px" aria-label="Kristallabfahrt, intermediate: great on this piste tomorrow, day score 9.2. Opens the piste" data-c="kit-map3d-pin score great top · content"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name"><span class="kit-piste-mark kit-piste-mark--intermediate" aria-hidden="true" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span>Kristallabfahrt</span><span class="kit-map3d-pin__score"><span class="kit-map3d-pin__value">9.2</span><span class="kit-map3d-pin__verdict">Great</span></span></span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--score kit-map3d-pin--great" style="--x: 92px; --y: 410px" aria-label="Sonnenjet, easy: great on this piste tomorrow, day score 8.4. Opens the piste" data-c="kit-map3d-pin score great · content"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name"><span class="kit-piste-mark kit-piste-mark--easy" aria-hidden="true" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span>Sonnenjet</span><span class="kit-map3d-pin__score"><span class="kit-map3d-pin__value">8.4</span><span class="kit-map3d-pin__verdict">Great</span></span></span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed today. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="is-selected" role="radio" aria-checked="true" aria-label="Day scores" data-c="kit-map-layer-pill item selected"><span class="alpy-icon kit-icon--day-score"></span></button><button class="" role="radio" aria-checked="false" aria-label="Sun and shade" data-c="kit-map-layer-pill item"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="best-title" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · day scores expanded">
+    <button class="alpy-bottom-sheet__handle kit-map3d-sheet__handle" aria-expanded="true" aria-label="Collapse best pistes panel" data-c="alpy-bottom-sheet handle · button (collapse)"></button>
+    <div class="kit-map-sheet__content">
+      <div class="kit-top-pick__row" data-c="kit-top-pick row"><span class="kit-top-pick__context" id="best-title">Best pistes tomorrow</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+      <span class="kit-map3d-diff-legend" role="img" aria-label="Piste colours: blue circle easy, red square intermediate, black diamond difficult" data-c="kit-map3d-diff-legend · kit-piste-mark × 3, once, for beginners (D191)"><span class="kit-map3d-diff" aria-hidden="true"><span class="kit-piste-mark kit-piste-mark--easy" aria-hidden="true" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span>Easy</span><span class="kit-map3d-diff" aria-hidden="true"><span class="kit-piste-mark kit-piste-mark--intermediate" aria-hidden="true" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span>Intermediate</span><span class="kit-map3d-diff" aria-hidden="true"><span class="kit-piste-mark kit-piste-mark--difficult" aria-hidden="true" data-c="kit-piste-mark difficult (Pistes list, kit.css)"></span>Difficult</span></span>
+      <div class="kit-map3d-best" data-c="kit-map3d-best · fixed 2.5-row viewport, scrolls inside (D201)">
+        <div class="kit-map3d-best__list" role="list" aria-labelledby="best-title" style="--scroll: 0" data-c="kit-map3d-best list · alpy-list-item one-line × 8 (scroll offset is data)">
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Kristallabfahrt, intermediate: great on this piste tomorrow, day score 9.2. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--intermediate" role="img" aria-label="Red, intermediate" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Kristallabfahrt</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">9.2</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Sonnenjet, easy: great on this piste tomorrow, day score 8.4. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--easy" role="img" aria-label="Blue, easy" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Sonnenjet</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">8.4</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Wedelhang, intermediate: great on this piste tomorrow, day score 7.6. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--intermediate" role="img" aria-label="Red, intermediate" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Wedelhang</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">7.6</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Lamark, intermediate: great on this piste tomorrow, day score 7.4. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--intermediate" role="img" aria-label="Red, intermediate" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Lamark</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">7.4</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Marchkopf, easy: great on this piste tomorrow, day score 7.1. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--easy" role="img" aria-label="Blue, easy" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Marchkopf</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">7.1</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Neuhütte, easy: good on this piste tomorrow, day score 6.8. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--easy" role="img" aria-label="Blue, easy" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Neuhütte</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--good" data-c="kit-day-score s row good · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Good</span><span class="kit-day-score__value">6.8</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Holzalm, easy: good on this piste tomorrow, day score 6.6. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--easy" role="img" aria-label="Blue, easy" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Holzalm</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--good" data-c="kit-day-score s row good · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Good</span><span class="kit-day-score__value">6.6</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Schellenberg, intermediate: good on this piste tomorrow, day score 6.4. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--intermediate" role="img" aria-label="Red, intermediate" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Schellenberg</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--good" data-c="kit-day-score s row good · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Good</span><span class="kit-day-score__value">6.4</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Day scores mode</b> · top icon of the mode pill. Pins wear the score band, "9.2 Great" on pins and rows. Two rows and the top of the third show; the list scrolls inside, the sheet never grows. The closed lift and its tag stay (lifts are map content, D194).</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-scores-scrolled" role="region" aria-label="3D map, Hochzillertal (Day scores, scrolled)" data-c="kit-frame app · 3D map tab · sun3d scores-scrolled">
+  <div class="kit-map3d" role="img" aria-label="3D map of Hochzillertal, day scores per piste tomorrow" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--score kit-map3d-pin--great kit-map3d-pin--top" style="--x: 134px; --y: 314px" aria-label="Kristallabfahrt, intermediate: great on this piste tomorrow, day score 9.2. Opens the piste" data-c="kit-map3d-pin score great top · content"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name"><span class="kit-piste-mark kit-piste-mark--intermediate" aria-hidden="true" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span>Kristallabfahrt</span><span class="kit-map3d-pin__score"><span class="kit-map3d-pin__value">9.2</span><span class="kit-map3d-pin__verdict">Great</span></span></span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--score kit-map3d-pin--great" style="--x: 92px; --y: 410px" aria-label="Sonnenjet, easy: great on this piste tomorrow, day score 8.4. Opens the piste" data-c="kit-map3d-pin score great · content"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name"><span class="kit-piste-mark kit-piste-mark--easy" aria-hidden="true" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span>Sonnenjet</span><span class="kit-map3d-pin__score"><span class="kit-map3d-pin__value">8.4</span><span class="kit-map3d-pin__verdict">Great</span></span></span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed today. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="is-selected" role="radio" aria-checked="true" aria-label="Day scores" data-c="kit-map-layer-pill item selected"><span class="alpy-icon kit-icon--day-score"></span></button><button class="" role="radio" aria-checked="false" aria-label="Sun and shade" data-c="kit-map-layer-pill item"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="best-title" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · day scores · scrolled expanded">
+    <button class="alpy-bottom-sheet__handle kit-map3d-sheet__handle" aria-expanded="true" aria-label="Collapse best pistes panel" data-c="alpy-bottom-sheet handle · button (collapse)"></button>
+    <div class="kit-map-sheet__content">
+      <div class="kit-top-pick__row" data-c="kit-top-pick row"><span class="kit-top-pick__context" id="best-title">Best pistes tomorrow</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+      <span class="kit-map3d-diff-legend" role="img" aria-label="Piste colours: blue circle easy, red square intermediate, black diamond difficult" data-c="kit-map3d-diff-legend · kit-piste-mark × 3, once, for beginners (D191)"><span class="kit-map3d-diff" aria-hidden="true"><span class="kit-piste-mark kit-piste-mark--easy" aria-hidden="true" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span>Easy</span><span class="kit-map3d-diff" aria-hidden="true"><span class="kit-piste-mark kit-piste-mark--intermediate" aria-hidden="true" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span>Intermediate</span><span class="kit-map3d-diff" aria-hidden="true"><span class="kit-piste-mark kit-piste-mark--difficult" aria-hidden="true" data-c="kit-piste-mark difficult (Pistes list, kit.css)"></span>Difficult</span></span>
+      <div class="kit-map3d-best is-scrolled" data-c="kit-map3d-best · fixed 2.5-row viewport, scrolls inside (D201) · scrolled">
+        <div class="kit-map3d-best__list" role="list" aria-labelledby="best-title" style="--scroll: 100" data-c="kit-map3d-best list · alpy-list-item one-line × 8 (scroll offset is data)">
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Kristallabfahrt, intermediate: great on this piste tomorrow, day score 9.2. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--intermediate" role="img" aria-label="Red, intermediate" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Kristallabfahrt</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">9.2</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Sonnenjet, easy: great on this piste tomorrow, day score 8.4. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--easy" role="img" aria-label="Blue, easy" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Sonnenjet</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">8.4</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Wedelhang, intermediate: great on this piste tomorrow, day score 7.6. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--intermediate" role="img" aria-label="Red, intermediate" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Wedelhang</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">7.6</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Lamark, intermediate: great on this piste tomorrow, day score 7.4. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--intermediate" role="img" aria-label="Red, intermediate" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Lamark</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">7.4</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Marchkopf, easy: great on this piste tomorrow, day score 7.1. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--easy" role="img" aria-label="Blue, easy" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Marchkopf</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--great" data-c="kit-day-score s row great · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">7.1</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Neuhütte, easy: good on this piste tomorrow, day score 6.8. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--easy" role="img" aria-label="Blue, easy" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Neuhütte</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--good" data-c="kit-day-score s row good · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Good</span><span class="kit-day-score__value">6.8</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Holzalm, easy: good on this piste tomorrow, day score 6.6. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--easy" role="img" aria-label="Blue, easy" data-c="kit-piste-mark easy (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Holzalm</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--good" data-c="kit-day-score s row good · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Good</span><span class="kit-day-score__value">6.6</span></span></div>
+          <div class="alpy-list-item alpy-list-item--interactive" role="listitem" tabindex="0" aria-label="Schellenberg, intermediate: good on this piste tomorrow, day score 6.4. Shows it on the map" data-c="alpy-list-item one-line interactive · piste → piste selected"><span class="kit-piste-mark kit-piste-mark--intermediate" role="img" aria-label="Red, intermediate" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Schellenberg</span></div><span class="kit-day-score kit-day-score--s kit-day-score--row kit-day-score--good" data-c="kit-day-score s row good · 'Great 9.2' as in the Pistes list (copy system C rows)"><span class="kit-day-score__verdict">Good</span><span class="kit-day-score__value">6.4</span></span></div>
+        </div>
+        <span class="kit-map3d-best__bar" style="--bar-top: 33.3px; --bar-h: 42.7px" aria-hidden="true" data-c="kit-map3d-best bar · scrollbar while scrolling (data: position)"></span>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Day scores, scrolled</b> · the list scrolled inside its viewport: soft fades and cut-off rows at both ends, the scrollbar shows while scrolling. Same sheet height.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-piste" role="region" aria-label="3D map, Hochzillertal (Piste selected)" data-c="kit-frame app · 3D map tab · sun3d piste">
+  <div class="kit-map3d" role="img" aria-label="3D map, Kristallabfahrt selected" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__casing" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/><path class="kit-map3d__piste-selected kit-map3d__piste-selected--intermediate" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--score kit-map3d-pin--great kit-map3d-pin--top is-selected" style="--x: 134px; --y: 314px" aria-label="Kristallabfahrt, intermediate: great on this piste tomorrow, day score 9.2, selected" data-c="kit-map3d-pin score great top selected · content"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name"><span class="kit-piste-mark kit-piste-mark--intermediate" aria-hidden="true" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span>Kristallabfahrt</span><span class="kit-map3d-pin__score"><span class="kit-map3d-pin__value">9.2</span><span class="kit-map3d-pin__verdict">Great</span></span></span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed today. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="is-selected" role="radio" aria-checked="true" aria-label="Day scores" data-c="kit-map-layer-pill item selected"><span class="alpy-icon kit-icon--day-score"></span></button><button class="" role="radio" aria-checked="false" aria-label="Sun and shade" data-c="kit-map-layer-pill item"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="piste-name" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · piste selected">
+    <div class="alpy-bottom-sheet__handle" data-c="alpy-bottom-sheet handle · drag down to close"></div>
+    <div class="kit-map-sheet__content">
+      <div class="kit-map3d-head" data-c="kit-map3d-head · name + today's status next to it | close alone top right; type or difficulty (+ caution or source line only when outdated or fallback, D205)">
+        <div class="kit-map3d-head__row"><div class="kit-map3d-head__title" data-c="kit-map3d-head title · name + status (wraps under a long name)"><h2 class="kit-top-pick__name" id="piste-name">Kristallabfahrt</h2><span class="kit-lift-status kit-lift-status--open" data-c="kit-lift-status open · today, official"><span class="alpy-icon alpy-icon--check-circle"></span>Open today</span></div><button class="alpy-icon-button" aria-label="Close, back to the map" data-c="alpy-icon-button standard · close selection"><span class="alpy-icon alpy-icon--close"></span></button></div>
+        <p class="kit-map3d-head__sub" data-c="kit-map3d-head sub"><span class="kit-map3d-diff" data-c="kit-map3d-diff · kit-piste-mark intermediate + word"><span class="kit-piste-mark kit-piste-mark--intermediate" aria-hidden="true" data-c="kit-piste-mark intermediate (Pistes list, kit.css)"></span>Intermediate</span></p>
+      </div>
+      <div class="kit-map3d-score-row" data-c="kit-map3d-score-row · day score (no Forecast · 17:00 while healthy, D205)">
+        <div class="kit-day-score kit-day-score--pill kit-day-score--great" aria-label="Great on this piste on Saturday, day score 9.2" data-c="kit-day-score pill great">
+          <span class="kit-day-score__value">9.2</span><span class="kit-day-score__verdict">Great on this piste</span></div>
+      </div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow on the Kristallabfahrt, 07 to 18: good 07 to 09, great 09 to 14, good 14 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day-score icon, not the sun (fix round)"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 14</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.416667"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Piste selected</b> · from a score pin or the Pistes tab. "Open today" right after the name, the close alone at the top right; difficulty under the name; the score; "Best skiing 09 to 14" with the day-score icon. No source lines while the data is healthy (D205).</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-layers" role="region" aria-label="3D map, Hochzillertal (What's on the map)" data-c="kit-frame app · 3D map tab · sun3d layers">
+  <div class="kit-map3d" role="img" aria-label="3D map of Hochzillertal tomorrow at 11:00" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><defs><filter id="m3d-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs><path class="kit-map3d__shade" filter="url(#m3d-soft)" d="M236 0 H360 V624 H0 V276 C72 268 140 240 168 186 C196 132 222 64 236 0 Z"/><clipPath id="m3d-sun-clip"><path d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/></clipPath><path class="kit-map3d__sun" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__sun-wash" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__line-on-top kit-map3d__piste-selected--intermediate" clip-path="url(#m3d-sun-clip)" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--sun is-selected" style="--x: 104px; --y: 214px" aria-pressed="true" aria-label="Kristallhütte, in the sun at 11:00. Its sun hours are shown below" data-c="kit-map3d-pin sun selected (followed by the time strip) · content · tap = the strip's subject"><span class="kit-map3d-pin__body"><span class="alpy-icon alpy-icon--sun"></span>Kristallhütte</span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--shade" style="--x: 150px; --y: 352px" aria-pressed="false" aria-label="Wedelhütte, in the shade at 11:00. Show its sun hours" data-c="kit-map3d-pin shade · content · tap = the strip's subject"><span class="kit-map3d-pin__body"><span class="alpy-icon alpy-icon--shade"></span>Wedelhütte</span></button>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed today. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="" role="radio" aria-checked="false" aria-label="Day scores" data-c="kit-map-layer-pill item"><span class="alpy-icon kit-icon--day-score"></span></button><button class="is-selected" role="radio" aria-checked="true" aria-label="Sun and shade" data-c="kit-map-layer-pill item selected"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool is-pressed" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map pressed · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet kit-map3d-sheet--collapsed" aria-labelledby="sun-hour" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · sun and shade collapsed">
+    <button class="alpy-bottom-sheet__handle kit-map3d-sheet__handle" aria-expanded="false" aria-label="Expand sun and shade panel" data-c="alpy-bottom-sheet handle · button (expand)"></button>
+    <div class="kit-map-sheet__content">
+      <div class="kit-top-pick__row" data-c="kit-top-pick row · map key + freshness"><ul class="kit-map3d-key" aria-label="Map key" data-c="kit-map3d-key · passive, not a filter"><li class="kit-map3d-key__item"><i class="kit-map3d-key__swatch kit-map3d-key__swatch--sun" aria-hidden="true" data-c="kit-map3d-key swatch sun + DS sun icon (= the sun pins)"><span class="alpy-icon alpy-icon--sun"></span></i>Sun</li><li class="kit-map3d-key__item"><i class="kit-map3d-key__swatch kit-map3d-key__swatch--shade" aria-hidden="true" data-c="kit-map3d-key swatch shade + DS shade icon (= the shade pins)"><span class="alpy-icon alpy-icon--shade"></span></i>Shade</li></ul><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+      <div class="kit-sun-time" data-c="kit-sun-time · hour + sun tag | kit-sun-strip | play (D199)">
+        <p class="kit-sun-time__now" id="sun-hour" data-c="kit-sun-time now"><span class="kit-sun-time__value">11:00</span><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the state at the chosen hour"><span class="alpy-icon alpy-icon--sun"></span>Sun</span></p>
+        <div class="kit-sun-strip" style="--n: 9; --at: 3" role="slider" tabindex="0" aria-label="Hour on Saturday, sun and shade at Kristallhütte" aria-valuemin="8" aria-valuemax="16" aria-valuenow="11" aria-valuetext="11:00, Kristallhütte in the sun. Sun 09 to 14" data-c="kit-sun-strip · one cell per hour 08 to 16, sun or shade at Kristallhütte · lens thumb · drives the map, pins and cloud shadows">
+          <span class="kit-sun-strip__label" aria-hidden="true" data-c="kit-sun-strip label · the subject + its sun hours in words">Kristallhütte · Sun 09 to 14</span>
+          <span class="kit-sun-strip__track" aria-hidden="true" data-c="kit-sun-strip track"><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--sun"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><i class="kit-sun-strip__seg kit-sun-strip__seg--shade"></i><span class="kit-sun-strip__thumb" data-c="kit-sun-strip thumb (lens)"></span></span>
+          <span class="kit-sun-strip__axis" aria-hidden="true" data-c="kit-sun-strip axis · every hour"><span>08</span><span>09</span><span>10</span><span class="is-current">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></span>
+        </div>
+        <button class="alpy-icon-button alpy-icon-button--outlined" aria-label="Play Saturday, 08:00 to 16:00" data-c="alpy-icon-button outlined s · play (not the main action)"><span class="alpy-icon alpy-icon--play-arrow"></span></button>
+      </div>
+      <div class="kit-sun-panel__huts" role="radiogroup" aria-label="Show the sun hours of" data-c="kit-sun-panel huts · alpy-list-item one-line">
+        <div class="alpy-list-item alpy-list-item--interactive is-selected" role="radio" aria-checked="true" tabindex="0" aria-label="Kristallhütte: sun 09 to 14 tomorrow" data-c="alpy-list-item one-line interactive + kit selected · hut → the strip follows it, the map flies to it"><span class="alpy-icon alpy-icon--hut"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Kristallhütte</span></div><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the hut's sun hours (same yellow as key and pins)"><span class="alpy-icon alpy-icon--sun"></span>Sun 09 to 14</span></div>
+        <div class="alpy-list-item alpy-list-item--interactive" role="radio" aria-checked="false" tabindex="-1" aria-label="Wedelhütte: sun 12 to 14 tomorrow" data-c="alpy-list-item one-line interactive · hut → the strip follows it, the map flies to it"><span class="alpy-icon alpy-icon--hut"></span><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Wedelhütte</span></div><span class="kit-sun-tag kit-sun-tag--sun" data-c="kit-sun-tag sun · the hut's sun hours (same yellow as key and pins)"><span class="alpy-icon alpy-icon--sun"></span>Sun 12 to 14</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-map3d-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim + kit-map3d-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-layers-sheet" role="dialog" aria-modal="true" aria-labelledby="layers-title" data-c="alpy-bottom-sheet modal + kit-layers-sheet · what's on the map">
+    <div class="alpy-bottom-sheet__handle" data-c="alpy-bottom-sheet handle"></div>
+    <header class="alpy-bottom-sheet__header" data-c="alpy-bottom-sheet header"><h2 class="alpy-bottom-sheet__title" id="layers-title">What's on the map</h2></header>
+    <div class="kit-layers-sheet__chips" role="group" aria-labelledby="layers-title" data-c="kit-layers-sheet chips · alpy-chip filter × 6"><button class="alpy-chip alpy-chip--filter is-selected" aria-pressed="true" data-c="alpy-chip filter selected"><span class="alpy-icon alpy-icon--check alpy-chip__check"></span><span class="alpy-icon alpy-icon--piste alpy-chip__lead"></span><span class="alpy-chip__label">Pistes</span></button><button class="alpy-chip alpy-chip--filter is-selected" aria-pressed="true" data-c="alpy-chip filter selected"><span class="alpy-icon alpy-icon--check alpy-chip__check"></span><span class="alpy-icon alpy-icon--gondola alpy-chip__lead"></span><span class="alpy-chip__label">Lifts and stations</span></button><button class="alpy-chip alpy-chip--filter is-selected" aria-pressed="true" data-c="alpy-chip filter selected"><span class="alpy-icon alpy-icon--check alpy-chip__check"></span><span class="alpy-icon alpy-icon--summit alpy-chip__lead"></span><span class="alpy-chip__label">Mountain peaks</span></button><button class="alpy-chip alpy-chip--filter is-selected" aria-pressed="true" data-c="alpy-chip filter selected"><span class="alpy-icon alpy-icon--check alpy-chip__check"></span><span class="alpy-icon alpy-icon--cloud alpy-chip__lead"></span><span class="alpy-chip__label">Clouds by hour</span></button><button class="alpy-chip alpy-chip--filter" aria-pressed="false" data-c="alpy-chip filter"><span class="alpy-icon alpy-icon--check alpy-chip__check"></span><span class="alpy-icon alpy-icon--videocam alpy-chip__lead"></span><span class="alpy-chip__label">Webcams</span></button><button class="alpy-chip alpy-chip--filter" aria-pressed="false" data-c="alpy-chip filter"><span class="alpy-icon alpy-icon--check alpy-chip__check"></span><span class="alpy-icon alpy-icon--fresh-snow alpy-chip__lead"></span><span class="alpy-chip__label">Winter look</span></button></div>
+    <p class="kit-layers-sheet__credit" data-c="kit-layers-sheet credit · attribution">Pistes and lifts © OpenStreetMap · imagery Esri · terrain AWS Terrain Tiles</p>
+  </section>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>What's on the map</b> · the layers-and-check control. Map content only, as filter chips.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-lift" role="region" aria-label="3D map, Hochzillertal (Lift selected)" data-c="kit-frame app · 3D map tab · sun3d lift">
+  <div class="kit-map3d" role="img" aria-label="3D map, sun and shade tomorrow at 11:00, Kristallbahn selected" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><defs><filter id="m3d-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs><path class="kit-map3d__shade" filter="url(#m3d-soft)" d="M236 0 H360 V624 H0 V276 C72 268 140 240 168 186 C196 132 222 64 236 0 Z"/><clipPath id="m3d-sun-clip"><path d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/></clipPath><path class="kit-map3d__sun" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__sun-wash" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__line-on-top kit-map3d__piste-selected--intermediate" clip-path="url(#m3d-sun-clip)" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__casing" d="M52 25 L101 56 L191 137"/><path class="kit-map3d__lift" d="M52 25 L101 56 L191 137"/><circle class="kit-map3d__station" cx="101" cy="56" r="6"/><circle class="kit-map3d__station" cx="191" cy="137" r="5"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed today. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="" role="radio" aria-checked="false" aria-label="Day scores" data-c="kit-map-layer-pill item"><span class="alpy-icon kit-icon--day-score"></span></button><button class="is-selected" role="radio" aria-checked="true" aria-label="Sun and shade" data-c="kit-map-layer-pill item selected"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="lift-name" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · lift selected">
+    <div class="alpy-bottom-sheet__handle" data-c="alpy-bottom-sheet handle · drag down to close"></div>
+    <div class="kit-map-sheet__content">
+      <div class="kit-map3d-head" data-c="kit-map3d-head · name + today's status next to it | close alone top right; type or difficulty (+ caution or source line only when outdated or fallback, D205)">
+        <div class="kit-map3d-head__row"><div class="kit-map3d-head__title" data-c="kit-map3d-head title · name + status (wraps under a long name)"><h2 class="kit-top-pick__name" id="lift-name">Kristallbahn</h2><span class="kit-lift-status kit-lift-status--open" data-c="kit-lift-status open · today, official"><span class="alpy-icon alpy-icon--check-circle"></span>Open today</span></div><button class="alpy-icon-button" aria-label="Close, back to the map" data-c="alpy-icon-button standard · close selection"><span class="alpy-icon alpy-icon--close"></span></button></div>
+        <p class="kit-map3d-head__sub" data-c="kit-map3d-head sub"><span>Gondola</span></p>
+      </div>
+      <div class="kit-lift-hours" data-c="kit-lift-hours · tomorrow, the hero (D195, D201)">
+        <span class="kit-lift-hours__label">Tomorrow</span>
+        <p class="kit-lift-hours__value">08:30 to 16:00</p>
+      </div>
+      <div class="kit-map-sheet__actions" data-c="kit-map-sheet actions">
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-c="alpy-button filled m (56, on the mountain) · the main action"><span class="alpy-icon alpy-icon--play-arrow"></span>Ride along in 3D</button>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Lift selected</b> · "Open today" right after the name, the close alone; Gondola under the name, tomorrow's hours the hero. No source line while healthy (D205). The mode's tint stays under the selection.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-lift-closed" role="region" aria-label="3D map, Hochzillertal (Lift selected, closed)" data-c="kit-frame app · 3D map tab · sun3d lift-closed">
+  <div class="kit-map3d" role="img" aria-label="3D map, sun and shade tomorrow at 11:00, Wimbachexpress selected, closed today" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><defs><filter id="m3d-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs><path class="kit-map3d__shade" filter="url(#m3d-soft)" d="M236 0 H360 V624 H0 V276 C72 268 140 240 168 186 C196 132 222 64 236 0 Z"/><clipPath id="m3d-sun-clip"><path d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/></clipPath><path class="kit-map3d__sun" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__sun-wash" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__line-on-top kit-map3d__piste-selected--intermediate" clip-path="url(#m3d-sun-clip)" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/><path class="kit-map3d__casing" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed-selected" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><circle class="kit-map3d__station" cx="191" cy="137" r="5"/><circle class="kit-map3d__station" cx="226" cy="188" r="5"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat is-selected" style="--x: 283px; --y: 340px" aria-pressed="true" aria-label="Wimbachexpress, closed today. Selected" data-c="kit-map3d-pin closed flat selected · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="" role="radio" aria-checked="false" aria-label="Day scores" data-c="kit-map-layer-pill item"><span class="alpy-icon kit-icon--day-score"></span></button><button class="is-selected" role="radio" aria-checked="true" aria-label="Sun and shade" data-c="kit-map-layer-pill item selected"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="lift-name" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · lift selected closed">
+    <div class="alpy-bottom-sheet__handle" data-c="alpy-bottom-sheet handle · drag down to close"></div>
+    <div class="kit-map-sheet__content">
+      <div class="kit-map3d-head" data-c="kit-map3d-head · name + today's status next to it | close alone top right; type or difficulty (+ caution or source line only when outdated or fallback, D205)">
+        <div class="kit-map3d-head__row"><div class="kit-map3d-head__title" data-c="kit-map3d-head title · name + status (wraps under a long name)"><h2 class="kit-top-pick__name" id="lift-name">Wimbachexpress</h2><span class="kit-lift-status kit-lift-status--closed" data-c="kit-lift-status closed · today, official"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed today</span></div><button class="alpy-icon-button" aria-label="Close, back to the map" data-c="alpy-icon-button standard · close selection"><span class="alpy-icon alpy-icon--close"></span></button></div>
+        <p class="kit-map3d-head__sub" data-c="kit-map3d-head sub"><span>Chairlift</span></p>
+      </div>
+      <div class="kit-lift-hours" data-c="kit-lift-hours · tomorrow, the hero (D195, D201)">
+        <span class="kit-lift-hours__label">Tomorrow, if it reopens</span>
+        <p class="kit-lift-hours__value">08:30 to 16:00</p>
+      </div>
+      <div class="kit-map-sheet__actions" data-c="kit-map-sheet actions">
+        <button class="alpy-button alpy-button--outlined alpy-button--m" data-c="alpy-button outlined m (56) · a 3D preview, not the main action"><span class="alpy-icon alpy-icon--play-arrow"></span>Ride along in 3D</button>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Lift selected, closed</b> · from the "Wimbachexpress / Closed today" tag (a 48 dp button). "Closed today" right after the name, where "Open today" sits; tomorrow's hours stay the hero, "if it reopens". Ride along Outlined: a preview.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-lift-stale" role="region" aria-label="3D map, Hochzillertal (Lift status outdated)" data-c="kit-frame app · 3D map tab · sun3d lift-stale">
+  <div class="kit-map3d" role="img" aria-label="3D map, sun and shade tomorrow at 11:00, Kristallbahn selected, lift status from 09:10" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><defs><filter id="m3d-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs><path class="kit-map3d__shade" filter="url(#m3d-soft)" d="M236 0 H360 V624 H0 V276 C72 268 140 240 168 186 C196 132 222 64 236 0 Z"/><clipPath id="m3d-sun-clip"><path d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/></clipPath><path class="kit-map3d__sun" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__sun-wash" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__line-on-top kit-map3d__piste-selected--intermediate" clip-path="url(#m3d-sun-clip)" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/><path class="kit-map3d__closed-mute" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__closed" d="M191 137 L226 188 L251 195 L285 210 L322 263 L368 290"/><path class="kit-map3d__casing" d="M52 25 L101 56 L191 137"/><path class="kit-map3d__lift" d="M52 25 L101 56 L191 137"/><circle class="kit-map3d__station" cx="101" cy="56" r="6"/><circle class="kit-map3d__station" cx="191" cy="137" r="5"/></svg>
+  </div>
+  <button class="kit-map3d-pin kit-map3d-pin--closed kit-map3d-pin--flat" style="--x: 283px; --y: 340px" aria-pressed="false" aria-label="Wimbachexpress, closed as of 09:10. Opens the lift" data-review-to="sun3d-lift-closed" data-c="kit-map3d-pin closed flat · content · button → lift sheet (closed)"><span class="kit-map3d-pin__body"><span class="kit-map3d-pin__name">Wimbachexpress</span><span class="kit-map3d-pin__status"><span class="alpy-icon alpy-icon--do-not-disturb-on"></span>Closed as of 09:10</span></span></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="" role="radio" aria-checked="false" aria-label="Day scores" data-c="kit-map-layer-pill item"><span class="alpy-icon kit-icon--day-score"></span></button><button class="is-selected" role="radio" aria-checked="true" aria-label="Sun and shade" data-c="kit-map-layer-pill item selected"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="lift-name" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · lift selected stale">
+    <div class="alpy-bottom-sheet__handle" data-c="alpy-bottom-sheet handle · drag down to close"></div>
+    <div class="kit-map-sheet__content">
+      <div class="kit-map3d-head" data-c="kit-map3d-head · name + today's status next to it | close alone top right; type or difficulty (+ caution or source line only when outdated or fallback, D205)">
+        <div class="kit-map3d-head__row"><div class="kit-map3d-head__title" data-c="kit-map3d-head title · name + status (wraps under a long name)"><h2 class="kit-top-pick__name" id="lift-name">Kristallbahn</h2><span class="kit-lift-status kit-lift-status--stale" aria-label="Open as of 09:10, not updated since" data-c="kit-lift-status stale open · one line, word only (grey, never 'Open today'); the age sits inline, as on the Lifts tab and the map tag (QA round 5)"><span class="kit-lift-status__word"><span class="alpy-icon alpy-icon--check-circle"></span>Open as of 09:10</span></span></div><button class="alpy-icon-button" aria-label="Close, back to the map" data-c="alpy-icon-button standard · close selection"><span class="alpy-icon alpy-icon--close"></span></button></div>
+        <p class="kit-map3d-head__sub" data-c="kit-map3d-head sub"><span>Gondola</span><span class="kit-map3d-head__dot" aria-hidden="true">·</span><span class="alpy-freshness alpy-freshness--degraded" data-c="alpy-freshness degraded · status not updated since 09:10"><span class="alpy-icon alpy-icon--warning"></span>Resort website</span></p>
+      </div>
+      <div class="kit-lift-hours" data-c="kit-lift-hours · tomorrow, the hero (D195, D201)">
+        <span class="kit-lift-hours__label">Tomorrow</span>
+        <p class="kit-lift-hours__value">08:30 to 16:00</p>
+      </div>
+      <div class="kit-map-sheet__actions" data-c="kit-map-sheet actions">
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-c="alpy-button filled m (56, on the mountain) · the main action"><span class="alpy-icon alpy-icon--play-arrow"></span>Ride along in 3D</button>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Lift status outdated</b> · the resort page stopped at 09:10: "Open" in grey after the name (never "Open today"), "Gondola · Resort website · 09:10" in caution under it: the age matters here, so it stays. The map tag reads "Closed as of 09:10". Hours as usual.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-lift-fallback" role="region" aria-label="3D map, Hochzillertal (No live lift status)" data-c="kit-frame app · 3D map tab · sun3d lift-fallback">
+  <div class="kit-map3d" role="img" aria-label="3D map, sun and shade tomorrow at 11:00, Kristallbahn selected, no live lift status" data-c="kit-map3d · Muhammad's 3D render + Alpy overlay">
+    <img class="kit-map3d__render" src="../assets/map3d-standin.jpg" alt="" data-c="3D render (crop of Muhammad's build)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay"><defs><filter id="m3d-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs><path class="kit-map3d__shade" filter="url(#m3d-soft)" d="M236 0 H360 V624 H0 V276 C72 268 140 240 168 186 C196 132 222 64 236 0 Z"/><clipPath id="m3d-sun-clip"><path d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/></clipPath><path class="kit-map3d__sun" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__sun-wash" filter="url(#m3d-soft)" d="M0 0 H236 C222 64 196 132 168 186 C140 240 72 268 0 276 Z"/><path class="kit-map3d__line-on-top kit-map3d__piste-selected--intermediate" clip-path="url(#m3d-sun-clip)" d="M50 12 C52.8 14 63.7 18 67 24 C70.3 30 69 40 70 48 C71 56 70.7 64 73 72 C75.3 80 79 88 84 96 C89 104 96.3 112 103 120 C109.7 128 118 136 124 144 C130 152 136 160 139 168 C142 176 142.8 184 142 192 C141.2 200 136.5 208 134 216 C131.5 224 128.9 232 127 240 C125.1 248 124.1 256 122.5 264 C120.9 272 118.8 281.7 117.5 288 C116.2 294.3 115.4 299.7 115 302"/><path class="kit-map3d__casing" d="M52 25 L101 56 L191 137"/><path class="kit-map3d__lift" d="M52 25 L101 56 L191 137"/><circle class="kit-map3d__station" cx="101" cy="56" r="6"/><circle class="kit-map3d__station" cx="191" cy="137" r="5"/></svg>
+  </div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <div class="kit-map-control kit-map-control--top-start kit-map-control--compact kit-map-control--under-bar" data-c="kit-map-control compact under-bar · chrome">
+    <div class="alpy-button-group" role="radiogroup" aria-label="Day" data-c="alpy-button-group connected xs">
+      <button class="alpy-connected-button" role="radio" aria-checked="false" data-c="alpy-connected-button">Today</button>
+      <button class="alpy-connected-button is-selected" role="radio" aria-checked="true" data-c="alpy-connected-button selected"><span class="alpy-icon alpy-icon--check alpy-connected-button__check"></span>Tomorrow</button>
+    </div>
+  </div>
+  <div class="kit-map-layer-pill kit-map3d-mode" role="radiogroup" aria-label="Map mode" data-c="kit-map-layer-pill + kit-map3d-mode · chrome (D194: same switch as the Map tab)"><button class="" role="radio" aria-checked="false" aria-label="Day scores" data-c="kit-map-layer-pill item"><span class="alpy-icon kit-icon--day-score"></span></button><button class="is-selected" role="radio" aria-checked="true" aria-label="Sun and shade" data-c="kit-map-layer-pill item selected"><span class="alpy-icon alpy-icon--sun"></span></button></div>
+  <div class="kit-map3d-tools" data-c="kit-map3d-tools · chrome"><button class="kit-map3d-tool kit-map3d-tool--compass" style="--heading: -24deg" aria-label="Compass, facing north-west. Tap for north up" data-c="kit-map3d-tool compass"><span class="alpy-icon alpy-icon--explore"></span></button><button class="kit-map3d-tool" aria-haspopup="dialog" aria-label="What&#39;s on the map" data-c="kit-map3d-tool whats-on-the-map · kit-icon--map-layers"><span class="alpy-icon kit-icon--map-layers"></span></button></div>
+  <section class="alpy-bottom-sheet kit-map-sheet kit-map-sheet--compact kit-map-sheet--tab kit-map3d-sheet" aria-labelledby="lift-name" data-c="alpy-bottom-sheet standard + kit-map-sheet tab · kit-map3d-sheet · lift selected fallback">
+    <div class="alpy-bottom-sheet__handle" data-c="alpy-bottom-sheet handle · drag down to close"></div>
+    <div class="kit-map-sheet__content">
+      <div class="kit-map3d-head" data-c="kit-map3d-head · name + today's status next to it | close alone top right; type or difficulty (+ caution or source line only when outdated or fallback, D205)">
+        <div class="kit-map3d-head__row"><div class="kit-map3d-head__title" data-c="kit-map3d-head title · name + status (wraps under a long name)"><h2 class="kit-top-pick__name" id="lift-name">Kristallbahn</h2><span class="kit-lift-status kit-lift-status--unknown" data-c="kit-lift-status unknown (kit) · no live status"><span class="alpy-icon alpy-icon--help"></span>No live status</span></div><button class="alpy-icon-button" aria-label="Close, back to the map" data-c="alpy-icon-button standard · close selection"><span class="alpy-icon alpy-icon--close"></span></button></div>
+        <p class="kit-map3d-head__sub" data-c="kit-map3d-head sub"><span>Gondola</span><span class="kit-map3d-head__dot" aria-hidden="true">·</span><span class="alpy-freshness alpy-freshness--fallback" data-c="alpy-freshness fallback · source TouriSpo, said in skiers' words"><span class="alpy-icon alpy-icon--info"></span>Ski area directory</span></p>
+      </div>
+      <div class="kit-lift-hours" data-c="kit-lift-hours · tomorrow, the hero (D195, D201)">
+        <span class="kit-lift-hours__label">Tomorrow, usual hours</span>
+        <p class="kit-lift-hours__value">08:30 to 16:00</p>
+      </div>
+      <div class="kit-map-sheet__actions" data-c="kit-map-sheet actions">
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-c="alpy-button filled m (56, on the mountain) · the main action"><span class="alpy-icon alpy-icon--play-arrow"></span>Ride along in 3D</button>
+      </div>
+    </div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>No live lift status</b> · only base data (TouriSpo, shown as "Ski area directory"): "No live status" after the name, "Gondola · Ski area directory" under it (the source stays in a fallback), usual hours. No closed lines anywhere (status unknown).</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="sun3d-ride" role="region" aria-label="3D map, Hochzillertal (Riding along)" data-c="kit-frame app · 3D map tab · sun3d ride">
+  <div class="kit-map3d" aria-label="3D map, riding along the Kristallbahn" role="img" data-c="kit-map3d · ride along (camera on the cable)">
+    <img class="kit-map3d__render" src="../assets/map3d-standin-ride-sharp.jpg" alt="" data-c="3D render (crop of Muhammad's build 01.jpg at near 1:1, close-up)">
+    <svg class="kit-map3d__overlay" viewBox="0 0 360 624" preserveAspectRatio="none" aria-hidden="true" data-c="kit-map3d overlay · cable">
+            <path class="kit-map3d__casing" d="M180 -10 V640"/>
+      <path class="kit-map3d__cable-done" d="M180 360 V640"/><path class="kit-map3d__cable" d="M180 -10 V312"/>
+      <circle class="kit-map3d__tower" cx="180" cy="96" r="5"/><circle class="kit-map3d__tower" cx="180" cy="232" r="5"/><circle class="kit-map3d__tower" cx="180" cy="452" r="5"/>
+    </svg>
+  </div>
+  <span class="kit-map3d-cabin" style="--x: 180px; --y: 424px" aria-hidden="true" data-c="kit-map3d-cabin"><span class="alpy-icon alpy-icon--gondola"></span></span>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled" data-c="alpy-top-app-bar small scrolled + kit-top-app-bar--fixed">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back to Hochzillertal" data-review-to="page" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1></div>
+    </div>
+  </header>
+  <section class="kit-ride-panel" aria-labelledby="ride-title" data-c="kit-ride-panel">
+    <div class="kit-ride-panel__row">
+      <span class="kit-ride-panel__icon" aria-hidden="true" data-c="kit-ride-panel icon"><span class="alpy-icon alpy-icon--gondola"></span></span>
+      <div class="kit-ride-panel__text"><h2 class="kit-ride-panel__title" id="ride-title">Kristallbahn</h2></div>
+      <button class="alpy-button alpy-button--outlined alpy-button--m" data-c="alpy-button outlined m (56, on the mountain) · stop"><span class="alpy-icon alpy-icon--close"></span>Stop</button>
+    </div>
+    <div class="alpy-progress" style="--value: .55" role="progressbar" aria-label="Ride progress" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-valuetext="More than half way up" data-c="alpy-progress linear"></div>
+    <div class="kit-ride-panel__ends" aria-hidden="true" data-c="kit-ride-panel ends"><span>Valley station</span><span>Top station</span></div>
+  </section>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a><a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a><a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a><a class="alpy-nav-item is-selected" aria-current="page" data-c="alpy-nav-item selected"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>Riding along</b> · the camera rides the cable (sharper crop of the build, 01.jpg). Stop (Outlined, 56) or system back ends it.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

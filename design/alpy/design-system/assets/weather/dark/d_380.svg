@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><filter id="filter139_d_121_246" x="440.185" y="1388.41" width="30.2147" height="32.2195" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="1.6" />
+<feGaussianBlur stdDeviation="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.08 0 0 0 0 0.14 0 0 0 0 0.24 0 0 0 0.14 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_121_246" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_121_246" result="shape" />
+</filter>
+<linearGradient id="paint379_linear_121_246" x1="442.053" y1="1389.09" x2="442.053" y2="1406.53" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CADEED" stop-opacity="0.9" />
+<stop offset="1" stop-color="#648DAF" stop-opacity="0.9" />
+</linearGradient>
+</defs><g transform="scale(1.318681) translate(-436.800 -1384.717)"><g>
+<g filter="url(#filter139_d_121_246)">
+<g>
+<path d="M447.36 1406.53C445.995 1406.46 444.706 1406 443.721 1405.09C442.735 1404.1 442.128 1402.89 442.053 1401.53C441.977 1400.24 442.356 1398.87 443.19 1397.81C444.024 1396.83 445.237 1396.14 446.602 1395.92C446.754 1394.17 447.512 1392.5 448.801 1391.29C450.014 1390 451.606 1389.24 453.426 1389.09C455.17 1388.94 456.914 1389.32 458.355 1390.3C459.795 1391.29 460.933 1392.81 461.388 1394.47C462.222 1394.32 463.056 1394.32 463.89 1394.55C464.724 1394.7 465.482 1395.08 466.165 1395.61C466.847 1396.14 467.378 1396.75 467.833 1397.51C468.212 1398.27 468.439 1399.02 468.515 1399.86C468.591 1400.69 468.515 1401.6 468.212 1402.36C467.984 1403.19 467.529 1403.88 466.999 1404.56C466.392 1405.17 465.71 1405.62 464.951 1406C464.193 1406.3 463.359 1406.53 462.525 1406.53H447.36Z" fill="url(#paint379_linear_121_246)" stroke="#17406F" stroke-opacity="0.12" stroke-width="0.9" />
+</g>
+<path d="M448.118 1410.47L446.208 1415.02M460.326 1410.47L458.415 1415.02" stroke="#8DBBEB" stroke-width="1.81977" stroke-linecap="round" />
+<path d="M452.403 1412.75V1417.3M450.431 1416.16L454.374 1413.89M450.431 1413.89L454.374 1416.16M464.61 1412.75V1417.3M462.639 1416.16L466.582 1413.89M462.639 1413.89L466.582 1416.16" stroke="#8DBBEB" stroke-width="1.21318" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+</g></svg>

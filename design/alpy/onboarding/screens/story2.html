@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>story2 · Onboarding · Story 2 · Sun and shade</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+</head>
+<!-- Flow: Onboarding · Story 2 of 3 · 3D Sun & Shade Map (D69). Light only. Timer 3.5 s; tap right = story3, tap left = story1; Let's go = privacy. -->
+<body class="kit-stage">
+<div class="kit-frame kit-page-onboarding" data-screen="story2" data-c="kit-frame onboarding">
+  <img class="kit-story-art" src="../assets/story-sunshade.svg" alt="A mountain with its left face in the sun and its right face in shade, two lifts and two huts." data-c="kit-story-art sunshade">
+  <span class="kit-art-badge" style="--x: 64px; --y: 236px" data-c="kit-art-badge sun"><img src="../assets/badge-sun.svg" alt="">11:00</span>
+  <span class="kit-art-badge" style="--x: 232px; --y: 300px" data-c="kit-art-badge shade"><span class="alpy-icon alpy-icon--shade"></span>Shade</span>
+  <div class="kit-story-veil" data-c="kit-story-veil"></div>
+  <button class="kit-story-tap kit-story-tap--prev" aria-label="Previous story" data-c="kit-story-tap prev"></button>
+  <button class="kit-story-tap kit-story-tap--next" aria-label="Next story" data-to="story3" data-c="kit-story-tap next"></button>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>17:40</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <div class="kit-story-bar" role="progressbar" aria-label="Story 2 of 3" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" data-c="kit-story-bar">
+    <span class="kit-story-bar__seg kit-story-bar__seg--done" data-c="kit-story-bar seg done"></span><span class="kit-story-bar__seg" style="--progress: 46%" data-c="kit-story-bar seg active"><span class="kit-story-bar__fill"></span><span class="kit-story-bar__dot"></span></span><span class="kit-story-bar__seg" data-c="kit-story-bar seg"></span>
+  </div>
+  <section class="alpy-bottom-sheet kit-story-sheet" aria-labelledby="s2-title" data-c="alpy-bottom-sheet + kit-story-sheet">
+    <span class="kit-story-sheet__lead" data-c="kit-story-sheet lead">3D Sun &amp; Shade Map</span>
+    <h1 class="kit-story-sheet__title" id="s2-title" data-c="kit-story-sheet title · Headline/Large">Ski in the sun, not in the shade.</h1>
+    <p class="kit-story-sheet__body" data-c="kit-story-sheet body · Body/Large">Hour by hour, see which slopes and huts get the sun.</p>
+    <div class="kit-story-sheet__actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m" data-to="privacy" data-c="alpy-button filled m">Let's go</button>
+    </div>
+  </section>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+</div>
+</body>
+</html>

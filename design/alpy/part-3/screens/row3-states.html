@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski brief activation · states (review)</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* Review layout only (tokens only) */
+  body { margin: 0; padding: var(--alpy-space-40); background: var(--md-sys-color-surface-container-high); font-family: var(--alpy-font); -webkit-font-smoothing: antialiased; }
+  .kit-states { display: flex; gap: var(--alpy-space-40); align-items: flex-start; }
+  .kit-states__cell { margin: 0; display: flex; flex-direction: column; gap: var(--alpy-space-16); }
+  .kit-states__cap { max-width: var(--kit-frame-width); font: var(--alpy-type-body-medium); color: var(--alpy-on-surface-secondary); }
+  .kit-states__cap b { font: var(--alpy-type-title-small); color: var(--md-sys-color-on-surface); }
+  .kit-states__row-title { margin: 0 0 var(--alpy-space-24); font: var(--alpy-type-title-large); color: var(--md-sys-color-on-surface); }
+  .kit-states + .kit-states__row-title { margin-top: var(--alpy-space-64); }
+</style>
+</head>
+<!-- REVIEW ONLY: states of screens/stay.html and screens/optin.html and where the opt-in leads. The healthy screens are stay, optin and pageon themselves. -->
+<body>
+<h2 class="kit-states__row-title">Where are you staying? (stay)</h2>
+<div class="kit-states">
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="stay-first open" role="region" aria-label="stay (first open)" data-c="kit-frame app · stay first open">
+  <div class="kit-behind" inert aria-hidden="true" data-c="page behind the sheet (screens/page.html, inert)">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-bg-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-bg-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-bg-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-bg-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-bg-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-bg-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-bg-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-bg-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-bg-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-bg-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-bg-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+  </div>
+  <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-form-sheet" role="dialog" aria-modal="true" aria-labelledby="st-title" data-c="alpy-bottom-sheet modal + kit-form-sheet">
+    <div class="alpy-bottom-sheet__handle" aria-label="Drag down to close" data-review-to="page" data-c="alpy-bottom-sheet handle · drag down or Back closes the sheet → page"></div>
+    <header class="kit-form-sheet__header" data-c="kit-form-sheet header">
+      <h2 class="kit-form-sheet__title" id="st-title">Where are you staying?</h2>
+      <p class="kit-form-sheet__body">So your brief picks areas within reach.</p>
+    </header>
+    <div class="kit-form-sheet__content kit-form-sheet__content--grouped" data-c="kit-form-sheet content grouped">
+        <div class="kit-form-sheet__group kit-form-sheet__group--find" data-c="kit-form-sheet group--find · search + Use my location">
+          <div class="alpy-search-bar" role="search" data-c="alpy-search-bar (library default: white, Elevation/2)"><span class="alpy-icon alpy-icon--search"></span><span class="alpy-search-bar__placeholder">Village, hotel or address</span></div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kit-button--start" data-c="alpy-button filled S (library, blue action colour, D227) + kit-button--start · 48 dp target"><span class="alpy-icon alpy-icon--my-location"></span>Use my location</button>
+        </div>
+        <div class="kit-form-sheet__group" data-c="kit-form-sheet group · label + its tiles">
+          <h3 class="kit-section-label" data-c="kit-section-label">Near Hochzillertal</h3>
+          <ul class="kit-area-list kit-place-list kit-place-list--choice" role="radiogroup" aria-label="Where you stay" data-c="kit-place-list choice (outlined tiles)">
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Kaltenbach, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Kaltenbach</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Fügen, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Fügen</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Zell am Ziller, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Zell am Ziller</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          </ul>
+        </div>
+    </div>
+    <div class="kit-form-sheet__actions" data-c="kit-form-sheet actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m is-disabled" disabled data-c="alpy-button filled m disabled · until a place is picked">Continue</button>
+    </div>
+  </section>
+  <div class="kit-gesture-bar kit-gesture-bar--over-sheet" data-c="kit-gesture-bar over-sheet"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>stay · first open</b> · what opens on "Start my ski brief": nothing picked, so Continue is disabled (library disabled Filled) until a place is chosen. Three villages around Hochzillertal to pick in one tap; search and "Use my location" above them.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="stay-search results" role="region" aria-label="stay (search results)" data-c="kit-frame app · stay search results">
+  <div class="kit-behind" inert aria-hidden="true" data-c="page behind the sheet (screens/page.html, inert)">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-bg-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-bg-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-bg-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-bg-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-bg-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-bg-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-bg-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-bg-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-bg-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-bg-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-bg-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+  </div>
+  <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-form-sheet kit-form-sheet--full" role="dialog" aria-modal="true" aria-labelledby="st-title" data-c="alpy-bottom-sheet modal + kit-form-sheet full">
+    <div class="alpy-bottom-sheet__handle" aria-label="Drag down to close" data-review-to="page" data-c="alpy-bottom-sheet handle · drag down or Back closes the sheet → page"></div>
+    <header class="kit-form-sheet__header" data-c="kit-form-sheet header">
+      <h2 class="kit-form-sheet__title" id="st-title">Where are you staying?</h2>
+      <p class="kit-form-sheet__body">So your brief picks areas within reach.</p>
+    </header>
+    <div class="kit-form-sheet__content kit-form-sheet__content--grouped" data-c="kit-form-sheet content grouped">
+        <div class="kit-form-sheet__group kit-form-sheet__group--find" data-c="kit-form-sheet group--find · search + Use my location">
+          <div class="alpy-search-bar is-focused" role="search" data-c="alpy-search-bar focused · typed (library default + focus ring)"><span class="alpy-icon alpy-icon--search"></span><input class="alpy-search-bar__input" value="Kalt" aria-label="Village, hotel or address"><button class="alpy-icon-button" aria-label="Clear search" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--close"></span></button></div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kit-button--start" data-c="alpy-button filled S (library, blue action colour, D227) + kit-button--start · 48 dp target"><span class="alpy-icon alpy-icon--my-location"></span>Use my location</button>
+        </div>
+        <div class="kit-form-sheet__group" data-c="kit-form-sheet group · label + its tiles">
+          <h3 class="kit-section-label" data-c="kit-section-label">Places</h3>
+          <ul class="kit-area-list kit-place-list kit-place-list--choice" role="radiogroup" aria-label="Places matching Kalt" data-c="kit-place-list choice (outlined tiles)">
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Kaltenbach, Zillertal, Tyrol" data-review-to="stay" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Kaltenbach</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Kaltern, Too far from Hochzillertal" disabled aria-disabled="true" data-c="kit-area-card glyph single · choice tile disabled">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Kaltern</span><span class="kit-area-card__meta">Too far from Hochzillertal</span></span>
+          </button></li>
+          </ul>
+        </div>
+    </div>
+    <div class="kit-form-sheet__actions" data-c="kit-form-sheet actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m is-disabled" disabled data-c="alpy-button filled m disabled · until a place is picked">Continue</button>
+    </div>
+  </section>
+  <div class="kit-gesture-bar kit-gesture-bar--over-sheet" data-c="kit-gesture-bar over-sheet"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>stay · search results</b> · typing "Kalt": the sheet expands to the top (keyboard up, drawn by Android, not shown); "Use my location" stays where it was, under the search bar; matches as the same outlined tiles (D170, D223); "Use my location" stays with the search. Kaltern matches but is too far: a real disabled tile (content and outline faded to 38 %, no mark), the reason in its meta line. Tap an enabled tile = picked, the sheet returns to its height with that tile marked (the screen).</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="stay-no results" role="region" aria-label="stay (no results)" data-c="kit-frame app · stay no results">
+  <div class="kit-behind" inert aria-hidden="true" data-c="page behind the sheet (screens/page.html, inert)">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-bg-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-bg-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-bg-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-bg-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-bg-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-bg-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-bg-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-bg-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-bg-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-bg-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-bg-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+  </div>
+  <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-form-sheet kit-form-sheet--full" role="dialog" aria-modal="true" aria-labelledby="st-title" data-c="alpy-bottom-sheet modal + kit-form-sheet full">
+    <div class="alpy-bottom-sheet__handle" aria-label="Drag down to close" data-review-to="page" data-c="alpy-bottom-sheet handle · drag down or Back closes the sheet → page"></div>
+    <header class="kit-form-sheet__header" data-c="kit-form-sheet header">
+      <h2 class="kit-form-sheet__title" id="st-title">Where are you staying?</h2>
+      <p class="kit-form-sheet__body">So your brief picks areas within reach.</p>
+    </header>
+    <div class="kit-form-sheet__content kit-form-sheet__content--grouped" data-c="kit-form-sheet content grouped">
+        <div class="kit-form-sheet__group kit-form-sheet__group--find" data-c="kit-form-sheet group--find · search + Use my location">
+          <div class="alpy-search-bar is-focused" role="search" data-c="alpy-search-bar focused · typed (library default + focus ring)"><span class="alpy-icon alpy-icon--search"></span><input class="alpy-search-bar__input" value="Cortina" aria-label="Village, hotel or address"><button class="alpy-icon-button" aria-label="Clear search" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--close"></span></button></div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kit-button--start" data-c="alpy-button filled S (library, blue action colour, D227) + kit-button--start · 48 dp target"><span class="alpy-icon alpy-icon--my-location"></span>Use my location</button>
+        </div>
+        <div class="alpy-empty-state kit-empty-state--sheet" role="status" data-c="alpy-empty-state + kit-empty-state--sheet"><img src="../../design-system/assets/illustrations/spot-no-results-light.svg" alt="" data-c="illustration spot-no-results">
+          <div class="alpy-empty-state__text"><h3 class="alpy-empty-state__headline">Cortina is too far from Hochzillertal</h3><p class="alpy-empty-state__body">Search a village near Hochzillertal, or use your location.</p></div></div>
+    </div>
+    <div class="kit-form-sheet__actions" data-c="kit-form-sheet actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m is-disabled" disabled data-c="alpy-button filled m disabled · until a place is picked">Continue</button>
+    </div>
+  </section>
+  <div class="kit-gesture-bar kit-gesture-bar--over-sheet" data-c="kit-gesture-bar over-sheet"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>stay · no results</b> · "Cortina": a real place, but not one near Hochzillertal, so nothing matches. The library Empty state (spot no results) in the sheet, what to do in one line; the location button stays one tap away. Continue stays disabled.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="stay-location found" role="region" aria-label="stay (location found)" data-c="kit-frame app · stay location found">
+  <div class="kit-behind" inert aria-hidden="true" data-c="page behind the sheet (screens/page.html, inert)">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-bg-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-bg-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-bg-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-bg-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-bg-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-bg-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-bg-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-bg-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-bg-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-bg-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-bg-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+  </div>
+  <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-form-sheet" role="dialog" aria-modal="true" aria-labelledby="st-title" data-c="alpy-bottom-sheet modal + kit-form-sheet">
+    <div class="alpy-bottom-sheet__handle" aria-label="Drag down to close" data-review-to="page" data-c="alpy-bottom-sheet handle · drag down or Back closes the sheet → page"></div>
+    <header class="kit-form-sheet__header" data-c="kit-form-sheet header">
+      <h2 class="kit-form-sheet__title" id="st-title">Where are you staying?</h2>
+      <p class="kit-form-sheet__body">So your brief picks areas within reach.</p>
+    </header>
+    <div class="kit-form-sheet__content kit-form-sheet__content--grouped" data-c="kit-form-sheet content grouped">
+        <div class="kit-form-sheet__group kit-form-sheet__group--find" data-c="kit-form-sheet group--find · search + Use my location">
+          <div class="alpy-search-bar" role="search" data-c="alpy-search-bar (library default: white, Elevation/2)"><span class="alpy-icon alpy-icon--search"></span><span class="alpy-search-bar__placeholder">Village, hotel or address</span></div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kit-button--start" data-c="alpy-button filled S (library, blue action colour, D227) + kit-button--start · 48 dp target"><span class="alpy-icon alpy-icon--my-location"></span>Use my location</button>
+        </div>
+        <div class="kit-form-sheet__group" data-c="kit-form-sheet group · label + its tiles">
+          <h3 class="kit-section-label" data-c="kit-section-label">Near Hochzillertal</h3>
+          <ul class="kit-area-list kit-place-list kit-place-list--choice" role="radiogroup" aria-label="Where you stay" data-c="kit-place-list choice (outlined tiles)">
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row is-selected" role="radio" aria-checked="true" aria-label="Ried im Zillertal, Your location · Zillertal, Tyrol, your location" data-c="kit-area-card glyph single · choice tile selected">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Ried im Zillertal</span><span class="kit-area-card__meta">Your location · Zillertal, Tyrol</span></span>
+            <span class="kit-select-mark" aria-hidden="true" data-c="kit-select-mark (selected)"><span class="alpy-icon alpy-icon--check"></span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Kaltenbach, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Kaltenbach</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Fügen, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Fügen</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          </ul>
+        </div>
+    </div>
+    <div class="kit-form-sheet__actions" data-c="kit-form-sheet actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m" data-review-to="optin" data-c="alpy-button filled m">Continue</button>
+    </div>
+  </section>
+  <div class="kit-gesture-bar kit-gesture-bar--over-sheet" data-c="kit-gesture-bar over-sheet"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>stay · location found</b> · "Use my location" tapped, Android answered While using the app: the nearest village joins the tiles on top, picked (outline + check mark), labelled "Your location" (only the village is stored, not the coordinates). Continue is on.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="stay-location denied" role="region" aria-label="stay (location denied)" data-c="kit-frame app · stay location denied">
+  <div class="kit-behind" inert aria-hidden="true" data-c="page behind the sheet (screens/page.html, inert)">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-bg-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-bg-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-bg-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-bg-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-bg-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-bg-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-bg-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-bg-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-bg-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-bg-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-bg-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+  </div>
+  <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-form-sheet" role="dialog" aria-modal="true" aria-labelledby="st-title" data-c="alpy-bottom-sheet modal + kit-form-sheet">
+    <div class="alpy-bottom-sheet__handle" aria-label="Drag down to close" data-review-to="page" data-c="alpy-bottom-sheet handle · drag down or Back closes the sheet → page"></div>
+    <header class="kit-form-sheet__header" data-c="kit-form-sheet header">
+      <h2 class="kit-form-sheet__title" id="st-title">Where are you staying?</h2>
+      <p class="kit-form-sheet__body">So your brief picks areas within reach.</p>
+    </header>
+    <div class="kit-form-sheet__content kit-form-sheet__content--grouped" data-c="kit-form-sheet content grouped">
+        <div class="kit-form-sheet__group kit-form-sheet__group--find" data-c="kit-form-sheet group--find · search + Use my location">
+          <div class="alpy-search-bar" role="search" data-c="alpy-search-bar (library default: white, Elevation/2)"><span class="alpy-icon alpy-icon--search"></span><span class="alpy-search-bar__placeholder">Village, hotel or address</span></div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kit-button--start" data-c="alpy-button filled S (library, blue action colour, D227) + kit-button--start · 48 dp target"><span class="alpy-icon alpy-icon--my-location"></span>Use my location</button>
+        </div>
+        <div class="kit-form-sheet__group" data-c="kit-form-sheet group · label + its tiles">
+          <h3 class="kit-section-label" data-c="kit-section-label">Near Hochzillertal</h3>
+          <ul class="kit-area-list kit-place-list kit-place-list--choice" role="radiogroup" aria-label="Where you stay" data-c="kit-place-list choice (outlined tiles)">
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Kaltenbach, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Kaltenbach</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Fügen, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Fügen</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Zell am Ziller, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Zell am Ziller</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          </ul>
+        </div>
+    </div>
+    <div class="kit-form-sheet__actions" data-c="kit-form-sheet actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m is-disabled" disabled data-c="alpy-button filled m disabled · until a place is picked">Continue</button>
+    </div>
+  </section>
+  <div class="alpy-snackbar alpy-snackbar--two-lines kit-snackbar kit-snackbar--sheet" role="status" data-c="alpy-snackbar two lines + kit-snackbar--sheet"><span class="alpy-snackbar__message">No location access. Type your village instead.</span><button class="alpy-snackbar__action" data-c="alpy-snackbar action · opens Android app settings">Allow location</button></div>
+  <div class="kit-gesture-bar kit-gesture-bar--over-sheet" data-c="kit-gesture-bar over-sheet"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>stay · location denied</b> · Android answered Don't allow: nothing changes in the sheet, a Snackbar says it once ("No location access. Type your village instead.", Settings = Android app settings). Typing and the three villages still work.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="stay-offline" role="region" aria-label="stay (offline)" data-c="kit-frame app · stay offline">
+  <div class="kit-behind" inert aria-hidden="true" data-c="page behind the sheet (screens/page.html, inert)">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-bg-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-bg-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-bg-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-bg-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-bg-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-bg-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-bg-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-bg-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-bg-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-bg-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-bg-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+  </div>
+  <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-form-sheet" role="dialog" aria-modal="true" aria-labelledby="st-title" data-c="alpy-bottom-sheet modal + kit-form-sheet">
+    <div class="alpy-bottom-sheet__handle" aria-label="Drag down to close" data-review-to="page" data-c="alpy-bottom-sheet handle · drag down or Back closes the sheet → page"></div>
+    <header class="kit-form-sheet__header" data-c="kit-form-sheet header">
+      <h2 class="kit-form-sheet__title" id="st-title">Where are you staying?</h2>
+      <p class="kit-form-sheet__body">So your brief picks areas within reach.</p>
+    </header>
+    <div class="kit-form-sheet__content kit-form-sheet__content--grouped" data-c="kit-form-sheet content grouped">
+        <div class="alpy-data-banner alpy-data-banner--offline" role="status" data-c="alpy-data-banner offline"><span class="alpy-icon alpy-icon--wifi-off"></span><p class="alpy-data-banner__message">You are offline. Search needs a connection.</p></div>
+        <div class="kit-form-sheet__group kit-form-sheet__group--find" data-c="kit-form-sheet group--find · search + Use my location">
+          <div class="alpy-search-bar" role="search" data-c="alpy-search-bar (library default: white, Elevation/2)"><span class="alpy-icon alpy-icon--search"></span><span class="alpy-search-bar__placeholder">Village, hotel or address</span></div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kit-button--start" data-c="alpy-button filled S (library, blue action colour, D227) + kit-button--start · 48 dp target"><span class="alpy-icon alpy-icon--my-location"></span>Use my location</button>
+        </div>
+        <div class="kit-form-sheet__group" data-c="kit-form-sheet group · label + its tiles">
+          <h3 class="kit-section-label" data-c="kit-section-label">Near Hochzillertal</h3>
+          <ul class="kit-area-list kit-place-list kit-place-list--choice" role="radiogroup" aria-label="Where you stay" data-c="kit-place-list choice (outlined tiles)">
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Kaltenbach, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Kaltenbach</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Fügen, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Fügen</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          <li><button class="kit-area-card kit-area-card--glyph kit-area-card--single kit-area-card--row" role="radio" aria-checked="false" aria-label="Zell am Ziller, Zillertal, Tyrol" data-c="kit-area-card glyph single · choice tile">
+            <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--location-on"></span></span>
+            <span class="kit-area-card__text"><span class="kit-area-card__name">Zell am Ziller</span><span class="kit-area-card__meta">Zillertal, Tyrol</span></span>
+          </button></li>
+          </ul>
+        </div>
+    </div>
+    <div class="kit-form-sheet__actions" data-c="kit-form-sheet actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m is-disabled" disabled data-c="alpy-button filled m disabled · until a place is picked">Continue</button>
+    </div>
+  </section>
+  <div class="kit-gesture-bar kit-gesture-bar--over-sheet" data-c="kit-gesture-bar over-sheet"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>stay · offline</b> · no connection: the offline Data state banner on top; search needs the internet, so typing shows nothing until back online. The three villages came with the ski area data (cached), so the user can still pick one and go on.</figcaption>
+  </figure>
+</div>
+<h2 class="kit-states__row-title">Opt-in and what follows (optin)</h2>
+<div class="kit-states">
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="optin-notification dialog" role="region" aria-label="optin (notification dialog)" data-c="kit-frame app · optin notification dialog">
+  <div class="kit-behind" inert aria-hidden="true" data-c="page behind the sheet (screens/page.html, inert)">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-bg-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-bg-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-bg-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-bg-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-bg-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-bg-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-bg-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-bg-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-bg-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-bg-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-bg-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+  </div>
+  <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-form-sheet kit-form-sheet--decision kit-optin" role="dialog" aria-modal="true" aria-labelledby="oi-title" data-c="alpy-bottom-sheet modal + kit-form-sheet decision · opt-in variant B">
+    <div class="kit-optin__hero kit-optin__hero--spot" data-c="kit-optin hero · spot + art badges">
+      <img class="kit-optin__spot" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+      <span class="kit-art-badge kit-optin__badge kit-optin__badge--evening" data-c="kit-art-badge · 19:00 (not interactive)"><span class="alpy-icon alpy-icon--dark-mode"></span><b>19:00</b><span>every evening</span></span>
+      <span class="kit-art-badge kit-optin__badge kit-optin__badge--morning" data-c="kit-art-badge · 06:30 (not interactive)"><span class="alpy-icon alpy-icon--sunrise"></span><b>06:30</b><span>only if conditions change</span></span>
+    </div>
+    <div class="kit-optin__text" data-c="kit-optin text">
+      <h2 class="kit-form-sheet__title" id="oi-title">Know tonight where to ski tomorrow</h2>
+      <p class="kit-form-sheet__body">For your stay in Kaltenbach.</p>
+    </div>
+    <div class="kit-form-sheet__actions" data-c="kit-form-sheet actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m" data-review-to="pageon" data-c="alpy-button filled m · then Android asks for notifications">Turn on my ski brief</button>
+      <button class="alpy-button alpy-button--text" data-review-to="page" data-c="alpy-button text · default size S (40), 48 dp target">Not now</button>
+    </div>
+  </section>
+  <div class="kit-scrim kit-scrim--over-sheet alpy-scrim" aria-hidden="true" data-c="alpy-scrim over sheet"></div>
+  <div class="alpy-dialog alpy-dialog--icon kit-system-dialog kit-system-dialog--top" role="dialog" aria-labelledby="oi-perm" data-c="kit-system-dialog · Android notification permission (OS, not built; drawn with alpy-dialog icon)">
+    <span class="alpy-icon alpy-icon--notifications"></span>
+    <h2 class="alpy-dialog__headline" id="oi-perm">Allow Alpy to send you notifications?</h2>
+    <div class="alpy-dialog__actions">
+      <button class="alpy-button alpy-button--outlined alpy-button--m" data-c="alpy-button outlined m · OS answer">Allow</button>
+      <button class="alpy-button alpy-button--outlined alpy-button--m" data-c="alpy-button outlined m · OS answer">Don't allow</button>
+    </div>
+  </div>
+  <div class="kit-gesture-bar kit-gesture-bar--over-sheet" data-c="kit-gesture-bar over-sheet"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>optin · notification dialog</b> · "Turn on my ski brief" tapped: Android 13+ asks (its own dialog, drawn so the flow is complete, not built). Allow → pageon. On Android 12 and older no dialog: straight to pageon.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="optin-activation fails" role="region" aria-label="optin (activation fails)" data-c="kit-frame app · optin activation fails">
+  <div class="kit-behind" inert aria-hidden="true" data-c="page behind the sheet (screens/page.html, inert)">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:23</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-bg-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-bg-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-bg-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-bg-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-bg-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-bg-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-bg-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-bg-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-bg-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-bg-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-bg-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-bg-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+  </div>
+  <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
+  <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-form-sheet kit-form-sheet--decision kit-optin" role="dialog" aria-modal="true" aria-labelledby="oi-title" data-c="alpy-bottom-sheet modal + kit-form-sheet decision · opt-in variant B">
+    <div class="kit-optin__hero kit-optin__hero--spot" data-c="kit-optin hero · spot + art badges">
+      <img class="kit-optin__spot" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+      <span class="kit-art-badge kit-optin__badge kit-optin__badge--evening" data-c="kit-art-badge · 19:00 (not interactive)"><span class="alpy-icon alpy-icon--dark-mode"></span><b>19:00</b><span>every evening</span></span>
+      <span class="kit-art-badge kit-optin__badge kit-optin__badge--morning" data-c="kit-art-badge · 06:30 (not interactive)"><span class="alpy-icon alpy-icon--sunrise"></span><b>06:30</b><span>only if conditions change</span></span>
+    </div>
+    <div class="kit-optin__text" data-c="kit-optin text">
+      <h2 class="kit-form-sheet__title" id="oi-title">Know tonight where to ski tomorrow</h2>
+      <p class="kit-form-sheet__body">For your stay in Kaltenbach.</p>
+    </div>
+    <div class="kit-form-sheet__actions" data-c="kit-form-sheet actions">
+      <button class="alpy-button alpy-button--filled alpy-button--m" data-review-to="pageon" data-c="alpy-button filled m · then Android asks for notifications">Turn on my ski brief</button>
+      <button class="alpy-button alpy-button--text" data-review-to="page" data-c="alpy-button text · default size S (40), 48 dp target">Not now</button>
+    </div>
+  </section>
+  <div class="alpy-snackbar alpy-snackbar--two-lines kit-snackbar kit-snackbar--sheet kit-snackbar--over-actions" role="alert" data-c="alpy-snackbar two lines with action + kit-snackbar--sheet over-actions"><span class="alpy-snackbar__message">Couldn't turn on your ski brief. Try again when you're online.</span><button class="alpy-snackbar__action" data-c="alpy-snackbar action · retries the activation">Retry</button></div>
+  <div class="kit-gesture-bar kit-gesture-bar--over-sheet" data-c="kit-gesture-bar over-sheet"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>optin · activation fails</b> · offline or a server error after "Turn on my ski brief" (and Allow): the sheet stays open with the button in place, a Snackbar says what happened and offers Retry. Nothing shows as on: the page behind keeps "Get your ski brief", no "on" card, no confirmation.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="page-notifications denied" role="region" aria-label="page (notifications denied)" data-c="kit-frame app · page notifications denied">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:24</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-review-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta kit-brief-cta--off" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta notifications denied">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title kit-brief-cta__status" id="pg-brief" data-c="kit-brief-cta status · denied (alert)"><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true" data-c="kit-status-disc alert (flat disc, D229)"><span class="alpy-icon kit-icon--priority-high"></span></span>Your 19:00 brief can't reach you</h2><p class="kit-brief-cta__body">It waits on Home, but Alpy can't tell you it's there.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" aria-label="Turn on notifications: opens Alpy's notification settings in Android" data-c="alpy-button filled m · opens Android app notification settings">Turn on notifications</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-review-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-review-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-review-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-review-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-review-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>page · notifications denied</b> · Don't allow: the brief is saved anyway and waits on Home at 19:00; the card says what is lost (D218): the flat amber alert disc in the title (D229, kit-status-disc) + "Your 19:00 brief can't reach you", one line "It waits on Home, but Alpy can't tell you it's there.", one Filled "Turn on notifications" (opens Alpy's notification settings in Android). Also in Profile, Ski brief. No dead end, no nagging dialog.</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="page-brief on before 19:00" role="region" aria-label="page (brief on before 19:00)" data-c="kit-frame app · page brief on before 19:00">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>17:40</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-review-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta kit-brief-cta--on kit-brief-cta--before" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta on · before 19:00 (no link)">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title kit-brief-cta__status" id="pg-brief" data-c="kit-brief-cta status on"><span class="kit-status-disc" aria-hidden="true" data-c="kit-status-disc on (flat disc, D229)"><span class="alpy-icon alpy-icon--check"></span></span>Ski brief on</h2><p class="kit-brief-cta__body">First one tonight at 19:00, for your stay in Kaltenbach.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <ul class="kit-brief-schedule kit-brief-schedule--compact" data-c="kit-brief-schedule compact">
+          <li class="kit-brief-schedule__item"><span class="alpy-icon alpy-icon--dark-mode" aria-hidden="true"></span><span class="kit-brief-schedule__text"><b class="kit-brief-schedule__time">19:00</b><span class="kit-brief-schedule__what">every evening</span></span></li>
+          <li class="kit-brief-schedule__item"><span class="alpy-icon alpy-icon--sunrise" aria-hidden="true"></span><span class="kit-brief-schedule__text"><b class="kit-brief-schedule__time">06:30</b><span class="kit-brief-schedule__what">only if conditions change</span></span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-review-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-review-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-review-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-review-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-review-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="alpy-snackbar kit-snackbar" role="status" data-c="alpy-snackbar single line + kit-snackbar"><span class="alpy-snackbar__message">Your first brief arrives tonight at 19:00</span></div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>page · brief on before 19:00</b> · turned on before 19:00 (here 17:40): tomorrow's brief is not computed yet, so the card has no link and says when the first one comes ("First one tonight at 19:00"). The snackbar says "Your first brief arrives tonight at 19:00" (no action, shown here).</figcaption>
+  </figure>
+  <figure class="kit-states__cell" data-c="review cell">
+    <div class="kit-frame kit-page-app" data-screen="page-not now" role="region" aria-label="page (not now)" data-c="kit-frame app · page not now">
+  <div class="kit-hero kit-hero--area" aria-hidden="true" data-c="kit-hero area"><img src="../assets/area-hero.svg" alt=""></div>
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:24</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--over-art" data-c="alpy-top-app-bar small">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-review-to="map" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <span class="alpy-top-app-bar__spacer"></span>
+      <button class="alpy-icon-button" aria-label="Your area, remove from favourites" aria-pressed="true" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--favorite-filled kit-icon--favourite"></span></button>
+      <button class="alpy-icon-button" aria-label="Share Hochzillertal" data-c="alpy-icon-button standard"><span class="alpy-icon alpy-icon--share"></span></button>
+    </div>
+  </header>
+  <main class="kit-scroll kit-scroll--under-hero" data-c="kit-scroll">
+    <header class="alpy-screen-header" data-c="alpy-screen-header">
+      <h1 class="alpy-screen-header__title">Hochzillertal</h1>
+      <p class="alpy-screen-header__subtitle">Zillertal, Austria · lifts from Kaltenbach</p>
+    </header>
+
+    <article class="alpy-card kit-card--page" aria-labelledby="pg-day" data-c="alpy-card + kit-card--page · day">
+      <div class="kit-card__body">
+        <div class="kit-card__row"><span class="kit-card__context" id="pg-day">Tomorrow, Saturday</span><span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span></div>
+        <div class="kit-day-score kit-day-score--pill kit-day-score--l kit-day-score--great kit-day-score--start" aria-label="Great ski day on Saturday, day score 8.2" data-c="kit-day-score pill l great start"><span class="kit-day-score__value">8.2</span><span class="kit-day-score__verdict">Great ski day</span></div>
+      <div class="kit-hour-strip" style="--n: 12" role="img" aria-label="Tomorrow at Hochzillertal, 07 to 18: good 07 to 09, great 09 to 13, good 13 to 17, poor from 17. Lifts run 08:30 to 16:00." data-c="kit-hour-strip">
+        <div class="kit-hour-strip__head"><span class="kit-hour-strip__best" data-c="kit-hour-strip best · day score icon"><span class="alpy-icon kit-icon--day-score"></span>Best skiing 09 to 13</span><span class="kit-hour-legend" aria-hidden="true" data-c="kit-hour-legend"><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i>Great</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i>Good</span><span class="kit-hour-legend__item"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i>Poor</span></span></div>
+        <div class="kit-hour-strip__bars"><span class="kit-hour-strip__window" style="--from: 0.166667; --span: 0.333333"></span><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--great"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--good"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i><i class="kit-hour-strip__seg kit-hour-strip__seg--poor"></i></div>
+        <div class="kit-hour-strip__axis"><span class="kit-hour-strip__tick">07</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">09</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">11</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">13</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">15</span><span class="kit-hour-strip__tick"></span><span class="kit-hour-strip__tick">17</span><span class="kit-hour-strip__tick"></span></div>
+        <div class="kit-hour-strip__lifts" style="--from: 0.125; --span: 0.625"><span class="kit-hour-strip__lifts-label">Lifts 08:30 to 16:00</span></div>
+      </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · opens kit-score-explainer"><span class="alpy-icon alpy-icon--help"></span>What makes a great ski day<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-brief" data-c="alpy-card splash + kit-brief-cta">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-brief">Get your ski brief</h2><p class="kit-brief-cta__body">Where it's best tomorrow, every evening at 19:00.</p></div>
+          <img class="kit-brief-cta__art" src="../../design-system/assets/illustrations/spot-evening-brief-light.svg" alt="" data-c="illustration spot-evening-brief">
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--m" data-review-to="stay" data-c="alpy-button filled m">Start my ski brief</button>
+      </div>
+    </article>
+
+    <article class="alpy-card kit-card--page kit-link-card kit-weather" role="link" tabindex="0" aria-label="Weather Saturday: sunny until 14:00, then clouds. Sun 7 hours, feels like minus 12 degrees, gusts up to 55 kilometres per hour. Forecast 17:00. Opens the hourly forecast." data-review-to="forecast" data-c="alpy-card + kit-link-card forecast · kit-weather">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--cloud"></span><h2 class="kit-link-card__title">Weather</h2><span class="kit-link-card__hint">Hourly forecast</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <div class="kit-weather__summary" data-c="kit-weather summary"><img src="../assets/weather-flat/d_110.svg" alt=""><p class="kit-weather__text"><span class="kit-weather__day">Saturday</span><span class="kit-weather__line">Sunny until 14:00, then clouds.</span></p></div>
+        <div class="kit-weather__stats" data-c="kit-weather stats">
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--sun"></span>Sun</span><span class="kit-weather__value">7 h</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--temperature"></span>Feels like</span><span class="kit-weather__value"><span class="kit-num__minus">−</span>12°</span></div>
+          <div class="kit-weather__stat" data-c="kit-weather stat"><span class="kit-weather__stat-head"><span class="alpy-icon alpy-icon--wind-gust"></span>Gusts</span><span class="kit-weather__value">55 km/h</span></div>
+        </div>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Forecast · 17:00</span>
+      </div>
+    </article>
+
+    <section class="kit-page-section" aria-labelledby="pg-cams" data-c="kit-webcam row · Live cams">
+      <div class="kit-section-head" data-c="kit-section-head"><h2 class="kit-section-head__title" id="pg-cams">Live cams</h2></div>
+      <div class="kit-webcams" data-c="kit-webcams">
+        <button class="kit-webcam" aria-label="Live cam Kristallhütte. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-1.jpg" alt="Live cam Kristallhütte (placeholder photo)" class="kit-webcam-crop--hut"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kristallhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Wedelhütte. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-2.jpg" alt="Live cam Wedelhütte (placeholder photo)" class="kit-webcam-crop--view"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Wedelhütte</span></span>
+        </button>
+        <button class="kit-webcam" aria-label="Live cam Kaltenbach valley. Opens the live picture" data-review-to="webcam" data-c="kit-webcam live">
+          <span class="kit-webcam__image" data-c="kit-webcam image"><img src="../assets/webcam-3.jpg" alt="Live cam Kaltenbach valley station (placeholder photo)" class="kit-webcam-crop--valley"><span class="kit-live-badge" data-c="kit-live-badge"><span class="alpy-icon alpy-icon--play-arrow"></span>Live</span></span>
+          <span class="kit-webcam__caption"><span class="kit-webcam__name">Kaltenbach valley</span></span>
+        </button>
+      </div>
+    </section>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Lifts, official: 18 of 21 open today. Closed: Wimbachexpress, Kreuzjoch, Platzlbahn. Resort website, 16:40. Opens all lifts." data-review-to="lifts" data-c="alpy-card outlined + kit-link-card official · lifts healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts</h2><span class="kit-link-card__hint">All lifts</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">18</span><span class="kit-official__unit">of 21 open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Closed: Wimbachexpress, Kreuzjoch, Platzlbahn</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--outlined kit-link-card kit-link-card--official" role="link" tabindex="0" aria-label="Pistes, official: 52 of 60 kilometres open today. Snow on the pistes 45 to 160 centimetres, valley to top. Resort website, 16:40. Opens all pistes." data-review-to="pistemap" data-c="alpy-card outlined + kit-link-card official · pistes healthy">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--piste"></span><h2 class="kit-link-card__title">Pistes</h2><span class="kit-link-card__hint">All pistes</span><span class="alpy-icon alpy-icon--chevron-right"></span></div>
+        <p class="kit-official__figure" data-c="kit-official figure"><span class="kit-official__value">52</span><span class="kit-official__unit">of 60 km open today</span></p>
+        <p class="kit-official__line" data-c="kit-official line">Snow on the pistes 45 to 160 cm, valley to top</p>
+        <span class="alpy-freshness alpy-freshness--updated" data-c="alpy-freshness updated"><span class="alpy-icon alpy-icon--update"></span>Resort website · 16:40</span>
+      </div>
+    </article>
+
+    <article class="alpy-card alpy-card--splash kit-brief-cta" aria-labelledby="pg-sun" data-c="alpy-card splash + kit-brief-cta · 3D map">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title" id="pg-sun">Follow the sun</h2><p class="kit-brief-cta__body">Sunny slopes and terraces tomorrow, hour by hour.</p></div>
+          <img class="kit-brief-cta__art" src="../assets/spot-sun-shade-light.svg" alt="" data-c="illustration spot-sun-shade (session, new · proposed DS addition)">
+        </div>
+        <button class="alpy-button alpy-button--outlined alpy-button--m" aria-label="Open 3D sun map: sunny slopes and hut terraces tomorrow, hour by hour" data-review-to="sun3d" data-c="alpy-button outlined m">Open 3D sun map</button>
+      </div>
+    </article>
+  </main>
+  <div class="kit-nav-inset" data-c="kit-nav-inset">
+    <nav class="alpy-nav-bar kit-area-nav" aria-label="Hochzillertal" data-c="alpy-nav-bar + kit-area-nav">
+      <a class="alpy-nav-item" data-review-to="hometom" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--home"></span></span>Home</a>
+      <span class="kit-area-nav__divider" aria-hidden="true" data-c="kit-area-nav divider"></span>
+      <a class="alpy-nav-item" data-review-to="forecast" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--cloud"></span></span>Weather</a>
+      <a class="alpy-nav-item" data-review-to="lifts" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--gondola"></span></span>Lifts</a>
+      <a class="alpy-nav-item" data-review-to="pistemap" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--piste"></span></span>Pistes</a>
+      <a class="alpy-nav-item" data-review-to="sun3d" data-c="alpy-nav-item"><span class="alpy-nav-item__indicator"><span class="alpy-icon alpy-icon--summit"></span></span>3D map</a>
+    </nav>
+  </div>
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+    </div>
+    <figcaption class="kit-states__cap"><b>page · not now</b> · "Not now": the sheet closes, the page is exactly as before ("Get your ski brief" card unchanged, no snackbar). The stay is kept, so "Start my ski brief" later opens the opt-in step directly.</figcaption>
+  </figure>
+</div>
+</body>
+</html>

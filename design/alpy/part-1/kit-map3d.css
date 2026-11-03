@@ -1,0 +1,300 @@
+/* ==========================================================================
+   3D MAP (kit/sun-map.md, kit/map3d-tools.md, kit/map3d-marks.md, kit/map3d-sheets.md)
+   Proposed DS additions, 30 Oct 2026 (row 2, round 4 after D198 to D201; QA fix round the same day; round 5: D204 tint, D205 sheets). Tokens only.
+   The 3D render is Muhammad's (terrain, OSM pistes and lifts, peaks, livecams, cloud shadows). These parts are Alpy's layer
+   and controls on top of it. Imported at the top of kit.css, so selectors here that override kit.css carry one more class.
+
+   ONE RULE (D193, round 4 wording): CHROME IS WHITE, CONTENT WEARS ITS ANSWER.
+   - Chrome = every control fixed to the screen (Today | Tomorrow, mode pill, compass, "What's on the map"): white circles
+     and pills, Elevation/2, no pointer, at the screen edge, never moves with the terrain.
+   - Content = everything anchored to the terrain: a coloured tag with a white ring and a pointer, coloured by what it says
+     (sun yellow, shade navy, day score band, closed red), always icon or number + word, never colour alone.
+   ========================================================================== */
+
+/* ---------- Kit tokens of the 3D map (kit/sun-map.md, "Kit tokens"): every overlay colour and opacity, defined once ---------- */
+:root, .kit-frame, .kit-stage {
+  --kit-map3d-sun: var(--alpy-prim-sun-300);            /* SUN: key, strip, sun pins and the map's sunny slopes (round 2 key, D199) */
+  --kit-map3d-on-sun: var(--alpy-prim-sun-900);         /* ink on sun (9.6:1) */
+  --kit-map3d-shade: var(--alpy-prim-ice-900);          /* SHADE: key, strip, shade pins and the map's shaded slopes (round 2 key, D199) */
+  --kit-map3d-on-shade: var(--alpy-prim-slate-0);       /* ink on shade (11.9:1) */
+  /* Map tint (D204, round 5): a sunny day with some slopes in shade, never day and night. The sun is a soft glow on the sunny
+     slopes (the key yellow, partly lit), the shade a light cooling (the key navy, faint); relief and piste colours stay on both sides.
+     Picked from 20 rendered variants (kit/sun-map.md, "Map tint"). The key and the time strip keep the full colours above. */
+  --kit-map3d-sun-opacity: .26;                         /* the key yellow in overlay at 26 %: warm, between D209 and D210 (D211) */
+  --kit-map3d-sun-blend: overlay;
+  --kit-map3d-sun-wash-opacity: .25;                    /* sun-100 in screen at 25 %: some brightness, not white (D211) */
+  --kit-map3d-sun-wash-blend: screen;                    /* D210: brighter and whiter: a pale sun light in screen */
+  --kit-map3d-sun-wash: var(--alpy-prim-sun-100);
+  --kit-map3d-shade-opacity: .08;                       /* the key navy in multiply at 8 %: a light cooling, shade not night (round 4: .4, round 5 QA: .15 still read overcast) */
+  --kit-map3d-shade-blend: multiply;
+  /* Edge: feathered (SVG blur 14 in view dp, EDGE_FEATHER in gen_row2_map.py), no edge line any more (round 4: blur 6 + a 2 dp sun line) */
+  --kit-map3d-cloud-opacity: .3;
+  --kit-map3d-overcast-opacity: .45;
+  --kit-map3d-closed-mute-opacity: .5;                  /* veil over the render's own line of a closed lift */
+  --kit-map3d-done-opacity: .38;                        /* ridden part of the cable */
+  --kit-map3d-ring: var(--md-sys-color-surface-container-lowest);   /* white ring around every content tag */
+}
+
+/* ---------- 3D view (kit/sun-map.md): fills the space between the top app bar and the in-area bar ---------- */
+.kit-map3d {
+  position: absolute; z-index: 0; left: 0; right: 0;
+  top: calc(var(--alpy-space-24) + var(--alpy-size-top-app-bar));
+  bottom: calc(var(--alpy-size-navigation-bar) + var(--alpy-space-24));
+  overflow: hidden; background: var(--md-sys-color-surface-container-high);   /* shown while tiles load */
+}
+.kit-map3d__render { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.kit-map3d__overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Sun (D199, D204): the key yellow as a glow on the sunny slopes: overlay (relief stays) + a light hard-light wash (warm light) */
+.kit-map3d__sun { fill: var(--kit-map3d-sun); mix-blend-mode: var(--kit-map3d-sun-blend); opacity: var(--kit-map3d-sun-opacity); }
+.kit-map3d__sun-wash { fill: var(--kit-map3d-sun-wash); mix-blend-mode: var(--kit-map3d-sun-wash-blend); opacity: var(--kit-map3d-sun-wash-opacity); }
+/* Lines on top of the light (stand-in only): in the app the tint lights the terrain UNDER the OSM lines, so piste colours stay true.
+   The stand-in crop has its lines baked in, so the one piste in the sun is redrawn on top in its difficulty colour */
+.kit-map3d__line-on-top { fill: none; stroke: var(--_piste, var(--alpy-piste-red)); stroke-width: var(--alpy-space-4); stroke-linecap: round; stroke-linejoin: round; }
+/* Shade (D204): the key navy, faint, in multiply: a light cooling; the edge to the sun is feathered, no line */
+.kit-map3d__shade { fill: var(--kit-map3d-shade); mix-blend-mode: var(--kit-map3d-shade-blend); opacity: var(--kit-map3d-shade-opacity); }
+.kit-map3d__cloud { fill: var(--md-sys-color-secondary); mix-blend-mode: multiply; opacity: var(--kit-map3d-cloud-opacity); }
+.kit-map3d--overcast::after { content: ""; position: absolute; inset: 0; background: var(--md-sys-color-secondary-container); mix-blend-mode: multiply; opacity: var(--kit-map3d-overcast-opacity); pointer-events: none; }
+
+/* Closed lift (kit/map3d-marks.md): the render's line veiled, then a thin dashed line; quieter than a selection */
+.kit-map3d__closed-mute { fill: none; stroke: var(--md-sys-color-surface-container-lowest); stroke-width: var(--alpy-space-6); stroke-linecap: round; stroke-linejoin: round; opacity: var(--kit-map3d-closed-mute-opacity); }
+.kit-map3d__closed { fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: var(--alpy-stroke-indicator); stroke-linecap: round; stroke-dasharray: var(--alpy-space-4) var(--alpy-space-6); }
+.kit-map3d__closed-selected { fill: none; stroke: var(--md-sys-color-secondary); stroke-width: var(--alpy-space-4); stroke-linecap: round; stroke-dasharray: var(--alpy-space-8) var(--alpy-space-8); }
+
+/* Selections drawn over the render's line: white casing, then the line */
+.kit-map3d__casing { fill: none; stroke: var(--md-sys-color-surface-container-lowest); stroke-width: var(--alpy-space-12); stroke-linecap: round; stroke-linejoin: round; }
+.kit-map3d__lift { fill: none; stroke: var(--md-sys-color-secondary); stroke-width: var(--alpy-space-6); stroke-linecap: round; stroke-linejoin: round; }
+/* Selected piste: in its own difficulty colour (D191) */
+.kit-map3d__piste-selected { fill: none; stroke: var(--_piste, var(--alpy-piste-red)); stroke-width: var(--alpy-space-6); stroke-linecap: round; stroke-linejoin: round; }
+.kit-map3d__piste-selected--easy { --_piste: var(--alpy-piste-blue); }
+.kit-map3d__piste-selected--intermediate { --_piste: var(--alpy-piste-red); }
+.kit-map3d__piste-selected--difficult { --_piste: var(--alpy-piste-black); }
+.kit-map3d__station { fill: var(--md-sys-color-surface-container-lowest); stroke: var(--md-sys-color-secondary); stroke-width: var(--alpy-stroke-indicator); }
+.kit-map3d__cable { fill: none; stroke: var(--md-sys-color-secondary); stroke-width: var(--alpy-space-4); stroke-linecap: round; }
+.kit-map3d__cable-done { fill: none; stroke: var(--md-sys-color-secondary); stroke-width: var(--alpy-space-4); stroke-linecap: round; opacity: var(--kit-map3d-done-opacity); }
+.kit-map3d__tower { fill: var(--md-sys-color-surface-container-lowest); stroke: var(--md-sys-color-secondary); stroke-width: var(--alpy-stroke-indicator); }
+
+/* ==========================================================================
+   CHROME (kit/map3d-tools.md): white, Elevation/2, at the screen edge
+   ========================================================================== */
+/* Mode pill = the Map tab's two-icon layer pill (kit/map-controls.md, D168, D194), placed under the top app bar */
+.kit-map-layer-pill.kit-map3d-mode { top: calc(var(--alpy-space-24) + var(--alpy-size-top-app-bar) + var(--alpy-space-12)); }
+/* Tool column under the mode pill: compass, "What's on the map". Single round controls, so they never read as a third mode */
+.kit-map3d-tools {
+  position: absolute; z-index: 6; right: var(--alpy-space-16);
+  top: calc(var(--alpy-space-24) + var(--alpy-size-top-app-bar) + var(--alpy-space-12) + var(--alpy-size-container-s) * 2 + var(--alpy-space-4) * 3 + var(--alpy-space-8));
+  display: flex; flex-direction: column; gap: var(--alpy-space-8);
+}
+.kit-map3d-tool {
+  position: relative; display: grid; place-items: center; width: var(--alpy-size-touch-target); height: var(--alpy-size-touch-target); padding: 0; border: 0;
+  border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-2);
+  color: var(--md-sys-color-on-surface-variant); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.kit-map3d-tool > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); }
+.kit-map3d-tool:is(:hover, .is-hovered) { background-image: linear-gradient(var(--alpy-state-hover-layer), var(--alpy-state-hover-layer)); }
+.kit-map3d-tool:is(:active, .is-pressed) { background-image: linear-gradient(var(--alpy-state-pressed-layer), var(--alpy-state-pressed-layer)); }
+.kit-map3d-tool:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: var(--alpy-space-2); }
+.kit-map3d-tool:is(:disabled, .is-disabled) { color: var(--alpy-state-disabled-content); cursor: default; }
+.kit-map3d-tool--compass > .alpy-icon { transform: rotate(var(--heading, 0deg)); }   /* camera heading (data); tap = north up and flat */
+/* Kit icon "What's on the map" (assets/icon-map-layers.svg): the library layers glyph with a small check badge = choose what shows */
+.alpy-icon.kit-icon--map-layers { -webkit-mask-image: url("assets/icon-map-layers.svg"); mask-image: url("assets/icon-map-layers.svg"); }
+
+/* ==========================================================================
+   CONTENT (kit/map3d-marks.md): a coloured tag with a white ring and a pointer, anchored to a terrain point (--x, --y = data)
+   ========================================================================== */
+.kit-map3d-pin {
+  --_bg: var(--md-sys-color-surface-container-lowest); --_on: var(--md-sys-color-on-surface);
+  position: absolute; z-index: 3; left: var(--x); top: var(--y); transform: translate(-50%, -100%);
+  display: flex; flex-direction: column; align-items: center; margin: 0; padding: 0 0 var(--alpy-space-8); border: 0; background: none;
+  font: inherit; pointer-events: none; -webkit-tap-highlight-color: transparent;
+}
+button.kit-map3d-pin { pointer-events: auto; cursor: pointer; min-width: var(--alpy-size-touch-target); min-height: var(--alpy-size-touch-target); justify-content: flex-end; }
+.kit-map3d-pin__body {
+  position: relative; display: inline-flex; align-items: center; gap: var(--alpy-space-6); box-sizing: border-box; min-height: var(--alpy-size-container-xs);
+  padding: 0 var(--alpy-space-12) 0 var(--alpy-space-8); border-radius: var(--md-sys-shape-corner-full);
+  background: var(--_bg); color: var(--_on);
+  box-shadow: 0 0 0 var(--alpy-stroke-indicator) var(--kit-map3d-ring), var(--alpy-elevation-2);
+  font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); white-space: nowrap;
+}
+/* Pointer: white outer triangle (the ring) + the tag colour inside */
+.kit-map3d-pin__body::before, .kit-map3d-pin__body::after { content: ""; position: absolute; left: 50%; border-style: solid; border-color: transparent; border-bottom-width: 0; }
+.kit-map3d-pin__body::before { bottom: calc((var(--alpy-space-8) + var(--alpy-stroke-indicator)) * -1); margin-left: calc((var(--alpy-space-6) + var(--alpy-stroke-indicator)) * -1); border-width: calc(var(--alpy-space-8) + var(--alpy-stroke-indicator)) calc(var(--alpy-space-6) + var(--alpy-stroke-indicator)) 0; border-top-color: var(--kit-map3d-ring); }
+.kit-map3d-pin__body::after { bottom: calc(var(--alpy-space-6) * -1); margin-left: calc(var(--alpy-space-6) * -1 + var(--alpy-stroke-hairline)); border-width: var(--alpy-space-6) calc(var(--alpy-space-6) - var(--alpy-stroke-hairline)) 0; border-top-color: var(--_bg); }
+.kit-map3d-pin__body > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-xs); color: inherit; }
+/* What the tag says sets its colour (icon + word or number + word always carry the meaning too) */
+.kit-map3d-pin--sun { --_bg: var(--kit-map3d-sun); --_on: var(--kit-map3d-on-sun); }
+/* Sun tags sit on the sunny (yellow) terrain: an ink hairline outside the white ring keeps the edge >= 3:1 (fix round) */
+.kit-map3d-pin--sun .kit-map3d-pin__body { box-shadow: 0 0 0 var(--alpy-stroke-indicator) var(--kit-map3d-ring), 0 0 0 calc(var(--alpy-stroke-indicator) + var(--alpy-stroke-hairline)) var(--md-sys-color-on-surface), var(--alpy-elevation-2); }
+.kit-map3d-pin--shade { --_bg: var(--kit-map3d-shade); --_on: var(--kit-map3d-on-shade); }
+.kit-map3d-pin--great { --_bg: var(--kit-score-great-container); --_on: var(--kit-score-on-great-container); }
+.kit-map3d-pin--good { --_bg: var(--kit-score-good-container); --_on: var(--kit-score-on-good-container); }
+.kit-map3d-pin--poor { --_bg: var(--kit-score-poor-container); --_on: var(--kit-score-on-poor-container); }
+.kit-map3d-pin--closed { --_bg: var(--md-sys-color-error-container); --_on: var(--md-sys-color-on-error-container); }
+/* Score pin (Day scores mode): name line (difficulty mark + name) over "9.2 Great"; the top one larger */
+.kit-map3d-pin--score .kit-map3d-pin__body { flex-direction: column; align-items: flex-start; gap: 0; padding: var(--alpy-space-4) var(--alpy-space-12) var(--alpy-space-4) var(--alpy-space-8); border-radius: var(--md-sys-shape-corner-medium); }
+.kit-map3d-pin__name { display: inline-flex; align-items: center; gap: var(--alpy-space-2); font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); color: inherit; }
+.kit-map3d-pin__name > .kit-piste-mark { --_box: var(--alpy-size-icon-xs); }
+.kit-map3d-pin__score { display: inline-flex; align-items: baseline; gap: var(--alpy-space-6); padding-left: var(--alpy-space-4); }
+.kit-map3d-pin__value { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); font-variant-numeric: tabular-nums; }
+.kit-map3d-pin--top .kit-map3d-pin__value { font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); }
+.kit-map3d-pin__verdict { font: var(--alpy-type-label-large); letter-spacing: var(--alpy-tracking-label-large); }
+/* Closed tag on a closed lift (fix round): the lift's name over icon + "Closed today", no pointer (it sits on its line);
+   a button (48 dp target) that opens the lift sheet */
+.kit-map3d-pin--flat { transform: translate(-50%, -50%); padding: 0; }
+button.kit-map3d-pin--flat { justify-content: center; }
+.kit-map3d-pin--flat .kit-map3d-pin__body { flex-direction: column; align-items: flex-start; gap: 0; min-height: var(--alpy-size-container-xs); padding: var(--alpy-space-4) var(--alpy-space-8); border-radius: var(--md-sys-shape-corner-medium); }
+.kit-map3d-pin--flat .kit-map3d-pin__body::before, .kit-map3d-pin--flat .kit-map3d-pin__body::after { display: none; }
+.kit-map3d-pin__status { display: inline-flex; align-items: center; gap: var(--alpy-space-4); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); }
+.kit-map3d-pin__status > .alpy-icon { --alpy-icon-size: var(--alpy-space-16); }
+.kit-map3d-pin--closed .kit-map3d-pin__status > .alpy-icon { color: var(--md-sys-color-error); }
+/* States (interactive pins) */
+button.kit-map3d-pin:is(:hover, .is-hovered) .kit-map3d-pin__body { background-image: linear-gradient(var(--alpy-state-hover-layer), var(--alpy-state-hover-layer)); }
+button.kit-map3d-pin:is(:active, .is-pressed) .kit-map3d-pin__body { background-image: linear-gradient(var(--alpy-state-pressed-layer), var(--alpy-state-pressed-layer)); }
+button.kit-map3d-pin:is(:focus-visible, .is-focused) { outline: none; }
+button.kit-map3d-pin:is(:focus-visible, .is-focused) .kit-map3d-pin__body { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: var(--alpy-space-4); }
+/* Selected (also "followed by the time strip"): an ink ring outside the white ring, Elevation/4, on top */
+.kit-map3d-pin.is-selected { z-index: 4; }
+.kit-map3d-pin.is-selected .kit-map3d-pin__body { box-shadow: 0 0 0 var(--alpy-stroke-indicator) var(--kit-map3d-ring), 0 0 0 calc(var(--alpy-stroke-indicator) * 2) var(--md-sys-color-on-surface), var(--alpy-elevation-4); }
+
+/* Cabin while riding along: secondary disc with the gondola icon, white ring */
+.kit-map3d-cabin {
+  position: absolute; z-index: 4; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary);
+  box-shadow: 0 0 0 var(--alpy-stroke-outline-l) var(--md-sys-color-surface-container-lowest), var(--alpy-elevation-2); pointer-events: none;
+}
+.kit-map3d-cabin > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); }
+
+/* ==========================================================================
+   SHEETS (kit/map3d-sheets.md)
+   ========================================================================== */
+.kit-map3d-sheet { overflow: visible; }
+.kit-map3d-sheet .kit-map-sheet__content { gap: var(--alpy-space-8); }
+.kit-map3d-sheet > .kit-map3d-sheet__handle { position: relative; width: auto; padding: 0; border: 0; background: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
+.kit-map3d-sheet > .kit-map3d-sheet__handle::after { content: ""; position: absolute; left: 25%; right: 25%; top: calc(var(--alpy-space-12) * -1); bottom: calc(var(--alpy-space-12) * -1); }   /* 48 dp target */
+.kit-map3d-sheet > .kit-map3d-sheet__handle:is(:focus-visible, .is-focused) { outline: none; }
+.kit-map3d-sheet > .kit-map3d-sheet__handle:is(:focus-visible, .is-focused)::before { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: var(--alpy-space-4); }
+.kit-map3d-sheet--collapsed .kit-sun-panel__huts { display: none; }
+
+/* Map key (Sun | Shade): passive, never a filter. Swatches = the key colours of round 2 (D199) */
+.kit-map3d-key { display: flex; align-items: center; gap: var(--alpy-space-16); margin: 0; padding: 0; list-style: none; }
+.kit-map3d-key__item { display: inline-flex; align-items: center; gap: var(--alpy-space-6); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); color: var(--alpy-on-surface-secondary); }
+.kit-map3d-key__swatch { flex: none; display: grid; place-items: center; width: var(--alpy-space-24); height: var(--alpy-space-20); border-radius: var(--md-sys-shape-corner-extra-small); }
+.kit-map3d-key__swatch > .alpy-icon { --alpy-icon-size: var(--alpy-space-16); color: inherit; }   /* the same DS icon as the pins: the key explains them (fix round) */
+.kit-map3d-key__swatch--sun { background: var(--kit-map3d-sun); color: var(--kit-map3d-on-sun); }
+.kit-map3d-key__swatch--shade { background: var(--kit-map3d-shade); color: var(--kit-map3d-on-shade); }
+/* Offline: the freshness line is long, so it wraps under the key (one more line, only in this state) */
+.kit-top-pick__row.kit-map3d-keyrow--wrap { flex-wrap: wrap; row-gap: var(--alpy-space-6); }
+
+/* ---------- Sun time control (D199): hour + its sun tag | named strip by hour | Play ---------- */
+.kit-sun-time { display: flex; align-items: center; gap: var(--alpy-space-12); }
+.kit-sun-time__now { flex: none; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-4); min-width: var(--alpy-size-container-m); }
+.kit-sun-time__value { font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); font-variant-numeric: tabular-nums; color: var(--alpy-title); }
+.kit-sun-time > .alpy-icon-button { flex: none; }
+/* Sun tag: the state at an hour, the same look as the sun and shade pins (colour + icon + word) */
+.kit-sun-tag { display: inline-flex; align-items: center; gap: var(--alpy-space-4); height: var(--alpy-space-20); padding: 0 var(--alpy-space-8) 0 var(--alpy-space-4); border-radius: var(--md-sys-shape-corner-full); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); white-space: nowrap; }
+.kit-sun-tag > .alpy-icon { --alpy-icon-size: var(--alpy-space-16); }
+.kit-sun-tag--sun { background: var(--kit-map3d-sun); color: var(--kit-map3d-on-sun); }
+.kit-sun-tag--shade { background: var(--kit-map3d-shade); color: var(--kit-map3d-on-shade); }
+/* Strip: one cell per hour, sun or shade colour, 2 dp gaps; the thumb is a white lens ring that shows the hour's colour inside */
+.kit-sun-strip { --_gap: var(--alpy-space-2); flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--alpy-space-6); cursor: pointer; border-radius: var(--md-sys-shape-corner-small); }
+.kit-sun-strip:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: var(--alpy-space-4); }
+.kit-sun-strip__label { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kit-sun-strip__track { position: relative; display: flex; gap: var(--_gap); height: var(--alpy-space-16); }
+.kit-sun-strip__seg { flex: 1 1 0; min-width: 0; border-radius: var(--alpy-shape-extraextrasmall); }
+.kit-sun-strip__seg:first-of-type { border-top-left-radius: var(--md-sys-shape-corner-small); border-bottom-left-radius: var(--md-sys-shape-corner-small); }
+.kit-sun-strip__seg:last-of-type { border-top-right-radius: var(--md-sys-shape-corner-small); border-bottom-right-radius: var(--md-sys-shape-corner-small); }
+.kit-sun-strip__seg--sun { background: var(--kit-map3d-sun); }
+.kit-sun-strip__seg--shade { background: var(--kit-map3d-shade); }
+/* Could change (no frame): the uncertain hours keep their colour under a white hatch; the label adds "· could change" (never a chip, D197) */
+.kit-sun-strip__seg--could-change { background-image: repeating-linear-gradient(135deg, transparent 0 var(--alpy-space-4), var(--kit-map3d-ring) var(--alpy-space-4) var(--alpy-space-6)); }
+.kit-sun-strip__thumb {
+  position: absolute; top: 50%; left: calc((var(--at) + .5) * (100% + var(--_gap)) / var(--n) - var(--_gap) / 2);
+  width: calc((100% + var(--_gap)) / var(--n) + var(--alpy-space-6)); height: calc(var(--alpy-space-16) + var(--alpy-space-12));
+  transform: translate(-50%, -50%); box-sizing: border-box; border-radius: var(--md-sys-shape-corner-small);
+  border: var(--alpy-stroke-outline-xl) solid var(--kit-map3d-ring);
+  box-shadow: 0 0 0 var(--alpy-stroke-hairline) var(--md-sys-color-on-surface), inset 0 0 0 var(--alpy-stroke-hairline) var(--md-sys-color-on-surface), var(--alpy-elevation-2);
+  pointer-events: none;
+}
+.kit-sun-strip.is-dragged .kit-sun-strip__thumb { box-shadow: 0 0 0 var(--alpy-stroke-hairline) var(--md-sys-color-on-surface), inset 0 0 0 var(--alpy-stroke-hairline) var(--md-sys-color-on-surface), var(--alpy-elevation-3); }
+.kit-sun-strip__axis { display: flex; gap: var(--_gap); font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); font-variant-numeric: tabular-nums; color: var(--alpy-on-surface-secondary); }
+.kit-sun-strip__axis > span { flex: 1 1 0; min-width: 0; text-align: center; }
+.kit-sun-strip__axis > span.is-current { font: var(--alpy-type-label-small-prominent); color: var(--md-sys-color-on-surface); }
+
+/* Huts in the sun (expanded detent): one-line rows; the selected one is the strip's subject (single choice) */
+.kit-map3d-sheet .kit-sun-panel__huts > .alpy-list-item { cursor: pointer; }
+.kit-map3d-sheet .kit-sun-panel__huts > .alpy-list-item.is-selected { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.kit-map3d-sheet .kit-sun-panel__huts > .alpy-list-item.is-selected > .alpy-icon:first-child { color: var(--md-sys-color-on-secondary-container); }
+.kit-map3d-sheet .kit-sun-panel__huts > .alpy-list-item:is(:hover, .is-hovered):not(.is-selected) { background: var(--alpy-state-hover-layer); }
+.kit-map3d-sheet .kit-sun-panel__huts > .alpy-list-item:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: calc(var(--alpy-stroke-focus) * -1); }
+.kit-map3d-sheet .kit-sun-panel__huts > .alpy-list-item > .kit-sun-tag { flex: none; height: var(--alpy-space-24); padding: 0 var(--alpy-space-8) 0 var(--alpy-space-6); }   /* the hut's sun hours: the sun tag (sun-300), not the pale info chip (D199, fix round) */
+.kit-map3d-sheet .kit-sun-panel__huts--info > .alpy-list-item { cursor: default; }   /* broken view: information rows */
+
+/* ---------- Selection sheet head (lift, piste; D205): name + today's status right next to it | close alone at the top right;
+   second line: type or difficulty, plus the caution or source line ONLY when the data is outdated or a fallback ---------- */
+.kit-map3d-head { display: flex; flex-direction: column; gap: var(--alpy-space-2); }
+.kit-map3d-head__row { display: flex; align-items: center; gap: var(--alpy-space-8); min-width: 0; }
+/* Name + status as one group: the status follows the name (8 apart) and wraps under it when a name is long; the free space sits
+   between the group and the close button, so the status never crowds the close */
+.kit-map3d-head__title { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--alpy-space-2) var(--alpy-space-8); }
+.kit-map3d-head__title > .kit-top-pick__name { flex: 0 1 auto; min-width: 0; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }   /* Title/Medium: tomorrow's hours (lift) or the score (piste) are the hero */
+.kit-map3d-head__title > .kit-lift-status { flex: none; }
+/* Outdated status (D205): one line, the word only ("Open", grey, never "Open today"); its age is said once, in the caution line under it */
+.kit-map3d-head__title > .kit-lift-status--stale { flex-direction: row; align-items: center; }
+.kit-map3d-head__row > .alpy-icon-button { flex: none; align-self: flex-start; margin: calc(var(--alpy-space-8) * -1) calc(var(--alpy-space-8) * -1) calc(var(--alpy-space-8) * -1) 0; }
+.kit-map3d-head__sub { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--alpy-space-2) var(--alpy-space-8); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-map3d-head__sub > .kit-map3d-head__dot { color: var(--md-sys-color-outline); }
+.kit-map3d-sheet .kit-lift-status--unknown { color: var(--alpy-on-surface-secondary); }
+.kit-map3d-sheet .kit-lift-status--unknown > .alpy-icon { color: var(--md-sys-color-on-surface-variant); }
+.kit-map3d-sheet .kit-map-sheet__actions { margin-top: var(--alpy-space-8); }
+.kit-map3d-sheet .kit-map-sheet__actions > .alpy-button { flex: 1; }
+
+/* Piste difficulty: ONE system, the Pistes list's mark (kit.css `.kit-piste-mark`); here only the wrapper mark + word */
+.kit-map3d-diff { display: inline-flex; align-items: center; gap: var(--alpy-space-4); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); color: var(--alpy-on-surface-secondary); }
+.kit-map3d-diff > .kit-piste-mark { --_box: var(--alpy-size-icon-xs); }
+.kit-map3d-diff-legend { display: flex; gap: var(--alpy-space-16); }
+.kit-map3d-score-row { display: flex; align-items: center; gap: var(--alpy-space-8); }   /* the score alone since D205 (no source line while healthy) */
+.kit-map3d-score-row > .alpy-freshness, .kit-top-pick__row > .alpy-freshness { flex: none; white-space: nowrap; }
+
+/* ---------- Best pistes (Day scores mode): a fixed viewport of 2.5 rows; the list scrolls inside, the sheet never grows (D201) ---------- */
+.kit-map3d-best {
+  --_row: var(--alpy-size-touch-target);
+  position: relative; height: calc(var(--_row) * 2 + var(--alpy-space-32)); margin: 0 calc(var(--alpy-space-16) * -1); overflow: hidden;   /* 2 rows + 32: the third row shows its name, cut below */
+}
+.kit-map3d-best__list { display: flex; flex-direction: column; transform: translateY(calc(var(--scroll, 0) * -1px)); }
+.kit-map3d-best__list > .alpy-list-item { min-height: var(--_row); box-sizing: border-box; padding-top: var(--alpy-space-4); padding-bottom: var(--alpy-space-4); background: transparent; cursor: pointer; }
+/* Scroll cue: the cut-off next row plus a soft fade at the clipped edge(s) */
+.kit-map3d-best::before, .kit-map3d-best::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: var(--alpy-space-16); pointer-events: none; }
+.kit-map3d-best::after { bottom: 0; background: linear-gradient(to bottom, transparent, var(--md-sys-color-surface-container-lowest)); }
+.kit-map3d-best::before { top: 0; background: linear-gradient(to top, transparent, var(--md-sys-color-surface-container-lowest)); opacity: 0; }
+.kit-map3d-best.is-scrolled::before { opacity: 1; }
+/* Scrollbar while scrolling (Android shows it during the scroll, then fades it) */
+.kit-map3d-best__bar { position: absolute; z-index: 2; right: var(--alpy-space-4); top: var(--bar-top); width: var(--alpy-space-4); height: var(--bar-h); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-outline); }
+
+/* Lift sheet (D195, D201): tomorrow's hours are the hero, nothing else */
+.kit-lift-hours { display: flex; flex-direction: column; gap: var(--alpy-space-2); }
+.kit-lift-hours__label { font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); color: var(--md-sys-color-on-surface-variant); }
+.kit-lift-hours__value { margin: 0; font: var(--alpy-type-data-medium); letter-spacing: var(--alpy-tracking-data-medium); font-variant-numeric: tabular-nums; color: var(--alpy-title); white-space: nowrap; }
+
+/* ---------- Ride along panel: floats above the in-area bar while the camera rides the lift ---------- */
+.kit-ride-panel {
+  position: absolute; z-index: 10; left: var(--alpy-space-16); right: var(--alpy-space-16);
+  bottom: calc(var(--alpy-size-navigation-bar) + var(--alpy-space-24) + var(--alpy-space-16));
+  display: flex; flex-direction: column; gap: var(--alpy-space-12); padding: var(--alpy-space-12) var(--alpy-space-12) var(--alpy-space-16) var(--alpy-space-16);
+  border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-3);
+}
+.kit-ride-panel__row { display: flex; align-items: center; gap: var(--alpy-space-12); }
+.kit-ride-panel__icon { flex: none; display: grid; place-items: center; width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.kit-ride-panel__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--alpy-space-2); }
+.kit-ride-panel__title { margin: 0; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--alpy-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kit-ride-panel__ends { display: flex; justify-content: space-between; margin-top: calc(var(--alpy-space-8) * -1); font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--md-sys-color-on-surface-variant); }
+
+/* ---------- "What's on the map" sheet: modal, filter chips (round 4: a third of the old height) ---------- */
+.kit-map3d-scrim { position: absolute; z-index: 13; inset: 0; }
+.kit-layers-sheet {
+  position: absolute; z-index: 14; left: 0; right: 0; bottom: 0; max-width: none;
+  background: var(--md-sys-color-surface-container-lowest); padding-bottom: var(--alpy-space-24);
+}
+.kit-layers-sheet .alpy-bottom-sheet__handle { height: var(--alpy-space-24); }
+.kit-layers-sheet .alpy-bottom-sheet__header { padding: var(--alpy-space-4) var(--alpy-space-16) var(--alpy-space-12); }
+.kit-layers-sheet__chips { display: flex; flex-wrap: wrap; gap: var(--alpy-space-8); padding: 0 var(--alpy-space-16); }
+.kit-layers-sheet__credit { margin: 0; padding: var(--alpy-space-16) var(--alpy-space-16) var(--alpy-space-8); font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); color: var(--md-sys-color-on-surface-variant); }
