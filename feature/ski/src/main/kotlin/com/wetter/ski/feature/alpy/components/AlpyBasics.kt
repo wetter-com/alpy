@@ -245,6 +245,33 @@ fun DataStateBanner(state: DataState, text: String, modifier: Modifier = Modifie
     }
 }
 
+/**
+ * Art badge: a float label on illustration art (an icon, a bold time or word, optional words); not interactive.
+ * [icon] is a one-colour icon, or [image] the flat sun of the art.
+ */
+@Composable
+fun ArtBadge(
+    strong: String,
+    modifier: Modifier = Modifier,
+    @DrawableRes icon: Int? = null,
+    @DrawableRes image: Int? = null,
+    words: String? = null,
+) {
+    Row(
+        modifier.height(AlpyDimens.sizeContainerXs + AlpyDimens.space8).alpyShadow(AlpyTheme.elevation.level1, AlpyDimens.space12)
+            .clip(AlpyShapes.medium).background(AlpyTheme.colors.surfaceFloat)
+            .border(AlpyDimens.strokeHairline, AlpyTheme.colors.outlineFloat, AlpyShapes.medium)
+            .padding(start = AlpyDimens.space6, end = AlpyDimens.space12),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space6),
+    ) {
+        icon?.let { AlpyIcon(it, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = AlpyDimens.sizeIconSm) }
+        image?.let { androidx.compose.foundation.Image(painterResource(it), null, Modifier.size(AlpyDimens.sizeIconSm)) }
+        Text(strong, style = AlpyTheme.typography.labelSmallProminent.merge(MaterialTheme.typography.labelLarge), color = AlpyTheme.colors.title)
+        words?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = AlpyTheme.colors.onSurfaceSecondary) }
+    }
+}
+
 /** A plain destination for a screen that is not designed yet (design/alpy PROGRESS.md "Planned"). */
 @Composable
 fun DesignComesLater(title: String, modifier: Modifier = Modifier) {

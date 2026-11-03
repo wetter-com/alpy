@@ -54,6 +54,7 @@ import com.wetter.ski.feature.alpy.components.AlpyButton
 import com.wetter.ski.feature.alpy.components.AlpyButtonSize
 import com.wetter.ski.feature.alpy.components.AlpyButtonStyle
 import com.wetter.ski.feature.alpy.components.AlpyIcon
+import com.wetter.ski.feature.alpy.components.ArtBadge
 import com.wetter.ski.feature.alpy.data.Place
 import com.wetter.ski.feature.alpy.data.PlaceRepository
 import com.wetter.ski.feature.alpy.data.REACH_KM
@@ -330,12 +331,12 @@ private fun OptInStep(stay: String, onTurnOn: () -> Unit, onNotNow: () -> Unit) 
     Spacer(Modifier.height(AlpyDimens.space32))
     Box(Modifier.fillMaxWidth().height(OPTIN_HERO)) {
         Image(painterResource(R.drawable.ski_alpy_spot_evening_brief), null, Modifier.size(OPTIN_HERO).align(Alignment.TopCenter))
-        ArtBadge(R.drawable.ski_alpy_ic_dark_mode, "19:00", stringResource(R.string.ski_alpy_optin_evening), Modifier.offset(y = AlpyDimens.space64))
+        ArtBadge("19:00", Modifier.offset(y = AlpyDimens.space64), icon = R.drawable.ski_alpy_ic_dark_mode, words = stringResource(R.string.ski_alpy_optin_evening))
         ArtBadge(
-            R.drawable.ski_alpy_ic_sunrise,
             "06:30",
-            stringResource(R.string.ski_alpy_optin_morning),
             Modifier.align(Alignment.BottomEnd).offset(y = AlpyDimens.space32),
+            icon = R.drawable.ski_alpy_ic_sunrise,
+            words = stringResource(R.string.ski_alpy_optin_morning),
         )
     }
     Spacer(Modifier.height(AlpyDimens.space48))
@@ -350,23 +351,6 @@ private fun OptInStep(stay: String, onTurnOn: () -> Unit, onNotNow: () -> Unit) 
     AlpyButton(stringResource(R.string.ski_alpy_optin_turn_on), onTurnOn, size = AlpyButtonSize.M, modifier = Modifier.fillMaxWidth())
     Spacer(Modifier.height(AlpyDimens.space4))
     AlpyButton(stringResource(R.string.ski_alpy_not_now), onNotNow, style = AlpyButtonStyle.TEXT, size = AlpyButtonSize.M, modifier = Modifier.fillMaxWidth())
-}
-
-/** Art badge: a float label on illustration art (icon, time, words); not interactive. */
-@Composable
-private fun ArtBadge(icon: Int, time: String, words: String, modifier: Modifier = Modifier) {
-    Row(
-        modifier.height(AlpyDimens.sizeContainerXs + AlpyDimens.space8).alpyShadow(AlpyTheme.elevation.level1, AlpyDimens.space12)
-            .clip(AlpyShapes.medium).background(AlpyTheme.colors.surfaceFloat)
-            .border(AlpyDimens.strokeHairline, AlpyTheme.colors.outlineFloat, AlpyShapes.medium)
-            .padding(start = AlpyDimens.space6, end = AlpyDimens.space12),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space6),
-    ) {
-        AlpyIcon(icon, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = 18.dp)
-        Text(time, style = MaterialTheme.typography.labelLarge, color = AlpyTheme.colors.title)
-        Text(words, style = MaterialTheme.typography.labelSmall, color = AlpyTheme.colors.onSurfaceSecondary)
-    }
 }
 
 /**

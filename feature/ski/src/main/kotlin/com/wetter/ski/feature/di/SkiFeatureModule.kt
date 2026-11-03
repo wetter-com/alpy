@@ -6,6 +6,7 @@ import com.wetter.ski.feature.alpy.area.StayViewModel
 import com.wetter.ski.feature.alpy.data.AlpyAreaRepository
 import com.wetter.ski.feature.alpy.data.PlaceRepository
 import com.wetter.ski.feature.alpy.map.AlpyMapViewModel
+import com.wetter.ski.feature.alpy.onboarding.AlpyOnboardingViewModel
 import com.wetter.ski.feature.data.SkiAreaRepository
 import com.wetter.ski.feature.list.SkiAreaCardMapper
 import com.wetter.ski.feature.list.SkiAreaListViewModel
@@ -48,6 +49,7 @@ val skiFeatureModule: Module = module {
     single { PlaceRepository(get()) }
     viewModel { params -> AreaViewModel(params.get(), get(), get(), get(), get()) }
     viewModel { params -> StayViewModel(params.get(), get(), get()) }
+    viewModelOf(::AlpyOnboardingViewModel)
     viewModelOf(::SkiAreaSearchViewModel)
     single { PlannerStore(androidContext()) }
     single { BriefScheduler(androidContext()) }

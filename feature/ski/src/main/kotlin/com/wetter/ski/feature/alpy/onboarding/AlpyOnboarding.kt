@@ -1,10 +1,497 @@
+@file:Suppress("TooManyFunctions") // stories, their parts, the privacy sheet and the area choice
+
 package com.wetter.ski.feature.alpy.onboarding
 
+import android.content.Intent
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.wetter.ski.core.host.LegalLinks
+import com.wetter.ski.feature.R
+import com.wetter.ski.feature.alpy.components.AlpyButton
+import com.wetter.ski.feature.alpy.components.AlpyButtonSize
+import com.wetter.ski.feature.alpy.components.AlpyButtonStyle
+import com.wetter.ski.feature.alpy.components.AlpyIcon
+import com.wetter.ski.feature.alpy.components.ArtBadge
+import com.wetter.ski.feature.alpy.components.hourLabel
+import com.wetter.ski.feature.alpy.data.ScoreBand
+import com.wetter.ski.feature.alpy.map.AlpyMapViewModel
+import com.wetter.ski.feature.alpy.map.ScoreMap
+import com.wetter.ski.feature.alpy.theme.AlpyDimens
+import com.wetter.ski.feature.alpy.theme.AlpyShapes
+import com.wetter.ski.feature.alpy.theme.AlpyTheme
+import com.wetter.ski.feature.alpy.theme.alpyShadow
+import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
-/** Stub until the onboarding screens are built. */
+private const val STORIES = 3
+
+/**
+ * The Alpy onboarding (design/alpy onboarding): stories 1 to 3 on a 3.5 s timer, "Let's go" opens the privacy
+ * choices, then "What's your favourite ski area?". [onFinished] with skipped = no favourite picked.
+ */
 @Composable
 fun AlpyOnboarding(onFinished: (skipped: Boolean) -> Unit) {
-    LaunchedEffect(Unit) { onFinished(false) }
+    val viewModel: AlpyOnboardingViewModel = koinViewModel()
+    var areas by rememberSaveable { mutableStateOf(false) }
+    if (areas) {
+        AreasStep(viewModel, onBack = { areas = false }, onDone = onFinished)
+    } else {
+        Stories(onPrivacyDone = { accepted ->
+            if (accepted) viewModel.accept() else viewModel.deny()
+            areas = true
+        })
+    }
 }
+
+@Suppress("LongMethod")
+@Composable
+private fun Stories(onPrivacyDone: (Boolean) -> Unit) {
+    var story by rememberSaveable { mutableIntStateOf(0) }
+    var privacy by rememberSaveable { mutableStateOf(false) }
+    var paused by remember { mutableStateOf(false) }
+    val progress = remember(story) { Animatable(0f) }
+    LaunchedEffect(story, paused, privacy) {
+        if (paused || privacy) return@LaunchedEffect
+        progress.animateTo(1f, tween(((1f - progress.value) * STORY_MILLIS).toInt(), easing = LinearEasing))
+        if (story < STORIES - 1) story++ // the last story stays at 100 % and waits for Let's go
+    }
+    // the privacy sheet cannot be dismissed: Back leaves the app as on any first screen
+    BackHandler(enabled = story > 0 && !privacy) { story-- }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        // the art fills the space above the sheet and fades into it (bottom-anchored, cropped at the top)
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                when (story) {
+                    0 -> StoryMapArt()
+                    1 -> StorySunShadeArt()
+                    else -> StoryLiftClosedArt()
+                }
+                Box(
+                    Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(FADE)
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, MaterialTheme.colorScheme.background.copy(alpha = FADE_ALPHA)))),
+                )
+            // tap zones: left third back, right two thirds on
+            Row(Modifier.fillMaxSize()) {
+                val previous = stringResource(R.string.ski_alpy_story_previous)
+                val next = stringResource(R.string.ski_alpy_story_next)
+                Box(
+                    Modifier.weight(1f).fillMaxHeight().semantics { contentDescription = previous }
+                        .clickable(indication = null, interactionSource = null) { if (story > 0) story-- else story = 0 },
+                )
+                Box(
+                    Modifier.weight(2f).fillMaxHeight().semantics { contentDescription = next }
+                        .clickable(indication = null, interactionSource = null) { if (story < STORIES - 1) story++ },
+                )
+            }
+            }
+            if (!privacy) StorySheet(story) { privacy = true }
+        }
+        StoryBar(story, progress.value, Modifier.statusBarsPadding().padding(top = AlpyDimens.space8, start = AlpyDimens.space16, end = AlpyDimens.space16))
+        if (privacy) {
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.scrim).clickable(indication = null, interactionSource = null) {})
+            PrivacySheet(Modifier.align(Alignment.BottomCenter), onDeny = { onPrivacyDone(false) }, onAccept = { onPrivacyDone(true) })
+        }
+    }
+}
+
+/** Story bar: three segments, the active one filling in `primary` behind a sun dot. */
+@Composable
+private fun StoryBar(story: Int, progress: Float, modifier: Modifier = Modifier) {
+    val description = stringResource(R.string.ski_alpy_story_progress, story + 1, STORIES)
+    Row(modifier.fillMaxWidth().semantics { contentDescription = description }, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space6)) {
+        repeat(STORIES) { i ->
+            val fill = when {
+                i < story -> 1f
+                i == story -> progress
+                else -> 0f
+            }
+            BoxWithConstraints(Modifier.weight(1f).height(AlpyDimens.space12), contentAlignment = Alignment.CenterStart) {
+                Box(
+                    Modifier.fillMaxWidth().height(AlpyDimens.space4).clip(AlpyShapes.full).background(AlpyTheme.colors.surfaceFloat)
+                        .border(AlpyDimens.strokeHairline, MaterialTheme.colorScheme.outlineVariant, AlpyShapes.full),
+                )
+                Box(Modifier.width(maxWidth * fill).height(AlpyDimens.space4).clip(AlpyShapes.full).background(MaterialTheme.colorScheme.primary))
+                if (i == story) {
+                    Box(
+                        Modifier.offset(x = (maxWidth - AlpyDimens.space12) * fill).size(AlpyDimens.space12)
+                            .alpyShadow(AlpyTheme.elevation.level1, AlpyDimens.space6).clip(AlpyShapes.full)
+                            .background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(AlpyDimens.space2)
+                            .clip(AlpyShapes.full).background(AlpyTheme.colors.sun),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Story sheet: white, top corners 28, the art fading into it above; lead, title, body and Let's go. */
+@Composable
+private fun StorySheet(story: Int, modifier: Modifier = Modifier, onGo: () -> Unit) {
+    Column(modifier.fillMaxWidth()) {
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = SHEET_CORNER, topEnd = SHEET_CORNER))
+                .background(MaterialTheme.colorScheme.surfaceContainerLowest).navigationBarsPadding()
+                .padding(start = AlpyDimens.space24, end = AlpyDimens.space24, top = AlpyDimens.space32, bottom = AlpyDimens.space24),
+        ) {
+            if (story == 1) {
+                Text(
+                    stringResource(R.string.ski_alpy_story2_lead),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = AlpyTheme.colors.title,
+                    modifier = Modifier.background(MaterialTheme.colorScheme.tertiaryContainer).padding(horizontal = 2.dp),
+                )
+                Spacer(Modifier.height(AlpyDimens.space8))
+            }
+            Text(
+                stringResource(listOf(R.string.ski_alpy_story1_title, R.string.ski_alpy_story2_title, R.string.ski_alpy_story3_title)[story]),
+                style = MaterialTheme.typography.headlineLarge,
+                color = AlpyTheme.colors.title,
+            )
+            Text(
+                stringResource(listOf(R.string.ski_alpy_story1_text, R.string.ski_alpy_story2_text, R.string.ski_alpy_story3_text)[story]),
+                style = MaterialTheme.typography.bodyLarge,
+                color = AlpyTheme.colors.onSurfaceSecondary,
+                modifier = Modifier.padding(top = AlpyDimens.space12),
+            )
+            Spacer(Modifier.height(AlpyDimens.space32))
+            AlpyButton(stringResource(R.string.ski_alpy_lets_go), onGo, size = AlpyButtonSize.M, modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
+
+/** Story 1: the score map for tomorrow (not interactive) and the 19:00 notification it sends. */
+@Composable
+private fun StoryMapArt() {
+    val map: AlpyMapViewModel = koinViewModel()
+    val state by map.ui.collectAsStateWithLifecycle()
+    val top = state.topPick
+    ScoreMap(
+        areas = state.areas,
+        topPickId = top?.resort?.id,
+        selectedId = null,
+        favourites = state.favourites,
+        focusTop = 200.dp,
+        focusBottom = 520.dp,
+        modifier = Modifier.fillMaxSize(),
+    )
+    val score = top?.score ?: return
+    val poorest = state.areas.filter { it.score?.band == ScoreBand.POOR }.minByOrNull { it.score!!.value }
+    val from = hourLabel(score.bestFrom ?: return)
+    val to = hourLabel(score.bestTo ?: return)
+    NotificationPreview(
+        time = "19:00",
+        title = stringResource(R.string.ski_alpy_story_notification_title, top.resort.name, score.label),
+        text = poorest?.let { stringResource(R.string.ski_alpy_story_notification_skip, from, to, it.resort.name) }
+            ?: stringResource(R.string.ski_alpy_story_notification_text, from, to),
+    )
+}
+
+/** Story 2: the sun and shade scene with its two labels. */
+@Composable
+private fun StorySunShadeArt() {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // cover the space above the sheet, bottom-anchored: the art's top and sides are cut by what does not fit
+        val scale = maxOf(maxWidth.value / ART_WIDTH, maxHeight.value / ART_HEIGHT)
+        val left = (maxWidth.value - ART_WIDTH * scale) / 2
+        val top = maxHeight.value - ART_HEIGHT * scale
+        Image(
+            painterResource(R.drawable.ski_alpy_story_sunshade),
+            null,
+            Modifier.offset(left.dp, top.dp).wrapContentSize(Alignment.TopStart, unbounded = true)
+                .requiredSize((ART_WIDTH * scale).dp, (ART_HEIGHT * scale).dp),
+            contentScale = ContentScale.FillBounds,
+        )
+        ArtBadge("11:00", Modifier.offset((left + BADGE_SUN_X * scale).dp, (top + BADGE_SUN_Y * scale).dp), image = R.drawable.ski_alpy_badge_sun)
+        ArtBadge(
+            stringResource(R.string.ski_alpy_story2_shade),
+            Modifier.offset((left + BADGE_SHADE_X * scale).dp, (top + BADGE_SHADE_Y * scale).dp),
+            icon = R.drawable.ski_alpy_ic_shade,
+        )
+    }
+}
+
+/** Story 3: the closed valley station, cropped around it, and the closure notification. */
+@Composable
+private fun StoryLiftClosedArt() {
+    Image(
+        painterResource(R.drawable.ski_alpy_story_lift_closed),
+        null,
+        Modifier.fillMaxSize().graphicsLayer {
+            scaleX = LIFT_CLOSED_SCALE
+            scaleY = LIFT_CLOSED_SCALE
+            transformOrigin = TransformOrigin(LIFT_CLOSED_ORIGIN_X, LIFT_CLOSED_ORIGIN_Y)
+        },
+        contentScale = ContentScale.Crop,
+        alignment = Alignment.BottomCenter,
+    )
+    NotificationPreview(
+        time = "10:42",
+        title = stringResource(R.string.ski_alpy_story3_notification_title),
+        text = stringResource(R.string.ski_alpy_story3_notification_text),
+    )
+}
+
+/** An Android notification as a picture inside the story art (not interactive). */
+@Composable
+private fun NotificationPreview(time: String, title: String, text: String) {
+    val app = stringResource(R.string.ski_alpy_app_name_short)
+    Column(
+        Modifier.statusBarsPadding().padding(top = NOTIFICATION_TOP, start = AlpyDimens.space24, end = AlpyDimens.space24).fillMaxWidth()
+            .alpyShadow(AlpyTheme.elevation.level4, SHEET_CORNER).clip(RoundedCornerShape(SHEET_CORNER))
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .padding(start = AlpyDimens.space16, end = AlpyDimens.space16, top = AlpyDimens.space12, bottom = AlpyDimens.space16)
+            .semantics { contentDescription = "$app $time: $title. $text" },
+        verticalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
+            Box(Modifier.size(AlpyDimens.space20).clip(AlpyShapes.full).background(AlpyTheme.colors.title), contentAlignment = Alignment.Center) {
+                AlpyIcon(R.drawable.ski_alpy_ic_resorts_filled, tint = MaterialTheme.colorScheme.onPrimary, size = AlpyDimens.space12)
+            }
+            Text("$app · $time", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = AlpyTheme.colors.onSurfaceSecondary, maxLines = 1)
+    }
+}
+
+/** The required privacy sheet: Erfan's copy, the policy link, Deny and Accept as equal Filled buttons. */
+@Composable
+private fun PrivacySheet(modifier: Modifier = Modifier, onDeny: () -> Unit, onAccept: () -> Unit) {
+    val context = LocalContext.current
+    val legal: LegalLinks = koinInject()
+    val policy = stringResource(R.string.ski_alpy_privacy_policy)
+    val primary = MaterialTheme.colorScheme.primary
+    Column(
+        modifier.fillMaxWidth().alpyShadow(AlpyTheme.elevation.level4, SHEET_CORNER)
+            .clip(RoundedCornerShape(topStart = SHEET_CORNER, topEnd = SHEET_CORNER))
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest).navigationBarsPadding()
+            .padding(start = AlpyDimens.space24, end = AlpyDimens.space24, top = AlpyDimens.space32, bottom = AlpyDimens.space24),
+    ) {
+        Text(stringResource(R.string.ski_alpy_privacy_title), style = MaterialTheme.typography.headlineSmall, color = AlpyTheme.colors.title)
+        Text(
+            buildAnnotatedString {
+                append(stringResource(R.string.ski_alpy_privacy_text))
+                append(" ")
+                withStyle(SpanStyle(color = primary, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline)) { append(policy) }
+            },
+            style = MaterialTheme.typography.bodyLarge,
+            color = AlpyTheme.colors.onSurfaceSecondary,
+            modifier = Modifier.padding(top = AlpyDimens.space12).clickable(onClickLabel = policy) {
+                runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, legal.privacyPolicyUrl.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            },
+        )
+        Spacer(Modifier.height(AlpyDimens.space32))
+        Row(horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12)) {
+            AlpyButton(stringResource(R.string.ski_alpy_privacy_deny), onDeny, size = AlpyButtonSize.M, modifier = Modifier.weight(1f))
+            AlpyButton(stringResource(R.string.ski_alpy_privacy_accept), onAccept, size = AlpyButtonSize.M, modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+/** "What's your favourite ski area?": hero, title, search, popular areas as heart rows, the count action. */
+@Suppress("LongMethod")
+@Composable
+private fun AreasStep(viewModel: AlpyOnboardingViewModel, onBack: () -> Unit, onDone: (Boolean) -> Unit) {
+    val state by viewModel.areas.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    BackHandler(onBack = onBack)
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = ACTION_SPACE)) {
+            Box(Modifier.fillMaxWidth().height(AREAS_HERO)) {
+                Image(
+                    painterResource(R.drawable.ski_alpy_story_sunshade),
+                    null,
+                    Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                    alignment = androidx.compose.ui.BiasAlignment(0f, HERO_BIAS),
+                )
+                Box(Modifier.fillMaxWidth().height(AlpyDimens.space64).align(Alignment.BottomCenter).background(Brush.verticalGradient(listOf(Color.Transparent, MaterialTheme.colorScheme.background))))
+            }
+            Column(Modifier.padding(horizontal = AlpyDimens.space16)) {
+                Text(stringResource(R.string.ski_alpy_areas_title), style = MaterialTheme.typography.headlineLarge, color = AlpyTheme.colors.title, modifier = Modifier.padding(horizontal = AlpyDimens.space4))
+                Text(
+                    stringResource(R.string.ski_alpy_areas_text),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = AlpyTheme.colors.onSurfaceSecondary,
+                    modifier = Modifier.padding(start = AlpyDimens.space4, end = AlpyDimens.space4, top = 6.dp),
+                )
+                Spacer(Modifier.height(AlpyDimens.space24))
+                AreaSearchBar(state.query, viewModel::query)
+                Spacer(Modifier.height(AlpyDimens.space24))
+                Text(
+                    stringResource(if (state.results != null) R.string.ski_alpy_areas_results else R.string.ski_alpy_areas_popular),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = AlpyDimens.space4, bottom = AlpyDimens.space12),
+                )
+                val rows = state.results ?: state.popular.map { r ->
+                    AreaChoice(r.id, r.name, stringResource(R.string.ski_alpy_areas_meta, r.region, r.countryName, r.pistesTotalKm))
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
+                    rows.forEach { row -> AreaCard(row, row.id in state.picked) { viewModel.toggle(row.id) } }
+                }
+            }
+        }
+        Row(Modifier.statusBarsPadding().fillMaxWidth().height(AlpyDimens.space64).padding(horizontal = AlpyDimens.space4), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(AlpyDimens.sizeTouchTarget).clip(AlpyShapes.full).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
+                AlpyIcon(R.drawable.ski_alpy_ic_arrow_back, contentDescription = stringResource(R.string.ski_alpy_back))
+            }
+            Spacer(Modifier.weight(1f))
+            // Skip only while nothing is picked; then the main action takes over
+            if (state.picked.isEmpty()) {
+                AlpyButton(stringResource(R.string.ski_alpy_areas_skip), { viewModel.finish { onDone(true) } }, style = AlpyButtonStyle.TEXT)
+            }
+        }
+        if (state.picked.isNotEmpty()) {
+            Box(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.background)))
+                    .navigationBarsPadding().padding(start = AlpyDimens.space16, end = AlpyDimens.space16, top = AlpyDimens.space32, bottom = AlpyDimens.space16),
+            ) {
+                AlpyButton(
+                    pluralStringResource(R.plurals.ski_alpy_areas_show, state.picked.size, state.picked.size),
+                    { scope.launch { viewModel.finish { onDone(false) } } },
+                    size = AlpyButtonSize.M,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AreaSearchBar(value: String, onValue: (String) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().height(AlpyDimens.sizeContainerM).alpyShadow(AlpyTheme.elevation.level2, AlpyDimens.sizeContainerM / 2)
+            .clip(AlpyShapes.full).background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(horizontal = AlpyDimens.space16),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space16),
+    ) {
+        AlpyIcon(R.drawable.ski_alpy_ic_search)
+        Box(Modifier.weight(1f)) {
+            if (value.isEmpty()) Text(stringResource(R.string.ski_alpy_areas_search), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            BasicTextField(
+                value, onValue, singleLine = true,
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+/** Area select card: neutral glyph, name and fact line, heart; selected = 2 dp secondary ring + filled heart. */
+@Composable
+private fun AreaCard(row: AreaChoice, selected: Boolean, onToggle: () -> Unit) {
+    val state = stringResource(if (selected) R.string.ski_alpy_favourite_state_on else R.string.ski_alpy_favourite_state_off)
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = TILE).alpyShadow(AlpyTheme.elevation.level1, AlpyDimens.space16).clip(AlpyShapes.large)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .then(if (selected) Modifier.border(AlpyDimens.strokeControl, MaterialTheme.colorScheme.secondary, AlpyShapes.large) else Modifier)
+            .toggleable(selected, role = Role.Checkbox) { onToggle() }
+            .semantics { stateDescription = state }
+            .padding(horizontal = AlpyDimens.space16, vertical = AlpyDimens.space12),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space16),
+    ) {
+        Box(Modifier.size(AlpyDimens.sizeContainerS).clip(AlpyShapes.full).background(MaterialTheme.colorScheme.surfaceContainerLow), contentAlignment = Alignment.Center) {
+            AlpyIcon(R.drawable.ski_alpy_ic_resorts, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = AlpyDimens.sizeIconSm)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(row.name, style = MaterialTheme.typography.titleMedium, color = AlpyTheme.colors.title, maxLines = 1)
+            if (row.meta.isNotBlank()) Text(row.meta, style = MaterialTheme.typography.bodyMedium, color = AlpyTheme.colors.onSurfaceSecondary, maxLines = 1)
+        }
+        AlpyIcon(
+            if (selected) R.drawable.ski_alpy_ic_favorite_filled else R.drawable.ski_alpy_ic_favorite,
+            tint = if (selected) AlpyTheme.colors.favourite else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+private const val STORY_MILLIS = 3500
+private val FADE = 128.dp
+private const val FADE_ALPHA = 0.7f
+private val SHEET_CORNER = 28.dp
+private val NOTIFICATION_TOP = 28.dp
+private const val ART_WIDTH = 360f
+private const val ART_HEIGHT = 517f
+private const val BADGE_SUN_X = 64f
+private const val BADGE_SUN_Y = 236f
+private const val BADGE_SHADE_X = 232f
+private const val BADGE_SHADE_Y = 300f
+private const val LIFT_CLOSED_SCALE = 1.5f
+private const val LIFT_CLOSED_ORIGIN_X = 0.26f
+private const val LIFT_CLOSED_ORIGIN_Y = 0.75f
+private val AREAS_HERO = 200.dp
+private const val HERO_BIAS = 0.32f
+private val TILE = 72.dp
+private val ACTION_SPACE = 120.dp
