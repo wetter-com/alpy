@@ -7,7 +7,7 @@
  *    `drawable-xxhdpi/ski_alpy_<name>.png`
  * and writes `AlpyWeatherIcons.kt`, the weather code to drawable table.
  *
- * Usage: node scripts/alpy/import-assets.mjs   (needs Google Chrome; run again after a new delivery)
+ * Usage: node scripts/alpy/import-assets.mjs [--icons]   (needs Google Chrome; --icons converts the icons only)
  */
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -27,7 +27,7 @@ const ICONS = [
     "magic_carpet", "map", "map_filled", "my_location", "notifications", "piste", "play_arrow", "profile",
     "profile_filled", "refresh", "remove", "resorts", "resorts_filled", "schedule", "search", "shade", "share",
     "snow_depth", "sort", "summit", "sun", "sunrise", "temperature", "update", "videocam", "warning", "wifi_off",
-    "wind_gust", "cable_car", "funicular", "pause", "valley",
+    "wind_gust", "cable_car", "funicular", "pause", "valley", "dark_mode",
 ];
 /** Kit icons (part assets), name → file. */
 const KIT_ICONS = { day_score: "icon-day-score.svg", priority_high: "icon-priority-high.svg" };
@@ -103,6 +103,11 @@ for (const name of ICONS) {
 }
 for (const [name, file] of Object.entries(KIT_ICONS)) {
     writeFileSync(resolve(drawable, `ski_alpy_ic_${name}.xml`), vectorDrawable(readFileSync(inParts(file), "utf8")));
+}
+
+if (process.argv.includes("--icons")) {
+    console.log(`${ICONS.length + Object.keys(KIT_ICONS).length} icons (icons only)`);
+    process.exit(0);
 }
 
 // ---------------------------------------------------------------- WebP raster set

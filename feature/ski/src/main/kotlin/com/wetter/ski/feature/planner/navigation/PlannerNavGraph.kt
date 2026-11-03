@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
@@ -43,6 +44,7 @@ import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
 import com.wetter.ski.core.host.ConsentState
 import com.wetter.ski.core.host.SkiAnalytics
+import com.wetter.ski.feature.R
 import com.wetter.ski.feature.alpy.area.Area3dScreen
 import com.wetter.ski.feature.alpy.area.AreaActions
 import com.wetter.ski.feature.alpy.area.AreaLiftsScreen
@@ -52,6 +54,7 @@ import com.wetter.ski.feature.alpy.area.AreaWeatherScreen
 import com.wetter.ski.feature.alpy.components.AlpyNavigationBar
 import com.wetter.ski.feature.alpy.components.AlpyTab
 import com.wetter.ski.feature.alpy.components.AreaTab
+import com.wetter.ski.feature.alpy.components.DesignComesLater
 import com.wetter.ski.feature.alpy.components.NAV_HEIGHT
 import com.wetter.ski.feature.alpy.map.AlpyMapTab
 import com.wetter.ski.feature.alpy.onboarding.AlpyOnboarding
@@ -232,6 +235,8 @@ private fun MainScreen(
         viewModel.track(PlannerEvents.resortOpened(areaId, viewModel.resort(areaId)?.isLive == true, "map"))
         nav.navigate(TabRoute.AreaPage(areaId))
     }
+    val briefTitle = stringResource(R.string.ski_alpy_brief_title)
+    val webcamTitle = stringResource(R.string.ski_alpy_webcam_viewer)
     fun areaActions(areaId: String) = AreaActions(
         onBack = { nav.popBackStack() },
         onHome = { selectTab(PlannerTab.BRIEF) },
@@ -246,6 +251,8 @@ private fun MainScreen(
             nav.navigate(route) { popUpTo<TabRoute.AreaPage> { inclusive = false } }
         },
         onShowOn3d = { openMap(areaId) },
+        onOpenBrief = { nav.navigate(TabRoute.Planned(briefTitle)) },
+        onWebcam = { nav.navigate(TabRoute.Planned(webcamTitle)) },
     )
 
     LaunchedEffect(deepLink) {
@@ -330,6 +337,13 @@ private fun MainScreen(
                     val id = entry.toRoute<TabRoute.AreaPage>().areaId
                     AlpyTheme(darkTheme = false) { AreaPageScreen(id, areaActions(id)) }
                 }
+                composable<TabRoute.Planned>(enterTransition = pushEnter, popExitTransition = pushPopExit) { entry ->
+                    AlpyTheme(darkTheme = false) {
+                        Box(Modifier.fillMaxSize()) {
+                            DesignComesLater(entry.toRoute<TabRoute.Planned>().title, Modifier.fillMaxSize())
+                        }
+                    }
+                }
                 composable<TabRoute.AreaWeather> { entry ->
                     val id = entry.toRoute<TabRoute.AreaWeather>().areaId
                     AlpyTheme(darkTheme = false) { AreaWeatherScreen(id, areaActions(id)) }
@@ -391,7 +405,7 @@ private fun MainScreen(
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = navInset + 8.dp),
                 )
                 val inArea = currentEntry?.destination?.let { d ->
-                    d.hasRoute<TabRoute.AreaPage>() || d.hasRoute<TabRoute.AreaWeather>() ||
+                    d.hasRoute<TabRoute.AreaPage>() || d.hasRoute<TabRoute.Planned>() || d.hasRoute<TabRoute.AreaWeather>() ||
                         d.hasRoute<TabRoute.AreaLifts>() || d.hasRoute<TabRoute.AreaPistes>() ||
                         d.hasRoute<TabRoute.Area3d>()
                 } == true

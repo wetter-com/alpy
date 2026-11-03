@@ -9,4 +9,8 @@ data class AreaActions(
     val onTab: (AreaTab) -> Unit,
     /** A lift or piste on the area's 3D map; null opens the map at the area. */
     val onShowOn3d: (String?) -> Unit,
+    /** Tomorrow's brief (planned screen). */
+    val onOpenBrief: () -> Unit = {},
+    /** The full-screen live cam viewer (planned screen). */
+    val onWebcam: () -> Unit = {},
 )

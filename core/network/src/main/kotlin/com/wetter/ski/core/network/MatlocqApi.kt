@@ -4,6 +4,7 @@ import com.wetter.ski.core.network.model.ClimateNearbyDto
 import com.wetter.ski.core.network.model.FcastNearbyDto
 import com.wetter.ski.core.network.model.ForecastTextsDto
 import com.wetter.ski.core.network.model.LivecamDto
+import com.wetter.ski.core.network.model.LocationCodesDto
 import com.wetter.ski.core.network.model.LocationDto
 import com.wetter.ski.core.network.model.NcastNearbyDto
 import com.wetter.ski.core.network.model.PlaylistDto
@@ -92,6 +93,13 @@ interface MatlocqApi {
     /** Search as you type (web app: `getAutosuggestSearch`); returns places, livecams, videos and ski areas. */
     @GET("search/autosuggest/{term}/")
     suspend fun autosuggest(@Path("term") term: String): SearchResultDto
+
+    /** Places around a coordinate, closest first (web: `getLocationCodesNearby`). */
+    @GET("locations/nearby/{latitude}/{longitude}/codes/")
+    suspend fun getLocationCodesNearby(
+        @Path("latitude") latitude: Double,
+        @Path("longitude") longitude: Double,
+    ): LocationCodesDto
 
     @GET("locations/{code}/")
     suspend fun getLocation(@Path("code") code: String): LocationDto

@@ -7,10 +7,6 @@ import com.wetter.ski.feature.alpy.components.AreaTab
 import com.wetter.ski.feature.alpy.components.DesignComesLater
 
 @Composable
-fun AreaPageScreen(areaId: String, actions: AreaActions) =
-    AreaScaffold(areaId, null, actions) { DesignComesLater(areaId, Modifier.fillMaxSize()) }
-
-@Composable
 fun AreaWeatherScreen(areaId: String, actions: AreaActions) =
     AreaScaffold(areaId, AreaTab.WEATHER, actions) { DesignComesLater(areaId, Modifier.fillMaxSize()) }
 

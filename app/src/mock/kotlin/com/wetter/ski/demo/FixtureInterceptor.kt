@@ -11,6 +11,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.time.LocalDate
+import kotlin.math.pow
 import java.time.temporal.ChronoUnit
 
 /**
@@ -46,6 +47,7 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
         val builder = Response.Builder()
             .request(request)
             .protocol(Protocol.HTTP_1_1)
+        places(path)?.let { return builder.code(HttpURLConnection.HTTP_OK).message("OK").body(it.toResponseBody(JSON)).build() }
         return if (fixture == null) {
             builder.code(HttpURLConnection.HTTP_NOT_FOUND).message("No fixture for $path")
                 .body("""{"error":"no fixture for $path"}""".toResponseBody(JSON)).build()
@@ -71,7 +73,40 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
             val item = all.getJSONObject(i)
             if (item.getString("title").lowercase().contains(term)) hits.put(item)
         }
-        return root.put("skiAreas", hits).toString()
+        val places = JSONArray()
+        placeList().filter { it.getString("name").lowercase().contains(term) }.forEach { p ->
+            places.put(
+                JSONObject().put("title", p.getString("name")).put("code", p.getString("code"))
+                    .put("latitude", p.getDouble("latitude")).put("longitude", p.getDouble("longitude")),
+            )
+        }
+        return root.put("skiAreas", hits).put("locations", places).toString()
+    }
+
+    private fun placeList(): List<JSONObject> {
+        val raw = context.assets.open("fixtures/places_alpine.json").bufferedReader().use { it.readText() }
+        val all = JSONObject(raw).getJSONArray("places")
+        return (0 until all.length()).map(all::getJSONObject)
+    }
+
+    /** The ski brief's places: nearby codes (closest first) and a place by code, from places_alpine.json. */
+    private fun places(path: String): String? {
+        NEARBY_CODES.find(path)?.let { m ->
+            val lat = m.groupValues[1].toDouble()
+            val lng = m.groupValues[2].toDouble()
+            val codes = JSONArray()
+            placeList().sortedBy { (it.getDouble("latitude") - lat).pow(2) + (it.getDouble("longitude") - lng).pow(2) }
+                .forEach { codes.put(JSONObject().put("code", it.getString("code"))) }
+            return JSONObject().put("items", codes).toString()
+        }
+        val code = PLACE.find(path)?.groupValues?.get(1) ?: return null
+        val place = placeList().firstOrNull { it.getString("code") == code } ?: return null
+        return JSONObject()
+            .put("name", place.getString("name"))
+            .put("code", code)
+            .put("coordinates", JSONObject().put("latitude", place.getDouble("latitude")).put("longitude", place.getDouble("longitude")))
+            .put("admin1", JSONObject().put("location", JSONObject().put("name", place.getString("admin1"))))
+            .toString()
     }
 
     /** The scenario's dates start at [SCENARIO_START]; they move by the same days so its first day is today. */
@@ -97,6 +132,8 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
 
     private companion object {
         val JSON = "application/json".toMediaType()
+        val NEARBY_CODES = Regex("""/locations/nearby/([\d.-]+)/([\d.-]+)/codes/?$""")
+        val PLACE = Regex("""/locations/([A-Z]{2}MOCK\d+)/?$""")
         val COORDINATES = Regex("""/weather/[nf]cast/([\d.-]+)/([\d.-]+)""")
         val EIGHTS = Regex(""""eights":\s*(\d+)""")
         val GUSTS = Regex("""("gusts":\s*\{\s*"value":\s*)(\d+)""")

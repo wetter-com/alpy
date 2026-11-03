@@ -1,0 +1,11 @@
+{
+  "_comment": "Mock only: villages of the Zillertal for the ski brief's place step (made-up codes, real coordinates).",
+  "places": [
+    { "code": "ATMOCK0001", "name": "Kaltenbach", "admin1": "Zillertal, Tyrol", "latitude": 47.2833, "longitude": 11.8667 },
+    { "code": "ATMOCK0002", "name": "Fügen", "admin1": "Zillertal, Tyrol", "latitude": 47.3500, "longitude": 11.8500 },
+    { "code": "ATMOCK0003", "name": "Zell am Ziller", "admin1": "Zillertal, Tyrol", "latitude": 47.2333, "longitude": 11.8833 },
+    { "code": "ATMOCK0004", "name": "Mayrhofen", "admin1": "Zillertal, Tyrol", "latitude": 47.1667, "longitude": 11.8667 },
+    { "code": "ATMOCK0005", "name": "Hintertux", "admin1": "Tuxertal, Tyrol", "latitude": 47.1000, "longitude": 11.6833 },
+    { "code": "ITMOCK0001", "name": "Cortina d'Ampezzo", "admin1": "Veneto, Italy", "latitude": 46.5369, "longitude": 12.1356 }
+  ]
+}

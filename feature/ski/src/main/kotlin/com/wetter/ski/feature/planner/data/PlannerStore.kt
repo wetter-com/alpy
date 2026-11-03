@@ -32,6 +32,9 @@ data class PlannerSettings(
     /** Alpy onboarding (stories, privacy, favourite areas) done, and the one-time map explainer seen. */
     val alpyOnboardingDone: Boolean = false,
     val alpyCoachSeen: Boolean = false,
+    /** The ski brief (design/alpy row 3): where the user stays, and the area it was started from; null = off. */
+    val alpyBriefStay: String? = null,
+    val alpyBriefAreaId: String? = null,
 )
 
 /**
@@ -99,6 +102,8 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
             safetyAlerts = prefs.getBoolean("alerts_safety", true),
             alpyOnboardingDone = prefs.getBoolean("alpy_onboarding_done", false),
             alpyCoachSeen = prefs.getBoolean("alpy_coach_seen", false),
+            alpyBriefStay = prefs.getString("alpy_brief_stay", null),
+            alpyBriefAreaId = prefs.getString("alpy_brief_area", null),
         )
     }
 
@@ -135,6 +140,8 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
             putBoolean("alerts_safety", s.safetyAlerts)
             putBoolean("alpy_onboarding_done", s.alpyOnboardingDone)
             putBoolean("alpy_coach_seen", s.alpyCoachSeen)
+            putString("alpy_brief_stay", s.alpyBriefStay)
+            putString("alpy_brief_area", s.alpyBriefAreaId)
             remove("map_winter_look")
         }
     }

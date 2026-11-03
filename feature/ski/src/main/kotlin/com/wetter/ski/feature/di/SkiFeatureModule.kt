@@ -1,7 +1,10 @@
 package com.wetter.ski.feature.di
 
 import com.wetter.ski.core.host.NetworkStatus
+import com.wetter.ski.feature.alpy.area.AreaViewModel
+import com.wetter.ski.feature.alpy.area.StayViewModel
 import com.wetter.ski.feature.alpy.data.AlpyAreaRepository
+import com.wetter.ski.feature.alpy.data.PlaceRepository
 import com.wetter.ski.feature.alpy.map.AlpyMapViewModel
 import com.wetter.ski.feature.data.SkiAreaRepository
 import com.wetter.ski.feature.list.SkiAreaCardMapper
@@ -20,6 +23,7 @@ import com.wetter.ski.feature.planner.offline.OfflineSync
 import com.wetter.ski.feature.planner.search.SkiAreaSearchViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
+import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import java.io.File
@@ -41,6 +45,9 @@ val skiFeatureModule: Module = module {
     // Alpy (design/alpy): ski areas with their day score, the score map
     single { AlpyAreaRepository(get(), get()) }
     viewModelOf(::AlpyMapViewModel)
+    single { PlaceRepository(get()) }
+    viewModel { params -> AreaViewModel(params.get(), get(), get(), get(), get()) }
+    viewModel { params -> StayViewModel(params.get(), get(), get()) }
     viewModelOf(::SkiAreaSearchViewModel)
     single { PlannerStore(androidContext()) }
     single { BriefScheduler(androidContext()) }

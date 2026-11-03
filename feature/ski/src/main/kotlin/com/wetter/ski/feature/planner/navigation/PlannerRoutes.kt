@@ -39,6 +39,9 @@ sealed interface TabRoute {
     @Serializable data class AreaPistes(val areaId: String) : TabRoute
 
     @Serializable data class Area3d(val areaId: String, val sun: Boolean = false) : TabRoute
+
+    /** A screen the design has not delivered yet (design/alpy PROGRESS.md "Planned"): "Design comes later". */
+    @Serializable data class Planned(val title: String) : TabRoute
 }
 
 enum class PlannerTab { BRIEF, RESORTS, MAP, PROFILE }
