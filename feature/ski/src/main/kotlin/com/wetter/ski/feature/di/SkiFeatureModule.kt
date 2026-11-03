@@ -1,6 +1,8 @@
 package com.wetter.ski.feature.di
 
 import com.wetter.ski.core.host.NetworkStatus
+import com.wetter.ski.feature.alpy.data.AlpyAreaRepository
+import com.wetter.ski.feature.alpy.map.AlpyMapViewModel
 import com.wetter.ski.feature.data.SkiAreaRepository
 import com.wetter.ski.feature.list.SkiAreaCardMapper
 import com.wetter.ski.feature.list.SkiAreaListViewModel
@@ -35,6 +37,10 @@ val skiFeatureModule: Module = module {
     single { LivecamRepository(get()) }
     single { ConditionsRepository(get()) }
     viewModelOf(::ConditionsViewModel)
+
+    // Alpy (design/alpy): ski areas with their day score, the score map
+    single { AlpyAreaRepository(get(), get()) }
+    viewModelOf(::AlpyMapViewModel)
     viewModelOf(::SkiAreaSearchViewModel)
     single { PlannerStore(androidContext()) }
     single { BriefScheduler(androidContext()) }

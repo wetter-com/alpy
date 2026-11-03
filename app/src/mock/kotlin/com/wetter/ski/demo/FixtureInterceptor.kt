@@ -53,6 +53,7 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
             val raw = context.assets.open("fixtures/$fixture.json").bufferedReader().use { it.readText() }
             val json = when {
                 fixture == "search_autosuggest" -> filterSearch(raw, path)
+                fixture.startsWith("weather_") && fixture.endsWith("_alpine") -> variedByPlace(movedToToday(raw), path)
                 fixture.endsWith("_alpine") -> movedToToday(raw)
                 else -> raw
             }
@@ -79,8 +80,33 @@ class FixtureInterceptor(private val context: Context) : Interceptor {
         return ISO_DATE.replace(raw) { LocalDate.parse(it.value).plusDays(days).toString() }
     }
 
+    /**
+     * The scenario is one forecast for every coordinate; for the score map each place gets its own clouds, gusts and
+     * precipitation chance (made up, deterministic per coordinate) so the areas differ.
+     */
+    private fun variedByPlace(raw: String, path: String): String {
+        val seed = COORDINATES.find(path)?.let { m ->
+            (m.groupValues[1].toDouble() * GRID).toInt() * PRIME + (m.groupValues[2].toDouble() * GRID).toInt()
+        }?.let { kotlin.math.abs(it) } ?: return raw
+        val clouds = seed % CLOUD_STEPS - CLOUD_STEPS / 2
+        val gusts = (seed / CLOUD_STEPS) % GUST_STEPS * GUST_STEP - GUST_SHIFT
+        return raw
+            .replace(EIGHTS) { "\"eights\": ${(it.groupValues[1].toInt() + clouds).coerceIn(0, MAX_EIGHTS)}" }
+            .replace(GUSTS) { "${it.groupValues[1]}${(it.groupValues[2].toInt() + gusts).coerceAtLeast(0)}" }
+    }
+
     private companion object {
         val JSON = "application/json".toMediaType()
+        val COORDINATES = Regex("""/weather/[nf]cast/([\d.-]+)/([\d.-]+)""")
+        val EIGHTS = Regex(""""eights":\s*(\d+)""")
+        val GUSTS = Regex("""("gusts":\s*\{\s*"value":\s*)(\d+)""")
+        const val GRID = 100
+        const val PRIME = 31
+        const val CLOUD_STEPS = 5
+        const val GUST_STEPS = 4
+        const val GUST_STEP = 12
+        const val GUST_SHIFT = 12
+        const val MAX_EIGHTS = 8
 
         /** Keep in sync with BASE_DATE in scripts/fixtures/alpine-scenario.mjs. */
         val SCENARIO_START: LocalDate = LocalDate.of(2025, 1, 10)

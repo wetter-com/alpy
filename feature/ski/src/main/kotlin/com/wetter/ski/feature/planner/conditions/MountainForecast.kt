@@ -28,16 +28,30 @@ data class MountainDay(
     val precProbability: Int? = null,
     val rainMm: Double = 0.0,
     val weatherText: String? = null,
+    val iconCode: String? = null,
 )
 
 /** One forecast hour at a resort, in the resort's local time. */
 data class MountainHour(
+    /** End of the hour (wetter.com's `date`), as the wind holds count it. */
     val time: LocalDateTime,
     val temperature: Int? = null,
     val gustsKmh: Int? = null,
     val windKmh: Int? = null,
     val precProbability: Int? = null,
-)
+    val cloudsEighths: Int? = null,
+    val windchill: Int? = null,
+    /** l/m² in the hour; [snowCm] the part that falls as snow. */
+    val precMm: Double = 0.0,
+    val snowCm: Double = 0.0,
+    /** Direction the wind comes from, in degrees (0 = north). */
+    val windDegree: Int? = null,
+    /** wetter.com icon code ("d_110"), see AlpyWeatherIcons. */
+    val iconCode: String? = null,
+) {
+    /** Start of the hour: the hour the forecast is for (07 = 07:00 to 08:00). */
+    val start: LocalDateTime get() = time.minusHours(1)
+}
 
 /** The forecast of a resort: the short-term days (`ncast`) followed by the long-term ones (`fcast`). */
 data class MountainForecast(val days: List<MountainDay>, val hours: List<MountainHour>) {
@@ -90,6 +104,7 @@ private fun mountainDay(day: DailyForecastDto): MountainDay? {
             precProbability = summary.prec.probability.rounded(),
             rainMm = summary.prec.rain ?: 0.0,
             weatherText = summary.weatherAggregated.text,
+        iconCode = iconCode(summary.weatherAggregated.iconUrl),
         )
     }
 }
@@ -102,5 +117,18 @@ private fun mountainHour(hour: ForecastHourlyDto): MountainHour? {
         gustsKmh = hour.wind.gusts.value.rounded(),
         windKmh = hour.wind.speed.rounded(),
         precProbability = hour.prec.probability.rounded(),
+        cloudsEighths = hour.clouds.eights.rounded(),
+        windchill = hour.windchill.rounded(),
+        precMm = hour.prec.sum ?: 0.0,
+        snowCm = (hour.prec.snow ?: 0.0) / SNOW_MM_PER_CM,
+        windDegree = hour.wind.degree.rounded(),
+        iconCode = iconCode(hour.weatherAggregated.iconUrl),
     )
 }
+
+/** The web shows `prec.snow` divided by 10 as centimetres of new snow. */
+private const val SNOW_MM_PER_CM = 10.0
+
+/** ".../iconsv2/d110/icon.svg" or ".../n_60.svg" → "d_110" / "n_60". */
+internal fun iconCode(url: String?): String? =
+    url?.let { Regex("""/([dn])_?(\d+)(?:/icon)?\.svg""").find(it) }?.let { "${it.groupValues[1]}_${it.groupValues[2]}" }

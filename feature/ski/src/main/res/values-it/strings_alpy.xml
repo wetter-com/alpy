@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alpy screens (design/alpy, delivery 2026-11-02): English copy from the handoff, German in du-form -->
+<resources>
+    <string name="ski_alpy_verdict_great">Ottima giornata di sci</string>
+    <string name="ski_alpy_verdict_good">Buona giornata di sci</string>
+    <string name="ski_alpy_verdict_poor">Giornata di sci scarsa</string>
+    <string name="ski_alpy_no_forecast_tomorrow">Ancora nessuna previsione per domani</string>
+    <string name="ski_alpy_no_forecast_today">Ancora nessuna previsione per oggi</string>
+    <string name="ski_alpy_band_great">Ottimo</string>
+    <string name="ski_alpy_band_good">Buono</string>
+    <string name="ski_alpy_band_poor">Scarso</string>
+    <string name="ski_alpy_best_skiing">Sci migliore dalle %1$s alle %2$s</string>
+    <string name="ski_alpy_lifts_from_to">Impianti %1$s – %2$s</string>
+    <string name="ski_alpy_forecast_at">Previsioni · %1$s</string>
+    <string name="ski_alpy_forecast_cached">Previsioni · %1$s, in cache</string>
+    <string name="ski_alpy_forecast_broken">Le previsioni non si caricano</string>
+    <string name="ski_alpy_nav_home">Home</string>
+    <string name="ski_alpy_nav_map">Mappa</string>
+    <string name="ski_alpy_nav_resort">Comprensorio</string>
+    <string name="ski_alpy_nav_profile">Profilo</string>
+    <string name="ski_alpy_nav_weather">Meteo</string>
+    <string name="ski_alpy_nav_lifts">Impianti</string>
+    <string name="ski_alpy_nav_pistes">Piste</string>
+    <string name="ski_alpy_nav_3d_map">Mappa 3D</string>
+    <string name="ski_alpy_back">Indietro</string>
+    <string name="ski_alpy_design_later">Il design arriverà</string>
+    <string name="ski_alpy_your_area">la tua zona</string>
+    <string name="ski_alpy_top_pick_tomorrow">La scelta migliore domani</string>
+    <string name="ski_alpy_best_tomorrow">Il migliore domani</string>
+    <string name="ski_alpy_your_area_tomorrow">La tua zona · domani</string>
+    <string name="ski_alpy_top_pick_today">La scelta migliore oggi</string>
+    <string name="ski_alpy_your_area_today">La tua zona · oggi</string>
+    <string name="ski_alpy_today">Oggi</string>
+    <string name="ski_alpy_tomorrow">Domani</string>
+    <string name="ski_alpy_layer_scores">Punteggi del giorno</string>
+    <string name="ski_alpy_layer_sun">Sole e ombra</string>
+    <string name="ski_alpy_open_area">Apri %1$s</string>
+    <string name="ski_alpy_add_favourites">Aggiungi preferiti</string>
+    <string name="ski_alpy_coach_title">%1$s vuol dire un\'ottima giornata di sci domani</string>
+    <string name="ski_alpy_coach_text">Sole, vento, pioggia e freddo durante l\'orario degli impianti.</string>
+    <string name="ski_alpy_coach_close">Capito, nascondi</string>
+    <string name="ski_alpy_marker_description">%1$s, punteggio del giorno %2$s</string>
+    <string name="ski_alpy_marker_no_score">%1$s, ancora nessun punteggio</string>
+    <string name="ski_alpy_area_tomorrow">Domani</string>
+    <string name="ski_alpy_what_makes_great">Cosa rende ottima una giornata di sci</string>
+    <string name="ski_alpy_explainer_title">Il punteggio del giorno sono le condizioni di domani</string>
+    <string name="ski_alpy_explainer_text">Sole, vento, pioggia e freddo durante l\'orario degli impianti, da 1 a 10. Non è un voto al comprensorio.</string>
+    <string name="ski_alpy_your_areas_tomorrow">Domani nelle tue zone</string>
+    <string name="ski_alpy_where_not_tomorrow">Dove non sciare domani</string>
+    <string name="ski_alpy_fact_fresh">%1$d cm di fresca</string>
+    <string name="ski_alpy_fact_summit">%1$d° in vetta</string>
+    <string name="ski_alpy_fact_lifts">Impianti %1$s – %2$s</string>
+    <string name="ski_alpy_band_with_score">%1$s · %2$s</string>
+    <string name="ski_alpy_close">Chiudi</string>
+</resources>

@@ -7,6 +7,9 @@ sealed interface PlannerRoute {
     @Serializable data object Onboarding : PlannerRoute
 
     @Serializable data object Main : PlannerRoute
+
+    /** Alpy onboarding (design/alpy onboarding): stories, privacy choices, favourite ski areas. */
+    @Serializable data object AlpyOnboarding : PlannerRoute
 }
 
 /** Routes inside the main screen. Each tab keeps its own back stack. */
@@ -24,6 +27,18 @@ sealed interface TabRoute {
     @Serializable data class Insights(val resortId: String) : TabRoute
 
     @Serializable data class DayPlan(val resortId: String) : TabRoute
+
+    // inside a ski area (design/alpy part-1 to part-3): the in-area bar replaces the global one
+
+    @Serializable data class AreaPage(val areaId: String) : TabRoute
+
+    @Serializable data class AreaWeather(val areaId: String) : TabRoute
+
+    @Serializable data class AreaLifts(val areaId: String) : TabRoute
+
+    @Serializable data class AreaPistes(val areaId: String) : TabRoute
+
+    @Serializable data class Area3d(val areaId: String, val sun: Boolean = false) : TabRoute
 }
 
 enum class PlannerTab { BRIEF, RESORTS, MAP, PROFILE }

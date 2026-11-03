@@ -29,6 +29,9 @@ data class PlannerSettings(
     /** Push alerts: powder alarm at saved resorts; wind holds, avalanche danger and warnings at the trip's resort. */
     val powderAlerts: Boolean = true,
     val safetyAlerts: Boolean = true,
+    /** Alpy onboarding (stories, privacy, favourite areas) done, and the one-time map explainer seen. */
+    val alpyOnboardingDone: Boolean = false,
+    val alpyCoachSeen: Boolean = false,
 )
 
 /**
@@ -94,6 +97,8 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
             mapStyle = MapStyle.stored(prefs.getString("map_style", null), prefs.getBoolean("map_winter_look", true)),
             powderAlerts = prefs.getBoolean("alerts_powder", true),
             safetyAlerts = prefs.getBoolean("alerts_safety", true),
+            alpyOnboardingDone = prefs.getBoolean("alpy_onboarding_done", false),
+            alpyCoachSeen = prefs.getBoolean("alpy_coach_seen", false),
         )
     }
 
@@ -128,6 +133,8 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
             putString("map_style", s.mapStyle.key)
             putBoolean("alerts_powder", s.powderAlerts)
             putBoolean("alerts_safety", s.safetyAlerts)
+            putBoolean("alpy_onboarding_done", s.alpyOnboardingDone)
+            putBoolean("alpy_coach_seen", s.alpyCoachSeen)
             remove("map_winter_look")
         }
     }
