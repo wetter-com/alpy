@@ -9,6 +9,7 @@ import com.wetter.ski.core.consent.ConsentConfig
 import com.wetter.ski.core.consent.SkiConsentManager
 import com.wetter.ski.core.consent.consentModule
 import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.core.host.GameLeaderboard
 import com.wetter.ski.core.host.LegalLinks
 import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.core.network.HttpCacheConfig
@@ -44,7 +45,10 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
                 ),
                 skiFeatureModule,
                 consentModule(consentConfig(), logoRes = R.drawable.launcher_artwork),
-                module { single { LegalLinks(BuildConfig.PRIVACY_POLICY_URL, BuildConfig.IMPRINT_URL) } },
+                module {
+                    single { LegalLinks(BuildConfig.PRIVACY_POLICY_URL, BuildConfig.IMPRINT_URL) }
+                    single { GameLeaderboard(BuildConfig.SNOWRUSH_SUPABASE_URL, BuildConfig.SNOWRUSH_SUPABASE_KEY) }
+                },
             )
         }
         // as in the wetter.com app the CMP starts with the process; screens wait for its state
@@ -68,6 +72,7 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
                 ConsentPurpose.MAP_SERVICES to ids(BuildConfig.UC_MAP_SERVICES),
                 ConsentPurpose.ANALYTICS to ids(BuildConfig.UC_ANALYTICS),
                 ConsentPurpose.CRASH_REPORTS to ids(BuildConfig.UC_CRASH_REPORTS),
+                ConsentPurpose.GAME_LEADERBOARD to ids(BuildConfig.UC_GAME_LEADERBOARD),
             ),
             purIgnoreTemplateIds = ids(BuildConfig.UC_PUR_IGNORE),
             resurfaceAtMillis = BuildConfig.CONSENT_RESURFACE_DATE.takeIf { it.isNotBlank() }?.let {

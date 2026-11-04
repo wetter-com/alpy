@@ -22,6 +22,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Shield
@@ -106,6 +107,11 @@ private val PurposeTexts = mapOf(
         Icons.Outlined.BugReport,
         R.string.ski_planner_consent_purpose_crash_title,
         R.string.ski_planner_consent_purpose_crash_text,
+    ),
+    ConsentPurpose.GAME_LEADERBOARD to PurposeText(
+        Icons.Outlined.EmojiEvents,
+        R.string.ski_planner_consent_purpose_game_title,
+        R.string.ski_planner_consent_purpose_game_text,
     ),
 )
 

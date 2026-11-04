@@ -31,6 +31,8 @@
     <string name="ski_planner_consent_purpose_analytics_text">Quali schermate vengono aperte, senza il tuo nome né la tua posizione (Google Firebase Analytics). Ci aiuta a decidere cosa migliorare.</string>
     <string name="ski_planner_consent_purpose_crash_title">Report sugli arresti anomali</string>
     <string name="ski_planner_consent_purpose_crash_text">Se l\'app si arresta, un report tecnico (modello del dispositivo, versione dell\'app, punto dell\'arresto) viene inviato a Google Firebase Crashlytics per permetterci di risolvere il problema.</string>
+    <string name="ski_planner_consent_purpose_game_title">Classifica Snow Rush</string>
+    <string name="ski_planner_consent_purpose_game_text">Il tuo nome giocatore, i tuoi punteggi e le tue medaglie vengono salvati su Supabase per mostrare la classifica online. Supabase riceve il tuo indirizzo IP quando la classifica si carica.</string>
     <string name="ski_planner_consent_eyebrow_privacy">Privacy</string>
     <string name="ski_planner_consent_welcome">Benvenuto!</string>
     <string name="ski_planner_consent_choose">Scegli come vuoi usare Alpy.</string>

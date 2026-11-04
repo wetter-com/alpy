@@ -42,7 +42,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.core.host.ConsentPurpose.GAME_LEADERBOARD
 import com.wetter.ski.core.host.ConsentState
+import com.wetter.ski.core.host.GameLeaderboard
 import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.alpy.area.Area3dScreen
@@ -59,6 +61,8 @@ import com.wetter.ski.feature.alpy.components.NAV_HEIGHT
 import com.wetter.ski.feature.alpy.map.AlpyMapTab
 import com.wetter.ski.feature.alpy.onboarding.AlpyOnboarding
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
+import com.wetter.ski.feature.game.GameMode
+import com.wetter.ski.feature.game.SnowRushOverlay
 import com.wetter.ski.feature.planner.BriefPhase
 import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.PlannerViewModel
@@ -88,6 +92,7 @@ import com.wetter.ski.feature.planner.widget.PlannerWidgets
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.getKoin
 import org.koin.compose.koinInject
 import java.time.LocalDate
 
@@ -191,6 +196,12 @@ private fun MainScreen(
     val consent: ConsentProvider = koinInject()
     val mapAllowed = consent.state.collectAsStateWithLifecycle().value.allows(ConsentPurpose.MAP_SERVICES)
     LaunchedEffect(mapAllowed) { if (!mapAllowed) mapBridge.release() }
+    // Snow Rush full screen from Profile (the onboarding has its own game step)
+    var gameOpen by rememberSaveable { mutableStateOf(false) }
+    val koin = getKoin()
+    // online only when the host configured the leaderboard and the user allowed it
+    val leaderboardAllowed = consent.state.collectAsStateWithLifecycle().value.allows(GAME_LEADERBOARD)
+    val leaderboard = remember { koin.getOrNull<GameLeaderboard>() }?.takeIf { it.configured && leaderboardAllowed }
 
     var briefOverride by rememberSaveable { mutableStateOf<BriefPhase?>(null) }
     // the selected tab follows the tab roots; screens pushed inside a tab (detail, insights) keep it
@@ -370,7 +381,8 @@ private fun MainScreen(
                     ProfileTab(
                         viewModel,
                         onEditTrip = onEditTrip,
-                        onOpenResort = { openResort(it, source = "profile") }
+                        onOpenResort = { openResort(it, source = "profile") },
+                        onPlayGame = { gameOpen = true },
                     )
                 }
                 composable<TabRoute.ResortDetail>(
@@ -422,6 +434,17 @@ private fun MainScreen(
                             modifier = Modifier.align(Alignment.BottomCenter),
                         )
                     }
+                }
+                AlpyTheme(darkTheme = false) {
+                    SnowRushOverlay(
+                        mode = if (gameOpen) GameMode.FULL else GameMode.HIDDEN,
+                        leaderboard = leaderboard,
+                        sheetVisible = false,
+                        bottomInset = navInset,
+                        onExpand = {},
+                        onBack = { gameOpen = false },
+                        onClose = { gameOpen = false },
+                    )
                 }
             }
         }

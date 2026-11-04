@@ -1,4 +1,4 @@
-@file:Suppress("TooManyFunctions") // stories, their parts, the privacy sheet and the area choice
+@file:Suppress("TooManyFunctions") // stories, their parts, the privacy sheet, the game step and the area choice
 
 package com.wetter.ski.feature.alpy.onboarding
 
@@ -17,11 +17,14 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -71,6 +74,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.wetter.ski.core.host.ConsentProvider
+import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.core.host.GameLeaderboard
 import com.wetter.ski.core.host.LegalLinks
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.alpy.components.AlpyButton
@@ -86,27 +92,91 @@ import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import com.wetter.ski.feature.alpy.theme.alpyShadow
+import com.wetter.ski.feature.game.GameMode
+import com.wetter.ski.feature.game.SnowRushOverlay
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.getKoin
 import org.koin.compose.koinInject
 
 private const val STORIES = 3
 
+private enum class OnboardingStep { STORIES, GAME, AREAS }
+
 /**
  * The Alpy onboarding (design/alpy onboarding): stories 1 to 3 on a 3.5 s timer, "Let's go" opens the privacy
- * choices, then "What's your favourite ski area?". [onFinished] with skipped = no favourite picked.
+ * choices, then Snow Rush (the game in the lower half, not in the design yet), then "What's your favourite ski
+ * area?". [onFinished] with skipped = no favourite picked.
  */
 @Composable
 fun AlpyOnboarding(onFinished: (skipped: Boolean) -> Unit) {
     val viewModel: AlpyOnboardingViewModel = koinViewModel()
-    var areas by rememberSaveable { mutableStateOf(false) }
-    if (areas) {
-        AreasStep(viewModel, onBack = { areas = false }, onDone = onFinished)
-    } else {
-        Stories(onPrivacyDone = { accepted ->
+    var step by rememberSaveable { mutableStateOf(OnboardingStep.STORIES) }
+    when (step) {
+        OnboardingStep.STORIES -> Stories(onPrivacyDone = { accepted ->
             if (accepted) viewModel.accept() else viewModel.deny()
-            areas = true
+            step = OnboardingStep.GAME
         })
+        OnboardingStep.GAME -> GameStep(
+            onBack = { step = OnboardingStep.STORIES },
+            onContinue = { step = OnboardingStep.AREAS },
+        )
+        OnboardingStep.AREAS -> AreasStep(viewModel, onBack = { step = OnboardingStep.GAME }, onDone = onFinished)
+    }
+}
+
+/**
+ * Snow Rush between the privacy choice and the favourite areas: a short intro with Continue on top, the game's home
+ * screen in a sheet in the lower half; a tap on it plays full screen, Back or the game's close button returns here.
+ * Online leaderboard only with the consent just given.
+ */
+@Composable
+private fun GameStep(onBack: () -> Unit, onContinue: () -> Unit) {
+    var full by rememberSaveable { mutableStateOf(false) }
+    val consent: ConsentProvider = koinInject()
+    val allowed = consent.state.collectAsStateWithLifecycle().value.allows(ConsentPurpose.GAME_LEADERBOARD)
+    val koin = getKoin()
+    val leaderboard = remember { koin.getOrNull<GameLeaderboard>() }?.takeIf { it.configured && allowed }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(
+            Modifier.fillMaxWidth().fillMaxHeight(GAME_INTRO_FRACTION).statusBarsPadding()
+                .padding(horizontal = AlpyDimens.space24),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Image(
+                painterResource(R.drawable.ski_alpy_spot_fresh_snow),
+                contentDescription = null,
+                modifier = Modifier.size(GAME_SPOT).align(Alignment.CenterHorizontally),
+            )
+            Text(
+                stringResource(R.string.ski_game_onboarding_title),
+                style = MaterialTheme.typography.headlineLarge,
+                color = AlpyTheme.colors.title,
+                modifier = Modifier.padding(top = AlpyDimens.space16),
+            )
+            Text(
+                stringResource(R.string.ski_game_onboarding_text),
+                style = MaterialTheme.typography.bodyLarge,
+                color = AlpyTheme.colors.onSurfaceSecondary,
+                modifier = Modifier.padding(top = AlpyDimens.space8, bottom = AlpyDimens.space16),
+            )
+            AlpyButton(
+                stringResource(R.string.ski_alpy_continue),
+                onContinue,
+                size = AlpyButtonSize.M,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        SnowRushOverlay(
+            mode = if (full) GameMode.FULL else GameMode.SHEET,
+            leaderboard = leaderboard,
+            sheetVisible = true,
+            bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+            onExpand = { full = true },
+            onBack = { if (full) full = false else onBack() },
+            // the sheet's close button carries on; the game's own close button returns to the sheet
+            onClose = { if (full) full = false else onContinue() },
+        )
     }
 }
 
@@ -685,6 +755,8 @@ private const val STORY_MILLIS = 3500
 private val FADE = 128.dp
 private const val FADE_ALPHA = 0.7f
 private val SHEET_CORNER = 28.dp
+private const val GAME_INTRO_FRACTION = 0.5f
+private val GAME_SPOT = 120.dp
 private val NOTIFICATION_TOP = 28.dp
 private const val ART_WIDTH = 360f
 private const val ART_HEIGHT = 517f

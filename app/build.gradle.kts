@@ -54,8 +54,13 @@ android {
         field("UC_MAP_SERVICES", "usercentrics.templateIds.mapServices")
         field("UC_ANALYTICS", "usercentrics.templateIds.analytics")
         field("UC_CRASH_REPORTS", "usercentrics.templateIds.crashReports")
+        field("UC_GAME_LEADERBOARD", "usercentrics.templateIds.gameLeaderboard")
         // template IDs that do not count for pay or okay (wetter.com: Remote Config pur.services_ignore_list)
         field("UC_PUR_IGNORE", "usercentrics.purIgnoreTemplateIds")
+        // Snow Rush online leaderboard: Supabase project URL and its publishable key (never the secret key);
+        // empty = the game stays offline. Used only with the user's consent (GAME_LEADERBOARD)
+        field("SNOWRUSH_SUPABASE_URL", "snowrush.supabaseUrl")
+        field("SNOWRUSH_SUPABASE_KEY", "snowrush.supabaseKey")
         // ask everyone again who decided before this moment, e.g. "2026-12-01 10:00 +01:00"
         // (wetter.com: cmpResurfaceDate)
         field("CONSENT_RESURFACE_DATE", "consent.resurfaceDate")

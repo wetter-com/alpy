@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Snow Rush in the app: the onboarding step (after the stories) and the Profile entry -->
+<resources>
+    <string name="ski_game_tap_to_play">Tippe zum Spielen</string>
+    <string name="ski_game_close">Spiel schließen</string>
+    <string name="ski_game_play_full_screen">im Vollbild spielen</string>
+    <string name="ski_game_profile_section">Spiel</string>
+    <string name="ski_game_profile_subtitle">Das Alpy-Skispiel</string>
+    <string name="ski_game_play">Spielen</string>
+    <string name="ski_game_onboarding_title">Wärm dich auf der Piste auf</string>
+    <string name="ski_game_onboarding_text">Snow Rush, das Alpy-Skispiel. Tippe es an, um im Vollbild zu spielen, oder mach weiter.</string>
+</resources>

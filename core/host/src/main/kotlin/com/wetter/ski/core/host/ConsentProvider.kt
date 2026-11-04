@@ -19,6 +19,9 @@ enum class ConsentPurpose {
      * sent until the user declines them.
      */
     CRASH_REPORTS,
+
+    /** Snow Rush online leaderboard: player name, scores and medals are stored at Supabase. */
+    GAME_LEADERBOARD,
 }
 
 /** Why the consent screen is shown (wetter.com `ConsentDisplayReason`), for tracking and debugging. */

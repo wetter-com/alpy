@@ -60,7 +60,12 @@ import org.koin.compose.koinInject
 @Suppress("LongMethod")
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort: (String) -> Unit) {
+fun ProfileTab(
+    viewModel: PlannerViewModel,
+    onEditTrip: () -> Unit,
+    onOpenResort: (String) -> Unit,
+    onPlayGame: () -> Unit,
+) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
     val permission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -193,6 +198,17 @@ fun ProfileTab(viewModel: PlannerViewModel, onEditTrip: () -> Unit, onOpenResort
             }
         }
 
+        SectionHeader(stringResource(R.string.ski_game_profile_section))
+        PlannerCard(Modifier.fillMaxWidth()) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.ski_game_title), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.ski_game_profile_subtitle), style = MaterialTheme.typography.bodySmall)
+                }
+                SecondaryButton(stringResource(R.string.ski_game_play), onPlayGame)
+            }
+        }
+
         SectionHeader(stringResource(R.string.ski_planner_profile_section_privacy))
         PrivacyCard(consentState, consent)
 
@@ -290,7 +306,7 @@ private fun SkillLevel.labelRes(): Int = when (this) {
 @Composable
 private fun ProfileTabPreview() {
     PlannerPreview {
-        ProfileTab(rememberPreviewViewModel(), onEditTrip = {}, onOpenResort = {})
+        ProfileTab(rememberPreviewViewModel(), onEditTrip = {}, onOpenResort = {}, onPlayGame = {})
     }
 }
 
@@ -302,6 +318,7 @@ private fun ProfileTabWithoutTripPreview() {
             rememberPreviewViewModel(PreviewSettings.copy(trip = null, group = null, favourites = emptySet())),
             onEditTrip = {},
             onOpenResort = {},
+            onPlayGame = {},
         )
     }
 }
