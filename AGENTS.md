@@ -4,7 +4,7 @@ Same rules as the wetter.com Android app (`WetterAndroidProject/AGENTS.md`), ada
 
 ## Project Overview
 
-Snowthority, the wetter.com ski app: Kotlin, Jetpack Compose, MVVM, built as library modules so they can move
+Alpy (formerly Snowthority), the wetter.com ski app: Kotlin, Jetpack Compose, MVVM, built as library modules so they can move
 into the wetter.com app later. The module list lives in the `include(...)` block of `settings.gradle.kts`:
 
 ```bash

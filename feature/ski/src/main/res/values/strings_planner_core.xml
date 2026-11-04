@@ -33,7 +33,7 @@
     <string name="ski_planner_consent_purpose_crash_text">If the app crashes, a technical report (device model, app version, where it crashed) goes to Google Firebase Crashlytics so we can fix it.</string>
     <string name="ski_planner_consent_eyebrow_privacy">Privacy</string>
     <string name="ski_planner_consent_welcome">Welcome!</string>
-    <string name="ski_planner_consent_choose">Choose how you want to use Snowthority.</string>
+    <string name="ski_planner_consent_choose">Choose how you want to use Alpy.</string>
     <string name="ski_planner_consent_unavailable">Couldn\'t load the privacy settings: check your connection and try again.</string>
     <string name="ski_planner_consent_try_again">Try again</string>
     <string name="ski_planner_consent_free_title">Free, with tracking</string>

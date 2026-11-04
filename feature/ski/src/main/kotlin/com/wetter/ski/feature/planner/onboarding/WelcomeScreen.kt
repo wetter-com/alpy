@@ -152,7 +152,7 @@ fun WelcomeCarousel(onStart: () -> Unit, onSkip: () -> Unit) {
         Row(Modifier.statusBarsPadding().padding(22.dp), verticalAlignment = Alignment.CenterVertically) {
             AppMark(Modifier.size(42.dp))
             Spacer(Modifier.width(10.dp))
-            Text("Snowthority", style = MaterialTheme.typography.headlineSmall, color = Color.White)
+            Text("Alpy", style = MaterialTheme.typography.headlineSmall, color = Color.White)
         }
         Column(
             Modifier.align(

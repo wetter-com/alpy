@@ -86,7 +86,7 @@ android {
             applicationIdSuffix = ".develop"
             versionNameSuffix = " Dev"
             isDefault = true
-            resValue("string", "app_name", "Snowthority Dev")
+            resValue("string", "app_name", "Alpy Dev")
             buildConfigField(
                 "String",
                 "MATLOCQ_BASE_URL",
@@ -101,7 +101,7 @@ android {
         }
         create("store") {
             dimension = "environment"
-            resValue("string", "app_name", "Snowthority")
+            resValue("string", "app_name", "Alpy")
             buildConfigField(
                 "String",
                 "MATLOCQ_BASE_URL",

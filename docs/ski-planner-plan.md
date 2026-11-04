@@ -6,7 +6,7 @@ Morning update, Insights). Decisions taken on 2026-10-06 (user had no preference
 
 - Visual direction: **MoodBoard version 3** ("real imagination": photo backgrounds, navy ink,
   warm cards, frosted glass). Switched from version 2 on 2026-10-09 at the user's request.
-- Name and icon stay **Snowthority**; screens follow the alpy design.
+- Name: **Alpy** (renamed 2026-11-04; application ID and `snowthority.*` keys unchanged); icon stays; screens follow the alpy design.
 - **3D map**: the evaluated prototype (MapLibre GL JS, `prototypes/ski-3d-map`) runs bundled inside a
   native Compose screen (WebView + JS bridge). Native MapLibre has no stable 3D terrain on Android yet;
   the bridge keeps the map swappable later.

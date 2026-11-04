@@ -33,7 +33,7 @@
     <string name="ski_planner_consent_purpose_crash_text">Si l\'application plante, un rapport technique (modèle de l\'appareil, version de l\'app, endroit du plantage) est envoyé à Google Firebase Crashlytics pour que nous puissions corriger le problème.</string>
     <string name="ski_planner_consent_eyebrow_privacy">Confidentialité</string>
     <string name="ski_planner_consent_welcome">Bienvenue !</string>
-    <string name="ski_planner_consent_choose">Choisissez comment vous souhaitez utiliser Snowthority.</string>
+    <string name="ski_planner_consent_choose">Choisissez comment vous souhaitez utiliser Alpy.</string>
     <string name="ski_planner_consent_unavailable">Impossible de charger les paramètres de confidentialité : vérifiez votre connexion et réessayez.</string>
     <string name="ski_planner_consent_try_again">Réessayer</string>
     <string name="ski_planner_consent_free_title">Gratuit, avec suivi</string>
