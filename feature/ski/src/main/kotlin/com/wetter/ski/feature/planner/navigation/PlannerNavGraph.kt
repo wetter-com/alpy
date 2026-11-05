@@ -196,7 +196,7 @@ private fun MainScreen(
     val consent: ConsentProvider = koinInject()
     val mapAllowed = consent.state.collectAsStateWithLifecycle().value.allows(ConsentPurpose.MAP_SERVICES)
     LaunchedEffect(mapAllowed) { if (!mapAllowed) mapBridge.release() }
-    // Snow Rush full screen from Profile (the onboarding has its own game step)
+    // Snow Rush full screen from Profile or a link (the onboarding has its own game step)
     var gameOpen by rememberSaveable { mutableStateOf(false) }
     val koin = getKoin()
     // online only when the host configured the leaderboard and the user allowed it
@@ -208,6 +208,7 @@ private fun MainScreen(
     var selectedTab by rememberSaveable { mutableStateOf(PlannerTab.MAP) }
     val currentEntry by nav.currentBackStackEntryAsState()
     val analytics: SkiAnalytics = koinInject()
+    LaunchedEffect(gameOpen) { if (gameOpen) analytics.trackScreen("game") }
     LaunchedEffect(currentEntry) {
         val d = currentEntry?.destination ?: return@LaunchedEffect
         when {
@@ -245,6 +246,29 @@ private fun MainScreen(
         viewModel.track(PlannerEvents.resortOpened(areaId, viewModel.resort(areaId)?.isLive == true, "map"))
         nav.navigate(TabRoute.AreaPage(areaId))
     }
+    fun openLink(link: AlpyLink) {
+        viewModel.track(PlannerEvents.linkOpened(link::class.simpleName.orEmpty().lowercase()))
+        when (link) {
+            AlpyLink.Home -> selectTab(PlannerTab.BRIEF)
+            AlpyLink.Map -> selectTab(PlannerTab.MAP)
+            AlpyLink.Resorts -> selectTab(PlannerTab.RESORTS)
+            AlpyLink.Profile -> selectTab(PlannerTab.PROFILE)
+            AlpyLink.Game -> {
+                viewModel.track(PlannerEvents.gameOpened("link"))
+                gameOpen = true
+            }
+            is AlpyLink.Area -> {
+                if (viewModel.resort(link.areaId) == null) return selectTab(PlannerTab.MAP)
+                openArea(link.areaId)
+                when (link.tab) {
+                    "weather" -> nav.navigate(TabRoute.AreaWeather(link.areaId))
+                    "lifts" -> nav.navigate(TabRoute.AreaLifts(link.areaId))
+                    "pistes" -> nav.navigate(TabRoute.AreaPistes(link.areaId))
+                    "3d" -> nav.navigate(TabRoute.Area3d(link.areaId, sun = true))
+                }
+            }
+        }
+    }
     val briefTitle = stringResource(R.string.ski_alpy_brief_title)
     val webcamTitle = stringResource(R.string.ski_alpy_webcam_viewer)
     fun areaActions(areaId: String) = AreaActions(
@@ -257,6 +281,7 @@ private fun MainScreen(
                 AreaTab.PISTES -> TabRoute.AreaPistes(areaId)
                 AreaTab.MAP_3D -> TabRoute.Area3d(areaId)
             }
+            viewModel.track(PlannerEvents.areaTab(areaId, tab.name.lowercase()))
             // the area's tabs replace each other above the area page
             nav.navigate(route) { popUpTo<TabRoute.AreaPage> { inclusive = false } }
         },
@@ -274,7 +299,9 @@ private fun MainScreen(
         val link = deepLink ?: return@LaunchedEffect
         val widgetResort = PlannerWidgets.resortId(link)
         val widgetMap = PlannerWidgets.mapResortId(link)
+        val alpyLink = AlpyLink.parse(link)
         when {
+            alpyLink != null -> openLink(alpyLink)
             link == BriefNotifications.DESTINATION_EVENING || link == BriefNotifications.DESTINATION_MORNING -> {
                 val evening = link == BriefNotifications.DESTINATION_EVENING
                 briefOverride = if (evening) BriefPhase.EVENING else BriefPhase.MORNING
@@ -382,7 +409,10 @@ private fun MainScreen(
                         viewModel,
                         onEditTrip = onEditTrip,
                         onOpenResort = { openResort(it, source = "profile") },
-                        onPlayGame = { gameOpen = true },
+                        onPlayGame = {
+                            viewModel.track(PlannerEvents.gameOpened("profile"))
+                            gameOpen = true
+                        },
                     )
                 }
                 composable<TabRoute.ResortDetail>(
@@ -444,6 +474,9 @@ private fun MainScreen(
                         onExpand = {},
                         onBack = { gameOpen = false },
                         onClose = { gameOpen = false },
+                        onRunEnd = { score, distance, animal ->
+                            viewModel.track(PlannerEvents.gameRunEnded(score, distance, animal))
+                        },
                     )
                 }
             }
@@ -451,7 +484,8 @@ private fun MainScreen(
     }
 }
 
-/** Screen names for analytics ("screen_view"). */
+/** Screen names for analytics ("screen_view"): one branch per route. */
+@Suppress("CyclomaticComplexMethod")
 private fun screenName(destination: NavDestination): String? = when {
     destination.hasRoute<TabRoute.Brief>() -> "brief"
     destination.hasRoute<TabRoute.Resorts>() -> "resorts"
@@ -465,6 +499,7 @@ private fun screenName(destination: NavDestination): String? = when {
     destination.hasRoute<TabRoute.AreaLifts>() -> "area_lifts"
     destination.hasRoute<TabRoute.AreaPistes>() -> "area_pistes"
     destination.hasRoute<TabRoute.Area3d>() -> "area_3d"
+    destination.hasRoute<TabRoute.Planned>() -> "planned"
     else -> null
 }
 

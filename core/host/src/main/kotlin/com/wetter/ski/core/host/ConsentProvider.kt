@@ -22,6 +22,9 @@ enum class ConsentPurpose {
 
     /** Snow Rush online leaderboard: player name, scores and medals are stored at Supabase. */
     GAME_LEADERBOARD,
+
+    /** Push and in-app messages from Braze (e.g. the ski brief): device ID, push token and message interactions. */
+    MESSAGING,
 }
 
 /** Why the consent screen is shown (wetter.com `ConsentDisplayReason`), for tracking and debugging. */

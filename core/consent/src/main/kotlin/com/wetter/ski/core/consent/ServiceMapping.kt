@@ -44,6 +44,7 @@ class ServiceMapping(
             ConsentPurpose.ANALYTICS to listOf("Google Analytics", "Firebase Analytics"),
             ConsentPurpose.CRASH_REPORTS to listOf("Crashlytics"),
             ConsentPurpose.GAME_LEADERBOARD to listOf("Supabase"),
+            ConsentPurpose.MESSAGING to listOf("Braze"),
         )
     }
 }

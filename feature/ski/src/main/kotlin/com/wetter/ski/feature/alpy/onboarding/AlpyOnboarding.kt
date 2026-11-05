@@ -112,6 +112,7 @@ private enum class OnboardingStep { STORIES, GAME, AREAS }
 fun AlpyOnboarding(onFinished: (skipped: Boolean) -> Unit) {
     val viewModel: AlpyOnboardingViewModel = koinViewModel()
     var step by rememberSaveable { mutableStateOf(OnboardingStep.STORIES) }
+    LaunchedEffect(step) { viewModel.screen("onboarding_${step.name.lowercase()}") }
     when (step) {
         OnboardingStep.STORIES -> Stories(onPrivacyDone = { accepted ->
             if (accepted) viewModel.accept() else viewModel.deny()
@@ -120,6 +121,8 @@ fun AlpyOnboarding(onFinished: (skipped: Boolean) -> Unit) {
         OnboardingStep.GAME -> GameStep(
             onBack = { step = OnboardingStep.STORIES },
             onContinue = { step = OnboardingStep.AREAS },
+            onOpened = viewModel::gameOpened,
+            onRunEnd = viewModel::gameRunEnded,
         )
         OnboardingStep.AREAS -> AreasStep(viewModel, onBack = { step = OnboardingStep.GAME }, onDone = onFinished)
     }
@@ -131,7 +134,12 @@ fun AlpyOnboarding(onFinished: (skipped: Boolean) -> Unit) {
  * Online leaderboard only with the consent just given.
  */
 @Composable
-private fun GameStep(onBack: () -> Unit, onContinue: () -> Unit) {
+private fun GameStep(
+    onBack: () -> Unit,
+    onContinue: () -> Unit,
+    onOpened: () -> Unit,
+    onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
+) {
     var full by rememberSaveable { mutableStateOf(false) }
     val consent: ConsentProvider = koinInject()
     val allowed = consent.state.collectAsStateWithLifecycle().value.allows(ConsentPurpose.GAME_LEADERBOARD)
@@ -172,10 +180,14 @@ private fun GameStep(onBack: () -> Unit, onContinue: () -> Unit) {
             leaderboard = leaderboard,
             sheetVisible = true,
             bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
-            onExpand = { full = true },
+            onExpand = {
+                onOpened()
+                full = true
+            },
             onBack = { if (full) full = false else onBack() },
             // the sheet's close button carries on; the game's own close button returns to the sheet
             onClose = { if (full) full = false else onContinue() },
+            onRunEnd = onRunEnd,
         )
     }
 }

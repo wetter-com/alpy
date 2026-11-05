@@ -3,6 +3,8 @@ package com.wetter.ski.feature.alpy.onboarding
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wetter.ski.core.host.ConsentProvider
+import com.wetter.ski.core.host.SkiAnalytics
+import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.data.PickedSkiArea
 import com.wetter.ski.feature.planner.data.PlannerRepository
 import com.wetter.ski.feature.planner.data.PlannerStore
@@ -33,6 +35,7 @@ class AlpyOnboardingViewModel(
     private val store: PlannerStore,
     private val search: SkiAreaSearchRepository,
     private val consent: ConsentProvider,
+    private val analytics: SkiAnalytics,
 ) : ViewModel() {
     private val state = MutableStateFlow(
         AreasUiState(
@@ -45,9 +48,22 @@ class AlpyOnboardingViewModel(
     private var searching: Job? = null
     private val hits = mutableMapOf<String, SkiAreaHit>()
 
-    fun accept() = consent.acceptAll()
+    fun accept() {
+        analytics.trackEvent(PlannerEvents.privacyChoice(accepted = true))
+        consent.acceptAll()
+    }
 
-    fun deny() = consent.denyAll()
+    fun deny() {
+        analytics.trackEvent(PlannerEvents.privacyChoice(accepted = false))
+        consent.denyAll()
+    }
+
+    fun screen(name: String) = analytics.trackScreen(name)
+
+    fun gameOpened() = analytics.trackEvent(PlannerEvents.gameOpened("onboarding"))
+
+    fun gameRunEnded(score: Int, distance: Int, animal: String) =
+        analytics.trackEvent(PlannerEvents.gameRunEnded(score, distance, animal))
 
     fun query(text: String) {
         state.update { it.copy(query = text, results = if (text.isBlank()) null else it.results) }
@@ -72,6 +88,7 @@ class AlpyOnboardingViewModel(
     /** Stores the favourites (search hits with their details) and ends the onboarding. */
     fun finish(onDone: () -> Unit) = viewModelScope.launch {
         val picked = state.value.picked
+        analytics.trackEvent(PlannerEvents.alpyOnboardingCompleted(picked.size, skipped = picked.isEmpty()))
         val details: List<PickedSkiArea> = picked.mapNotNull { id -> hits[id]?.let { search.details(it, null, null) } }
         store.update { s ->
             s.copy(

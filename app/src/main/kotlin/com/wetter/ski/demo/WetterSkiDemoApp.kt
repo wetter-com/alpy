@@ -73,6 +73,7 @@ class WetterSkiDemoApp : Application(), SingletonImageLoader.Factory {
                 ConsentPurpose.ANALYTICS to ids(BuildConfig.UC_ANALYTICS),
                 ConsentPurpose.CRASH_REPORTS to ids(BuildConfig.UC_CRASH_REPORTS),
                 ConsentPurpose.GAME_LEADERBOARD to ids(BuildConfig.UC_GAME_LEADERBOARD),
+                ConsentPurpose.MESSAGING to ids(BuildConfig.UC_MESSAGING),
             ),
             purIgnoreTemplateIds = ids(BuildConfig.UC_PUR_IGNORE),
             resurfaceAtMillis = BuildConfig.CONSENT_RESURFACE_DATE.takeIf { it.isNotBlank() }?.let {

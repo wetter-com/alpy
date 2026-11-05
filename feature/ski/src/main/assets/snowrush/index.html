@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- Snow Rush Official 1.8 in the app (snow-rush-official/2-snow-app-einbau). The app passes the language and the
-     online leaderboard (only with consent) through SnowRushHost; the game itself is snow-rush.full.js, unchanged. -->
+     online leaderboard (only with consent) through SnowRushHost and gets each run's result for analytics; the game
+     itself is snow-rush.full.js, unchanged. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -20,6 +21,7 @@
     lang: config.lang,
     online: config.online,
     onExit: () => host.exit(),
+    onRunEnd: (run) => host.runEnd(JSON.stringify(run)),
   });
 </script>
 </body>

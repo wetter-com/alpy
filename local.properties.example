@@ -21,6 +21,8 @@ snowthority.usercentrics.settingsIdPremium=
 snowthority.usercentrics.templateIds.mapServices=
 snowthority.usercentrics.templateIds.analytics=
 snowthority.usercentrics.templateIds.crashReports=
+snowthority.usercentrics.templateIds.gameLeaderboard=
+snowthority.usercentrics.templateIds.messaging=
 # optional: template IDs that do not count for pay or okay (e.g. essential services)
 snowthority.usercentrics.purIgnoreTemplateIds=
 
@@ -42,3 +44,19 @@ snowthority.signing.storeFile=
 snowthority.signing.storePassword=
 snowthority.signing.keyAlias=
 snowthority.signing.keyPassword=
+
+# Braze (push and in-app messages, only with the "messaging" consent): the ski app's own Braze workspace.
+# Empty = Braze stays off. Needs the Firebase configuration (google-services.json) for push.
+snowthority.braze.endpoint=
+snowthority.braze.apiKey.dev=
+snowthority.braze.apiKey.store=
+
+# Snow Rush online leaderboard (Supabase project URL and its publishable key, never the secret key). Empty = offline.
+snowthority.snowrush.supabaseUrl=
+snowthority.snowrush.supabaseKey=
+
+# Firebase App Distribution: service account JSON (role "Firebase App Distribution Admin"), tester groups, notes.
+# ./gradlew assembleDevLiveRelease appDistributionUploadDevLiveRelease
+snowthority.appDistribution.serviceCredentialsFile=
+snowthority.appDistribution.groups=testers
+snowthority.appDistribution.releaseNotes=

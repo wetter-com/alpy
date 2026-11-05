@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.navigation.compose.rememberNavController
 import com.wetter.ski.core.host.ConsentProvider
+import com.wetter.ski.feature.planner.navigation.AlpyLink
 import com.wetter.ski.feature.planner.navigation.PlannerApp
 import com.wetter.ski.feature.planner.notify.BriefNotifications
 import org.koin.core.context.GlobalContext
@@ -44,8 +45,9 @@ class MainActivity : ComponentActivity() {
         takeDeepLink(intent)?.let { deepLink = it }
     }
 
-    private fun takeDeepLink(intent: Intent?): String? =
-        intent?.getStringExtra(
-            BriefNotifications.EXTRA_DESTINATION
-        )?.also { intent.removeExtra(BriefNotifications.EXTRA_DESTINATION) }
+    /** A tapped brief notification or widget (extra), or an alpy:// link (Braze push or in-app message). */
+    private fun takeDeepLink(intent: Intent?): String? = intent?.run {
+        getStringExtra(BriefNotifications.EXTRA_DESTINATION)?.also { removeExtra(BriefNotifications.EXTRA_DESTINATION) }
+            ?: data?.takeIf { it.scheme == AlpyLink.SCHEME }?.toString()?.also { data = null }
+    }
 }

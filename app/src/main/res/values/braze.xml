@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Nothing of Braze runs before the user allows push and in-app messages: BrazeMessaging configures and starts
+         it then (API key, endpoint and Firebase sender ID come from the build, see app/build.gradle.kts).
+         Read by the Braze SDK by name, hence unused for lint. -->
+    <bool name="com_braze_enable_delayed_initialization" tools:ignore="UnusedResources">true</bool>
+</resources>

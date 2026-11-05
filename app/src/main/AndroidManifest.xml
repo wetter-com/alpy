@@ -19,6 +19,8 @@
         android:theme="@style/Theme.WetterSki">
         <!-- Firebase starts with everything off; FirebaseTracking switches it on as the consent allows -->
         <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+        <!-- no push token before the messaging consent: Braze asks Firebase for it once messaging is allowed -->
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
         <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="${crashlyticsEnabled}" />
         <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
         <meta-data android:name="google_analytics_default_allow_analytics_storage" android:value="false" />
@@ -32,7 +34,22 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- alpy:// links from Braze pushes and in-app messages, e.g. alpy://area/hochzillertal -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="alpy" />
+            </intent-filter>
         </activity>
+
+        <service
+            android:name=".host.AlpyMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

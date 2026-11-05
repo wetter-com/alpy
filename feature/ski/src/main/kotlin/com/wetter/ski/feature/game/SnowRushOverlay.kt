@@ -76,13 +76,14 @@ fun SnowRushOverlay(
     onExpand: () -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
+    onRunEnd: (score: Int, distance: Int, animal: String) -> Unit = { _, _, _ -> },
 ) {
     if (mode == GameMode.HIDDEN) return
     val full = mode == GameMode.FULL
     if (!full && !sheetVisible) return
     BackHandler(onBack = onBack)
     val lang = if (LocalConfiguration.current.locales[0].language == "de") "de" else "en"
-    val view = rememberGameView(lang, leaderboard, onClose)
+    val view = rememberGameView(lang, leaderboard, onClose, onRunEnd)
     PauseInSheet(view, full)
     val frame = if (full) {
         Modifier.fillMaxSize().background(GAME_BACKGROUND).systemBarsPadding()
@@ -191,10 +192,23 @@ private fun SheetHead(onClose: () -> Unit) {
  * A new consent or language starts a new page, so the leaderboard never runs without consent.
  */
 @Composable
-private fun rememberGameView(lang: String, leaderboard: GameLeaderboard?, onClose: () -> Unit): WebView {
+private fun rememberGameView(
+    lang: String,
+    leaderboard: GameLeaderboard?,
+    onClose: () -> Unit,
+    onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
+): WebView {
     val context = LocalContext.current
     val close by rememberUpdatedState(onClose)
-    val view = remember(lang, leaderboard) { createGameView(context, gameConfig(lang, leaderboard)) { close() } }
+    val runEnd by rememberUpdatedState(onRunEnd)
+    val view = remember(lang, leaderboard) {
+        createGameView(
+            context,
+            gameConfig(lang, leaderboard),
+            onExit = { close() },
+            onRunEnd = { s, d, a -> runEnd(s, d, a) }
+        )
+    }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(view, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
@@ -231,7 +245,12 @@ private fun gameConfig(lang: String, leaderboard: GameLeaderboard?): String = JS
 private fun WebView.detached(): WebView = apply { (parent as? ViewGroup)?.removeView(this) }
 
 @SuppressLint("SetJavaScriptEnabled") // the bundled game is JavaScript
-private fun createGameView(context: Context, config: String, onExit: () -> Unit): WebView {
+private fun createGameView(
+    context: Context,
+    config: String,
+    onExit: () -> Unit,
+    onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
+): WebView {
     val loader = WebViewAssetLoader.Builder().setDomain(GAME_HOST)
         .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
     return WebView(context).apply {
@@ -241,14 +260,18 @@ private fun createGameView(context: Context, config: String, onExit: () -> Unit)
         settings.allowFileAccess = false
         settings.allowContentAccess = false
         setBackgroundColor(GAME_BACKGROUND_ARGB.toInt())
-        addJavascriptInterface(GameHost(config, onExit), "SnowRushHost")
+        addJavascriptInterface(GameHost(config, onExit, onRunEnd), "SnowRushHost")
         webViewClient = GameWebViewClient(loader, onExit)
         loadUrl("https://$GAME_HOST/assets/snowrush/index.html")
     }
 }
 
-/** What the page may ask the app: its options, and "close" from the game's own close button. */
-private class GameHost(private val config: String, private val onExit: () -> Unit) {
+/** What the page may ask the app: its options, "close" from the game's own close button, and each run's result. */
+private class GameHost(
+    private val config: String,
+    private val onExit: () -> Unit,
+    private val onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
+) {
     private val main = Handler(Looper.getMainLooper())
 
     @JavascriptInterface
@@ -257,6 +280,13 @@ private class GameHost(private val config: String, private val onExit: () -> Uni
     @JavascriptInterface
     fun exit() {
         main.post(onExit)
+    }
+
+    /** `{score, distance, animal, flakes}` from the game's onRunEnd. */
+    @JavascriptInterface
+    fun runEnd(result: String) {
+        val run = runCatching { JSONObject(result) }.getOrNull() ?: return
+        main.post { onRunEnd(run.optInt("score"), run.optInt("distance"), run.optString("animal")) }
     }
 }
 

@@ -2,8 +2,10 @@ package com.wetter.ski.feature.alpy.map
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.feature.alpy.data.AlpyAreaRepository
 import com.wetter.ski.feature.alpy.data.AreaDay
+import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.data.PlannerStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -37,6 +39,7 @@ data class MapUiState(
 class AlpyMapViewModel(
     private val repository: AlpyAreaRepository,
     private val store: PlannerStore,
+    private val analytics: SkiAnalytics,
 ) : ViewModel() {
     private val state = MutableStateFlow(
         MapUiState(
@@ -61,10 +64,19 @@ class AlpyMapViewModel(
     }
 
     fun setDay(day: MapDay) {
-        if (day != state.value.day) load(day)
+        if (day == state.value.day) return
+        analytics.trackEvent(PlannerEvents.mapDay(day.name.lowercase()))
+        load(day)
     }
 
-    fun select(areaId: String?) = state.update { it.copy(selectedId = areaId) }
+    fun select(areaId: String?) {
+        if (areaId != null) {
+            analytics.trackEvent(
+                PlannerEvents.mapMarker(areaId, top = areaId == state.value.topPick?.resort?.id)
+            )
+        }
+        state.update { it.copy(selectedId = areaId) }
+    }
 
     fun dismissCoach() = store.update { it.copy(alpyCoachSeen = true) }
 

@@ -30,6 +30,9 @@ detekt = "1.23.8"
 firebaseBom = "34.17.0"
 firebaseCrashlytics = "3.0.8"
 gmsGoogleServices = "4.5.0"
+firebaseAppDistribution = "5.3.1"
+# Braze, same version as the wetter.com app
+braze = "45.0.0"
 
 [libraries]
 # AndroidX
@@ -84,6 +87,8 @@ coil-svg = { module = "io.coil-kt.coil3:coil-svg", version.ref = "coil" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+braze-ui = { module = "com.braze:android-sdk-ui", version.ref = "braze" }
 
 # Static analysis (same as the wetter.com app)
 detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
@@ -111,3 +116,4 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 google-services = { id = "com.google.gms.google-services", version.ref = "gmsGoogleServices" }
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlytics" }
+firebase-appdistribution = { id = "com.google.firebase.appdistribution", version.ref = "firebaseAppDistribution" }

@@ -1,3 +1,4 @@
+import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
 import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import com.google.gms.googleservices.GoogleServicesPlugin
 import java.util.Properties
@@ -7,6 +8,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
+    alias(libs.plugins.firebase.appdistribution)
 }
 
 // The ski app's own settings from local.properties or CI environment variables (never committed; see
@@ -55,6 +57,10 @@ android {
         field("UC_ANALYTICS", "usercentrics.templateIds.analytics")
         field("UC_CRASH_REPORTS", "usercentrics.templateIds.crashReports")
         field("UC_GAME_LEADERBOARD", "usercentrics.templateIds.gameLeaderboard")
+        field("UC_MESSAGING", "usercentrics.templateIds.messaging")
+        // Braze (push and in-app messages): SDK endpoint of the ski app's Braze workspace, e.g.
+        // "sdk.fra-02.braze.eu"; the API key is per environment (below). Empty = Braze stays off
+        field("BRAZE_ENDPOINT", "braze.endpoint")
         // template IDs that do not count for pay or okay (wetter.com: Remote Config pur.services_ignore_list)
         field("UC_PUR_IGNORE", "usercentrics.purIgnoreTemplateIds")
         // Snow Rush online leaderboard: Supabase project URL and its publishable key (never the secret key);
@@ -94,6 +100,11 @@ android {
             resValue("string", "app_name", "Alpy Dev")
             buildConfigField(
                 "String",
+                "BRAZE_API_KEY",
+                quoted(setting("snowthority.braze.apiKey.dev", "SNOWTHORITY_BRAZE_API_KEY_DEV"))
+            )
+            buildConfigField(
+                "String",
                 "MATLOCQ_BASE_URL",
                 quoted(
                     setting(
@@ -107,6 +118,11 @@ android {
         create("store") {
             dimension = "environment"
             resValue("string", "app_name", "Alpy")
+            buildConfigField(
+                "String",
+                "BRAZE_API_KEY",
+                quoted(setting("snowthority.braze.apiKey.store", "SNOWTHORITY_BRAZE_API_KEY_STORE"))
+            )
             buildConfigField(
                 "String",
                 "MATLOCQ_BASE_URL",
@@ -147,6 +163,17 @@ android {
             // readable Crashlytics stack traces for store builds (needs the Firebase configuration)
             val crashlytics = extensions.getByName<CrashlyticsExtension>("firebaseCrashlytics")
             crashlytics.mappingFileUploadEnabled = hasFirebaseConfig
+            // testers: ./gradlew assembleDevLiveRelease appDistributionUploadDevLiveRelease (needs the Firebase
+            // configuration and a service account with the "Firebase App Distribution Admin" role)
+            firebaseAppDistribution {
+                artifactType = "APK"
+                serviceCredentialsFile = setting(
+                    "snowthority.appDistribution.serviceCredentialsFile",
+                    "SNOWTHORITY_APP_DISTRIBUTION_CREDENTIALS",
+                )
+                groups = setting("snowthority.appDistribution.groups", "SNOWTHORITY_APP_DISTRIBUTION_GROUPS", "testers")
+                releaseNotes = setting("snowthority.appDistribution.releaseNotes", "SNOWTHORITY_APP_DISTRIBUTION_NOTES")
+            }
         }
     }
     compileOptions {
@@ -218,6 +245,8 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.messaging)
+    implementation(libs.braze.ui)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.bundles.unit.test)

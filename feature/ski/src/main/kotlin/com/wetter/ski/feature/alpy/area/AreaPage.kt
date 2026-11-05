@@ -97,6 +97,7 @@ fun AreaPageScreen(areaId: String, actions: AreaActions) {
             onStartBrief = { briefFlow = BriefStep.STAY },
             onOpenBrief = actions.onOpenBrief,
             onWebcam = actions.onWebcam,
+            onShared = viewModel::shared,
         )
         SnackbarHost(
             snackbar,
@@ -137,6 +138,7 @@ fun AreaPageContent(
     onStartBrief: () -> Unit,
     onOpenBrief: () -> Unit,
     onWebcam: () -> Unit,
+    onShared: () -> Unit = {},
 ) {
     val resort = state.resort ?: return
     val scroll = rememberScrollState()
@@ -197,6 +199,7 @@ fun AreaPageContent(
             onBack = actions.onBack,
             onFavourite = onFavourite,
             share = state.tomorrow,
+            onShared = onShared,
         )
     }
 }
@@ -271,13 +274,15 @@ private fun AreaHero() {
 }
 
 /** Pinned small top app bar: Back, favourite, Share; transparent at rest, white once scrolled. */
+@Suppress("LongParameterList")
 @Composable
 private fun AreaTopBar(
     scrolled: Boolean,
     favourite: Boolean,
     onBack: () -> Unit,
     onFavourite: () -> Unit,
-    share: AreaDay?
+    share: AreaDay?,
+    onShared: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val shareText = share?.score?.let { s ->
@@ -306,6 +311,7 @@ private fun AreaTopBar(
         )
         if (shareText != null) {
             BarIcon(R.drawable.ski_alpy_ic_share, stringResource(R.string.ski_alpy_share), {
+                onShared()
                 context.startActivity(
                     Intent.createChooser(
                         Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText),

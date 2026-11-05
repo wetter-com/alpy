@@ -12,9 +12,11 @@ import com.wetter.ski.core.host.SkiHostCallbacks
 import com.wetter.ski.core.host.SkiHostConfig
 import com.wetter.ski.core.host.SkiHostConfigProvider
 import com.wetter.ski.core.host.SkiHostNavigator
+import com.wetter.ski.feature.planner.data.PlannerStore
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import java.util.Locale
@@ -31,7 +33,10 @@ val demoHostModule = module {
     single<SkiHostNavigator> { IntentHostNavigator(androidContext()) }
     single<NetworkStatus> { AndroidNetworkStatus(androidContext()) }
     single<SkiHostCallbacks> { LoggingHostCallbacks() }
-    single<SkiAnalytics> { FirebaseTracking(androidContext(), get(), MainScope()) }
+    single { BrazeMessaging(androidContext(), get(), get<PlannerStore>().settings.map { it.favourites }, MainScope()) }
+    single<SkiAnalytics> {
+        HostAnalytics(listOf(FirebaseTracking(androidContext(), get(), MainScope()), get<BrazeMessaging>()))
+    }
 }
 
 /** The demo mimics the DACH app: German UI, country `de`. The real host passes its own locale. */

@@ -73,4 +73,36 @@ object PlannerEvents {
 
     /** The camera rides along a lift or piste. */
     fun rideStarted(kind: String) = SkiEvent("map_ride", mapOf("kind" to kind))
+
+    /** An alpy:// link from a Braze push or in-app message was opened. */
+    fun linkOpened(target: String) = SkiEvent("link_open", mapOf("target" to target))
+
+    // ---- Alpy screens (design/alpy)
+
+    /** Privacy sheet of the onboarding: accepted or denied (sent only if analytics is allowed in the end). */
+    fun privacyChoice(accepted: Boolean) = SkiEvent("privacy_choice", mapOf("accepted" to accepted))
+
+    fun alpyOnboardingCompleted(favourites: Int, skipped: Boolean) =
+        SkiEvent("onboarding_complete", mapOf("favourites" to favourites, "skipped" to skipped))
+
+    /** Map tab: today or tomorrow. */
+    fun mapDay(day: String) = SkiEvent("map_day", mapOf("day" to day))
+
+    /** A score marker on the map was tapped. */
+    fun mapMarker(resortId: String, top: Boolean) = SkiEvent("map_marker", mapOf("resort_id" to resortId, "top" to top))
+
+    /** In-area bar: Weather, Lifts, Pistes, 3D map. */
+    fun areaTab(resortId: String, tab: String) = SkiEvent("area_tab", mapOf("resort_id" to resortId, "tab" to tab))
+
+    /** The ski brief was turned on from a ski area (part-3). */
+    fun briefActivated(resortId: String) = SkiEvent("brief_activate", mapOf("resort_id" to resortId))
+
+    fun areaShared(resortId: String) = SkiEvent("area_share", mapOf("resort_id" to resortId))
+
+    /** Snow Rush opened: from the onboarding sheet, Profile or a link. */
+    fun gameOpened(source: String) = SkiEvent("game_open", mapOf("source" to source))
+
+    /** A Snow Rush run ended (the game's onRunEnd). */
+    fun gameRunEnded(score: Int, distance: Int, animal: String) =
+        SkiEvent("game_run_end", mapOf("score" to score, "distance" to distance, "animal" to animal))
 }

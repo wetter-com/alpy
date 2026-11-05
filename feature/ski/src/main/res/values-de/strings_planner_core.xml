@@ -33,6 +33,8 @@
     <string name="ski_planner_consent_purpose_crash_text">Stürzt die App ab, geht ein technischer Bericht (Gerätemodell, App-Version, Absturzstelle) an Google Firebase Crashlytics, damit wir den Fehler beheben können.</string>
     <string name="ski_planner_consent_purpose_game_title">Snow Rush Bestenliste</string>
     <string name="ski_planner_consent_purpose_game_text">Dein Spielername, deine Punkte und Medaillen werden bei Supabase gespeichert, um die Online-Bestenliste zu zeigen. Supabase erhält deine IP-Adresse, wenn die Bestenliste lädt.</string>
+    <string name="ski_planner_consent_purpose_messaging_title">Push- und In-App-Nachrichten</string>
+    <string name="ski_planner_consent_purpose_messaging_text">Braze stellt unsere Push-Benachrichtigungen und In-App-Nachrichten zu, zum Beispiel Tipps zu deinen Skigebieten. Braze erhält eine Geräte-ID, dein Push-Token und ob du die Nachrichten öffnest.</string>
     <string name="ski_planner_consent_eyebrow_privacy">Datenschutz</string>
     <string name="ski_planner_consent_welcome">Willkommen!</string>
     <string name="ski_planner_consent_choose">Wähle, wie du Alpy nutzen möchtest.</string>

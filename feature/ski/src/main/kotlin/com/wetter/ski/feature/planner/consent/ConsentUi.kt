@@ -25,6 +25,7 @@ import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -112,6 +113,11 @@ private val PurposeTexts = mapOf(
         Icons.Outlined.EmojiEvents,
         R.string.ski_planner_consent_purpose_game_title,
         R.string.ski_planner_consent_purpose_game_text,
+    ),
+    ConsentPurpose.MESSAGING to PurposeText(
+        Icons.Outlined.NotificationsActive,
+        R.string.ski_planner_consent_purpose_messaging_title,
+        R.string.ski_planner_consent_purpose_messaging_text,
     ),
 )
 

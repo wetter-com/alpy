@@ -2,8 +2,10 @@ package com.wetter.ski.feature.alpy.area
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.feature.alpy.data.AlpyAreaRepository
 import com.wetter.ski.feature.alpy.data.AreaDay
+import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.data.LivecamRepository
 import com.wetter.ski.feature.planner.data.MapLivecamItem
 import com.wetter.ski.feature.planner.data.PlannerStore
@@ -35,6 +37,7 @@ class AreaViewModel(
     private val livecams: LivecamRepository,
     private val store: PlannerStore,
     private val scheduler: BriefScheduler,
+    private val analytics: SkiAnalytics,
 ) : ViewModel() {
     private val state = MutableStateFlow(AreaUiState(resort = repository.area(areaId)))
     val ui: StateFlow<AreaUiState> = state.asStateFlow()
@@ -68,7 +71,12 @@ class AreaViewModel(
         }
     }
 
-    fun toggleFavourite() = store.toggleFavourite(areaId)
+    fun toggleFavourite() {
+        analytics.trackEvent(PlannerEvents.favouriteChanged(areaId, favourite = !state.value.favourite))
+        store.toggleFavourite(areaId)
+    }
+
+    fun shared() = analytics.trackEvent(PlannerEvents.areaShared(areaId))
 
     /** The brief is on for [stay], started from this area (row 3). */
     fun turnOnBrief(stay: String) {
@@ -77,6 +85,7 @@ class AreaViewModel(
         }
         // until the new brief exists, the planner's 19:00 brief and 06:30 update carry it
         scheduler.apply(evening = true, morning = true)
+        analytics.trackEvent(PlannerEvents.briefActivated(areaId))
     }
 
     private companion object {
