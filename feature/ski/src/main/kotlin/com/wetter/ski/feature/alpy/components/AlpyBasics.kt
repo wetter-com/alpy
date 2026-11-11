@@ -20,11 +20,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -45,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
+import com.wetter.ski.feature.alpy.theme.AlpyStatusBar
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import com.wetter.ski.feature.alpy.theme.alpyShadow
 import java.util.Locale
@@ -303,14 +306,29 @@ fun ArtBadge(
     }
 }
 
-/** A plain destination for a screen that is not designed yet (design/alpy PROGRESS.md "Planned"). */
+/**
+ * A screen the design has not delivered yet (design/alpy PROGRESS.md "Planned"): its name and "Coming soon".
+ * [onBack] adds a Back button (screens opened from a ski area); the tabs have none.
+ */
 @Composable
-fun DesignComesLater(title: String, modifier: Modifier = Modifier) {
-    Box(modifier.background(MaterialTheme.colorScheme.surface).padding(AlpyDimens.space24)) {
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+fun ComingSoon(title: String, modifier: Modifier = Modifier, onBack: (() -> Unit)? = null) {
+    AlpyStatusBar()
+    Box(modifier.background(MaterialTheme.colorScheme.surface)) {
+        if (onBack != null) {
+            IconButton(onClick = onBack, modifier = Modifier.statusBarsPadding().padding(AlpyDimens.space4)) {
+                AlpyIcon(
+                    R.drawable.ski_alpy_ic_arrow_back,
+                    contentDescription = androidx.compose.ui.res.stringResource(R.string.ski_alpy_back),
+                )
+            }
+        }
+        Column(
+            Modifier.align(Alignment.Center).padding(AlpyDimens.space24),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Text(title, style = MaterialTheme.typography.headlineSmall, color = AlpyTheme.colors.title)
             Text(
-                androidx.compose.ui.res.stringResource(R.string.ski_alpy_design_later),
+                androidx.compose.ui.res.stringResource(R.string.ski_alpy_coming_soon),
                 style = MaterialTheme.typography.bodyLarge,
                 color = AlpyTheme.colors.onSurfaceSecondary,
                 modifier = Modifier.padding(top = AlpyDimens.space8),

@@ -4,8 +4,6 @@ import java.time.LocalDate
 
 /** Models of the ski planner (alpy design). Shapes mirror what the planner API is expected to deliver. */
 
-enum class SkillLevel { BEGINNER, INTERMEDIATE, ADVANCED, EXPERT }
-
 enum class ResortTag { FAMILY, SUNNY, SNOW_SURE, FREERIDE, GLACIER, NIGHT_SKIING }
 
 enum class WeatherState { SUNNY, PARTLY_CLOUDY, CLOUDY, FOG, LIGHT_SNOW, HEAVY_SNOW, RAIN, SLEET, THUNDER, CLEAR_NIGHT }
@@ -88,10 +86,6 @@ data class Resort(
     /** The wetter.com ski area (matlocq id), for the avalanche level; null when the area is not known there. */
     val skiAreaId: String? = null,
 )
-
-data class Trip(val resortId: String, val startDate: LocalDate, val days: Int)
-
-data class Group(val size: Int, val skills: Set<SkillLevel>)
 
 data class PlanStep(val time: String, val title: String, val detail: String? = null, val couldChange: Boolean = false)
 

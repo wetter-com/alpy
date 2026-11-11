@@ -28,5 +28,4 @@ include(
     ":core:consent",
     ":core:host",
     ":core:network",
-    ":core:ui",
 )

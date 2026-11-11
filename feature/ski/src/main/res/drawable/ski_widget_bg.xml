@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- the widget card; on Android 12+ the launcher also clips the photo to these corners (@android:id/background) -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <corners android:radius="22dp" />
-    <solid android:color="@color/ski_widget_navy" />
-</shape>

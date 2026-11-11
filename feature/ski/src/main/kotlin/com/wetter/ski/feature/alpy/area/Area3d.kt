@@ -46,7 +46,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.ConsentPurpose
+import com.wetter.ski.core.host.ConsentState
 import com.wetter.ski.feature.R
+import com.wetter.ski.feature.alpy.components.AlpyButton
+import com.wetter.ski.feature.alpy.components.AlpyButtonSize
 import com.wetter.ski.feature.alpy.components.AlpyIcon
 import com.wetter.ski.feature.alpy.components.AreaTab
 import com.wetter.ski.feature.alpy.components.HourStrip
@@ -64,8 +67,6 @@ import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import com.wetter.ski.feature.alpy.theme.alpyShadow
-import com.wetter.ski.feature.planner.consent.MapConsentPlaceholder
-import com.wetter.ski.feature.planner.data.PlannerStore
 import com.wetter.ski.feature.planner.map.MapBridge
 import com.wetter.ski.feature.planner.offline.MapTileCache
 import kotlinx.coroutines.delay
@@ -250,6 +251,44 @@ fun Area3dScreen(areaId: String, sunMode: Boolean, feature: String?, actions: Ar
     DisposableEffect(Unit) { onDispose { bridge.call("setSun(null, null)") } }
 }
 
+/**
+ * Without the map services consent the 3D map cannot load (Esri, AWS and MapLibre get the IP address): what loads
+ * from whom, and one Filled action to allow it. Not in the design yet (design/alpy/QUESTIONS.md).
+ */
+@Composable
+private fun MapConsentNeeded(state: ConsentState, consent: ConsentProvider) {
+    Column(
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).padding(AlpyDimens.space24),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(
+            stringResource(R.string.ski_alpy_map_consent_title),
+            style = MaterialTheme.typography.headlineSmall,
+            color = AlpyTheme.colors.title,
+        )
+        Text(
+            stringResource(R.string.ski_alpy_map_consent_text),
+            style = MaterialTheme.typography.bodyLarge,
+            color = AlpyTheme.colors.onSurfaceSecondary,
+            modifier = Modifier.padding(top = AlpyDimens.space8, bottom = AlpyDimens.space24),
+        )
+        if (state.status == ConsentState.Status.DECIDED) {
+            AlpyButton(
+                stringResource(R.string.ski_alpy_map_consent_allow),
+                { consent.save(state.granted + ConsentPurpose.MAP_SERVICES) },
+                size = AlpyButtonSize.M,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        } else {
+            Text(
+                stringResource(R.string.ski_alpy_map_consent_choose_first),
+                style = MaterialTheme.typography.bodyMedium,
+                color = AlpyTheme.colors.onSurfaceSecondary,
+            )
+        }
+    }
+}
+
 /** The area's MapLibre page (the WebView kept by the main screen), gated by the map services consent. */
 @Suppress("LongParameterList")
 @Composable
@@ -257,12 +296,11 @@ private fun AreaMapView(bridge: MapBridge, area: String, lng: Double, lat: Doubl
     val consent: ConsentProvider = koinInject()
     val consentState by consent.state.collectAsStateWithLifecycle()
     if (!consentState.allows(ConsentPurpose.MAP_SERVICES)) {
-        MapConsentPlaceholder(consentState, consent)
+        MapConsentNeeded(consentState, consent)
         return
     }
     val context = LocalContext.current
     val tiles: MapTileCache = koinInject()
-    val store: PlannerStore = koinInject()
     val webView = remember(bridge, bridge.generation) {
         (bridge.webView ?: MapBridge.createWebView(context, bridge, tiles)).also {
             if (it.url == null) {
@@ -282,7 +320,7 @@ private fun AreaMapView(bridge: MapBridge, area: String, lng: Double, lat: Doubl
     }
     LaunchedEffect(bridge.ready) {
         if (bridge.ready) {
-            bridge.call("setStyle('${store.settings.value.mapStyle.key}')")
+            bridge.call("setStyle('winter')")
             bridge.call("setTheme(false)")
         }
     }

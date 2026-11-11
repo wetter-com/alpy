@@ -95,7 +95,6 @@ class AlpyOnboardingViewModel(
                 favourites = picked,
                 pickedSkiAreas = s.pickedSkiAreas + details.associateBy { it.id },
                 alpyOnboardingDone = true,
-                onboardingDone = true,
             )
         }
         onDone()

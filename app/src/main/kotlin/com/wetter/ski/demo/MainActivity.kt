@@ -12,7 +12,6 @@ import androidx.navigation.compose.rememberNavController
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.feature.planner.navigation.AlpyLink
 import com.wetter.ski.feature.planner.navigation.PlannerApp
-import com.wetter.ski.feature.planner.notify.BriefNotifications
 import org.koin.core.context.GlobalContext
 
 class MainActivity : ComponentActivity() {
@@ -21,12 +20,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // a tapped notification is applied once: not again after rotation, process death or a launch from Recents
+        // a tapped link is applied once: not again after rotation, process death or a launch from Recents
         val fromHistory = intent?.flags?.and(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
         if (savedInstanceState == null && !fromHistory) deepLink = takeDeepLink(intent)
-        if (BuildConfig.DEBUG && intent?.getBooleanExtra("noBlur", false) == true) {
-            com.wetter.ski.feature.planner.designsystem.GlassConfig.blurEnabled = false
-        }
         setContent {
             PlannerApp(rememberNavController(), deepLink, onDeepLinkHandled = { deepLink = null })
         }
@@ -45,9 +41,7 @@ class MainActivity : ComponentActivity() {
         takeDeepLink(intent)?.let { deepLink = it }
     }
 
-    /** A tapped brief notification or widget (extra), or an alpy:// link (Braze push or in-app message). */
-    private fun takeDeepLink(intent: Intent?): String? = intent?.run {
-        getStringExtra(BriefNotifications.EXTRA_DESTINATION)?.also { removeExtra(BriefNotifications.EXTRA_DESTINATION) }
-            ?: data?.takeIf { it.scheme == AlpyLink.SCHEME }?.toString()?.also { data = null }
-    }
+    /** An alpy:// link from a Braze push or in-app message. */
+    private fun takeDeepLink(intent: Intent?): String? =
+        intent?.data?.takeIf { it.scheme == AlpyLink.SCHEME }?.toString()?.also { intent.data = null }
 }

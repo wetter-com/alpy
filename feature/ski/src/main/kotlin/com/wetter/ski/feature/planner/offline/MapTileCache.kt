@@ -96,8 +96,8 @@ class MapTileCache(directory: File, network: NetworkStatus) {
         /** The hosts behind the map's sources in assets/map/app.js (Esri imagery, AWS terrain, MapLibre fonts). */
         val MAP_SERVICES = listOf(
             "https://server.arcgisonline.com/",
-            "${OfflineMapTiles.TERRAIN}/",
-            "${OfflineMapTiles.GLYPHS}/",
+            "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/",
+            "https://demotiles.maplibre.org/font/",
         )
 
         /** The page loads tiles with fetch() from its own origin. */

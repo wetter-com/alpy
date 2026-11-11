@@ -22,7 +22,7 @@
     <string name="ski_alpy_nav_pistes">Piste</string>
     <string name="ski_alpy_nav_3d_map">Mappa 3D</string>
     <string name="ski_alpy_back">Indietro</string>
-    <string name="ski_alpy_design_later">Il design arriverà</string>
+    <string name="ski_alpy_coming_soon">Presto disponibile</string>
     <string name="ski_alpy_top_pick_tomorrow">La scelta migliore domani</string>
     <string name="ski_alpy_best_tomorrow">Il migliore domani</string>
     <string name="ski_alpy_your_area_tomorrow">La tua zona · domani</string>
@@ -246,4 +246,9 @@
         <item quantity="many">%1$d aperti</item>
         <item quantity="other">%1$d aperti</item>
     </plurals>
+    <!-- 3D map tab without the map services consent -->
+    <string name="ski_alpy_map_consent_title">Consentire i servizi mappa?</string>
+    <string name="ski_alpy_map_consent_text">Immagini satellitari di Esri, rilievo di Amazon Web Services e font della mappa di MapLibre. Queste aziende ricevono il tuo indirizzo IP quando la mappa si carica.</string>
+    <string name="ski_alpy_map_consent_allow">Consenti servizi mappa</string>
+    <string name="ski_alpy_map_consent_choose_first">Fai prima la tua scelta sulla privacy.</string>
 </resources>

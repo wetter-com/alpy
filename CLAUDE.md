@@ -11,6 +11,7 @@ Design system (Alpy, source of truth for the UI):
   A new delivery replaces `design/alpy/` as a whole (keep `design/alpy/QUESTIONS.md`).
 - Applied Alpy design system version: 0.3.4 (2026-11-02). Apply every newer entry of
   `design/alpy/design-system/CHANGELOG.md` (or the Figma Changelog page) before UI work, then update this note.
-- Planned tabs (Home, Resort, Profile) keep the current Brief, Resorts and Profile screens until their design arrives
-  (developer's decision, 2026-11-03).
+- The app contains only the screens of the handoff (17 screens) plus Snow Rush in the onboarding. Every planned
+  screen (Home, Resort, Profile, the brief, live cam, ...) is a "To be implemented soon" placeholder (`ComingSoon`);
+  build it only when its design arrives (developer's decision, 2026-11-11).
 - The weekly sync is done by the `alpy-design-sync` agent (.claude/agents/alpy-design-sync.md).

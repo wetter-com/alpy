@@ -4,9 +4,6 @@
     <string name="ski_game_tap_to_play">Tocca per giocare</string>
     <string name="ski_game_close">Chiudi il gioco</string>
     <string name="ski_game_play_full_screen">gioca a schermo intero</string>
-    <string name="ski_game_profile_section">Gioco</string>
-    <string name="ski_game_profile_subtitle">Il gioco di sci di Alpy</string>
-    <string name="ski_game_play">Gioca</string>
     <string name="ski_game_onboarding_title">Scaldati sulle piste</string>
     <string name="ski_game_onboarding_text">Snow Rush, il gioco di sci di Alpy. Toccalo per giocare a schermo intero, oppure continua.</string>
 </resources>

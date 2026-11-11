@@ -1,52 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- asked in the ski brief opt-in (design/alpy part-3) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <application android:supportsRtl="true">
-        <!-- home-screen widgets; the system's widget host reaches them without exporting -->
-        <receiver
-            android:name="com.wetter.ski.feature.planner.widget.TripWidgetProvider"
-            android:exported="false"
-            android:label="@string/ski_planner_widget_trip_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/ski_widget_trip_info" />
-        </receiver>
-        <receiver
-            android:name="com.wetter.ski.feature.planner.widget.SnowWidgetProvider"
-            android:exported="false"
-            android:label="@string/ski_planner_widget_snow_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/ski_widget_snow_info" />
-        </receiver>
-        <receiver
-            android:name="com.wetter.ski.feature.planner.widget.MapWidgetProvider"
-            android:exported="false"
-            android:label="@string/ski_planner_widget_map_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/ski_widget_map_info" />
-        </receiver>
-        <!-- the launcher opens this set-up when the map widget is added or reconfigured, so it is exported -->
-        <activity
-            android:name="com.wetter.ski.feature.planner.widget.MapWidgetConfigActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:label="@string/ski_planner_widget_map_config_title">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
-    </application>
+    <application android:supportsRtl="true" />
 </manifest>

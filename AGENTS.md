@@ -47,7 +47,7 @@ git config core.hooksPath git-hooks
 - **DI**: Koin only. Use `koinViewModel()` / `koinInject()` in Composables.
 - **Async**: coroutines and Flow only.
 - **Modules**: `:feature:ski` (screens), `:core:network` (matlocq API), `:core:consent` (Usercentrics, pay or okay),
-  `:core:host` (interfaces the host app implements), `:core:ui`, `:core:common`; `:app` is the thin demo shell.
+  `:core:host` (interfaces the host app implements), `:core:common`; `:app` is the thin demo shell.
 - **Host boundary**: feature code talks to the host only through `:core:host` interfaces (consent, subscription,
   location, navigation, analytics) so the modules can move into the wetter.com app unchanged.
 

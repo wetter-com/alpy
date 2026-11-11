@@ -2,33 +2,31 @@ package com.wetter.ski.feature.planner.navigation
 
 import kotlinx.serialization.Serializable
 
-/** Outer routes: onboarding, then the main screen with the floating tab bar. */
+/** Outer routes: the Alpy onboarding, then the main screen with the tab bar. */
 sealed interface PlannerRoute {
-    @Serializable data object Onboarding : PlannerRoute
-
     @Serializable data object Main : PlannerRoute
 
-    /** Alpy onboarding (design/alpy onboarding): stories, privacy choices, favourite ski areas. */
+    /** Alpy onboarding (design/alpy onboarding): stories, privacy choices, Snow Rush, favourite ski areas. */
     @Serializable data object AlpyOnboarding : PlannerRoute
 }
 
-/** Routes inside the main screen. Each tab keeps its own back stack. */
+/**
+ * Routes inside the main screen: the four global tabs, the ski area with its in-area tabs (design/alpy part-1 to
+ * part-3), and [Planned] for every screen the design has not delivered yet.
+ */
 sealed interface TabRoute {
-    @Serializable data object Brief : TabRoute
-
-    @Serializable data object Resorts : TabRoute
+    /** Home (design/alpy rows 4 to 6): not designed yet. */
+    @Serializable data object Home : TabRoute
 
     @Serializable data object Map : TabRoute
 
+    /** Resort (row 7): not designed yet. */
+    @Serializable data object Resort : TabRoute
+
+    /** Profile (row 7): not designed yet. */
     @Serializable data object Profile : TabRoute
 
-    @Serializable data class ResortDetail(val resortId: String) : TabRoute
-
-    @Serializable data class Insights(val resortId: String) : TabRoute
-
-    @Serializable data class DayPlan(val resortId: String) : TabRoute
-
-    // inside a ski area (design/alpy part-1 to part-3): the in-area bar replaces the global one
+    // inside a ski area: the in-area bar replaces the global one
 
     @Serializable data class AreaPage(val areaId: String) : TabRoute
 
@@ -45,8 +43,6 @@ sealed interface TabRoute {
         val feature: String? = null
     ) : TabRoute
 
-    /** A screen the design has not delivered yet (design/alpy PROGRESS.md "Planned"): "Design comes later". */
+    /** A screen the design has not delivered yet (design/alpy PROGRESS.md "Planned"): "Coming soon". */
     @Serializable data class Planned(val title: String) : TabRoute
 }
-
-enum class PlannerTab { BRIEF, RESORTS, MAP, PROFILE }

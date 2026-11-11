@@ -232,8 +232,9 @@ dependencies {
     implementation(projects.core.host)
     implementation(projects.core.consent)
     implementation(projects.core.network)
-    implementation(projects.core.ui)
 
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.bundles.compose)
     implementation(libs.bundles.coil)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

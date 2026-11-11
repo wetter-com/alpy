@@ -21,9 +21,6 @@ robolectric = "4.17"
 turbine = "1.2.1"
 mockk = "1.14.11"
 androidxWebkit = "1.17.1"
-androidxWork = "2.12.0"
-composeIconsExtended = "1.7.8"
-haze = "1.7.3"
 usercentrics = "2.28.2"
 detekt = "1.23.8"
 # Firebase, same versions as the wetter.com app
@@ -42,9 +39,6 @@ androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidxLifecycle" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidxLifecycle" }
 androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "androidxWebkit" }
-androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "androidxWork" }
-androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "composeIconsExtended" }
-haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
 # Consent (same CMP and version as the wetter.com app)
 usercentrics-ui = { module = "com.usercentrics.sdk:usercentrics-ui", version.ref = "usercentrics" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "androidxNavigation" }

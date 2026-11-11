@@ -10,7 +10,6 @@ import com.wetter.ski.feature.planner.data.LivecamRepository
 import com.wetter.ski.feature.planner.data.MapLivecamItem
 import com.wetter.ski.feature.planner.data.PlannerStore
 import com.wetter.ski.feature.planner.data.Resort
-import com.wetter.ski.feature.planner.notify.BriefScheduler
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,7 +35,6 @@ class AreaViewModel(
     private val repository: AlpyAreaRepository,
     private val livecams: LivecamRepository,
     private val store: PlannerStore,
-    private val scheduler: BriefScheduler,
     private val analytics: SkiAnalytics,
 ) : ViewModel() {
     private val state = MutableStateFlow(AreaUiState(resort = repository.area(areaId)))
@@ -81,10 +79,9 @@ class AreaViewModel(
     /** The brief is on for [stay], started from this area (row 3). */
     fun turnOnBrief(stay: String) {
         store.update {
-            it.copy(alpyBriefStay = stay, alpyBriefAreaId = areaId, eveningBrief = true, morningUpdate = true)
+            it.copy(alpyBriefStay = stay, alpyBriefAreaId = areaId)
         }
-        // until the new brief exists, the planner's 19:00 brief and 06:30 update carry it
-        scheduler.apply(evening = true, morning = true)
+        // the brief's notifications come with the brief's design (design/alpy row 4)
         analytics.trackEvent(PlannerEvents.briefActivated(areaId))
     }
 
