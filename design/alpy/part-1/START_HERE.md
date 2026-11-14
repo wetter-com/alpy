@@ -1,6 +1,6 @@
-# Alpy screens: Map tab and ski area page
+# Alpy screens: Map tab, ski area page and the official piste map
 
-Part `part-1` · package date 2026-11-02 · needs design system 0.3.4 · from Erfan (UX/UI)
+Part `part-1` · package date 2026-11-12 · needs design system 0.3.4 · from Erfan (UX/UI)
 
 The Alpy designs are not in Figma. Each part of the app comes as its own folder of HTML screens, built only from the Alpy design system. The design system is its own folder, `design-system/`, next to the part folders (the full delivery carries it; a later update of a single part may come without it).
 
@@ -22,8 +22,7 @@ Unzip this package into `design/alpy/`; it creates `design/alpy/part-1/`. The sc
 | --- | --- | --- |
 | `CLAUDE.md` | Instructions for your Claude (Claude Code) | Let Claude read it before UI work on this part |
 | `SCREENS.md` | The screens of this part in flow order: what each does, where each tap leads, open points | Building the flow |
-| `screens/*.html` | The approved screens, one file per screen, 360 x 800 dp | Layout, copy, states. Open in Chrome |
-| `renders/*@2x.png` | The same screens as images | Quick look, comparing your build |
+| `screens/*.html` | The approved screens, one file per screen, 360 x 800 dp, plus their full-length frames and the states pages (`*-states.html`) | Layout, copy, states. Open in Chrome; compare your build with them. A picture of each screen: `previews/<id>.webp`. |
 | `kit.css`, `kit/*.md`, `kit.html` | The screen kit: parts the screens need that are not in the design system yet (marked "proposed DS addition") | Build them like library components; they move into the design system later |
 | `assets/` | Art used only by the screens (illustrations, stand-in photos) | Reference; stand-in photos are placeholders |
 
@@ -39,7 +38,7 @@ The kit only grows: each part package carries the whole kit as of its date, so t
 
 ## Status
 
-- Approved screens in this part: map, area, page
+- Approved screens in this part: map, area, page, pisteplan
 - Everything is Draft for the product side: the score formula and score bands are still open (Falco).
 
 Questions on design: Erfan.

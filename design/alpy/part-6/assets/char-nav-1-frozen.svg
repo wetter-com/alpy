@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" fill="none">
+<defs><clipPath id="d"><circle cx="24" cy="24" r="24"/></clipPath></defs>
+<g clip-path="url(#d)">
+<rect width="48" height="48" fill="#8ED0F2"/>
+<g transform="translate(24 30) scale(0.84) translate(-24 -30)">
+<path d="M29 47C43 45 47 31 43 20C41 14 35 12.5 33.5 17.5C32 22.5 37.5 27 36.5 34C35.8 39.5 32 42 27 43Z" fill="#D7F1FF"/>
+<path d="M32.5 43C40 40 43 31 40.5 22.5C39.6 19.6 37.6 18.6 36.6 20.6C35.6 23 39.4 28 38.4 34.4C37.8 38.4 35.6 41 32.5 43Z" fill="#FFFFFF"/>
+<ellipse cx="21" cy="51" rx="15" ry="11" fill="#D7F1FF"/>
+<ellipse cx="21" cy="50.5" rx="8" ry="7.5" fill="#FFFFFF"/>
+<path d="M10.5 15L9.5 5L19 12.5Z" fill="#D7F1FF" stroke="#D7F1FF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23 12.5L32.5 5L31.5 15Z" fill="#D7F1FF" stroke="#D7F1FF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M12 13L11.4 8.2L15.6 11.6Z" fill="#8ED0F2"/>
+<path d="M26.4 11.6L30.6 8.2L30 13Z" fill="#8ED0F2"/>
+<circle cx="21" cy="25" r="12.5" fill="#D7F1FF"/>
+<ellipse cx="21" cy="30.6" rx="6.6" ry="4.8" fill="#FFFFFF"/>
+<ellipse cx="21" cy="27.9" rx="2.1" ry="1.5" fill="#5A98DC"/>
+<path d="M8.5 37.5Q21 44.5 33.5 37.5L34.5 42Q21 49.5 7.5 42Z" fill="#5A98DC"/>
+<circle cx="16.6" cy="23.900000000000002" r="1.75" fill="#0D243C"/>
+<circle cx="25.4" cy="23.900000000000002" r="1.75" fill="#0D243C"/>
+<path d="M14.000000000000002 21.200000000000003L18.200000000000003 19.700000000000003" fill="none" stroke="#0D243C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.799999999999997 19.700000000000003L28.0 21.200000000000003" fill="none" stroke="#0D243C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19 33.2Q21 31.6 23 33.2" fill="none" stroke="#0D243C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="21" cy="13.3" rx="6.4" ry="2.7" fill="#FFFFFF"/>
+<path d="M8.4 4L9.4 9.6L13 7.4Z" fill="#FFFFFF"/>
+<path d="M33.6 4L32.6 9.6L29 7.4Z" fill="#FFFFFF"/>
+</g>
+</g>
+</svg>

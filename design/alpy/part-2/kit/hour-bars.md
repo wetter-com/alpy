@@ -35,7 +35,21 @@ Why: the day's timeline, one bar per hour from 07 to 18 (D132, D136, D168). Heig
 07 to 18 (D168): the strip shows the day around the lift hours so the bars stay narrow; the bracket says when the lifts run. One segment per hour, so the drawing never shows more detail than the hourly forecast has. Claude's call to confirm: conditions before and after the lifts keep their colour (they matter for the drive, the first lift queue and the après).
 States (`--interactive`): the whole bar is one 48 dp scrub target (`role="slider"`, value text "10:00, great"); tap or drag selects the hour under the finger: selected segment 2 dp `secondary` outline, the sheet says why. Focus ring 3 dp around the bar. One-time hint on first tap (D142).
 
+### Picture variant (share picture, `share-sheet.md`)
+Inside the share picture the strip has 278 dp; the best chip (146) and the inline legend (140) need 294 with the gap. There, and only there, the legend takes its own line under the chip (`.kit-share-card .kit-hour-strip__head` wraps, 8 between the lines). Everything else stays: bars, best window, axis, lift bracket. Every in-app strip keeps the legend inline.
+
 ## Data states
 Healthy: as drawn. Could change (uncertain forecast): a Data state banner `--could-change` above the strip. Missing score: no strip, the Day score `none` text instead. Freshness: the sheet's Freshness line names the forecast time (not inside the evening brief, D11).
 
 Compose: `Row` of `Box(Modifier.height(h).width(4.dp))` (mini) or a `LazyRow`-free `Row` with `weight(1f)` columns (strip), `selectableGroup()` for the interactive version. iOS: `HStack` of `Capsule`s; strip with `Grid`.
+
+## Changed 4 Nov (D254)
+Ski area page: the lean strip as on Home (D251): Best chip, bars and axis only; no colour key, no lift bracket (`strip(..., lean=True)` in gen_row1.py). The lift hours moved into "Today on the mountain" ("Lifts run 08:30 to 16:00"). The map sheet and the brief keep the full strip.
+
+## Changed 4 Nov 2026 (D256): lean everywhere
+Every hour strip in the app is lean: no colour key, no lift-hours bracket (map sheet, area sheet, onboarding maps, ski area page, Home, brief, share picture, 3D map piste sheet). The best-window chip, bars and axis stay; the lift hours stay in the strip's accessible label. The D254 note "lift hours moved into Today on the mountain" is superseded: the page shows no lift hours; they are one tap away on `lifts`. Open (Erfan, QA M5): hours outside lift hours still keep their verdict colour (D168), so red bars after the last lift can read as poor conditions.
+
+Exception (QA, 4 Nov): the **share picture** keeps the full strip (colour key on its own line, lift bracket), because people without the app see it and cannot tap through. Every in-app strip is lean.
+
+## Changed 5 Nov 2026 (D268): hours without lifts are neutral
+Replaces D168. An hour before the first ride or after the last (`hour + 1 > liftsOpen && hour < liftsClose` is false) is drawn as `kit-hour-strip__seg--closed`: the low bar height (`--kit-bar-large-poor`) in `outline-variant`, no verdict colour. The strip's accessible label still names the lift hours.

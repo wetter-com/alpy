@@ -41,7 +41,8 @@ const ART = [
 ];
 
 /** Screen art is spread over the part folders; the first part holding a file wins (newest part first). */
-const PARTS = ["part-3", "part-2", "part-1", "onboarding"].map((p) => resolve(alpy, p, "assets"));
+const PARTS = ["part-8", "part-7", "part-6", "part-5", "part-4", "part-3", "part-2", "part-1", "onboarding"]
+    .map((p) => resolve(alpy, p, "assets"));
 const inParts = (file) => {
     const hit = PARTS.map((dir) => resolve(dir, file)).find(existsSync);
     if (!hit) throw new Error(`missing art ${file}`);
@@ -108,26 +109,13 @@ if (process.argv.includes("--icons")) {
     process.exit(0);
 }
 
-// ---------------------------------------------------------------- WebP raster set
-const android = resolve(alpy, "design-system/assets/android");
-for (const dir of readdirSync(android)) {
-    for (const name of ILLUSTRATIONS) {
-        const src = resolve(android, dir, `${name}.webp`);
-        if (!existsSync(src)) continue;
-        mkdirSync(resolve(res, dir), { recursive: true });
-        copyFileSync(src, resolve(res, dir, `ski_alpy_${name.replace("illustration_", "")}.webp`));
-    }
-}
-
-// ---------------------------------------------------------------- rasterised art
+// ---------------------------------------------------------------- one art file (--art=name,visual/name)
 const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3 };
-for (const d of Object.keys(DENSITIES)) {
-    const dir = resolve(res, `drawable-${d}`);
-    mkdirSync(dir, { recursive: true });
-    for (const f of readdirSync(dir)) if (f.startsWith("ski_alpy_") && f.endsWith(".png")) rmSync(resolve(dir, f));
-}
 function rasterise(svgFile, name) {
-    for (const [d, scale] of Object.entries(DENSITIES)) rasteriseAt(svgFile, resolve(res, `drawable-${d}`, name), scale);
+    for (const [d, scale] of Object.entries(DENSITIES)) {
+        mkdirSync(resolve(res, `drawable-${d}`), { recursive: true });
+        rasteriseAt(svgFile, resolve(res, `drawable-${d}`, name), scale);
+    }
 }
 function rasteriseAt(svgFile, out, scale) {
     const svg = readFileSync(svgFile, "utf8");
@@ -140,9 +128,33 @@ function rasteriseAt(svgFile, out, scale) {
         `--screenshot=${out}`, `file://${svgFile}`,
     ], { stdio: "ignore" });
 }
-for (const name of ART) {
-    rasterise(inParts(`${name}.svg`), `ski_alpy_${snake(name.replace(/-light$/, ""))}.png`);
+const artNames = (n) => `ski_alpy_${snake(basename(n).replace(/-light$/, ""))}.png`;
+const only = process.argv.find((a) => a.startsWith("--art="));
+if (only) {
+    const names = only.slice("--art=".length).split(",").filter(Boolean);
+    for (const name of names) rasterise(inParts(`${name}.svg`), artNames(name));
+    console.log(`${names.length} art files (art only)`);
+    process.exit(0);
 }
+
+// ---------------------------------------------------------------- WebP raster set
+const android = resolve(alpy, "design-system/assets/android");
+for (const dir of readdirSync(android)) {
+    for (const name of ILLUSTRATIONS) {
+        const src = resolve(android, dir, `${name}.webp`);
+        if (!existsSync(src)) continue;
+        mkdirSync(resolve(res, dir), { recursive: true });
+        copyFileSync(src, resolve(res, dir, `ski_alpy_${name.replace("illustration_", "")}.webp`));
+    }
+}
+
+// ---------------------------------------------------------------- rasterised art
+for (const d of Object.keys(DENSITIES)) {
+    const dir = resolve(res, `drawable-${d}`);
+    mkdirSync(dir, { recursive: true });
+    for (const f of readdirSync(dir)) if (f.startsWith("ski_alpy_") && f.endsWith(".png")) rmSync(resolve(dir, f));
+}
+for (const name of ART) rasterise(inParts(`${name}.svg`), artNames(name));
 const flat = dirname(inParts("weather-flat/d_100.svg"));
 const codes = readdirSync(flat).filter((f) => f.endsWith(".svg")).map((f) => basename(f, ".svg")).sort();
 for (const code of codes) rasterise(resolve(flat, `${code}.svg`), `ski_alpy_weather_${code}.png`);

@@ -124,7 +124,7 @@ Erfan chose B (D224: "two different labels for 19 and 6:30 on the illustration")
 | --- | --- | --- |
 | Hero (`--spot`) | 168 high; library `spot-evening-brief` 168 wide, centred; frameless (no panel) | |
 | Time labels | the story 2 art badge (`kit-art-badge`, not interactive), icon 18 (`dark-mode` 19:00, `sunrise` 06:30), gap 6; time Label/Large tabular, words Label/Small | time `alpy-title`, words `alpy-on-surface-secondary` |
-| Text | 24 under the hero: title Headline/Small + one line Body/Large, 8 apart; 24 above the actions | `alpy-title`, `alpy-on-surface-secondary` |
+| Text | 24 under the hero (r6: 32, D327 #3, kit-visual section 12: more air under the art and its labels): title Headline/Small + one line Body/Large, 8 apart; 24 above the actions | `alpy-title`, `alpy-on-surface-secondary` |
 | Actions | Filled M "Turn on my ski brief" (the one main action) + Text "Not now", gap 4 | library Button |
 Copy: headline = the brand promise (story 1), line = whose brief it is (the stay from step 1). The two labels say what arrives and when; no notification previews, no prose (D222). States: `review/row3-states.html` (notification dialog over the sheet, activation fails).
 

@@ -34,3 +34,9 @@ Compose: `Card(onClick, colors = surfaceContainerLowest, elevation = 1.dp)` / `O
 
 ## Teaser variant
 Teaser variant: rejected (D175 to D179), replaced by the brief-template card (`area-page.md`, 3D map card).
+
+## Changed 4 Nov (D254)
+The ski area page no longer uses Section link cards: its teasers are library List items with a drill chevron inside a card (weather row in the day card, Lifts and Pistes rows in "Today on the mountain", the Follow the sun entry). The part stays for other screens that use it.
+
+## Changed 4 Nov 2026 (D255)
+The ski area page uses `kit-link-card` again, for the Weather card only ("Weather tomorrow ›"). Lifts and Pistes stay merged in `kit-today-card` (`area-page.md`).

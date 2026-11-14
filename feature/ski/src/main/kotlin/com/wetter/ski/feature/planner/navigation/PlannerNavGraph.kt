@@ -52,8 +52,8 @@ import com.wetter.ski.feature.alpy.area.AreaWeatherScreen
 import com.wetter.ski.feature.alpy.components.AlpyNavigationBar
 import com.wetter.ski.feature.alpy.components.AlpyTab
 import com.wetter.ski.feature.alpy.components.AreaTab
-import com.wetter.ski.feature.alpy.components.ComingSoon
 import com.wetter.ski.feature.alpy.components.NAV_HEIGHT
+import com.wetter.ski.feature.alpy.components.ToBeContinued
 import com.wetter.ski.feature.alpy.map.AlpyMapTab
 import com.wetter.ski.feature.alpy.onboarding.AlpyOnboarding
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
@@ -116,6 +116,8 @@ private fun MainScreen(
     val nav = rememberNavController()
     val analytics: SkiAnalytics = koinInject()
     val repository: PlannerRepository = koinInject()
+    val store: PlannerStore = koinInject()
+    val settings by store.settings.collectAsStateWithLifecycle()
     // the 3D map's WebView is created on first use and then kept across the area's tabs
     val mapBridge = remember { MapBridge() }
     DisposableEffect(Unit) { onDispose { mapBridge.release() } }
@@ -145,7 +147,7 @@ private fun MainScreen(
         val route: TabRoute = when (tab) {
             AlpyTab.HOME -> TabRoute.Home
             AlpyTab.MAP -> TabRoute.Map
-            AlpyTab.RESORT -> TabRoute.Resort
+            AlpyTab.SKI_AREAS -> TabRoute.SkiAreas
             AlpyTab.PROFILE -> TabRoute.Profile
         }
         nav.navigate(route) {
@@ -163,7 +165,7 @@ private fun MainScreen(
         when (link) {
             AlpyLink.Home -> selectTab(AlpyTab.HOME)
             AlpyLink.Map -> selectTab(AlpyTab.MAP)
-            AlpyLink.Resorts -> selectTab(AlpyTab.RESORT)
+            AlpyLink.Resorts -> selectTab(AlpyTab.SKI_AREAS)
             AlpyLink.Profile -> selectTab(AlpyTab.PROFILE)
             AlpyLink.Game -> {
                 analytics.trackEvent(PlannerEvents.gameOpened("link"))
@@ -226,7 +228,7 @@ private fun MainScreen(
             enterTransition = { fadeIn(tween(TAB_FADE_MILLIS)) },
             exitTransition = { fadeOut(tween(TAB_FADE_MILLIS)) },
         ) {
-            composable<TabRoute.Home> { ComingSoon(stringResource(AlpyTab.HOME.label), Modifier.fillMaxSize()) }
+            composable<TabRoute.Home> { ToBeContinued(stringResource(AlpyTab.HOME.label), Modifier.fillMaxSize()) }
             composable<TabRoute.Map> {
                 // the map sheet rests on the navigation bar
                 Box(Modifier.padding(bottom = navInset)) {
@@ -237,14 +239,28 @@ private fun MainScreen(
                     )
                 }
             }
-            composable<TabRoute.Resort> { ComingSoon(stringResource(AlpyTab.RESORT.label), Modifier.fillMaxSize()) }
-            composable<TabRoute.Profile> { ComingSoon(stringResource(AlpyTab.PROFILE.label), Modifier.fillMaxSize()) }
+            composable<TabRoute.SkiAreas> {
+                ToBeContinued(
+                    stringResource(AlpyTab.SKI_AREAS.label),
+                    Modifier.fillMaxSize()
+                )
+            }
+            composable<TabRoute.Profile> {
+                ToBeContinued(
+                    stringResource(AlpyTab.PROFILE.label),
+                    Modifier.fillMaxSize()
+                )
+            }
             composable<TabRoute.AreaPage>(enterTransition = pushEnter, popExitTransition = pushPopExit) { entry ->
                 val id = entry.toRoute<TabRoute.AreaPage>().areaId
                 AreaPageScreen(id, areaActions(id))
             }
             composable<TabRoute.Planned>(enterTransition = pushEnter, popExitTransition = pushPopExit) { entry ->
-                ComingSoon(entry.toRoute<TabRoute.Planned>().title, Modifier.fillMaxSize(), onBack = nav::popBackStack)
+                ToBeContinued(
+                    entry.toRoute<TabRoute.Planned>().title,
+                    Modifier.fillMaxSize(),
+                    onBack = nav::popBackStack
+                )
             }
             composable<TabRoute.AreaWeather> { entry ->
                 val id = entry.toRoute<TabRoute.AreaWeather>().areaId
@@ -267,6 +283,7 @@ private fun MainScreen(
             AlpyNavigationBar(
                 selected = selectedTab,
                 onSelect = ::selectTab,
+                gamePlayed = settings.gamePlayed,
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
@@ -279,6 +296,7 @@ private fun MainScreen(
             onBack = { gameOpen = false },
             onClose = { gameOpen = false },
             onRunEnd = { score, distance, animal ->
+                store.gamePlayed()
                 analytics.trackEvent(PlannerEvents.gameRunEnded(score, distance, animal))
             },
         )
@@ -289,7 +307,7 @@ private fun MainScreen(
 private fun tabOf(destination: NavDestination): AlpyTab? = when {
     destination.hasRoute<TabRoute.Home>() -> AlpyTab.HOME
     destination.hasRoute<TabRoute.Map>() -> AlpyTab.MAP
-    destination.hasRoute<TabRoute.Resort>() -> AlpyTab.RESORT
+    destination.hasRoute<TabRoute.SkiAreas>() -> AlpyTab.SKI_AREAS
     destination.hasRoute<TabRoute.Profile>() -> AlpyTab.PROFILE
     else -> null
 }
@@ -299,7 +317,7 @@ private fun tabOf(destination: NavDestination): AlpyTab? = when {
 private fun screenName(destination: NavDestination): String? = when {
     destination.hasRoute<TabRoute.Home>() -> "home"
     destination.hasRoute<TabRoute.Map>() -> "map"
-    destination.hasRoute<TabRoute.Resort>() -> "resort"
+    destination.hasRoute<TabRoute.SkiAreas>() -> "ski_areas"
     destination.hasRoute<TabRoute.Profile>() -> "profile"
     destination.hasRoute<TabRoute.AreaPage>() -> "area_page"
     destination.hasRoute<TabRoute.AreaWeather>() -> "area_weather"

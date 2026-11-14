@@ -68,3 +68,9 @@ Changelog: 30 Oct round 4 (D203): one control row: Closest first (toggle, locati
 Rule (fix round 4): the resort website failing never empties the screen. Order of fallbacks: live → the last saved list (Degraded, statuses with their time) → the ski area directory (Fallback, usual hours, no status) → Broken only when none of these exists.
 Changelog: 30 Oct fix round 4 (QA): fallback copy without the provider name ("Usual hours, no live status", "Lifts usually run", source "Ski area directory"); Broken only when neither a saved list nor the directory exists ("Lift data not loading"); section counts `alpy-on-surface-secondary` (9:1, was 5.8:1; Pistes shares the class).
 Changelog: 30 Oct round 5 (D208): Sort chip (`.kit-sort-chip`) always shows the current sort, "Open first" pre-selected (sort icon), "Closest first" (my_location) from its single-select menu; replaces the Closest first toggle. Check-lead menu (`.kit-menu--check-lead`): the check in its own leading slot, counts in one right-aligned column, menu as wide as its longest label; Sort, Type and Sector menus. Fallback Sort reads "A to Z". States: sort menu, sector filter added.
+
+## Changed 4 Nov 2026 (D254): bold lift names
+Lift rows carry `kit-name-row`: the name is Title/Medium in `alpy-title`, like the area rows (D234), so the name reads before the type line and the status. Same on the piste rows (`piste-map.md`).
+
+## Changed 8 Nov 2026 (D337 mix, part 3): one snow load on the first card
+The kit-visual pass puts the snow load on the first sector's card only (12 dp from the resort website's 24 h new snow, 5 cm; degraded and fallback: the settled 6; broken: no list, no load; `visual-cap.md` 2c). No character on Lifts.

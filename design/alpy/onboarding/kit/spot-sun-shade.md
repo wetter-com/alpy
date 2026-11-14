@@ -42,3 +42,6 @@ The brief spot's family, no new hues: cream `#FFF5D2` / `#FFF6DA` / `#FFF9E8`, s
 | Used on | `page` (3D map card, healthy). Candidate for the library `assets/illustrations/` after Erfan approves (D31, D32) |
 
 Compose: vector drawable from the SVG (`Image(painterResource(R.drawable.spot_sun_shade), contentDescription = null, Modifier.width(88.dp))`; swap to `spot_no_sun` when tomorrow has no sun hours). iOS: PDF or SVG asset, `Image("spot-sun-shade").resizable().scaledToFit().frame(width: 88)`.
+
+## Changed 4 Nov (D254)
+On the ski area page the spot sits at 56 in the compact Follow the sun entry (`kit-feature-entry`, `area-page.md`), no longer at 88 in a promo card.

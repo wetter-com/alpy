@@ -66,3 +66,24 @@ The score stays a 1 to 10 number for tomorrow's conditions (sun, wind chill, rai
 - No score: "No forecast for tomorrow yet" (no number, no bar, D137). Off-season: "No ski days scored until the season starts".
 - German draft: "Super Skitag morgen · 9,0", "Guter Skitag", "Schwacher Skitag" (du-form elsewhere).
 - Applied in this run: story 1 notification, marker accessible names, map sheet (mapfirst, skipped), coach mark.
+
+## Was (`--was`, row 5): an earlier value as plain text
+Added 2 Nov 2026 (row 5 fix round, QA Q7). Used ONLY inside the change card (`status-card.md`) for the value Alpy gave in last night's brief, before "→ Now" and the current row pill.
+```html
+<span class="kit-day-score kit-day-score--row kit-day-score--was"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">8.2</span></span>
+```
+| Part | Look | Token |
+| --- | --- | --- |
+| Container | no fill, no outline, no padding: plain figure text on the card (an outlined capsule read as a tappable chip, QA Q7) | `--_c: transparent` |
+| Verdict + number | the row pill's type (Label/Large + Title/Small tabular), muted | `alpy-on-surface-secondary` (9.9:1 on white) |
+Label above it: "In your brief" (never "Last night": it is last night's forecast for today, not last night's conditions). Not interactive, one state. The approved pills (`--pill`, `--row`, squares) are unchanged.
+
+## Changed 4 Nov 2026 (D251): piste copy, loading and none
+- **Piste copy**: "9.2 Great on this piste" → "9.2 Great conditions tomorrow" (3D map piste sheet); piste lists head "Conditions tomorrow" (rows keep "Great 9.2"). Area-level copy (Home, map, page) unchanged.
+- **Loading** `kit-day-score--loading` (proposed, D251): the score can arrive minutes after the screen (client-side scoring fallback, 4 Nov meeting). The pill keeps its place and shape in the None tone (`--kit-score-none-container` / `--kit-score-on-none-container`): the library circular progress (indeterminate) at icon size 20 (24 in `--l`), 2 dp track, with a faint full track (`outline-variant`) so a still frame still reads as a ring, + "Checking conditions" (Title/Medium). No number, no bars, no Freshness line until there is a value. `--l` keeps a 56 min height so nothing jumps when the score lands. One ring per screen; other score places wait as library Skeletons (`kit-skeleton--pill` 88 x 32, `--name` 136 x 24, `--strip` full width x 40, flat, never bars). `role="status"`, name "Checking tomorrow's conditions". Reduced motion: the library stops the spin.
+- **None** `kit-day-score--none` (D137, look proposed D251): an area the score does not cover yet: the same neutral pill, library `remove` icon 20 + "No day score here yet"; default size everywhere (on the ski area page too: a final state, calmer than an L block of grey). No hours, no explainer link; the rest of the screen works as usual.
+Compose: `Surface(color = scoreNoneContainer, shape = RoundedCornerShape(12.dp)) { Row { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp); Text("Checking conditions") } }`. iOS: `ProgressView().controlSize(.small)` in the same capsule.
+Review: `review/d251-states.html` (B1, B2).
+
+## Changed 11 Nov 2026 (QA G2, larger text): the row pill grows with its text
+The row pill (`kit-day-score--row`: Home Today's areas, the area cards, Pistes, the Resort tab, the map sheet, the brief) had a fixed 32 dp height, so its text spilled out of it at font scale 2.0. It now grows with its text: `min-height` 32 (the library `container-xs`), height auto, border-box (kit-visual.css section 12, after the map tile rules; the area card had it since QA G1-B1). 1x is unchanged: a layout snapshot of the 43 frames that carry a row pill or a map tile is identical before and after. Pills with their own height (the change card's step pill, 40) keep it. Compose: the pill `Surface` with `Modifier.heightIn(min = 32.dp)`, never a fixed `height`.

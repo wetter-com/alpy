@@ -6,9 +6,10 @@
 <title>Row 3 kit parts (review)</title>
 <link rel="stylesheet" href="../../design-system/alpy.css">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit-visual.css">
 <style>
   /* Review layout only (tokens only, plus zoom for the 4x art check) */
-  body { margin: 0; padding: var(--alpy-space-32); background: var(--md-sys-color-surface-container-lowest); font-family: var(--alpy-font); color: var(--md-sys-color-on-surface); width: max-content; }
+  body { margin: 0; padding: var(--alpy-space-32); background: var(--md-sys-color-background); font-family: var(--alpy-font); color: var(--md-sys-color-on-surface); width: max-content; }
   h2 { margin: 0 0 var(--alpy-space-4); font: var(--alpy-type-title-medium); color: var(--alpy-title); }
   .note { margin: 0 0 var(--alpy-space-16); font: var(--alpy-type-body-medium); color: var(--alpy-on-surface-secondary); max-width: 900px; }
   .row { display: flex; flex-wrap: wrap; gap: var(--alpy-space-32); align-items: flex-end; margin-bottom: var(--alpy-space-40); }
@@ -16,12 +17,15 @@
   figcaption { font: var(--alpy-type-label-medium); color: var(--alpy-on-surface-secondary); }
   .x4 { zoom: 4; display: inline-flex; }
   .spot64 { width: var(--alpy-space-64); }
+  .kv-cards { display: flex; flex-wrap: wrap; gap: var(--alpy-space-32); align-items: flex-start; margin-bottom: var(--alpy-space-40); padding: var(--alpy-space-24); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-background); }
+  .kv-cards > figure { width: calc(var(--kit-frame-width) - var(--alpy-space-32)); align-items: stretch; }
+  .kv-cards > figure > .alpy-card { margin: 0; }
   .dark { padding: var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-low); display: flex; gap: var(--alpy-space-16); align-items: center; }
 </style>
 </head>
 <!-- REVIEW ONLY: kit parts of row 3, round 6 (D228). Spec: kit/brief-on.md (Status marks, variants). The navy Filled button (D225) is withdrawn (D227: "Use my location" is the library Filled S);
-     the glossy 3D marks of round 5 are rejected (D228). Variant A chosen (D229); B (badge on the spot, review/marks-b.html) rejected. -->
-<body>
+     the glossy 3D marks of round 5 are rejected (D228). Variant A chosen (D229); B (badge on the spot, review/marks-b.html) rejected. VISUAL LAYER (r6 + D325 to D339; Fix 2, 8 Nov): this frame is drawn by the r6 visual layer: kit-visual.css after kit.css, written by visual.py after the generator (kit/visual-*.md; the characters and snow loads: kit/visual-peek.md, kit/visual-cap.md). Where an older sentence above names another look (a spot, a status disc, a hairline, a button size, a tile or an example value), the drawn frame, its data-c notes and those specs win. -->
+<body class="kv-review">
 <h2>Status disc (kit-status-disc) · proposed DS addition, in the title before the words (chosen, D229)</h2>
 <p class="note">Flat disc in the status colour with a DS line glyph (check; the DS exclamation alone, kit icon priority-high). No gloss, highlight, sparkle, bevel or shadow. Decorative: the title words carry the status.</p>
 <div class="row">
@@ -35,6 +39,58 @@
 <div class="row">
   <figure><h3 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status on"><span class="kit-status-disc" aria-hidden="true"><span class="alpy-icon alpy-icon--check"></span></span>Ski brief on</h3><figcaption>On</figcaption></figure>
   <figure><h3 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status alert"><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true"><span class="alpy-icon kit-icon--priority-high"></span></span>Your 19:00 brief can't reach you</h3><figcaption>Alert</figcaption></figure>
+</div>
+<h2>In use (r6): the brief card states on the page · kit/visual-brief-card.md (review only)</h2>
+<p class="note">The kit's brief-on states on the r6 card surface: white in Light, the night card in Dark, no art in the card. Content, marks (D229) and taps as approved. D337: the player's character peeks over the top edge with the evening phone (On and before 19:00: the same yellow bell, D346 #3; denied: a muted grey bell; kit/visual-peek.md).</p>
+<div class="kv-cards" data-c="review only · the brief card states on the snow page">
+  <figure><div class="kv-perch kv-perch--brief" style="--kv-peek-w:78.6px;--kv-peek-h:47.6px;--kv-peek-edge:47.6px" data-c="kv-perch kv-perch--brief (kit-visual 14) · the room for the peek above its card: art height above the edge + air"><img class="kv-peek" src="../assets/visual/peek-brief-nussi-on.svg" data-dark-src="../assets/visual/peek-brief-nussi-on-dark.svg" alt="" aria-hidden="true" data-c="kv-peek (kit-visual 14, kit/visual-peek.md) · the brief card (On): the same pose, the yellow bell on the banner as Get (D346 #3: no check; the card's words say on). Data: the brief state (on); placeholder art in the game's hand, art needed"><section class="alpy-card kv-brief kit-brief-cta kit-brief-cta--compact kit-brief-cta--on" aria-label="On (pageon)" data-c="alpy-card + kv-brief + kit-brief-cta compact on (kit/visual-brief-card.md, states) · the r6 card surface (white in Light, the night card in Dark), no art in the card (D337: the character peeks over it, the bell on its banner, D346 #3); the status disc in the title (D229), the times line and the one link kept (D215, D221)">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status on"><span class="kit-status-disc" aria-hidden="true" data-c="kit-status-disc on (flat disc, D229)"><span class="alpy-icon alpy-icon--check"></span></span>Ski brief on</h2><p class="kit-brief-cta__body"><b class="kit-facts__value">19:00</b> every evening, <b class="kit-facts__value">06:30</b> and whenever conditions change.</p></div>
+        </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · edge">Open tomorrow's brief<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </section></div><figcaption>On (pageon)</figcaption></figure>
+  <figure><div class="kv-perch kv-perch--brief" style="--kv-peek-w:78.6px;--kv-peek-h:47.6px;--kv-peek-edge:47.6px" data-c="kv-perch kv-perch--brief (kit-visual 14) · the room for the peek above its card: art height above the edge + air"><img class="kv-peek" src="../assets/visual/peek-brief-nussi-on.svg" data-dark-src="../assets/visual/peek-brief-nussi-on-dark.svg" alt="" aria-hidden="true" data-c="kv-peek (kit-visual 14, kit/visual-peek.md) · the brief card (On): the same pose, the yellow bell on the banner as Get (D346 #3: no check; the card's words say on). Data: the brief state (on); placeholder art in the game's hand, art needed"><section class="alpy-card kv-brief kit-brief-cta kit-brief-cta--compact kit-brief-cta--on kit-brief-cta--before" aria-label="On before 19:00" data-c="alpy-card + kv-brief + kit-brief-cta compact on before 19:00 (kit/visual-brief-card.md, states) · the r6 card surface, no art in the card (D337: the character peeks over it, the bell on its banner, D346 #3); the status disc in the title (D229), no link yet (kit/brief-on.md)">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status on"><span class="kit-status-disc" aria-hidden="true" data-c="kit-status-disc on (flat disc, D229)"><span class="alpy-icon alpy-icon--check"></span></span>Ski brief on</h2><p class="kit-brief-cta__body">First one tonight at <b class="kit-facts__value">19:00</b>, then <b class="kit-facts__value">06:30</b> and whenever conditions change.</p></div>
+        </div>
+      </div>
+    </section></div><figcaption>On before 19:00</figcaption></figure>
+  <figure><section class="alpy-card kv-brief kit-brief-cta kit-brief-cta--compact kit-brief-cta--off" aria-label="Notifications denied" data-c="alpy-card + kv-brief + kit-brief-cta compact off · notifications denied (kit/visual-brief-card.md, states) · the r6 card surface, no art in the card and no character (Fix 1 #11e: a caution state is calm, kit/visual-peek.md rule 3: a smiling character over "can't reach you" said the wrong thing); the amber alert disc in the title (D218, D229), the one Filled action S full width as on the Get card">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status · denied (alert)"><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true" data-c="kit-status-disc alert (flat disc, D229)"><span class="alpy-icon kit-icon--priority-high"></span></span>Your 19:00 brief can't reach you</h2><p class="kit-brief-cta__body">It waits on Home, but Alpy can't tell you it's there.</p></div>
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--s" aria-label="Turn on notifications: opens Alpy's notification settings in Android" data-c="alpy-button filled s · full width (kit/visual-brief-card.md); opens Android app notification settings">Turn on notifications</button>
+      </div>
+    </section><figcaption>Notifications denied</figcaption></figure>
+</div>
+<div class="kv-cards" data-theme="dark" data-c="review only · the brief card states on the night page">
+  <figure><div class="kv-perch kv-perch--brief" style="--kv-peek-w:78.6px;--kv-peek-h:47.6px;--kv-peek-edge:47.6px" data-c="kv-perch kv-perch--brief (kit-visual 14) · the room for the peek above its card: art height above the edge + air"><img class="kv-peek" src="../assets/visual/peek-brief-nussi-on.svg" data-dark-src="../assets/visual/peek-brief-nussi-on-dark.svg" alt="" aria-hidden="true" data-c="kv-peek (kit-visual 14, kit/visual-peek.md) · the brief card (On): the same pose, the yellow bell on the banner as Get (D346 #3: no check; the card's words say on). Data: the brief state (on); placeholder art in the game's hand, art needed"><section class="alpy-card kv-brief kit-brief-cta kit-brief-cta--compact kit-brief-cta--on" aria-label="On (pageon)" data-c="alpy-card + kv-brief + kit-brief-cta compact on (kit/visual-brief-card.md, states) · the r6 card surface (white in Light, the night card in Dark), no art in the card (D337: the character peeks over it, the bell on its banner, D346 #3); the status disc in the title (D229), the times line and the one link kept (D215, D221)">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status on"><span class="kit-status-disc" aria-hidden="true" data-c="kit-status-disc on (flat disc, D229)"><span class="alpy-icon alpy-icon--check"></span></span>Ski brief on</h2><p class="kit-brief-cta__body"><b class="kit-facts__value">19:00</b> every evening, <b class="kit-facts__value">06:30</b> and whenever conditions change.</p></div>
+        </div>
+        <button class="alpy-button alpy-button--text alpy-button--s kit-button--edge" data-c="alpy-button text s · edge">Open tomorrow's brief<span class="alpy-icon alpy-icon--chevron-right"></span></button>
+      </div>
+    </section></div><figcaption>On (pageon) · Dark</figcaption></figure>
+  <figure><div class="kv-perch kv-perch--brief" style="--kv-peek-w:78.6px;--kv-peek-h:47.6px;--kv-peek-edge:47.6px" data-c="kv-perch kv-perch--brief (kit-visual 14) · the room for the peek above its card: art height above the edge + air"><img class="kv-peek" src="../assets/visual/peek-brief-nussi-on.svg" data-dark-src="../assets/visual/peek-brief-nussi-on-dark.svg" alt="" aria-hidden="true" data-c="kv-peek (kit-visual 14, kit/visual-peek.md) · the brief card (On): the same pose, the yellow bell on the banner as Get (D346 #3: no check; the card's words say on). Data: the brief state (on); placeholder art in the game's hand, art needed"><section class="alpy-card kv-brief kit-brief-cta kit-brief-cta--compact kit-brief-cta--on kit-brief-cta--before" aria-label="On before 19:00" data-c="alpy-card + kv-brief + kit-brief-cta compact on before 19:00 (kit/visual-brief-card.md, states) · the r6 card surface, no art in the card (D337: the character peeks over it, the bell on its banner, D346 #3); the status disc in the title (D229), no link yet (kit/brief-on.md)">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status on"><span class="kit-status-disc" aria-hidden="true" data-c="kit-status-disc on (flat disc, D229)"><span class="alpy-icon alpy-icon--check"></span></span>Ski brief on</h2><p class="kit-brief-cta__body">First one tonight at <b class="kit-facts__value">19:00</b>, then <b class="kit-facts__value">06:30</b> and whenever conditions change.</p></div>
+        </div>
+      </div>
+    </section></div><figcaption>On before 19:00 · Dark</figcaption></figure>
+  <figure><section class="alpy-card kv-brief kit-brief-cta kit-brief-cta--compact kit-brief-cta--off" aria-label="Notifications denied" data-c="alpy-card + kv-brief + kit-brief-cta compact off · notifications denied (kit/visual-brief-card.md, states) · the r6 card surface, no art in the card and no character (Fix 1 #11e: a caution state is calm, kit/visual-peek.md rule 3: a smiling character over "can't reach you" said the wrong thing); the amber alert disc in the title (D218, D229), the one Filled action S full width as on the Get card">
+      <div class="kit-card__body">
+        <div class="kit-brief-cta__top">
+          <div class="kit-brief-cta__text"><h2 class="kit-brief-cta__title kit-brief-cta__status" data-c="kit-brief-cta status · denied (alert)"><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true" data-c="kit-status-disc alert (flat disc, D229)"><span class="alpy-icon kit-icon--priority-high"></span></span>Your 19:00 brief can't reach you</h2><p class="kit-brief-cta__body">It waits on Home, but Alpy can't tell you it's there.</p></div>
+        </div>
+        <button class="alpy-button alpy-button--filled alpy-button--s" aria-label="Turn on notifications: opens Alpy's notification settings in Android" data-c="alpy-button filled s · full width (kit/visual-brief-card.md); opens Android app notification settings">Turn on notifications</button>
+      </div>
+    </section><figcaption>Notifications denied · Dark</figcaption></figure>
 </div>
 </body>
 </html>

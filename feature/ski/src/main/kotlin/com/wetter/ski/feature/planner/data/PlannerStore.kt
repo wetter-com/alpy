@@ -18,6 +18,8 @@ data class PlannerSettings(
     /** The ski brief (design/alpy row 3): where the user stays, and the area it was started from; null = off. */
     val alpyBriefStay: String? = null,
     val alpyBriefAreaId: String? = null,
+    /** At least one Snow Rush game was played: the Profile tab's Nussi changes from neutral to happy. */
+    val gamePlayed: Boolean = false,
 )
 
 /** The user's choices on the device (SharedPreferences). [initial] replaces what is stored, for tests. */
@@ -30,6 +32,10 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
     fun update(transform: (PlannerSettings) -> PlannerSettings) {
         _settings.update(transform)
         write(_settings.value)
+    }
+
+    fun gamePlayed() {
+        if (!settings.value.gamePlayed) update { it.copy(gamePlayed = true) }
     }
 
     fun toggleFavourite(resortId: String) = update {
@@ -47,6 +53,7 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
         alpyCoachSeen = prefs.getBoolean("alpy_coach_seen", false),
         alpyBriefStay = prefs.getString("alpy_brief_stay", null),
         alpyBriefAreaId = prefs.getString("alpy_brief_area", null),
+        gamePlayed = prefs.getBoolean("game_played", false),
     )
 
     private fun write(s: PlannerSettings) {
@@ -57,6 +64,7 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
             putBoolean("alpy_coach_seen", s.alpyCoachSeen)
             putString("alpy_brief_stay", s.alpyBriefStay)
             putString("alpy_brief_area", s.alpyBriefAreaId)
+            putBoolean("game_played", s.gamePlayed)
             // settings of screens that no longer exist
             LEGACY_KEYS.forEach(::remove)
         }

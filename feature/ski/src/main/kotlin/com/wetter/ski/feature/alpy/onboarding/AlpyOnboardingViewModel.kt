@@ -62,8 +62,10 @@ class AlpyOnboardingViewModel(
 
     fun gameOpened() = analytics.trackEvent(PlannerEvents.gameOpened("onboarding"))
 
-    fun gameRunEnded(score: Int, distance: Int, animal: String) =
+    fun gameRunEnded(score: Int, distance: Int, animal: String) {
+        store.gamePlayed()
         analytics.trackEvent(PlannerEvents.gameRunEnded(score, distance, animal))
+    }
 
     fun query(text: String) {
         state.update { it.copy(query = text, results = if (text.isBlank()) null else it.results) }

@@ -1,6 +1,6 @@
 # Alpy screens: Onboarding
 
-Part `onboarding` · package date 2026-11-02 · needs design system 0.3.4 · from Erfan (UX/UI)
+Part `onboarding` · package date 2026-11-12 · needs design system 0.3.4 · from Erfan (UX/UI)
 
 The Alpy designs are not in Figma. Each part of the app comes as its own folder of HTML screens, built only from the Alpy design system. The design system is its own folder, `design-system/`, next to the part folders (the full delivery carries it; a later update of a single part may come without it).
 
@@ -22,8 +22,7 @@ Unzip this package into `design/alpy/`; it creates `design/alpy/onboarding/`. Th
 | --- | --- | --- |
 | `CLAUDE.md` | Instructions for your Claude (Claude Code) | Let Claude read it before UI work on this part |
 | `SCREENS.md` | The screens of this part in flow order: what each does, where each tap leads, open points | Building the flow |
-| `screens/*.html` | The approved screens, one file per screen, 360 x 800 dp | Layout, copy, states. Open in Chrome |
-| `renders/*@2x.png` | The same screens as images | Quick look, comparing your build |
+| `screens/*.html` | The approved screens, one file per screen, 360 x 800 dp, plus their full-length frames and the states pages (`*-states.html`) | Layout, copy, states. Open in Chrome; compare your build with them. A picture of each screen: `previews/<id>.webp`. |
 | `kit.css`, `kit/*.md`, `kit.html` | The screen kit: parts the screens need that are not in the design system yet (marked "proposed DS addition") | Build them like library components; they move into the design system later |
 | `assets/` | Art used only by the screens (illustrations, stand-in photos) | Reference; stand-in photos are placeholders |
 

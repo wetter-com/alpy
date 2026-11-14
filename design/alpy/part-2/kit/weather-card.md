@@ -34,3 +34,9 @@ Compose: `Card(onClick) { Column { LinkCardHead; Row { Image; Column { Text(day)
 
 ## Stat rule (D216)
 A stat row is a set of equals: same label length class (one or two words), same value shape (number + unit, or a short number like "−12°"), one line each, no phrase values ("Sun night"). QA checks each value against its neighbours. A value that needs a phrase belongs in its own card (Next snow on the Weather tab).
+
+## Changed 4 Nov (D254)
+On the ski area page the Weather card is gone: tomorrow's weather is ONE row inside the day card (`area-page.md`, `kit-day-card`): weather icon, the summary line, "Feels like −12°, gusts 55 km/h", chevron → `forecast`. Dropped there: the day label (it is in the context row), Sun 7 h (repeats "sunny until 14:00"), the stat tiles and the second "Forecast · 17:00" line. The Weather tab (`forecast`) keeps its hero and stats.
+
+## Changed 4 Nov 2026 (D255, D256): back on the ski area page, lean
+The Weather card IS on `page`/`pageon` again (the D254 "gone" note is superseded): head "Weather tomorrow ›" (`kit-link-card` head, no "Hourly forecast" hint), weather icon + ONE short line "Sunny until 14:00" (no day label), the three tiles Sun / Feels like / Gusts (D216). No Freshness line on healthy data (screen-reader text only); stale or broken forecasts show their Freshness line or banner as before. The whole card → forecast.

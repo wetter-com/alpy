@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+<defs><linearGradient id="disc" x1="34" y1="30" x2="126" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#8ED0F2"/><stop offset="1" stop-color="#5A98DC"/></linearGradient>
+<linearGradient id="snow" x1="80" y1="132" x2="80" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#B6E3FA"/></linearGradient></defs>
+<circle cx="80" cy="84" r="60" fill="url(#disc)"/>
+<ellipse cx="80" cy="141" rx="64" ry="8.5" fill="url(#snow)"/>
+<path d="M22 122L15.5 138.5H28.5Z" fill="#245A8C"/><path d="M32 129L27.5 139.5H36.5Z" fill="#5A98DC"/><path d="M22 122L19.6 128H24.4Z" fill="#FFFFFF"/><path d="M32 129L30.4 132.8H33.6Z" fill="#FFFFFF"/>
+<g transform="translate(0 2)">
+<ellipse cx="70" cy="139" rx="8.5" ry="3.6" fill="#8ED0F2"/>
+<ellipse cx="90" cy="139" rx="8.5" ry="3.6" fill="#8ED0F2"/>
+<ellipse cx="80" cy="102" rx="27" ry="37" fill="#B6E3FA"/>
+<ellipse cx="80" cy="119" rx="17" ry="19.5" fill="#FFFFFF"/>
+<circle cx="73" cy="93" r="9.5" fill="#FFFFFF"/>
+<circle cx="87" cy="93" r="9.5" fill="#FFFFFF"/>
+<ellipse cx="80" cy="100" rx="12" ry="7" fill="#FFFFFF"/>
+<circle cx="73.5" cy="94" r="2.5" fill="#0D243C"/>
+<circle cx="86.5" cy="94" r="2.5" fill="#0D243C"/>
+<path d="M68.5 89.5L76 87.5" fill="none" stroke="#0D243C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 87.5L91.5 89.5" fill="none" stroke="#0D243C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 101Q80 99 84 101Q80 105.5 76 101Z" fill="#8ED0F2"/>
+<path d="M78.6 103.6L80 110.5L81.6 103.6Z" fill="#FFFFFF"/>
+<path d="M54 84C54 59 106 59 106 84Z" fill="#5A98DC"/>
+<rect x="52" y="77" width="56" height="9" rx="4.5" fill="#245A8C"/>
+<circle cx="80" cy="59" r="7" fill="#FFFFFF"/>
+<path d="M62 68Q80 59 98 68Q89 64 80 64.5Q71 64 62 68Z" fill="#FFFFFF"/>
+<ellipse cx="68.5" cy="117" rx="5.5" ry="13" fill="#B6E3FA" transform="rotate(-70 68.5 117)"/>
+<ellipse cx="91.5" cy="117" rx="5.5" ry="13" fill="#B6E3FA" transform="rotate(70 91.5 117)"/>
+<path d="M60 86L62 93L64 86.4Z" fill="#FFFFFF"/>
+<path d="M96 86L98 92L100 86.4Z" fill="#FFFFFF"/>
+</g>
+<path d="M40.00 56.00L42.70 50.92M41.67 52.85L41.39 51.27M41.67 52.85L43.14 52.20M40.00 56.00L45.75 55.80M43.56 55.88L44.80 54.84M43.56 55.88L44.87 56.82M40.00 56.00L43.05 60.88M41.89 59.02L43.40 59.57M41.89 59.02L41.72 60.62M40.00 56.00L37.30 61.08M38.33 59.15L38.61 60.73M38.33 59.15L36.86 59.80M40.00 56.00L34.25 56.20M36.44 56.12L35.20 57.16M36.44 56.12L35.13 55.18M40.00 56.00L36.95 51.12M38.11 52.98L36.60 52.43M38.11 52.98L38.28 51.38" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.00 66.00L129.25 60.98M128.78 62.89L128.19 61.56M128.78 62.89L129.92 61.99M128.00 66.00L132.97 64.57M131.08 65.12L131.94 63.94M131.08 65.12L132.43 65.66M128.00 66.00L131.72 69.59M130.31 68.23L131.75 68.38M130.31 68.23L130.51 69.66M128.00 66.00L126.75 71.02M127.22 69.11L127.81 70.44M127.22 69.11L126.08 70.01M128.00 66.00L123.03 67.43M124.92 66.88L124.06 68.06M124.92 66.88L123.57 66.34M128.00 66.00L124.28 62.41M125.69 63.77L124.25 63.62M125.69 63.77L125.49 62.34" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M126.00 114.00L127.78 110.01M127.10 111.52L126.81 110.34M127.10 111.52L128.18 110.95M126.00 114.00L130.35 113.54M128.69 113.72L129.57 112.87M128.69 113.72L129.73 114.37M126.00 114.00L128.57 117.54M127.59 116.19L128.77 116.53M127.59 116.19L127.55 117.41M126.00 114.00L124.22 117.99M124.90 116.48L125.19 117.66M124.90 116.48L123.82 117.05M126.00 114.00L121.65 114.46M123.31 114.28L122.43 115.13M123.31 114.28L122.27 113.63M126.00 114.00L123.43 110.46M124.41 111.81L123.23 111.47M124.41 111.81L124.45 110.59" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="139" viewBox="14 9 136 139" fill="none">
+<defs><linearGradient id="disc" x1="34" y1="30" x2="126" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#EAF0F4"/><stop offset="1" stop-color="#C2CDD7"/></linearGradient>
+<linearGradient id="snow" x1="80" y1="132" x2="80" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#DCEBFA"/><stop offset="1" stop-color="#B9D6F4"/></linearGradient></defs>
+<circle cx="80" cy="84" r="60" fill="url(#disc)"/>
+<ellipse cx="80" cy="141" rx="64" ry="8.5" fill="url(#snow)"/>
+
+<g transform="translate(0 0)">
+<path d="M90 124C118 128 136 108 133 84C131 68 119 62 122 48C125 36 140 38 141 28C128 18 106 26 102 46C98 62 110 74 106 92C104 104 98 110 90 114Z" fill="#F0A877"/>
+<path d="M96 119C115 118 127 103 125 85C123 71 113 64 115 50C117 41 126 36 133 32C121 29 109 36 107 49C105 63 115 75 112 92C110 104 104 113 96 119Z" fill="#F6D9C4"/>
+<ellipse cx="74" cy="111" rx="21" ry="24" fill="#F0A877"/>
+<ellipse cx="73" cy="116" rx="13" ry="16" fill="#FFF5D2"/>
+<ellipse cx="64" cy="134" rx="8" ry="4" fill="#9A4B12"/>
+<ellipse cx="84" cy="134" rx="8" ry="4" fill="#9A4B12"/>
+<path d="M55 61L52 39L68 52Z" fill="#F0A877" stroke="#F0A877" stroke-width="4" stroke-linejoin="round"/>
+<path d="M76 52L92 39L89 61Z" fill="#F0A877" stroke="#F0A877" stroke-width="4" stroke-linejoin="round"/>
+<path d="M57 56L55.5 45L63.5 52Z" fill="#9A4B12"/>
+<path d="M81 52L89 45L87.5 56Z" fill="#9A4B12"/>
+<circle cx="72" cy="71" r="21" fill="#F0A877"/>
+<ellipse cx="72" cy="81" rx="11" ry="8" fill="#FFF5D2"/>
+<ellipse cx="72" cy="76.5" rx="3.4" ry="2.4" fill="#0D243C"/>
+<circle cx="65" cy="69" r="2.8" fill="#0D243C"/>
+<circle cx="79" cy="69" r="2.8" fill="#0D243C"/>
+<path d="M68.5 84.5Q72 87 75.5 84.5" fill="none" stroke="#0D243C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 89Q73 98 92 89L93 96Q73 105 53 96Z" fill="#17406F"/>
+<rect x="78" y="95" width="9" height="17" rx="3" fill="#245A8C" transform="rotate(-12 82 95)"/>
+<path d="M57 100L52 114" fill="none" stroke="#F0A877" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="51.5" cy="116" r="4.6" fill="#245A8C"/>
+<path d="M91 100L96 114" fill="none" stroke="#F0A877" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96.5" cy="116" r="4.6" fill="#245A8C"/>
+</g>
+
+</svg>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Rush placeholder animals (review)</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit-visual.css">
+<style>
+  /* Review layout only (tokens only) */
+  body { margin: 0; padding: var(--alpy-space-40); background: var(--md-sys-color-background); font-family: var(--alpy-font); -webkit-font-smoothing: antialiased; width: max-content; color: var(--md-sys-color-on-surface); }
+  h2 { margin: 0 0 var(--alpy-space-4); font: var(--alpy-type-title-large); color: var(--alpy-title); }
+  h3 { margin: var(--alpy-space-32) 0 var(--alpy-space-16); font: var(--alpy-type-title-medium); color: var(--alpy-title); }
+  .note { margin: 0; max-width: calc(var(--kit-frame-width) * 3); font: var(--alpy-type-body-medium); color: var(--alpy-on-surface-secondary); }
+  .note b { font: var(--alpy-type-title-small); color: var(--md-sys-color-on-surface); }
+  .rv-grid { display: grid; gap: var(--alpy-space-16) var(--alpy-space-32); align-items: center; }
+  .rv-colhead { font: var(--alpy-type-label-large); color: var(--md-sys-color-on-surface-variant); }
+  .rv-rowhead { display: flex; flex-direction: column; gap: var(--alpy-space-2); font: var(--alpy-type-title-small); color: var(--md-sys-color-on-surface); }
+  .rv-rowhead span { font: var(--alpy-type-body-small); color: var(--alpy-on-surface-secondary); }
+
+  body { background: var(--md-sys-color-surface-container-lowest); }
+  .note { max-width: calc(var(--alpy-space-64) * 12); }
+  .kit-chars__row { display: grid; grid-template-columns: calc(var(--alpy-space-64) * 2) repeat(3, calc(var(--alpy-space-64) * 3)); align-items: center; gap: var(--alpy-space-24); margin-top: var(--alpy-space-24); }
+  .kit-chars__row--head { margin-top: var(--alpy-space-32); }
+  .kit-chars__row--head .rv-colhead b { font: var(--alpy-type-title-small); color: var(--md-sys-color-on-surface); }
+  .kit-chars__row h3 { margin: 0; }
+  .kit-chars__cell { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-8); font: var(--alpy-type-label-medium); color: var(--alpy-on-surface-secondary); }
+  .kit-chars__img { width: var(--alpy-size-card-media); height: auto; display: block; }
+  .kit-chars__cell figcaption { display: flex; align-items: center; gap: var(--alpy-space-12); white-space: nowrap; }
+  .kit-chars__navs { display: flex; align-items: center; gap: var(--alpy-space-8); }
+</style>
+</head>
+<!-- REVIEW ONLY: the Snow Rush animals as PLACEHOLDER art (D257, D259) in the three modes (D266), until the game art arrives. Drawn by gen_row7.py (write_chars), flat Alpy spot style. VISUAL LAYER (r6 + D325 to D339; Fix 2, 8 Nov): this frame is drawn by the r6 visual layer: kit-visual.css after kit.css, written by visual.py after the generator (kit/visual-*.md; the characters and snow loads: kit/visual-peek.md, kit/visual-cap.md). Where an older sentence above names another look (a spot, a status disc, a hairline, a button size, a tile or an example value), the drawn frame, its data-c notes and those specs win. -->
+<body class="kv-review">
+<h2>Snow Rush animals · three modes · PLACEHOLDER until the game art</h2>
+<p class="note">Nussi the squirrel, Pips the penguin, Hops the rabbit, drawn new in the Alpy spot style (flat, a soft disc, the library snow base; no gloss, no sparkles). The mode reads by <b>colour of the character and its disc</b> (D266, D267, D271): <b>happy</b> the library sun behind it (disc sun-200 to sun-300 = --alpy-sun, short round-capped rays sun-300 to sun-400 as the session spots; a ray the animal would clip is left out), the animal in its colours, arms up; <b>neutral</b> calm slate disc, the animal in its colours, open eyes, arms down; <b>frozen</b> (freezing and sad are one state) the animal itself turns icy on an ice-blue disc, frost cap, icicles, white flakes, a sad face. Under each: the nav avatar (kit/nav-avatar.md) at true size and doubled (24 and 48 dp; happy 32 and 64 dp: the sun with its five short rays, D272). The first-round files (happy, freezing, sad) are retired.</p>
+<div class="kit-chars__row kit-chars__row--head"><span></span><span class="rv-colhead"><b>Happy</b> · today's streak met</span><span class="rv-colhead"><b>Neutral</b> · still time today</span><span class="rv-colhead"><b>Frozen</b> · streak broken</span></div><div class="kit-chars__row"><h3>Nussi · Squirrel</h3><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-1-happy.svg" alt="Nussi the squirrel, happy"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-1-happy.svg" width="32" height="32" alt=""><img src="../assets/char-nav-1-happy.svg" width="64" height="64" alt=""></span>Nussi · happy</figcaption></figure><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-1-neutral.svg" alt="Nussi the squirrel, neutral"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-1-neutral.svg" width="24" height="24" alt=""><img src="../assets/char-nav-1-neutral.svg" width="48" height="48" alt=""></span>Nussi · neutral</figcaption></figure><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-1-frozen.svg" alt="Nussi the squirrel, frozen"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-1-frozen.svg" width="24" height="24" alt=""><img src="../assets/char-nav-1-frozen.svg" width="48" height="48" alt=""></span>Nussi · frozen</figcaption></figure></div>
+<div class="kit-chars__row"><h3>Pips · Penguin</h3><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-2-happy.svg" alt="Pips the penguin, happy"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-2-happy.svg" width="32" height="32" alt=""><img src="../assets/char-nav-2-happy.svg" width="64" height="64" alt=""></span>Pips · happy</figcaption></figure><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-2-neutral.svg" alt="Pips the penguin, neutral"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-2-neutral.svg" width="24" height="24" alt=""><img src="../assets/char-nav-2-neutral.svg" width="48" height="48" alt=""></span>Pips · neutral</figcaption></figure><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-2-frozen.svg" alt="Pips the penguin, frozen"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-2-frozen.svg" width="24" height="24" alt=""><img src="../assets/char-nav-2-frozen.svg" width="48" height="48" alt=""></span>Pips · frozen</figcaption></figure></div>
+<div class="kit-chars__row"><h3>Hops · Rabbit</h3><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-3-happy.svg" alt="Hops the rabbit, happy"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-3-happy.svg" width="32" height="32" alt=""><img src="../assets/char-nav-3-happy.svg" width="64" height="64" alt=""></span>Hops · happy</figcaption></figure><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-3-neutral.svg" alt="Hops the rabbit, neutral"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-3-neutral.svg" width="24" height="24" alt=""><img src="../assets/char-nav-3-neutral.svg" width="48" height="48" alt=""></span>Hops · neutral</figcaption></figure><figure class="kit-chars__cell"><img class="kit-chars__img" src="../assets/char-placeholder-3-frozen.svg" alt="Hops the rabbit, frozen"><figcaption><span class="kit-chars__navs"><img src="../assets/char-nav-3-frozen.svg" width="24" height="24" alt=""><img src="../assets/char-nav-3-frozen.svg" width="48" height="48" alt=""></span>Hops · frozen</figcaption></figure></div>
+</body>
+</html>

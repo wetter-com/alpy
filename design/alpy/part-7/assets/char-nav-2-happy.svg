@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" fill="none">
+<path d="M5.00 32.00L3.00 32.00M12.91 12.91L11.49 11.49M32.00 5.00L32.00 3.00M51.09 12.91L52.51 11.49M59.00 32.00L61.00 32.00" stroke="#E4B828" stroke-width="3" stroke-linecap="round"/>
+<defs><clipPath id="d"><circle cx="32" cy="32" r="23"/></clipPath></defs>
+<g clip-path="url(#d)">
+<circle cx="32" cy="32" r="23" fill="#F5D25B"/>
+<g transform="translate(9 9) scale(0.9583)">
+<g transform="translate(24 30) scale(0.84) translate(-24 -30)">
+<ellipse cx="24" cy="51" rx="17" ry="12" fill="#17406F"/>
+<ellipse cx="24" cy="51" rx="9" ry="8.5" fill="#FFFFFF"/>
+<circle cx="24" cy="27.5" r="13.5" fill="#17406F"/>
+<circle cx="19.6" cy="29" r="5.6" fill="#FFFFFF"/>
+<circle cx="28.4" cy="29" r="5.6" fill="#FFFFFF"/>
+<ellipse cx="24" cy="32.6" rx="7.4" ry="4.6" fill="#FFFFFF"/>
+<path d="M17.3 29.200000000000003Q19.6 26.200000000000003 21.900000000000002 29.200000000000003" fill="none" stroke="#0D243C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.099999999999998 29.200000000000003Q28.4 26.200000000000003 30.7 29.200000000000003" fill="none" stroke="#0D243C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 32Q24 30 27 32Q24 35.6 21 32Z" fill="#E4B828"/>
+<path d="M10 23C10 6.5 38 6.5 38 23Z" fill="#5A98DC"/>
+<rect x="9" y="18.5" width="30" height="5.4" rx="2.7" fill="#245A8C"/>
+<circle cx="24" cy="6.6" r="4.3" fill="#F5D25B"/>
+</g>
+</g>
+</g>
+</svg>

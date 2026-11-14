@@ -1,6 +1,6 @@
 # Alpy screens, part `onboarding` (Onboarding): instructions for Claude
 
-This folder holds approved screens of the Alpy Android app (then iOS). There is no Figma file to read. Package date 2026-11-02, design system 0.3.4. The design system is a separate package in `../design-system/` (next to this folder); other parts sit in sibling folders (`../onboarding/`, `../part-1/` ...).
+This folder holds approved screens of the Alpy Android app (then iOS). There is no Figma file to read. Package date 2026-11-12, design system 0.3.4. The design system is a separate package in `../design-system/` (next to this folder); other parts sit in sibling folders (`../onboarding/`, `../part-1/` ...).
 
 ## Read first, before any UI work on this part
 
@@ -15,7 +15,7 @@ This folder holds approved screens of the Alpy Android app (then iOS). There is 
 | --- | --- |
 | Colours, type, spacing, radius, elevation | `../design-system/tokens.json` (W3C format, Compose names). Never hard-code a value that a token covers |
 | A component's sizes, states, colours per part | `../design-system/components/*.md`; `../design-system/gallery.html` shows every variant |
-| What a screen looks like, its copy and layout | `screens/<id>.html` and `renders/<id>@2x.png` |
+| What a screen looks like, its copy and layout | `screens/<id>.html` (read the markup and the CSS it links; open it in Chrome to see it). A picture of each screen is in `previews/<id>.webp`; the HTML, `SCREENS.md` and the specs are the reference (the HTML wins where they differ) |
 | Which component an element is | The `data-c` attribute on that element in the screen HTML |
 | Where a tap leads | The `data-to` attribute, and `SCREENS.md` (targets may live in another part) |
 | A part with a `kit-` class | `kit/<part>.md` and `kit.css`. It is a proposed design system addition: build it once as a reusable composable, tokens only. If several part folders hold the kit, the one with the newest package date wins |
@@ -25,10 +25,10 @@ Only the part folders hold final designs. Do not take visuals from any IA canvas
 
 ## Rules that must survive implementation
 
-- Light theme first; Dark values are a draft. Onboarding is light only.
+- Light theme first; Dark values are a draft and come only from the design system's Dark tokens (no Dark screen frames ship). Onboarding is light only.
 - One Filled (blue, pill) main action per screen. Selection uses `secondary`, not `primary`. No tonal action buttons.
 - Status (open, closed, live, broken) never by colour alone: icon plus word. Status words in red use `errorText`.
-- Every live value shows its age and source (Freshness line), except inside the evening brief.
+- Every live value keeps its age and source in the data model and the accessible name; the Freshness line shows on screen only when the data is not fresh (stale, fallback, broken), never inside the evening brief (D256).
 - Official resort data (lifts, pistes, warnings) stays visually apart from Alpy's own forecast and day score.
 - Every data surface needs these states: healthy, degraded, fallback (cached or TouriSpo), broken, and "could change" for uncertain forecasts. A missing day score shows no number and no bar. The kit specs list each part's states.
 - Touch targets 48 dp, 56 dp for actions used on the mountain. Text contrast 4.5:1, key data 7:1.

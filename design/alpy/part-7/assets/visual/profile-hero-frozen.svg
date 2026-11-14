@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="139" viewBox="14 9 136 139" fill="none">
+<defs><linearGradient id="disc" x1="34" y1="30" x2="126" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#8ED0F2"/><stop offset="1" stop-color="#5A98DC"/></linearGradient>
+<linearGradient id="snow" x1="80" y1="132" x2="80" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#B6E3FA"/></linearGradient></defs>
+<circle cx="80" cy="84" r="60" fill="url(#disc)"/>
+<ellipse cx="80" cy="141" rx="64" ry="8.5" fill="url(#snow)"/>
+
+<g transform="translate(0 2)">
+<path d="M90 124C109 126 118 109 115 92C113 80 106 74 109 62C111 54 120 51 118 42C107 38 97 48 97 61C97 75 104 87 100 101C98 108 94 112 88 114Z" fill="#D7F1FF"/>
+<path d="M95 118C106 116 111 104 109 92C107 82 102 75 104 64C105 57 110 52 113 47C105 47 101 54 101 62C101 75 107 86 104 100C102 108 99 113 95 118Z" fill="#FFFFFF"/>
+<ellipse cx="74" cy="111" rx="21" ry="24" fill="#D7F1FF"/>
+<ellipse cx="73" cy="116" rx="13" ry="16" fill="#FFFFFF"/>
+<ellipse cx="64" cy="134" rx="8" ry="4" fill="#8ED0F2"/>
+<ellipse cx="84" cy="134" rx="8" ry="4" fill="#8ED0F2"/>
+<path d="M55 61L52 39L68 52Z" fill="#D7F1FF" stroke="#D7F1FF" stroke-width="4" stroke-linejoin="round"/>
+<path d="M76 52L92 39L89 61Z" fill="#D7F1FF" stroke="#D7F1FF" stroke-width="4" stroke-linejoin="round"/>
+<path d="M57 56L55.5 45L63.5 52Z" fill="#8ED0F2"/>
+<path d="M81 52L89 45L87.5 56Z" fill="#8ED0F2"/>
+<circle cx="72" cy="71" r="21" fill="#D7F1FF"/>
+<ellipse cx="72" cy="81" rx="11" ry="8" fill="#FFFFFF"/>
+<ellipse cx="72" cy="76.5" rx="3.4" ry="2.4" fill="#5A98DC"/>
+<circle cx="65" cy="70" r="2.6" fill="#0D243C"/>
+<circle cx="79" cy="70" r="2.6" fill="#0D243C"/>
+<path d="M60 64.5L68 61.5" fill="none" stroke="#0D243C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 61.5L84 64.5" fill="none" stroke="#0D243C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67.5 86Q72 82 76.5 86" fill="none" stroke="#0D243C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 89Q73 98 92 89L93 96Q73 105 53 96Z" fill="#5A98DC"/>
+<rect x="78" y="95" width="9" height="17" rx="3" fill="#8DBBEB" transform="rotate(-12 82 95)"/>
+<ellipse cx="72" cy="51.5" rx="10" ry="4" fill="#FFFFFF"/>
+<path d="M51 38L52.5 46L58 42.5Z" fill="#FFFFFF"/>
+<path d="M93 38L91.5 46L86 42.5Z" fill="#FFFFFF"/>
+<path d="M59 98L61.2 106L63.4 98.6Z" fill="#FFFFFF"/>
+<path d="M66 100.5L68 107L70 100.8Z" fill="#FFFFFF"/>
+<path d="M57 101Q64 113 81 110" fill="none" stroke="#B6E3FA" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M91 101Q86 116 67 113" fill="none" stroke="#B6E3FA" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M40.00 56.00L42.70 50.92M41.67 52.85L41.39 51.27M41.67 52.85L43.14 52.20M40.00 56.00L45.75 55.80M43.56 55.88L44.80 54.84M43.56 55.88L44.87 56.82M40.00 56.00L43.05 60.88M41.89 59.02L43.40 59.57M41.89 59.02L41.72 60.62M40.00 56.00L37.30 61.08M38.33 59.15L38.61 60.73M38.33 59.15L36.86 59.80M40.00 56.00L34.25 56.20M36.44 56.12L35.20 57.16M36.44 56.12L35.13 55.18M40.00 56.00L36.95 51.12M38.11 52.98L36.60 52.43M38.11 52.98L38.28 51.38" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M128.00 66.00L129.25 60.98M128.78 62.89L128.19 61.56M128.78 62.89L129.92 61.99M128.00 66.00L132.97 64.57M131.08 65.12L131.94 63.94M131.08 65.12L132.43 65.66M128.00 66.00L131.72 69.59M130.31 68.23L131.75 68.38M130.31 68.23L130.51 69.66M128.00 66.00L126.75 71.02M127.22 69.11L127.81 70.44M127.22 69.11L126.08 70.01M128.00 66.00L123.03 67.43M124.92 66.88L124.06 68.06M124.92 66.88L123.57 66.34M128.00 66.00L124.28 62.41M125.69 63.77L124.25 63.62M125.69 63.77L125.49 62.34" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M126.00 114.00L127.78 110.01M127.10 111.52L126.81 110.34M127.10 111.52L128.18 110.95M126.00 114.00L130.35 113.54M128.69 113.72L129.57 112.87M128.69 113.72L129.73 114.37M126.00 114.00L128.57 117.54M127.59 116.19L128.77 116.53M127.59 116.19L127.55 117.41M126.00 114.00L124.22 117.99M124.90 116.48L125.19 117.66M124.90 116.48L123.82 117.05M126.00 114.00L121.65 114.46M123.31 114.28L122.43 115.13M123.31 114.28L122.27 113.63M126.00 114.00L123.43 110.46M124.41 111.81L123.23 111.47M124.41 111.81L124.45 110.59" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

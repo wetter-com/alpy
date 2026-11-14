@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+<defs><linearGradient id="disc" x1="45" y1="47" x2="115" y2="117" gradientUnits="userSpaceOnUse"><stop stop-color="#FCE7A0"/><stop offset="1" stop-color="#F5D25B"/></linearGradient><linearGradient id="ray" x1="12" y1="8" x2="148" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#F5D25B"/><stop offset="1" stop-color="#E4B828"/></linearGradient>
+<linearGradient id="snow" x1="80" y1="132" x2="80" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#DCEBFA"/><stop offset="1" stop-color="#B9D6F4"/></linearGradient></defs>
+<path d="M19.0 82.0L11.0 82.0M36.9 38.9L31.2 33.2M80.0 21.0L80.0 13.0M123.1 38.9L128.8 33.2M141.0 82.0L149.0 82.0" stroke="url(#ray)" stroke-width="5.2" stroke-linecap="round"/>
+<circle cx="80" cy="82" r="50" fill="url(#disc)"/>
+<ellipse cx="80" cy="141" rx="64" ry="8.5" fill="url(#snow)"/>
+<path d="M22 122L15.5 138.5H28.5Z" fill="#17406F"/><path d="M32 129L27.5 139.5H36.5Z" fill="#245A8C"/><ellipse cx="80" cy="139.5" rx="17" ry="2.6" fill="#B9D6F4"/>
+<g transform="translate(0 -6)">
+<ellipse cx="50" cy="98" rx="6.5" ry="15" fill="#17406F" transform="rotate(38 50 98)"/>
+<ellipse cx="110" cy="98" rx="6.5" ry="15" fill="#17406F" transform="rotate(-38 110 98)"/>
+<ellipse cx="70" cy="139" rx="8.5" ry="3.6" fill="#E4B828"/>
+<ellipse cx="90" cy="139" rx="8.5" ry="3.6" fill="#E4B828"/>
+<ellipse cx="80" cy="102" rx="27" ry="37" fill="#17406F"/>
+<ellipse cx="80" cy="119" rx="17" ry="19.5" fill="#FFFFFF"/>
+<circle cx="73" cy="93" r="9.5" fill="#FFFFFF"/>
+<circle cx="87" cy="93" r="9.5" fill="#FFFFFF"/>
+<ellipse cx="80" cy="100" rx="12" ry="7" fill="#FFFFFF"/>
+<path d="M69 93Q73 88 77 93" fill="none" stroke="#0D243C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83 93Q87 88 91 93" fill="none" stroke="#0D243C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 99Q80 96 85 99Q80 105 75 99Z" fill="#E4B828"/>
+<circle cx="65.5" cy="100" r="3" fill="#FFA59C" opacity=".6"/>
+<circle cx="94.5" cy="100" r="3" fill="#FFA59C" opacity=".6"/>
+<path d="M54 84C54 59 106 59 106 84Z" fill="#5A98DC"/>
+<rect x="52" y="77" width="56" height="9" rx="4.5" fill="#245A8C"/>
+<circle cx="80" cy="59" r="7" fill="#F5D25B"/>
+</g>
+
+</svg>

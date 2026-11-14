@@ -37,3 +37,12 @@ Offline or a server error after "Turn on my ski brief": the opt-in sheet stays o
 Morning note wording, everywhere (opt-in, this card, specs, D221): "Only if conditions change" ("score" alone is not understood by every user). The opt-in shows the note itself instead of a describing line (D220).
 
 Compose: the card is one `Card` with `when (briefState)`; the snackbar from the page `Scaffold`'s `SnackbarHost`. iOS: the same card; a short overlay above the tab bar for the confirmation.
+
+## Changed 4 Nov (D254)
+The card is `kit-brief-cta--compact` in every state (get, on, before 19:00, denied): spot 64, 12 between parts. The on state says the times in ONE body line, values as Title/Small in ink: "**19:00** every evening, **06:30** only if conditions change." (was a sentence "Where to ski tomorrow, for your stay in Kaltenbach." plus two schedule rows; the stay is no longer repeated here). Before 19:00: "First one tonight at **19:00**, then at **06:30** only if conditions change." The link "Open tomorrow's brief ›" and the snackbars are unchanged. Body uses `text-wrap: balance`.
+
+## Changed 4 Nov 2026 (D255)
+The times sentence ("19:00 every evening, 06:30 only if conditions change.") wraps to two lines at 360 dp next to the spot; accepted (one sentence, no extra element).
+
+## Changed 5 Nov 2026 (D268)
+Copy names both pushes (the 4 Nov change alert and the 06:30 update): "19:00 every evening, 06:30 and whenever conditions change." Before 19:00: "First one tonight at 19:00, then 06:30 and whenever conditions change."

@@ -1033,6 +1033,8 @@
 .kit-card--list .alpy-list-item > .alpy-icon:first-child { color: var(--alpy-title); }
 .kit-section-head__count { font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); font-variant-numeric: tabular-nums; color: var(--alpy-on-surface-secondary); }   /* counts are status ("10 open"): 9:1 on the page colour (was on-surface-variant 5.8:1, fix round 4) */
 .kit-lift-summary .kit-official__line { margin-top: 0; }
+/* Bold names in lift and piste lists (D254, 4 Nov): the name reads first, as the area rows (D234): Title/Medium in alpy-title */
+.kit-name-row .alpy-list-item__headline { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--alpy-title); }
 /* ---------- Lift controls (kit/lift-list.md, round 4, D203; round 5, D208): ONE row of library Filter chips in the existing .kit-filter-row (same height as before):
    Sort (kit-sort-chip: always shows the current sort, single-select menu), "Lift type" and "Sector" (dropdown chips, multi-select menus) ---------- */
 /* Sort chip (proposed DS addition, D208): the library Filter chip as a dropdown that always holds a value. A sort is always on, so it keeps the selected look
@@ -1319,3 +1321,943 @@
 .kit-brief-cta__spot > .kit-brief-cta__art { display: block; }
 .kit-brief-cta__spot > .kit-status-disc { position: absolute; right: var(--alpy-space-2); bottom: var(--alpy-space-0); width: var(--alpy-size-icon-sm); height: var(--alpy-size-icon-sm); box-shadow: 0 0 0 var(--alpy-stroke-control) var(--md-sys-color-surface-container-lowest); }
 .kit-brief-cta__spot > .kit-status-disc > .alpy-icon { --alpy-icon-size: var(--alpy-space-16); }
+
+/* ==========================================================================
+   ROW 4 · HOME TOMORROW, SKI BRIEF, SHARE, PLACE
+   (kit/home-bar.md, kit/top-pick-card.md, kit/map-tile.md, kit/official-warning.md, kit/share-sheet.md)
+   Proposed DS additions, 2 Nov 2026. Tokens only. Used on hometom, brief, share, place (+ review/row4-states.html, review/row4-kit.html).
+   ========================================================================== */
+/* Home top app bar (kit/home-bar.md): the stay as the library Text button M (leading pin, trailing drop-down arrow), its icon on the 16 page edge */
+.alpy-button.kit-place-button { margin-left: 0; padding: 0 var(--alpy-space-12); gap: var(--alpy-space-6); color: var(--alpy-title); }
+.alpy-button.kit-place-button > .alpy-icon:last-child { margin-left: calc(var(--alpy-space-4) * -1); color: var(--md-sys-color-on-surface-variant); }
+/* Day switch on Home (kit/home-bar.md): the Map tab's compact day pill (kit-map-control--compact, D168), in the page flow and stretched to the content width:
+   white pill, Elevation/1 on the page (2 over the map), two equal halves, selected = secondary; each half keeps a 48 dp target */
+.kit-map-control.kit-map-control--static { position: relative; z-index: auto; top: auto; left: auto; box-shadow: var(--alpy-elevation-1); }
+.kit-map-control.kit-map-control--fill { display: flex; width: 100%; }
+.kit-map-control--fill > .alpy-button-group { flex: 1 1 auto; display: flex; }
+.kit-map-control--fill .alpy-connected-button { position: relative; flex: 1 1 0; }
+.kit-map-control--fill .alpy-connected-button::after { content: ""; position: absolute; inset: calc(var(--alpy-space-8) * -1) 0; }
+.kit-map-control--fill .alpy-connected-button:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: var(--alpy-space-2); }
+/* Section rhythm on Home and in the brief: 12 inside a section (head to card), 24 between sections (proximity; same as the row 2 tab pages) */
+.kit-home-section { display: flex; flex-direction: column; gap: var(--alpy-space-12); }
+.kit-scroll > .kit-home-section, .kit-scroll > .kit-home-section + * { margin-top: var(--alpy-space-8); }
+/* The brief: no navigation bar; the Share action bar (kit-action-bar) is fixed at the bottom, so the scroll ends above it */
+.kit-scroll.kit-scroll--over-action { padding-bottom: calc(var(--alpy-size-container-m) + var(--alpy-space-32) + var(--alpy-space-40) + var(--alpy-space-24)); }
+/* D326 (7 Nov, kit/last-lift.md): Last lift home keeps the navigation bar (Home selected); its one action is pinned just above the bar, 12 above
+   and 20 below the 56 dp button (D330: a little more air above the bar; was 12). The scroll ends at the action row's top edge (Android: a Scaffold whose bottom bar is the action row over the
+   NavigationBar; the content area ends above it, with a 12 dp fading edge), so no content runs under the action or the bar.
+   #000 in a mask is alpha, not a colour. */
+.kit-action-bar.kit-action-bar--over-nav { bottom: calc(var(--alpy-size-navigation-bar) + var(--alpy-space-24)); padding: var(--alpy-space-12) var(--alpy-space-16) var(--alpy-space-20); background: none; }
+.kit-scroll.kit-scroll--over-action-nav {
+  bottom: calc(var(--alpy-size-navigation-bar) + var(--alpy-space-24) + var(--alpy-size-container-m) + var(--alpy-space-32));
+  padding-bottom: var(--alpy-space-12);   /* = the fading edge: at the end of the scroll the content stops where the fade begins */
+  mask-image: linear-gradient(to top, transparent 0, #000 var(--alpy-space-12));
+}
+
+/* Top pick card (kit/top-pick-card.md): the page card with the area name and the day score pill on the left, the library spot "plan ready" (a flag on the summit) on the right */
+.kit-pick__head { display: flex; align-items: center; gap: var(--alpy-space-12); }
+.kit-pick__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-8); }
+.kit-pick__name { margin: 0; font: var(--alpy-type-headline-small); letter-spacing: var(--alpy-tracking-headline-small); color: var(--alpy-title); }
+.kit-pick__sub { margin: calc(var(--alpy-space-6) * -1) 0 var(--alpy-space-2); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-pick__spot { flex: none; align-self: center; width: calc(var(--alpy-size-container-l) - var(--alpy-space-8)); height: auto; display: block; }
+/* Why (brief only): reasons in plain words, the quick-facts rows of area-tab.md (icon + bold value + words), after a hairline */
+.kit-pick__why { display: flex; flex-direction: column; gap: var(--alpy-space-12); padding-top: var(--alpy-space-16); margin-top: var(--alpy-space-4); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-pick__why .kit-facts__list { gap: var(--alpy-space-8); }
+.kit-pick__why .kit-facts__item > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); color: var(--md-sys-color-on-surface-variant); }
+.kit-pick__why .kit-facts__text { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.kit-pick__why .kit-facts__value { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+/* A data state banner inside a card spans the content width */
+.kit-card__body > .alpy-data-banner { margin: 0; }
+
+/* List of plain-word lines in a page card (brief: "Before you go"): the quick-facts rows, Body/Medium */
+.kit-facts--compact .kit-facts__list { gap: var(--alpy-space-12); }
+.kit-facts--compact .kit-facts__item > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); }
+.kit-facts--compact .kit-facts__text { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.kit-facts--compact .kit-facts__value { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+
+/* Map tile (kit/map-tile.md): two side by side at the end of Home, each opens the Map tab in one of its two modes (D194); a static snapshot of the mode on top (16:10), the mode icon + name and one line under it.
+   Same anatomy as the Live cam tile (webcam.md): white, Elevation/1, corner 16, the whole tile is one target */
+.kit-map-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--alpy-space-12); }
+.kit-map-tile {
+  --_state: transparent; position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  padding: 0; border: 0; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-1);
+  text-align: left; font: inherit; color: inherit; cursor: pointer;
+}
+.kit-map-tile::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; background: var(--_state); pointer-events: none; }
+.kit-map-tile:is(:hover, .is-hovered) { --_state: var(--alpy-state-hover-layer); box-shadow: var(--alpy-elevation-2); }
+.kit-map-tile:is(:active, .is-pressed) { --_state: var(--alpy-state-pressed-layer); }
+.kit-map-tile:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: var(--alpy-space-2); }
+.kit-map-tile:is(:disabled, .is-disabled) { cursor: default; box-shadow: none; background: var(--alpy-state-disabled-container); }
+.kit-map-tile:is(:disabled, .is-disabled) .kit-map-tile__media { opacity: .38; }
+.kit-map-tile__media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--kit-map-land); }
+/* Score map snapshot: the Map tab at half size (a 2x scene scaled to 0.5): basemap crop + the same score markers, map labels left out */
+.kit-map-tile__scene { position: absolute; left: 0; top: 0; width: 200%; height: 200%; transform: scale(.5); transform-origin: 0 0; pointer-events: none; }
+.kit-map-tile__scene .kit-map-labels text { display: none; }
+.kit-map-tile__scene .kit-score-marker { cursor: default; }
+/* Sun and shade snapshot: the Map tab's Sun and shade look as story 2 shows it (area-hero.svg, 390 x 560): full width, moved up so the media shows art y 150 to 394
+   (the peak with its sunny and its shaded face); translate % = 150 / 560 of the art's own height */
+.kit-map-tile__art { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; transform: translateY(-24%); }
+/* No sun tomorrow: the no-sun spot (D183) centred on the page colour, frameless (D177, D178) */
+.kit-map-tile__media.kit-map-tile__media--spot { display: flex; align-items: center; justify-content: center; background: var(--md-sys-color-background); }
+.kit-map-tile__spot { height: 88%; width: auto; display: block; }
+.kit-map-tile__caption { display: flex; flex-direction: column; gap: var(--alpy-space-2); padding: var(--alpy-space-8) var(--alpy-space-12) var(--alpy-space-12); min-width: 0; }
+.kit-map-tile__title { display: flex; align-items: center; gap: var(--alpy-space-6); font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--alpy-title); white-space: nowrap; }
+.kit-map-tile__title > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-xs); flex: none; }
+.kit-map-tile__line { font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); color: var(--alpy-on-surface-secondary); }
+
+/* Official weather warning (kit/official-warning.md): official data on white (outlined, no shadow, D173), the library warning icon (type + level) leads */
+.kit-warning { display: flex; align-items: flex-start; gap: var(--alpy-space-16); }
+.kit-warning__icon { flex: none; width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); display: block; }
+.kit-warning__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--alpy-space-4); }
+.kit-warning__title { margin: 0; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--md-sys-color-on-surface); }
+.kit-warning__when { margin: 0; font: var(--alpy-type-label-large); letter-spacing: var(--alpy-tracking-label-large); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kit-warning__body { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+/* Who issued it (QA Q14): Body/Small, no time inside the brief (D11) */
+.kit-warning__source { margin: var(--alpy-space-2) 0 0; font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); color: var(--alpy-on-surface-secondary); }
+/* Lean warning card (D258): the whole card opens the issuer page; chevron centred at the end; ONE where · when line */
+.kit-warning > .kit-row-chevron { align-self: center; flex: none; }
+.kit-warning-card .kit-warning { align-items: center; gap: var(--alpy-space-12); }
+.kit-warning-card .kit-warning__icon { width: var(--alpy-space-32); height: var(--alpy-space-32); }   /* QA: the where · when line fits one line with the day ("Today") */
+.kit-warning-card .kit-warning__when { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }   /* QA minor: the where · when line reads under the title, not as a second headline */
+.kit-warning + .kit-warning { padding-top: var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+/* No warning: one quiet line in place of the card (the section stays where it always is) */
+.kit-warning-none { margin: 0; display: flex; align-items: center; gap: var(--alpy-space-8); padding: 0 var(--alpy-space-4); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-warning-none > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); color: var(--md-sys-color-on-surface-variant); }
+
+/* Share sheet (kit/share-sheet.md): the form sheet (white, handle) with the picture that gets shared, then Share picture (Filled) and Copy link (Text) */
+.kit-share-preview { margin: var(--alpy-space-24) 0 0; }
+/* Share picture: the library Splash card (brand moment) drawn as a picture: hairline outline, no shadow on the white sheet (D219); not interactive */
+.alpy-card.alpy-card--splash.kit-share-card { box-shadow: none; border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); pointer-events: none; user-select: none; }
+.kit-share-card .kit-card__body { gap: var(--alpy-space-12); padding-bottom: var(--alpy-space-16); }
+.kit-share-card__brand { display: flex; align-items: center; gap: var(--alpy-space-8); font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); color: var(--md-sys-color-on-surface-variant); }
+.kit-share-card__also { margin: 0; font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); color: var(--alpy-on-surface-secondary); }
+/* Picture variant of the hour strip (hour-bars.md): 278 dp inside, so the legend takes its own line under the best chip (chip 146 + legend 140 do not fit in one row);
+   the lift bracket stays (it says why the Poor bars from 16 matter little). The spot is 64 so the name keeps its line */
+.kit-share-card .kit-hour-strip__head { flex-wrap: wrap; row-gap: var(--alpy-space-8); }
+.kit-share-card .kit-hour-legend { flex-wrap: nowrap; }
+.kit-pick__spot.kit-pick__spot--s { width: var(--alpy-space-64); }
+.kit-share-preview + .kit-form-sheet__actions { margin-top: var(--alpy-space-24); }
+
+/* Area rows in Home and the brief: the place name in Title/Medium like the names on other cards (D234) */
+.kit-area-row .alpy-list-item__headline { font: var(--alpy-type-title-medium); color: var(--alpy-title); }
+
+/* ==========================================================================
+   ROW 5 · HOME TODAY, LIVE, LAST LIFT HOME
+   (kit/status-card.md, kit/last-lift.md)
+   Proposed DS additions, 2 Nov 2026. Tokens only. Used on hometoday, live, lastlift (+ review/row5-states.html, review/row5-kit.html).
+   ========================================================================== */
+
+/* Status card (kit/status-card.md): one news item. Title row = disc + plain words (the brief-on title pattern, D229), one body line, a library spot 64 on the right.
+   On the page card (change, Alpy's forecast; closure since D237, no source line on healthy data). At most ONE action: a full-width Filled M (56 dp, gloves) */
+.kit-status-card .kit-card__body { gap: var(--alpy-space-16); padding-bottom: var(--alpy-space-16); }
+.kit-status-card .kit-card__body > .kit-card__row { margin-bottom: calc(var(--alpy-space-4) * -1); }
+.kit-status-card__top { display: flex; align-items: center; gap: var(--alpy-space-12); }
+.kit-status-card__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--alpy-space-4); }
+.kit-status-card__title { margin: 0; display: flex; align-items: flex-start; gap: var(--alpy-space-8); font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); color: var(--alpy-title); }
+.kit-status-card__title > .kit-status-disc { margin-top: var(--alpy-space-2); }
+.kit-status-card__body { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-status-card__art { flex: none; align-self: center; width: var(--alpy-space-64); height: auto; display: block; }
+.kit-status-card .alpy-button--filled { width: 100%; }
+
+/* Change delta: "In your brief" → "Now", each a label over the value (copy C); the old value is plain text (no fill, no outline: nothing that looks tappable, QA Q7), the new one a row pill; after a hairline */
+.kit-change__delta { display: flex; align-items: flex-end; gap: var(--alpy-space-12); padding-top: var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-change__step { display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-6); }
+.kit-change__when { font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); color: var(--md-sys-color-on-surface-variant); }
+.kit-change__arrow { --alpy-icon-size: var(--alpy-size-icon-sm); flex: none; margin-bottom: var(--alpy-space-6); color: var(--md-sys-color-on-surface-variant); }
+.kit-day-score.kit-day-score--was { --_c: transparent; --_on: var(--alpy-on-surface-secondary); padding: 0; }
+/* No change overnight: the quiet line stands in the card's place, aligned to the page edge like the section heads */
+.kit-no-change { min-height: var(--alpy-space-24); }
+
+/* Under a section's card: one Freshness line for the whole list (source and age of the lift counts) */
+.kit-section-foot { display: flex; padding: 0 var(--alpy-space-4); margin-top: calc(var(--alpy-space-4) * -1); }
+/* Brief pending, straight on the page (Home after the last lift: "Your ski brief comes at 19:00"); the quiet-line look of kit-could-change, named for what it is (QA) */
+.kit-could-change.kit-could-change--pending { padding: 0 var(--alpy-space-4); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.kit-could-change.kit-could-change--pending > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); }
+
+/* ---------- Polish 3 Nov (D238) + fix round 3 Nov (row5-rework-qa.md): closure card, lift timer, last lift card, countdown. Polish in before_row5_fix2/kit.css, rework (D237) in before_row5_polish/kit.css, the 2 Nov parts in before_row5_rework/kit.css ---------- */
+/* Closed mark glyph: the Material block sign in the Alpy line style (session icon, assets/icon-block.svg; moves to the library at the finish step) */
+.alpy-icon.kit-icon--block { -webkit-mask: url("assets/icon-block.svg") center / contain no-repeat; mask: url("assets/icon-block.svg") center / contain no-repeat; }
+/* Status disc, error (row 5, D238): closed and "head down now"; red fill, white glyph (5.6:1) */
+.kit-status-disc.kit-status-disc--error { background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); }
+
+/* Closure card (kit/status-card.md, closure; fix round 3 Nov): serious at a glance. Page card on white, red as the accent.
+   A context row across the top (the area), then the head: a 40 dp red mark top-aligned with a red Title/Large title (wraps to 2 lines, the mark stays on the first) + one "why · since" line.
+   Several closures = a small table across the full card width: the lift over why (left), when it closed over "closed" (right, the ride rows' time column).
+   A caution Freshness line only when not live, LAST and left (above the action, as on every row 5 card). ONE Filled M */
+.kit-closure .kit-card__body { gap: var(--alpy-space-16); padding-bottom: var(--alpy-space-16); }
+.kit-closure .kit-card__body > .kit-card__row { margin-bottom: calc(var(--alpy-space-4) * -1); }
+.kit-closure__head { display: flex; align-items: flex-start; gap: var(--alpy-space-12); }
+.kit-closure__mark { flex: none; width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); border-radius: var(--md-sys-shape-corner-full); display: grid; place-items: center; background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); }
+.kit-closure__mark > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-fab-m); }
+/* min height = the mark: a title alone centres on the mark; a title with its line or a 2-line title starts at the mark's top */
+.kit-closure__text { flex: 1 1 auto; min-width: 0; min-height: var(--alpy-size-container-s); display: flex; flex-direction: column; justify-content: center; gap: var(--alpy-space-2); }
+.kit-closure__title { margin: 0; font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); color: var(--alpy-error-text); }
+.kit-closure__body { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); font-variant-numeric: tabular-nums; }
+.kit-closure .alpy-button--filled { width: 100%; }
+.kit-closure > .kit-card__body > .alpy-freshness { align-self: flex-start; margin-top: calc(var(--alpy-space-4) * -1); }
+/* Several closures (D238, V4): library two-line list items, not interactive, full card width, a hairline above each: name (Title/Medium) over the reason (Body/Medium);
+   trailing the time it closed over "closed" (kit-ride-time, the same column as the ride rows on lastlift), so the rows scan as a table */
+.kit-closure__items { display: flex; flex-direction: column; margin: calc(var(--alpy-space-4) * -1) 0 0; padding: 0; list-style: none; }
+.alpy-list-item.kit-closure__item { min-height: var(--alpy-size-list-item-two-line); padding: var(--alpy-space-12) 0; gap: var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.alpy-list-item.kit-closure__item::after { display: none; }
+.kit-closure__item .alpy-list-item__text { gap: var(--alpy-space-2); }
+.kit-closure__item .alpy-list-item__headline { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--md-sys-color-on-surface); }
+.kit-closure__item .alpy-list-item__supporting { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+/* More than 3 closures: "And 2 more" as the last line of the table (the title keeps the total) */
+.kit-closure__more { margin: 0; padding-top: var(--alpy-space-12); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-closure__items + .alpy-button, .kit-closure__items + .alpy-freshness { margin-top: calc(var(--alpy-space-4) * -1); }
+/* Lift reopened: the calm counterpart, same structure: green mark with check, green title, no action */
+.kit-closure--reopened .kit-closure__mark { background: var(--alpy-success); color: var(--alpy-on-success); }
+.kit-closure--reopened .kit-closure__title { color: var(--alpy-on-success-container); }
+
+/* Lift timer (kit/last-lift.md, D239: the IA ring, reference/ia-timer-ring.png): a full circle = today's lift day (first lift up to your last lift);
+   the deep blue arc = the time LEFT, from 12 o'clock clockwise (never drawn shorter than 12 degrees). Geometry in the SVG (viewBox 100, r 45, stroke 8, pathLength 360).
+   Centre = ONE compact bold value ("3:20", under an hour "24", Data/Medium) over ONE small line ("h left" / "min left", Label/Medium), optically centred.
+   S 112 (Home card), L 136 (lastlift). Under 30 min the arc, the value AND its line turn RED together (D238, D239) */
+.kit-lift-timer { --_s: calc(var(--alpy-size-container-l) + var(--alpy-space-16)); position: relative; flex: none; width: var(--_s); height: var(--_s); }
+.kit-lift-timer--l { --_s: var(--alpy-size-container-xl); }
+.kit-lift-timer > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.kit-lift-timer__track { fill: none; stroke: var(--md-sys-color-secondary-container); }
+.kit-lift-timer__left { fill: none; stroke: var(--alpy-title); stroke-linecap: round; }
+/* the value's line box carries leading above the digits; 2 at the bottom lifts the pair onto the optical centre (digits + x-height line) */
+.kit-lift-timer__centre { position: absolute; inset: 0; margin: 0; padding-bottom: var(--alpy-space-2); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.kit-lift-timer__value { font: var(--alpy-type-data-medium); letter-spacing: var(--alpy-tracking-data-medium); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--alpy-title); }
+.kit-lift-timer__unit { font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); white-space: nowrap; color: var(--md-sys-color-on-surface-variant); }   /* QA final V2: same grey as "Your last lift" */
+.kit-lift-timer--l .kit-lift-timer__value { font: var(--alpy-type-headline-large); letter-spacing: var(--alpy-tracking-headline-large); font-variant-numeric: tabular-nums; }
+.kit-lift-timer--soon .kit-lift-timer__left { stroke: var(--md-sys-color-error); }
+.kit-lift-timer--soon .kit-lift-timer__value, .kit-lift-timer--soon .kit-lift-timer__unit { color: var(--alpy-error-text); }
+
+/* Last lift card (Home, live): page card + link card (the whole card is one target, gloves); head as the official cards.
+   Main row (D239): the deadline first and biggest on the left ("Your last lift" over Data/Large 16:00), the lift timer S on the right supports it;
+   then who to catch, full width after a hairline (never squeezed beside the ring). Under 30 min that line gets the red disc; the words stay in ink */
+.kit-lastlift .kit-card__body { gap: var(--alpy-space-12); }
+.kit-lastlift .kit-link-card__head > .alpy-icon:last-child { margin-left: auto; }
+.kit-lastlift__main { display: flex; align-items: center; gap: var(--alpy-space-16); }
+.kit-lastlift__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--alpy-space-2); }
+.kit-lastlift__label { margin: 0; font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); color: var(--md-sys-color-on-surface-variant); }
+.kit-lastlift__value { margin: 0; font: var(--alpy-type-data-large); letter-spacing: var(--alpy-tracking-data-large); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kit-lastlift__line { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-lastlift__route { margin: 0; padding-top: var(--alpy-space-12); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); display: flex; align-items: flex-start; gap: var(--alpy-space-8); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); }
+.kit-lastlift__route b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+/* Under 30 min (D239): the route line IS the answer, with the red error disc; the words stay in ink (red only on the icon) */
+.kit-lastlift__route > .kit-status-disc { margin-top: calc(var(--alpy-space-2) * -1); }
+/* After the last ride: no big past time (QA Q17); the line is the answer, Title/Medium */
+.kit-lastlift__line.kit-lastlift__line--answer { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--md-sys-color-on-surface); }
+.kit-lastlift > .kit-card__body > .alpy-freshness { align-self: flex-start; }
+
+/* Countdown card (lastlift): context row, the Home card's main row larger (16:00 first and biggest, the lift timer L beside it, D239), then (after a hairline) ONE answer, left-aligned like every card text (V7: the list below names the rest) */
+.kit-countdown .kit-card__body { gap: var(--alpy-space-16); padding-top: var(--alpy-space-16); }
+.kit-countdown__main { padding: 0; }
+.kit-countdown .kit-card__body > .kit-card__row { margin-bottom: calc(var(--alpy-space-4) * -1); }   /* QA final V1: context row close to the hero */
+.kit-countdown__text { display: flex; flex-direction: column; gap: var(--alpy-space-8); padding-top: var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-countdown__line { margin: 0; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--md-sys-color-on-surface); }
+.kit-countdown__text > .alpy-freshness { align-self: flex-start; }
+/* The answer with a red mark (under 30 min, a lift down closed, D239): the red error disc + Title/Medium words in INK; an instruction under them hangs in the words' column, Body/Large in ink. Red only on the icon */
+.kit-lastlift__urgent { margin: 0; display: flex; align-items: flex-start; gap: var(--alpy-space-8); font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--md-sys-color-on-surface); }
+.kit-lastlift__words { display: flex; flex-direction: column; gap: var(--alpy-space-4); min-width: 0; }
+.kit-lastlift__do { font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); color: var(--md-sys-color-on-surface); }
+
+/* Ride rows (lastlift): library two-line List items, not interactive; trailing the last ride time over what it is. Supporting copy is written to fit one line beside the widest trailing part (V6) */
+.kit-ride-row > .alpy-icon:first-child { color: var(--alpy-title); }
+.kit-ride-time { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
+.kit-ride-time__value { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kit-ride-time__note { font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--alpy-on-surface-secondary); }
+
+/* 3D map lift sheet opened from Last lift home (review cell, QA Q3): one line naming the next lift down, under the hero time */
+.kit-map3d-next { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+
+/* ==========================================================================
+   ROW 6 · HOME, OTHER STATES
+   (kit/trip-countdown.md, kit/snow-news.md, kit/week-timeline.md, kit/day-sheet.md, kit/rest-day.md)
+   Proposed DS additions, 3 Nov 2026. Tokens only. Used on homeoff, homebefore, daysheet, restday (+ review/row6-main.html).
+   ========================================================================== */
+
+/* Trip countdown (kit/trip-countdown.md): the library Splash card (brand moment, the brief's spot). The number is the hero:
+   Display/Large in the title ink, "days to go" Title/Large on its baseline; works for 1 to 99 days (no per-day marks, D116).
+   Then the date, the first brief after a hairline, the card's one link (Edit ski days) */
+.kit-trip .kit-card__body { gap: var(--alpy-space-12); }
+.kit-trip__top { display: flex; align-items: center; gap: var(--alpy-space-12); }
+.kit-trip__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--alpy-space-4); }
+.kit-trip__count { margin: 0; display: flex; align-items: baseline; gap: var(--alpy-space-8); color: var(--alpy-title); }
+.kit-trip__number { font: var(--alpy-type-display-large); letter-spacing: var(--alpy-tracking-display-large); font-variant-numeric: tabular-nums; }
+.kit-trip__words { font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); white-space: nowrap; }
+.kit-trip__date { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-trip__date b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); }
+.kit-trip__art { flex: none; width: calc(var(--alpy-size-container-l) - var(--alpy-space-8)); height: auto; display: block; }
+.kit-trip__brief { margin: var(--alpy-space-4) 0 0; padding-top: var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); display: flex; align-items: center; gap: var(--alpy-space-8); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); }
+.kit-trip__brief > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); flex: none; color: var(--alpy-title); }
+.kit-trip__brief b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.kit-trip .kit-button--edge { margin-top: calc(var(--alpy-space-4) * -1); }
+
+/* Snow news (kit/snow-news.md): page card, official resort data (source line in the head row). Title, then the new snow per area as
+   equal stat columns (value Data/Medium + unit Title/Small over the area name), a hairline between, the fresh-snow spot on the right.
+   Official values in ink, as .kit-official__value (Pistes card); Alpy forecast values are alpy-title blue (QA V4, 4 Nov) */
+.kit-snow__title { margin: calc(var(--alpy-space-4) * -1) 0 0; font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); color: var(--alpy-title); }
+.kit-snow__body { display: flex; align-items: center; gap: var(--alpy-space-12); }
+.kit-snow__stats { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.kit-snow__stats > [role="listitem"] { min-width: 0; padding: 0 var(--alpy-space-16); }
+.kit-snow__stats > [role="listitem"]:first-child { padding-left: 0; }
+.kit-snow__stats > [role="listitem"] + [role="listitem"] { border-left: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-snow__stat { display: flex; flex-direction: column; gap: var(--alpy-space-2); }
+.kit-snow__value { display: flex; align-items: baseline; gap: var(--alpy-space-4); color: var(--md-sys-color-on-surface); }
+.kit-snow__num { font: var(--alpy-type-data-medium); letter-spacing: var(--alpy-tracking-data-medium); font-variant-numeric: tabular-nums; }
+.kit-snow__unit { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.kit-snow__area { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kit-snow__art { flex: none; width: var(--alpy-space-64); height: auto; display: block; }
+
+/* Week timeline (kit/week-timeline.md, D123): one borderless white card; library two-line List items without dividers; the leading slot is a
+   date badge (48 x 52, corner 12) and a 2 dp line joins the badges (drawn by the badge itself, so the row's state layer stays free).
+   Line and badge border in the outline role (the M3 boundary role, visible on white; QA V2, 4 Nov).
+   Badge: outlined white (a day), dark (the first ski day: the goal). Trailing: a flat weather icon 32, then the chevron */
+.kit-week__list { display: flex; flex-direction: column; padding: var(--alpy-space-4) 0; }
+.alpy-list-item.kit-week__row::after { display: none; }
+.kit-date-badge {
+  --_h: calc(var(--alpy-space-48) + var(--alpy-space-4)); --_line: calc((var(--alpy-size-list-item-two-line) - var(--_h)) / 2);
+  position: relative; flex: none; box-sizing: border-box; width: var(--alpy-size-touch-target); height: var(--_h);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  border-radius: var(--md-sys-shape-corner-medium); border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface);
+}
+.kit-date-badge::before, .kit-date-badge::after { content: ""; position: absolute; left: 50%; width: var(--alpy-space-2); height: var(--_line); margin-left: calc(var(--alpy-space-2) / -2); background: var(--md-sys-color-outline); }
+/* offsets from the border edge (the pseudo-elements are placed from the padding box), so the stubs meet: one continuous line (QA V2) */
+.kit-date-badge::before { bottom: calc(100% + var(--alpy-stroke-hairline)); }
+.kit-date-badge::after { top: calc(100% + var(--alpy-stroke-hairline)); }
+.kit-week__row:first-child .kit-date-badge::before, .kit-week__row:last-child .kit-date-badge::after { display: none; }
+.kit-date-badge__day { font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--md-sys-color-on-surface-variant); }
+.kit-date-badge__date { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); font-variant-numeric: tabular-nums; }
+.kit-date-badge--first { border-color: var(--alpy-title); background: var(--alpy-title); color: var(--md-sys-color-on-primary); }
+.kit-date-badge--first .kit-date-badge__day { color: var(--md-sys-color-on-primary); }
+.kit-week__row .alpy-list-item__headline { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--alpy-title); }
+.kit-week__wx { flex: none; width: var(--alpy-size-icon-lg); height: var(--alpy-size-icon-lg); display: block; }
+/* A row without a chevron keeps the trailing column (the chevron's footprint in kit-row--drill) */
+.kit-week__gap { flex: none; width: var(--alpy-size-icon); margin-left: calc(var(--alpy-space-8) * -1); margin-right: calc(var(--alpy-space-4) * -1); }
+.kit-week__note { padding: 0 var(--alpy-space-4); margin-top: calc(var(--alpy-space-4) * -1); }
+
+/* Day sheet (kit/day-sheet.md): the form sheet on white (D214, D219). Context row + Freshness, title + weather icon 56, three stats in one shape
+   (equal columns, hairlines between, no fills), a could-change line in plain words, one Filled M.
+   Values are Alpy's forecast: alpy-title blue (QA V4); single values, so proportional figures (no gap after the minus, QA V3) */
+.kit-day-sheet__row { margin-top: var(--alpy-space-4); }
+.kit-day-sheet__header { margin-top: var(--alpy-space-8); }
+.kit-day-sheet__wx { flex: none; width: var(--alpy-size-container-m); height: var(--alpy-size-container-m); display: block; }
+.kit-day-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--alpy-space-16); padding: var(--alpy-space-16) 0; border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); border-bottom: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-day-stat { min-width: 0; display: flex; flex-direction: column; gap: var(--alpy-space-4); padding: 0 var(--alpy-space-16); }
+.kit-day-stat:first-child { padding-left: 0; }
+.kit-day-stat + .kit-day-stat { border-left: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-day-stat__head { display: flex; align-items: center; gap: var(--alpy-space-4); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+.kit-day-stat__head > .alpy-icon { --alpy-icon-size: var(--alpy-space-16); }
+.kit-day-stat__value { display: flex; align-items: baseline; gap: var(--alpy-space-4); font: var(--alpy-type-data-medium); letter-spacing: var(--alpy-tracking-data-medium); font-variant-numeric: proportional-nums; color: var(--alpy-title); white-space: nowrap; }
+.kit-day-stat__value .kit-num__minus { margin-right: calc(var(--alpy-space-2) * -1); }   /* the minus glyph's own side bearings: pulled 2 to the digit (QA V3) */
+.kit-day-stat__unit { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.kit-day-sheet__note { margin: var(--alpy-space-16) 0 0; display: flex; align-items: flex-start; gap: var(--alpy-space-8); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-day-sheet__note > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); flex: none; color: var(--md-sys-color-on-surface-variant); }
+.kit-day-sheet .kit-form-sheet__actions { margin-top: var(--alpy-space-24); }
+
+/* Rest day card (kit/rest-day.md): the status card (row 5) without a status disc: nothing is wrong. Title, one line with the next ski day bold, the quiet evening spot, one Text link */
+.kit-rest .kit-card__body { gap: var(--alpy-space-8); padding-bottom: var(--alpy-space-8); }
+.kit-rest__when { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); }
+
+/* Trip countdown without the brief line (the day before: the top pick card under it says when the brief comes, QA Q5): the link sits under the date */
+.kit-trip--nobrief .kit-button--edge { margin-top: 0; }
+/* Row 6 states (4 Nov 2026). Trip countdown, the day before the first ski day: the sentence takes the number's place (Headline/Small, title ink, 2 lines next to the spot) */
+.kit-trip__count--tomorrow { display: block; font: var(--alpy-type-headline-small); letter-spacing: var(--alpy-tracking-headline-small); text-wrap: balance; }
+/* Day sheet, low confidence (could change, stronger): the note in ink, its first words bold, the help icon in the caution colour (icon only, D239) */
+.kit-day-sheet__note--strong { color: var(--md-sys-color-on-surface); }
+.kit-day-sheet__note--strong b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.kit-day-sheet__note--strong > .alpy-icon { color: var(--alpy-caution); }
+/* Day sheet, too early to tell: no stats, the note sits under the title (the header's 12 rhythm), in ink */
+.kit-day-sheet--early .kit-day-sheet__note { margin-top: var(--alpy-space-12); color: var(--md-sys-color-on-surface); }
+/* Day sheet, a caution Freshness that does not fit the head row: its own line, last above the action (row 5 V5) */
+.kit-day-sheet__fresh { margin: var(--alpy-space-12) 0 0; display: flex; }
+/* Day sheet in a gallery (kit.html, review/row6-kit.html): in the page flow, no gesture bar below, so 24 bottom padding */
+.alpy-bottom-sheet.kit-form-sheet.kit-day-sheet--static { position: relative; z-index: auto; padding-bottom: var(--alpy-space-24); border-radius: var(--md-sys-shape-corner-extra-large); }
+
+/* ==========================================================================
+   ROW 7 · RESORT TAB (B2a), PROFILE (SNOW RUSH), SETTINGS
+   (kit/resort-list.md, kit/game-profile.md, kit/nav-avatar.md, kit/settings-list.md, kit/privacy-sheet.md)
+   Proposed DS additions, 4 Nov 2026 (D246); Resort = B2a, final (D273); Profile = the game Profile (D257, D259, D266, D271, D272); Settings (D268).
+   Finish 5 Nov: reorganised into the parts in use (first) and one HISTORY sub-block at the end (retired parts kept only so the review history files render).
+   Tokens only. Used on resorts, profile, settings (+ review/row7-main.html, row7-states.html, row7-kit.html, kit.html #row7). Backup: before_row7_finish/kit.css
+   ========================================================================== */
+/* Tab top app bar with a title and no Back (Resort "Ski areas", Profile): the title on the 20 edge of the section heads (row padding 4 + 16; fix round M14) */
+.kit-top-app-bar--tab .alpy-top-app-bar__titles { padding-left: var(--alpy-space-16); }
+/* Quiet icon button (D114: the settings gear small and light): library standard icon button, icon in on-surface-variant */
+.alpy-icon-button.kit-icon-button--quiet { color: var(--md-sys-color-on-surface-variant); }
+/* Card foot: a Freshness line inside a list card, under the last row (as the source line at the bottom of the Lifts and Pistes cards on page) */
+.kit-card__foot { display: flex; padding: var(--alpy-space-4) var(--alpy-space-16) var(--alpy-space-16); }
+/* REVIEW ONLY marker in full-length renders: rows left out (never a UI element) */
+.kit-review-skip { display: flex; align-items: center; justify-content: center; height: var(--alpy-space-40); margin: 0 var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) dashed var(--md-sys-color-outline); border-bottom: var(--alpy-stroke-hairline) dashed var(--md-sys-color-outline); font: var(--alpy-type-label-small); color: var(--md-sys-color-on-surface-variant); }
+
+/* Settings rows: library List items (icon, two lines, Switch or chevron) */
+.kit-settings-row .alpy-list-item__supporting { white-space: normal; }
+/* Pushed page without a navigation bar: the scroll ends 24 above the gesture inset */
+.kit-scroll.kit-scroll--page { padding-bottom: calc(var(--alpy-space-24) + var(--alpy-space-24)); }
+/* Focus inside a list card: the ring sits inside the row, because the card clips anything outside it */
+:is(.kit-area-row, .kit-settings-row):is(:focus-visible, .is-focused) { outline-offset: calc(var(--alpy-stroke-focus) * -1); }
+/* No areas of your own yet: the quiet line (kit-could-change--pending look) under "Your areas", the heart in the favourite colour; not interactive */
+.kit-could-change.kit-hint--fav > .alpy-icon { color: var(--kit-favourite); }
+/* Search with no match: the library Empty state on the page, a little air under the search bar */
+.kit-empty-state--page.kit-empty-state--search { margin-top: var(--alpy-space-8); }
+/* Settings: an unavailable row (notifications blocked, Morning change without the brief) greys its leading icon with its text (library disabled) */
+.kit-card--list .alpy-list-item.kit-settings-row.is-disabled > .alpy-icon:first-child { color: var(--alpy-state-disabled-content); }
+.kit-settings-row.is-disabled { cursor: default; }
+/* Status card in Settings (notifications blocked): the row 5 status card without a spot; title and line, then the one action */
+.kit-status-card--settings .kit-card__body { gap: var(--alpy-space-16); }
+/* Search typed on the page (Resort tab): the library focus ring drawn INSIDE the bar, because the fixed top app bar covers anything above it (the bar sits right under it) */
+.alpy-search-bar.kit-search--page.is-focused { outline-offset: calc(var(--alpy-stroke-focus) * -1); }
+/* "No forecast yet" is status: 7:1 (9.9:1 on white) in the section-count type, as the Lifts counts (fix round 4 there), not the library's Label/Small on-surface-variant (6.3:1) */
+.alpy-list-item__trailing-text.kit-area-row__noscore { font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); color: var(--alpy-on-surface-secondary); }
+
+/* Area preview image (4 Nov part 2): the library leading image (.alpy-list-item__image, corner small); B2a sizes it to 40 below. PLACEHOLDER photos until Erfan sources them */
+.alpy-list-item__image.kit-area-row__image { width: var(--alpy-space-48); height: var(--alpy-space-48); }
+.kit-area-row__image > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); }   /* no photo yet: the one neutral glyph (D170) in the library image slot */
+/* Placeholder crop: the snowy ridge of the view stand-in (webcam-2), a second calm mountain picture next to the row 1 crops (the real previews replace every stand-in) */
+.kit-area-row__image.kit-area-row__image--ridge { object-view-box: inset(46% 0% 10% 71%); }
+/* Placeholder crop (final QA V4): the snowy slope and chalets of the valley stand-in (webcam-3), Kitzbühel's own stand-in so no two neighbours or search results repeat a photo */
+.kit-area-row__image.kit-area-row__image--village { object-view-box: inset(3% 66% 62% 11%); }
+/* Settings: the line that says WHY a row is unavailable stays readable (M7, D218): only headline, icon and switch take the disabled look */
+.alpy-list-item.kit-settings-row.is-disabled .alpy-list-item__supporting.kit-settings-row__why { color: var(--alpy-on-surface-secondary); }
+/* Privacy choices opened from Settings (kit/privacy-sheet.md, Q6): the form sheet with the handle (scrim, drag and Back close it); title, body and the
+   split Filled pair of the approved privacy sheet; one line with the current choice above the actions */
+.kit-privacy-sheet--settings .kit-story-sheet__body { margin-top: var(--alpy-space-12); }
+.kit-privacy-sheet--settings .kit-privacy-sheet__now { margin-top: var(--alpy-space-16); padding: 0; }
+
+/* ---------- Row 7 game Profile (4 Nov, D257, D259: Profile = the bridge into Snow Rush). kit/game-profile.md. Additions only, tokens only; the season hero and
+   moment rules moved to the HISTORY sub-block at the end of this block (5 Nov finish). Backup in before_row7_game/kit.css ---------- */
+/* Game hero (kit-game-hero): the library Splash card. The avatar centred and big (144: the last played animal, its streak mood drawn in the art; PLACEHOLDER art),
+   the name row (name · animal in Title/Large + Change, a Text button on the right edge), then the screen's one Filled M (full width, as the brief card's action) */
+.kit-game-hero .kit-card__body { gap: var(--alpy-space-4); padding-bottom: var(--alpy-space-16); }
+.kit-game-hero__art { display: block; align-self: center; width: var(--alpy-size-card-media); height: auto; margin-top: calc(var(--alpy-space-4) * -1); }
+.kit-game-hero__row { display: flex; align-items: center; justify-content: space-between; gap: var(--alpy-space-8); min-height: var(--alpy-size-touch-target); }
+.kit-game-hero__name { margin: 0; min-width: 0; font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); color: var(--alpy-title); }
+.kit-game-hero__row > .alpy-button--text { flex: none; margin-right: calc(var(--alpy-space-12) * -1); padding: 0 var(--alpy-space-12); }
+.kit-game-hero .alpy-button--filled { width: 100%; margin-top: var(--alpy-space-8); }
+
+/* Streak (kit-streak): a page card. The count as the trip countdown (Display/Large number + Title/Large words, title ink); first visit: a Headline/Small sentence.
+   ONE line that explains the mood (the mood bold), the week at a glance, then the skip after a hairline (icon + one line, as the trip countdown's brief line) */
+.kit-streak .kit-card__body { gap: var(--alpy-space-16); padding-bottom: var(--alpy-space-16); }
+.kit-streak__text { display: flex; flex-direction: column; gap: var(--alpy-space-4); }
+.kit-streak__count { margin: 0; display: flex; align-items: baseline; gap: var(--alpy-space-8); color: var(--alpy-title); }
+.kit-streak__number { font: var(--alpy-type-display-large); letter-spacing: var(--alpy-tracking-display-large); font-variant-numeric: tabular-nums; }
+.kit-streak__words { font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); white-space: nowrap; }
+.kit-streak__title { margin: 0; font: var(--alpy-type-headline-small); letter-spacing: var(--alpy-tracking-headline-small); color: var(--alpy-title); }
+.kit-streak__line { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-streak__line b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); }
+.kit-streak__skip { margin: 0; padding-top: var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); display: flex; align-items: center; gap: var(--alpy-space-8); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); }
+.kit-streak__skip > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); flex: none; color: var(--alpy-title); }
+.kit-streak__skip b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+
+/* Week at a glance (kit-streak-week): seven equal columns, Monday to Sunday; a letter (Label/Small) over a 28 mark. Played = title-ink disc + check (on-primary);
+   covered by the skip = secondary-container disc + ticket (title ink); missed = outline ring + close; to come = outline ring; today = the warm halo of the season trail
+   (tertiary-container, 4) and its letter bold in the title ink, with a stronger ring while not played. Status never by colour alone: every past day carries a glyph */
+.kit-streak-week { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.kit-streak-week__day { display: flex; flex-direction: column; align-items: center; gap: var(--alpy-space-6); }
+.kit-streak-week__label { font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--md-sys-color-on-surface-variant); }
+.kit-streak-week__day.is-today .kit-streak-week__label { font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); color: var(--alpy-title); }
+.kit-streak-week__mark { box-sizing: border-box; display: grid; place-items: center; width: calc(var(--alpy-space-24) + var(--alpy-space-4)); height: calc(var(--alpy-space-24) + var(--alpy-space-4)); border-radius: var(--md-sys-shape-corner-full); border: var(--alpy-stroke-indicator) solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); }
+.kit-streak-week__mark > .alpy-icon { --alpy-icon-size: var(--alpy-space-16); }
+.kit-streak-week__day.is-played .kit-streak-week__mark { background: var(--alpy-title); border-color: var(--alpy-title); color: var(--md-sys-color-on-primary); }
+.kit-streak-week__day.is-skip .kit-streak-week__mark { background: var(--md-sys-color-secondary-container); border-color: var(--md-sys-color-secondary-container); color: var(--alpy-title); }
+.kit-streak-week__day.is-today .kit-streak-week__mark { box-shadow: 0 0 0 var(--alpy-space-4) var(--md-sys-color-tertiary-container); }
+.kit-streak-week__day.is-today:not(.is-played) .kit-streak-week__mark { border-color: var(--md-sys-color-outline); }
+
+/* Snow Rush stats (kit-game-stats): two equal columns with a hairline between (the snow news stats shape): value Data/Medium + unit Title/Small (ink: game data,
+   not forecast) over what it is (Body/Medium); an inset divider under them, then the library rows into the game (kit-game-row: value Title/Small on-surface + chevron) */
+.kit-game-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: var(--alpy-space-16); padding: var(--alpy-space-16) var(--alpy-space-16) var(--alpy-space-16) 0; border-bottom: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-game-stats__item { display: flex; flex-direction: column; gap: var(--alpy-space-2); min-width: 0; }
+.kit-game-stats__item + .kit-game-stats__item { padding-left: var(--alpy-space-16); border-left: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-game-stats__value { display: flex; align-items: baseline; gap: var(--alpy-space-4); color: var(--md-sys-color-on-surface); }
+.kit-game-stats__num { font: var(--alpy-type-data-medium); letter-spacing: var(--alpy-tracking-data-medium); font-variant-numeric: tabular-nums; }
+.kit-game-stats__unit { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.kit-game-stats__label { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kit-game-row .alpy-list-item__headline { font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); color: var(--md-sys-color-on-surface); }
+.kit-game-row__value { flex: none; font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+
+/* ---------- Row 7 game moods + nav avatar (4 Nov, D266). kit/game-profile.md (moods), kit/nav-avatar.md. Additions only, inside the row 7 blocks.
+   Backup in before_row7_moods/kit.css ---------- */
+/* Mood colours, read by colour of the character AND its background (D266, D267, D271): HAPPY = streak met today (the library sun behind it, D271: disc sun-200 to
+   sun-300 = --alpy-sun, short round-capped rays sun-300 to sun-400 in the hero art; the nav disc sun-300 with five short sun-400 rays, D272),
+   NEUTRAL = still time today (calm slate), FROZEN = streak broken (ice). The art (assets/char-placeholder-<n>-<mode>.svg, char-nav-<n>-<mode>.svg) carries the
+   same values inside the SVGs. All three map to primitives (the yellow-green of D266 and its raw values are gone, D267). */
+:root {
+  --kit-mood-happy: var(--alpy-prim-sun-300);        /* the library sun yellow (--alpy-sun, D271): hero disc (bottom right) and nav disc */
+  --kit-mood-happy-soft: var(--alpy-prim-sun-100);   /* the hero card's top-left glow (unchanged: calm, the sun itself carries the yellow) */
+  --kit-mood-neutral: var(--alpy-prim-slate-200);    /* nav disc */
+  --kit-mood-neutral-soft: var(--alpy-prim-slate-100);
+  --kit-mood-frozen: var(--alpy-prim-ice-300);       /* nav disc; hero disc ice-300 to blue-400 */
+  --kit-mood-frozen-soft: var(--alpy-prim-ice-100);
+  --kit-mood-frozen-glow: var(--alpy-prim-ice-200);  /* the frozen hero card's bottom-right glow (final QA M12: a kit token, no primitive in a rule) */
+}
+[data-theme="dark"] {                                /* draft: the glows go to night tones; the art keeps its light colours (as the spots) */
+  --kit-mood-happy-soft: var(--alpy-prim-sun-900);
+  --kit-mood-neutral-soft: var(--alpy-prim-night-700);
+  --kit-mood-frozen-soft: var(--alpy-prim-ice-900);
+  --kit-mood-frozen-glow: var(--alpy-prim-ice-900);
+}
+/* Game hero by mode: the library Splash card's two glows take the mood colours (top left = ::after, bottom right = ::before), so the whole hero reads the mode */
+.kit-game-hero--happy::after { background: var(--kit-mood-happy-soft); }
+.kit-game-hero--neutral::after, .kit-game-hero--neutral::before { background: var(--kit-mood-neutral-soft); }
+.kit-game-hero--frozen::after { background: var(--kit-mood-frozen-soft); }
+.kit-game-hero--frozen::before { background: var(--kit-mood-frozen-glow); }
+/* Nav avatar (kit-nav-avatar): the Profile item of the library Navigation bar with the character as its 24 icon (the icon slot, Navigation item spec).
+   A 2 dp ring in the bar colour keeps the disc apart from the selected indicator (secondary-container); on the bar itself the ring is invisible.
+   Above the indicator's state layer (as the library icon). Selected and unselected look the same inside: the indicator and the label colour say "selected" */
+.kit-nav-avatar { position: relative; display: block; box-sizing: border-box; width: var(--alpy-size-icon); height: var(--alpy-size-icon); border-radius: var(--md-sys-shape-corner-full); box-shadow: 0 0 0 var(--alpy-stroke-indicator) var(--md-sys-color-surface-container-lowest); }
+/* Happy nav sun (5 Nov, D272: "very minimal and subtle" rays): the happy file is drawn on 32 (disc 23 + five short round-capped sun-400 rays on the upper half,
+   as the hero art), the height of the library indicator (56 x 32), so it takes a 32 box centred in the indicator and the animal keeps 96 % of its size. No ring:
+   the 1.25 gap between the disc and its rays keeps the disc apart from the selected indicator. Matched by the file name, so every page already written follows */
+.kit-nav-avatar[src$="-happy.svg"] { width: calc(var(--alpy-size-icon) + var(--alpy-space-8)); height: calc(var(--alpy-size-icon) + var(--alpy-space-8)); border-radius: 0; box-shadow: none; }
+
+/* ---------- Resort B2a (D271 to D273): labelled values, favourites head, sort chips, the favourite row and toggle, the B2a layout ---------- */
+/* The labelled values strip: equal columns, the same on every row (D216); Compose: Row with equal weights */
+.kit-area-facts { display: grid; column-gap: var(--alpy-space-8); }
+.kit-area-facts--stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* variant B (review): a small label over its value; the column of the active sort takes the title ink (promoted) */
+.kit-area-stat { display: flex; flex-direction: column; min-width: 0; }
+.kit-area-stat__label { font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--alpy-on-surface-secondary); white-space: nowrap; }
+.kit-area-stat__value { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.kit-area-stat--active .kit-area-stat__value { color: var(--alpy-title); }
+/* variant A/B (review): section title with a leading icon ("♥ Your favourites": the heart 20 in kit-favourite, the same heart as on the ski area page) */
+.kit-section-head__title.kit-section-head__title--icon { display: inline-flex; align-items: center; gap: var(--alpy-space-8); }
+.kit-section-head__title--icon > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); color: var(--kit-favourite); }
+/* variant A/B (review): column label over the pills of "Your favourites" ("Tomorrow", the day of the pills, D159), its right edge on the pills' right edge */
+.kit-section-head__count.kit-section-head__col { margin-right: var(--alpy-space-12); }
+/* variant A/B (review): the sort chip row sits close under its head (proximity), the list 12 below */
+.kit-home-section > .kit-sort-chips { margin-top: calc(var(--alpy-space-4) * -1); }
+/* Favourite row (kit-fav-row, proposed): a grid on the photo's edges. The row's own target (kit-fav-row__link) is stretched over the whole row UNDER the toggle,
+   so the toggle is a sibling of the link, never nested in it (Compose: ListItem with Modifier.clickable + an IconToggleButton; TalkBack reads two targets) */
+.alpy-list-item.kit-fav-row { display: grid; align-items: center; column-gap: var(--alpy-space-12); padding-top: var(--alpy-space-12); padding-bottom: var(--alpy-space-12); }
+.kit-fav-row__link { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+.kit-fav-row__link:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: calc(var(--alpy-stroke-focus) * -1); }
+.kit-fav-row > .alpy-list-item__headline { min-width: 0; white-space: normal; }
+.kit-fav-row > .kit-area-facts { min-width: 0; }
+/* Favourite toggle (kit-fav-toggle, proposed): the library heart above the row link. Off = favorite outline in on-surface-variant (the library Icon toggle off colour);
+   on = favorite-filled in kit-favourite (the heart of the ski area page and of the section head). Never colour alone: outline vs filled */
+.kit-fav-toggle { z-index: 1; }
+/* trailing (B2, B3): the library Icon toggle button S in a 48 box; its 40 state layer and on-shape sit inside the box (inset 4) */
+.alpy-icon-toggle.kit-fav-toggle { --_size: var(--alpy-size-touch-target); --_bw: calc(var(--alpy-space-4) * -1); }
+/* Both: the photo is the library leading image at 40 (container-s, the M3 list avatar size); the name wraps once at most (two lines, then an ellipsis) */
+.kit-fav-row:is(.kit-fav-row--b2a, .kit-fav-row--b2b) > .alpy-list-item__image.kit-area-row__image { width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); }
+.kit-fav-row:is(.kit-fav-row--b2a, .kit-fav-row--b2b) > .alpy-list-item__headline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* B2a line photo: photo 40 | name | pill = one ordinary list line, centred (the pill 32 sits 4 inside the photo's edges, so nothing floats); 12; the labelled values
+   across the full row from the photo's left edge (three equal columns, as B2), the heart at the strip's end, its icon under the pill's right edge. 12 + 40 + 12 + 36 + 12 = 112 */
+.alpy-list-item.kit-fav-row--b2a { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: var(--alpy-space-12); }
+.kit-fav-row--b2a > .kit-area-row__image { grid-column: 1; grid-row: 1; }
+.kit-fav-row--b2a > .alpy-list-item__headline { grid-column: 2; grid-row: 1; }
+.kit-fav-row--b2a > .kit-day-score { grid-column: 3; grid-row: 1; }
+.kit-fav-row--b2a > .kit-area-facts { grid-column: 1 / -1; grid-row: 2; padding-right: calc(var(--alpy-size-icon) + var(--alpy-space-16)); }
+.kit-fav-row--b2a > .kit-fav-toggle { grid-column: 3; grid-row: 2; justify-self: end; margin: calc(var(--alpy-space-6) * -1) calc(var(--alpy-space-12) * -1) calc(var(--alpy-space-6) * -1) 0; }
+
+/* ---------- Row 7 finish (5 Nov, after D273): B2a data states, Nearest, Snow Rush offline, review helper. review/row7-states.html, review/row7-kit.html ---------- */
+/* No forecast for this area (D137): the library trailing text "No forecast yet" in the pill's place on the name line */
+.kit-fav-row--b2a > .alpy-list-item__trailing-text { grid-column: 3; grid-row: 1; white-space: nowrap; }
+/* No resort report today: ONE state line in the strip's place (D256: a state line stays), the heart keeps its place at the line's end */
+.kit-fav-row--b2a > .kit-fav-row__state { grid-column: 1 / -1; grid-row: 2; min-width: 0; padding-right: calc(var(--alpy-size-icon) + var(--alpy-space-16)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* One area stale or from the directory: the area's own caution line under its strip (degraded or fallback Freshness), 8 below the values */
+.kit-fav-row--b2a > .kit-fav-row__fresh { grid-column: 1 / -1; grid-row: 3; display: flex; min-width: 0; margin-top: calc(var(--alpy-space-4) * -1); }
+/* Snow Rush row unavailable offline (the Leaderboard): the library disabled item; the value says why and stays readable (M7, D218) */
+.kit-game-row.is-disabled { cursor: default; }
+.kit-game-row.is-disabled .kit-game-row__value.kit-game-row__value--off { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+/* REVIEW ONLY helper (kit pages): a box that holds a navigation bar outside a frame */
+.kit-nav-demo { position: relative; height: calc(var(--alpy-size-navigation-bar) + var(--alpy-space-24)); }
+
+/* ---------- Row 7 HISTORY (retired parts, 5 Nov finish). NOT used by any screen, state or kit cell of row 7. Kept ONLY so the review history files still render:
+   review/resorts-var-a/-b/-b1/-b2/-b3/-b2b(-full).html, resorts-variants*.html (D267, D271, D272), review/profile-mid-full.html, char/season pages of 4 Nov,
+   and the 4 Nov copies in before_row7_*/. Parts: the old area row with facts in words (kit-area-row--facts, --img, __fav, card foot stack and rule), the season hero,
+   season trail and season moments (kit/season-hero.md, season-moments.md: RETIRED, D257), variant A icons, variant B row spacing, B1, B2, B3, B2b.
+   The finish step to 0.4.0 drops this whole sub-block (it never moves into the Styleguide). ---------- */
+/* Your area mark after a name (the map marker heart): 16, kit-favourite */
+.kit-area-row__fav { --alpy-icon-size: var(--alpy-space-16); margin-left: var(--alpy-space-6); vertical-align: text-bottom; color: var(--kit-favourite); }
+/* Area row with official facts (kit/resort-list.md): the approved area row (kit-area-row: name Title/Medium alpy-title, ONE secondary line, row pill, chevron).
+   The facts line needs the full row width, so the row pill and the chevron sit on the name line and the line runs under all of them (one line at 360) */
+.alpy-list-item.kit-area-row--facts { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: auto auto; column-gap: var(--alpy-space-12); row-gap: var(--alpy-space-4); align-items: center; padding-top: var(--alpy-space-12); padding-bottom: var(--alpy-space-12); }
+.kit-area-row--facts > .alpy-list-item__text { display: contents; }
+.kit-area-row--facts .alpy-list-item__headline { grid-column: 1; grid-row: 1; min-width: 0; }
+.kit-area-row--facts .alpy-list-item__supporting { grid-column: 1 / 4; grid-row: 2; min-width: 0; }
+.kit-area-row--facts > .kit-day-score { grid-column: 2; grid-row: 1; }
+.kit-area-row--facts > .kit-row-chevron { grid-column: 3; grid-row: 1; }
+/* Section head with a control on the right (the Sort chip): the chip keeps its 48 dp target, the head stays compact */
+.kit-section-head > .alpy-chip { flex: none; }
+/* Season hero (kit/season-hero.md): the library Splash card (the brand moment, as the countdown and brief cards). Context, then the headline (early: a sentence in
+   Headline/Small; later: the count as the trip countdown, Display/Large + Title/Large), one line, the season trail, the card's one link */
+.kit-season-hero .kit-card__body { gap: var(--alpy-space-12); }
+.kit-season-hero__text { display: flex; flex-direction: column; gap: var(--alpy-space-4); }
+.kit-season-hero__title { margin: 0; font: var(--alpy-type-headline-small); letter-spacing: var(--alpy-tracking-headline-small); color: var(--alpy-title); }
+.kit-season-hero__count { margin: 0; display: flex; align-items: baseline; gap: var(--alpy-space-8); color: var(--alpy-title); }
+.kit-season-hero__number { font: var(--alpy-type-display-large); letter-spacing: var(--alpy-tracking-display-large); font-variant-numeric: tabular-nums; }
+.kit-season-hero__words { font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); white-space: nowrap; }
+.kit-season-hero__line { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kit-season-hero__line b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); }
+.kit-season-hero .kit-button--edge { margin-top: calc(var(--alpy-space-4) * -1); }
+
+/* Season trail (kit/season-hero.md), calm (D250): --n steps (the goal, 10 ski days) rising 3 per step to a flag; step centres from 16 to the width - 16.
+   The SVG line spans the same inset box (viewBox x 0..(n-1)*10, y in dp, non-scaling strokes): a 2 dp track in outline-variant to the flag,
+   a 3 dp title-ink line over the days skied. Every ski day you set = one 8 dp bead in title ink (skied or planned, one kind);
+   the next one adds a 4 dp warm halo (tertiary-container) and its label ("Tomorrow", "Today" or the weekday). Days not set draw nothing. The goal = the DS flag icon alone
+   (20, title ink), its foot on the track end. Labels: Label/Small prominent under the next bead and the flag ("10 ski days").
+   Fix round (V1, Q4): first step 40 from the top, rise 3, 64 high; the box starts 16 above its slot, so the rising right end (the flag) sits beside the short
+   hero line and the band between the line and the first bead stays at 32. The generator draws the SVG path from the same numbers (M17). */
+.kit-season-trail {
+  --_y0: var(--alpy-space-40); --_rise: calc(var(--alpy-space-6) / 2); --_in: var(--alpy-space-16);
+  position: relative; height: var(--alpy-space-64); margin: calc(var(--alpy-space-16) * -1) 0 0;
+}
+.kit-season-trail__line { position: absolute; top: 0; bottom: 0; left: var(--_in); width: calc(100% - 2 * var(--_in)); height: 100%; overflow: visible; fill: none; }
+.kit-season-trail__line path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.kit-season-trail__track { stroke: var(--md-sys-color-outline-variant); stroke-width: var(--alpy-stroke-indicator); }
+.kit-season-trail__done { stroke: var(--alpy-title); stroke-width: var(--alpy-stroke-indicator-primary); }
+/* each step and label places itself from its own --i (set inline): x from 16 to the width - 16, y rising 4 per step */
+:is(.kit-season-trail__step, .kit-season-trail__flag, .kit-season-trail__label) { --_x: calc(var(--_in) + var(--i) * (100% - 2 * var(--_in)) / (var(--n) - 1)); --_y: calc(var(--_y0) - var(--i) * var(--_rise)); }
+.kit-season-trail__step {
+  position: absolute; left: var(--_x); top: var(--_y); transform: translate(-50%, -50%);
+  width: var(--alpy-space-8); height: var(--alpy-space-8); border-radius: var(--md-sys-shape-corner-full); background: var(--alpy-title);
+}
+.kit-season-trail__step--next { box-shadow: 0 0 0 var(--alpy-space-4) var(--md-sys-color-tertiary-container); }
+.kit-season-trail__flag { position: absolute; left: var(--_x); top: var(--_y); transform: translate(calc(var(--alpy-space-4) * -1), -100%); display: block; line-height: 0; color: var(--alpy-title); }
+.kit-season-trail__flag > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); }
+.kit-season-trail__label { position: absolute; left: var(--_x); top: calc(var(--_y) + var(--alpy-space-12)); transform: translateX(-50%); font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.kit-season-trail__label--start { left: 0; transform: none; }
+.kit-season-trail__label--end { left: auto; right: 0; transform: none; }
+
+/* Season moments (kit/season-moments.md): four tiles, 2 x 2, gap 12. A tile = page card (white, Elevation/1), padding 16: the library spot 80, frameless (D178),
+   name Title/Medium, how it is earned Body/Small, then the status after a hairline in ONE shape (label Label/Small + value Title/Small; Sun chaser adds 5 segments).
+   Earned = the lit tile: the library Splash card (warm glow) + the status disc with a check on the spot (kit-status-disc, D229) + the label in the success colour */
+.kit-moments { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--alpy-space-12); }
+.alpy-card.kit-moment { display: flex; flex-direction: column; gap: var(--alpy-space-2); padding: var(--alpy-space-16); }
+.kit-moment__art { position: relative; display: block; width: calc(var(--alpy-space-64) + var(--alpy-space-16)); margin: calc(var(--alpy-space-4) * -1) 0 var(--alpy-space-8) calc(var(--alpy-space-4) * -1); }
+.kit-moment__art > img { display: block; width: 100%; height: auto; }
+.kit-moment__art > .kit-status-disc { position: absolute; right: var(--alpy-space-2); bottom: var(--alpy-space-2); box-shadow: 0 0 0 var(--alpy-stroke-control) var(--md-sys-color-surface-container-lowest); }
+.kit-moment__name { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--alpy-title); }
+.kit-moment__rule { min-height: calc(var(--alpy-space-32)); font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); color: var(--alpy-on-surface-secondary); }   /* two lines kept, so the statuses of a row align */
+.kit-moment__status { padding-top: var(--alpy-space-12); display: flex; flex-direction: column; gap: var(--alpy-space-2); }
+.kit-moment__status::before { content: ""; display: block; height: var(--alpy-stroke-hairline); margin-bottom: var(--alpy-space-12); background: var(--md-sys-color-outline-variant); }
+.kit-moment__label { display: inline-flex; align-items: center; gap: var(--alpy-space-4); font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--md-sys-color-on-surface-variant); }
+.kit-moment__label > .alpy-icon { --alpy-icon-size: var(--alpy-space-16); }
+.kit-moment--earned .kit-moment__label { color: var(--alpy-success); font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); }
+.kit-moment__value { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.kit-moment__bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--alpy-space-4); margin-top: var(--alpy-space-6); }
+.kit-moment__seg { display: block; height: var(--alpy-space-6); border-radius: var(--md-sys-shape-corner-full); background: var(--alpy-chart-grid); }
+.kit-moment__seg.is-on { background: var(--alpy-chart-sun); }
+/* Area row without a score (D137): no number, no pill colour; the library trailing text sits in the pill's place on the name line */
+.kit-area-row--facts > .alpy-list-item__trailing-text { grid-column: 2; grid-row: 1; white-space: nowrap; }
+/* Area row without facts (no resort report at all): the library one-line item; pill and chevron as on the facts row */
+.alpy-list-item.kit-area-row--one > .kit-day-score { flex: none; }
+/* Card foot with two source lines (one area stale or from the directory): the healthy line first, the area's own line under it */
+.kit-card__foot.kit-card__foot--stack { flex-direction: column; align-items: flex-start; gap: var(--alpy-space-6); }
+/* Season hero without ski days: the state's one Filled M action, full width (as the action of the brief card), 4 more air above it */
+.kit-season-hero .alpy-button--filled { width: 100%; margin-top: var(--alpy-space-4); }
+/* Moment tile without a status (no ski days set): name, art and rule; the rule keeps its two lines so the grid stays even */
+.kit-moment--open .kit-moment__rule { min-height: 0; }
+/* Empty season trail (no ski days set): no labels hang under the track, so the trail is 64 high and the action sits close to it */
+.kit-season-trail.kit-season-trail--empty { height: var(--alpy-space-64); margin-top: 0; }   /* fix round: the no-ski-days line runs the full width, so the empty trail does not rise beside it */
+/* Area row with a preview image (kit/resort-list.md, 4 Nov part 2): the library leading image (.alpy-list-item__image, corner small) at 48 (the 56 default
+   leaves the facts line 224 wide, too short for three facts in words at 360); image | name + pill / facts. Column gap 12; no chevron: the photo and the
+   whole-row ripple carry "opens", the trailing slot holds tomorrow's verdict (call to confirm). Long names wrap (M4), the pill stays on the first line. */
+.alpy-list-item.kit-area-row--facts.kit-area-row--img { grid-template-columns: auto minmax(0, 1fr) auto; }
+.kit-area-row--img > .kit-area-row__image { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+.kit-area-row--img.kit-area-row--facts .alpy-list-item__headline { grid-column: 2; white-space: normal; }
+.kit-area-row--img.kit-area-row--facts .alpy-list-item__supporting { grid-column: 2 / 4; }
+.kit-area-row--img.kit-area-row--facts > :is(.kit-day-score, .alpy-list-item__trailing-text) { grid-column: 3; grid-row: 1; }
+.alpy-list-item.kit-area-row--img.kit-area-row--one { gap: var(--alpy-space-12); }
+/* Card foot set apart from the last row (M15): an inset hairline over it, as a list divider, 12 above the source line */
+.kit-card__foot.kit-card__foot--rule { margin: 0 var(--alpy-space-16); padding: var(--alpy-space-12) 0 var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+/* Section head with a control on the right and the source line under the title (no areas of your own: the forecast age moves to the ranked list, Q3) */
+.kit-section-head__titles { display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-2); min-width: 0; }
+/* variant A/B (review): clear space between the name line and the facts (8, was 4) */
+.alpy-list-item.kit-area-row--facts.kit-area-row--var { row-gap: var(--alpy-space-8); }
+.kit-area-row--img.kit-area-row--facts > .alpy-list-item__text > .kit-area-facts { grid-column: 2 / 4; grid-row: 2; min-width: 0; }
+/* variant A/B (review): the facts in fixed columns, so every value sits at the same x on every row (D216); Compose: Row with weights 5 : 6 : 7 (A), equal (B) */
+.kit-area-facts--icons { grid-template-columns: 9fr 10fr 11fr; column-gap: var(--alpy-space-12); }   /* measured at 360: "35 cm" 63, "450 cm" 71, "81 of 87" 77 → 64 / 71 / 78, 12 between the pairs, 4 inside a pair (proximity) */
+/* variant A (review): icon 18 in on-surface-variant + the value in ink (Label/Medium, tabular), one pair per column */
+.kit-area-fact { display: inline-flex; align-items: center; gap: var(--alpy-space-4); min-width: 0; white-space: nowrap; font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kit-area-fact > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-xs); flex: none; color: var(--md-sys-color-on-surface-variant); }
+/* variant B (review): the row is 100 high (name line + label + value), so the photo takes the library leading-image size 56 (container-m) and balances it; columns stay 70 wide */
+.alpy-list-item.kit-area-row--var-b > .alpy-list-item__image.kit-area-row__image { width: var(--alpy-size-container-m); height: var(--alpy-size-container-m); }
+/* on the photo (B1): the library Icon button on-photo XS (white disc 32, Elevation/2, icon 20), 4 inside the photo's top right corner; 48 target by ::after */
+.kit-fav-toggle--photo { position: absolute; top: var(--alpy-space-4); right: var(--alpy-space-4); }
+.kit-fav-toggle--photo:not(.is-selected) { color: var(--md-sys-color-on-surface-variant); }
+.kit-fav-toggle--photo::after { content: ""; position: absolute; inset: calc(var(--alpy-space-8) * -1); border-radius: var(--md-sys-shape-corner-full); }
+
+/* B1 photo frame: the square photo 72 (64 + 8) = the text block: the pill row (32) on its top edge, 4, the labelled values (16 + 20) on its bottom edge */
+.alpy-list-item.kit-fav-row--b1 { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: var(--alpy-space-4); }
+.kit-fav-row__photo { grid-column: 1; grid-row: 1 / 3; align-self: start; position: relative; display: block; width: calc(var(--alpy-space-64) + var(--alpy-space-8)); height: calc(var(--alpy-space-64) + var(--alpy-space-8)); }
+.kit-fav-row__photo > .alpy-list-item__image.kit-area-row__image { display: block; width: 100%; height: 100%; }
+.kit-fav-row--b1 > .alpy-list-item__headline { grid-column: 2; grid-row: 1; }
+.kit-fav-row--b1 > .kit-day-score { grid-column: 3; grid-row: 1; }
+.kit-fav-row--b1 > .kit-area-facts { grid-column: 2 / 4; grid-row: 2; align-self: end; grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
+
+/* B2 header + strip: photo 56 | name | pill as one line (centred on the photo), 12, the labelled values across the full row (three equal columns from the photo's
+   left edge), the heart at the strip's end, its icon under the pill's right edge */
+.alpy-list-item.kit-fav-row--b2 { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: var(--alpy-space-12); }
+.kit-fav-row--b2 > .alpy-list-item__image.kit-area-row__image { grid-column: 1; grid-row: 1; width: var(--alpy-size-container-m); height: var(--alpy-size-container-m); }
+.kit-fav-row--b2 > .alpy-list-item__headline { grid-column: 2; grid-row: 1; }
+.kit-fav-row--b2 > .kit-day-score { grid-column: 3; grid-row: 1; }
+.kit-fav-row--b2 > .kit-area-facts { grid-column: 1 / -1; grid-row: 2; padding-right: calc(var(--alpy-size-icon) + var(--alpy-space-16)); }
+.kit-fav-row--b2 > .kit-fav-toggle { grid-column: 3; grid-row: 2; justify-self: end; margin: calc(var(--alpy-space-6) * -1) calc(var(--alpy-space-12) * -1) calc(var(--alpy-space-6) * -1) 0; }
+
+/* B3 name block: photo 64 = the name (24, on its top edge), 8, the pill (32, on its bottom edge); 12; the labelled values under it across the full row, the
+   first column as wide as the photo + gap, so "Snow depth" starts under the name; the heart on the name line at the trailing edge (M3 three-line item: trailing top) */
+.alpy-list-item.kit-fav-row--b3 { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto auto; row-gap: 0; }
+.kit-fav-row--b3 > .alpy-list-item__image.kit-area-row__image { grid-column: 1; grid-row: 1 / 3; align-self: start; width: var(--alpy-space-64); height: var(--alpy-space-64); }
+.kit-fav-row--b3 > .alpy-list-item__headline { grid-column: 2; grid-row: 1; align-self: start; }
+.kit-fav-row--b3 > .kit-day-score { grid-column: 2; grid-row: 2; justify-self: start; align-self: end; margin-top: var(--alpy-space-8); }
+.kit-fav-row--b3 > .kit-area-facts { grid-column: 1 / -1; grid-row: 3; margin-top: var(--alpy-space-12); grid-template-columns: calc(var(--alpy-space-64) + var(--alpy-space-4)) repeat(2, minmax(0, 1fr)); }
+.kit-fav-row--b3 > .kit-fav-toggle { grid-column: 3; grid-row: 1; align-self: center; margin: calc(var(--alpy-space-12) * -1) calc(var(--alpy-space-12) * -1) calc(var(--alpy-space-12) * -1) 0; }
+/* B2b photo with the facts: the name line across the full row (the name on the row's left edge = the photo's left edge, the pill at the end); 8; then
+   photo 40 | the labelled values | heart, the label + value block (36) centred on the photo. Columns as wide as their widest label (New snow, Snow depth, Lifts open
+   or its value), the rest shared, so every column starts at the same x on every row (D216). 12 + 32 + 8 + 40 + 12 = 104 */
+.alpy-list-item.kit-fav-row--b2b { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: var(--alpy-space-8); }
+.kit-fav-row--b2b > .alpy-list-item__headline { grid-column: 1 / 3; grid-row: 1; }
+.kit-fav-row--b2b > .kit-day-score { grid-column: 3; grid-row: 1; }
+.kit-fav-row--b2b > .kit-area-row__image { grid-column: 1; grid-row: 2; }
+.kit-fav-row--b2b > .kit-area-facts { grid-column: 2 / -1; grid-row: 2; padding-right: calc(var(--alpy-size-icon) + var(--alpy-space-8)); grid-template-columns: repeat(3, minmax(max-content, 1fr)); column-gap: var(--alpy-space-12); }
+.kit-fav-row--b2b > .kit-fav-toggle { grid-column: 3; grid-row: 2; justify-self: end; margin: calc(var(--alpy-space-4) * -1) calc(var(--alpy-space-12) * -1) calc(var(--alpy-space-4) * -1) 0; }
+
+/* D251 UPDATE (4 Nov): piste conditions + new data states
+   ==========================================================================
+   Proposed DS additions (D251). Specs: kit/piste-map.md (piste conditions), kit/day-score.md (loading, none), kit/score-marker.md (loading),
+   kit/official-status.md (uncertain: Freshness kind, lift status, official line), kit/map-sheet.md (loading, no score, nothing scored within reach).
+   Review: review/d251-states.html. Tokens only. */
+
+/* Piste conditions (kit/piste-map.md, D251): the right side of a piste row = tomorrow on that piste, set apart from the difficulty mark on the left.
+   The score pill (kit-day-score--row) with the sun window under it, right-aligned as one group. */
+.kit-piste-cond { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--alpy-space-4); }
+.kit-piste-cond__sun { padding-right: var(--alpy-space-4); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); font-variant-numeric: tabular-nums; color: var(--alpy-on-surface-secondary); white-space: nowrap; }
+
+/* Day score LOADING (kit/day-score.md, D251): the score may arrive minutes after the screen (client-side scoring). The pill keeps its place and shape
+   in the neutral tone: a small library circular progress (indeterminate) where the number goes + "Checking conditions". No number, no bars. */
+.kit-day-score--loading, .kit-day-score--none { --_c: var(--kit-score-none-container); --_on: var(--kit-score-on-none-container); }
+.kit-day-score--loading > .alpy-progress-circular { flex: none; --_c: var(--kit-score-on-none-container); --_t: transparent; --alpy-size-progress-track: var(--alpy-space-2); width: var(--alpy-size-icon-sm); height: var(--alpy-size-icon-sm); }   /* the library ring at icon size: a 2 dp track, as the M3 small indicator */
+.kit-day-score--loading > .alpy-progress-circular--indeterminate { background: conic-gradient(var(--_c) 0 30%, var(--md-sys-color-outline-variant) 30% 100%); }   /* a faint full track under the turning arc, so a still frame still reads as a ring */
+.kit-day-score--pill.kit-day-score--loading .kit-day-score__verdict, .kit-day-score--pill.kit-day-score--none .kit-day-score__verdict { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }
+.kit-day-score--pill.kit-day-score--l.kit-day-score--loading, .kit-day-score--pill.kit-day-score--l.kit-day-score--none { min-height: var(--alpy-size-container-m); }
+.kit-day-score--pill.kit-day-score--l.kit-day-score--loading > .alpy-progress-circular { width: var(--alpy-size-icon); height: var(--alpy-size-icon); }
+/* Day score NONE (D137, this area is not scored yet): the same neutral pill, the library remove icon, the reason in words */
+.kit-day-score--none > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); flex: none; }
+.kit-day-score--l.kit-day-score--none > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); }
+
+/* Skeletons sized like the part they stand in for (library Skeleton, its tone and shimmer) */
+.alpy-skeleton.kit-skeleton--pill { flex: none; width: calc(var(--alpy-size-container-l) - var(--alpy-space-8)); height: var(--alpy-size-container-xs); }   /* the row pill, 88 x 32 */
+.alpy-skeleton.kit-skeleton--name { width: var(--alpy-size-container-xl); height: var(--alpy-space-24); border-radius: var(--md-sys-shape-corner-small); }   /* a place name, 136 x 24 */
+.alpy-skeleton.kit-skeleton--strip { width: 100%; height: calc(var(--kit-bar-large-great) + var(--alpy-space-8)); border-radius: var(--md-sys-shape-corner-small); }   /* the hour strip's bar band, 40 high, flat: never bars */
+.alpy-skeleton.kit-skeleton--marker { width: var(--alpy-space-24); height: var(--alpy-size-skeleton-line); }   /* the number of a score marker */
+
+/* Score marker LOADING (kit/score-marker.md, D251): the number-only marker with a skeleton where the number goes (heart kept for your areas); no top pick until scores arrive */
+.kit-score-marker--loading { cursor: default; }
+.kit-score-marker--loading .kit-score-marker__value { min-height: var(--alpy-space-20); }
+/* No-score marker with the your-area heart (kit-score-marker--none + heart) */
+.kit-score-marker--none .kit-score-marker__fav { --alpy-icon-size: var(--alpy-space-16); }
+
+/* Map sheet: nothing to show yet or nothing in reach (kit/map-sheet.md, D251) */
+.kit-map-sheet__loading { display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-12); }
+.kit-map-sheet__empty { display: flex; align-items: center; gap: var(--alpy-space-16); }
+.kit-map-sheet__empty .kit-brief-cta__text { flex: 1 1 auto; }
+.kit-map-sheet__empty .kit-brief-cta__art { width: var(--alpy-size-container-l); height: auto; flex: none; }
+
+/* STATUS UNCERTAIN (kit/official-status.md, D251, 4 Nov meeting): the lift and piste sources disagree. Not open, not closed, not "as of":
+   its own word and the library help icon in the caution role (8.6:1 on white), never red, never a colour alone. */
+/* Freshness line, new kind "uncertain" (the library has Live, Updated, Degraded, Fallback, Broken): help icon + "Sources disagree · 16:40" in caution */
+.alpy-freshness.kit-freshness--uncertain { color: var(--alpy-caution); }
+.alpy-freshness.kit-freshness--uncertain > .alpy-icon { color: var(--alpy-caution); }
+/* Lift row status "Unclear" (one line, as Open and Closed) */
+.kit-lift-status--uncertain { color: var(--alpy-caution); }
+/* Official card line naming what is unclear ("Unclear: Kristallbahn, Marchkopfbahn"), the same line as "Closed: ..." with the help icon in front */
+.kit-official__line.kit-official__line--uncertain { display: flex; align-items: flex-start; gap: var(--alpy-space-6); }
+.kit-official__line--uncertain > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); flex: none; color: var(--alpy-caution); }
+.kit-official__line--uncertain b { font-weight: inherit; color: var(--alpy-caution); }
+/* Quick facts value "2 unclear" in caution */
+.kit-facts__value.kit-facts__value--uncertain { color: var(--alpy-caution); }
+
+/* D254: ski area page declutter (4 Nov; screens page, pageon; kit/area-page.md, brief-on.md, weather-card.md, official-status.md, link-card.md).
+   Proposed DS additions: kit-day-card (tomorrow in one card), kit-today-card (lifts and pistes, one source line), kit-feature-entry (compact 3D map entry),
+   kit-brief-cta--compact (brief card with a 64 spot). Library parts inside: Card, List item (two-line, interactive), Icon button, Freshness line. Tokens only. */
+/* Day card: context + Freshness, the pill with a quiet help icon (opens the explainer), the lean hour strip, then the weather row (library List item) under a hairline */
+.kit-day-card > .kit-card__body { position: relative; padding-bottom: var(--alpy-space-16); }
+/* D255 / QA minor: no hairline under the day card any more (it separated the weather row, which is a card again) */
+.kit-day-card__score { display: flex; align-items: center; gap: var(--alpy-space-4); }
+.kit-day-card__score > .alpy-icon-button { flex: none; }
+.kit-day-card__weather > .kit-week__wx { flex: none; }
+/* Today on the mountain: official card (white, hairline, no shadow, D173); context + source line on top, the two topics as drill-in rows */
+.kit-today-card > .kit-card__body { padding-bottom: var(--alpy-space-4); }
+.kit-today-card .alpy-list-item > .alpy-icon:first-child { color: var(--alpy-title); }
+/* Compact feature entry (3D map): the Splash card holding ONE drill-in row: spot 56, title + one line, chevron. No button: the bar also opens the 3D map */
+.kit-feature-entry .alpy-list-item { min-height: calc(var(--alpy-size-container-m) + var(--alpy-space-24)); padding-top: var(--alpy-space-12); padding-bottom: var(--alpy-space-12); }
+.kit-feature-entry__art { flex: none; width: var(--alpy-size-container-m); height: var(--alpy-size-container-m); display: block; }
+.kit-feature-entry .alpy-list-item__headline { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--alpy-title); }
+.kit-feature-entry .alpy-list-item__supporting { white-space: normal; text-wrap: balance; }
+/* Brief card, compact: spot 64 in every state (get, on, before 19:00, denied), 12 between the parts; times inline as Title/Small in ink */
+.kit-brief-cta--compact .kit-card__body { gap: var(--alpy-space-12); }
+.kit-brief-cta--compact .kit-brief-cta__art { width: var(--alpy-space-64); }
+.kit-brief-cta--compact .kit-brief-cta__body { text-wrap: balance; }
+.kit-brief-cta--compact .kit-brief-cta__body .kit-facts__value { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); }
+
+/* ==========================================================================
+   D260, D261 (4 Nov): why rows, organize without cutting. Proposed DS addition (kit/why-rows.md).
+   Brief "Why" and "Before you go", the morning change card: icon in a 32 dp tinted disc, optional key value in an aligned bold column, then the words.
+   ========================================================================== */
+.kit-why { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: var(--alpy-space-32) max-content minmax(0, 1fr); column-gap: var(--alpy-space-12); row-gap: var(--alpy-space-12); align-items: center; }
+.kit-why__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.kit-why__disc { width: var(--alpy-space-32); height: var(--alpy-space-32); border-radius: var(--md-sys-shape-corner-full); display: grid; place-items: center; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.kit-why__disc > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); }
+.kit-why__row--good .kit-why__disc { background: var(--alpy-success-container); color: var(--alpy-on-success-container); }
+.kit-why__row--caution .kit-why__disc { background: var(--alpy-caution-container); color: var(--alpy-on-caution-container); }
+.kit-why__value { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.kit-why__text { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); min-width: 0; }
+.kit-why__text b { font-weight: 700; }
+.kit-why__row--plain .kit-why__text { grid-column: 2 / -1; }
+/* Quiet why rows (D262): on a card that already carries colour (status disc, pill), the icons stand plain, 24 dp column aligned under the title disc */
+.kit-why--quiet { grid-template-columns: var(--alpy-size-icon) max-content minmax(0, 1fr); column-gap: var(--alpy-space-8); }
+.kit-why--quiet .kit-why__disc, .kit-why--quiet .kit-why__row--good .kit-why__disc, .kit-why--quiet .kit-why__row--caution .kit-why__disc { width: var(--alpy-size-icon); height: var(--alpy-size-icon); background: none; color: var(--md-sys-color-on-surface-variant); }
+/* Change card (D260): the title on one line with its disc, the rows under it, the art at the end of the delta row */
+.kit-change .kit-status-card__title { align-items: center; }
+.kit-change__delta > .kit-status-card__art { margin-left: auto; align-self: center; }
+/* D264: header → the change (delta, right under the title, no rule) → hairline → the two action lines, close together */
+.kit-change .kit-change__delta { border-top: none; padding-top: 0; }
+.kit-change .kit-why { row-gap: var(--alpy-space-6); padding-top: var(--alpy-space-16); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+/* D265: more room under the title, no illustration; the change sits in a soft panel and the new value is a larger pill (a small step, not a hero) */
+.kit-change .kit-status-card__title + .kit-change__delta { margin-top: var(--alpy-space-4); }
+.kit-change .kit-change__delta { gap: var(--alpy-space-16); padding: var(--alpy-space-12) var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container-lowest); border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }   /* QA M7: white + outline, no grey fill (D173, D214) */
+.kit-change .kit-change__delta { align-items: flex-start; }
+.kit-change .kit-change__arrow { align-self: flex-end; margin: 0 0 calc((var(--alpy-size-container-s) - var(--alpy-size-icon-sm)) / 2); color: var(--md-sys-color-on-surface); }
+.kit-change .kit-day-score--was { height: var(--alpy-size-container-s); display: inline-flex; align-items: center; }   /* same height as the Now pill: labels and values line up */
+.kit-change .kit-why { border-top: none; padding-top: 0; }   /* the panel already separates the change from the action lines */
+.kit-change .kit-change__step .kit-day-score--row:not(.kit-day-score--was) { height: var(--alpy-size-container-s); padding: 0 var(--alpy-space-16); }
+.kit-change .kit-change__step .kit-day-score--row:not(.kit-day-score--was) .kit-day-score__verdict { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }
+.kit-change .kit-change__step .kit-day-score--row:not(.kit-day-score--was) .kit-day-score__value { font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); }
+
+/* D256 / QA M1: text for screen readers only (a healthy Freshness line is not drawn but still read). Compose: put it in the parent's contentDescription. */
+.kit-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* D268 (5 Nov): Follow the sun = a clear call to action: a plain sun (flat weather icon, 48), title, one line that says what and where (on-surface, not grey) */
+.kit-feature-entry__sun { flex: none; width: var(--alpy-size-container-m); height: var(--alpy-size-container-m); display: block; }
+.kit-feature-entry .alpy-list-item__supporting.kit-feature-entry__line { color: var(--md-sys-color-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* D269: one line only */
+/* D268: hours without lifts are neutral: low, no verdict colour (before the first ride, after the last) */
+.kit-hour-strip__seg--closed { height: var(--kit-bar-large-poor); background: var(--md-sys-color-outline-variant); }
+/* D268, D270: the mini hour bars (top pick marker) also draw hours without lifts neutral */
+.kit-hour-bars__bar--closed { height: var(--kit-bar-mini-poor); background: var(--md-sys-color-outline-variant); }
+
+
+/* ==========================================================================
+   ROW 8 · OFF-SEASON, MISSING SCORE (5 Nov, D274)
+   Proposed DS additions, 5 Nov 2026. Tokens only. Used on offseason, noscore, review/row8-offseason-home*.html, review/row8-main.html (gen_row8.py).
+   kit-opening-list (map sheet: your areas with their first lift day), kit-opening-date ("Opens Fri 20 Nov", in place of the pill: sheet and Home rows),
+   kit-open-now (one line: what is open now), kit-score-missing (one area without a day score: no number, no bar, the reason in words).
+   kit-score-missing--row (Home list rows: "Can't judge yet" in the pill's place). Specs: kit/season-opening.md, kit/score-missing.md;
+   every state in review/row8-kit.html, gallery kit.html#row8, data states review/row8-states.html (fix round 5 Nov: QA V1, V2, M9).
+   Reused, not redefined: kit-score-marker--none (D137), kit-status-card, kit-area-row, kit-map-sheet. Never the parked D251 classes (D254).
+   Finish-step note (QA M9): the parked D251 rule ".kit-score-marker--none .kit-score-marker__fav" (16) has no effect: the base
+   ".kit-score-marker--none .kit-score-marker__value > .alpy-icon" (20) wins on specificity, so the orchestrator rule at the end of this block sets
+   the map buttons (offseason, noscore) to 16 like the number markers; tile pictures stay 20 until the finish step (one rule for all needs Erfan's word: it changes approved row 4 and 6 tile cells).
+   ========================================================================== */
+/* Opening list: white rows on the white sheet, a hairline between (D214, D219); not interactive (the markers and the one action are the targets) */
+.kit-opening-list { margin: calc(var(--alpy-space-8) * -1) 0 var(--alpy-space-4); padding: 0; list-style: none; display: flex; flex-direction: column; }   /* closer to its title, a little apart from the open-now line (proximity) */
+.kit-opening-list__row { display: flex; align-items: center; justify-content: space-between; gap: var(--alpy-space-12); min-height: var(--alpy-size-touch-target); }
+.kit-opening-list__row + .kit-opening-list__row { border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kit-opening-list__name { min-width: 0; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--alpy-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Opening date: "Opens" Body/Medium + the date Title/Small, both ink (key data, 7:1); plain text, never a pill (it is not a score) */
+.kit-opening-date { flex: none; display: inline-flex; align-items: baseline; gap: var(--alpy-space-4); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kit-opening-date > b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+/* What is open now: the library gondola icon at 24 (lifts open, as on the ski area page; 20 read as a bar over a circle, QA V2) + one line in ink (new information, not a grey supporting line) */
+.kit-open-now { margin: 0; display: flex; align-items: center; gap: var(--alpy-space-8); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); }
+.kit-open-now > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon); flex: none; color: var(--alpy-title); }
+/* Score missing: sits where the pill and the hour strip sit; a neutral 32 dp disc with glyph 20 = the why disc (D261: one neutral disc in the app, QA V1), the answer (Title/Medium) and the reason (Body/Medium), both ink */
+.kit-score-missing { display: flex; align-items: flex-start; gap: var(--alpy-space-12); }
+.kit-score-missing__mark { flex: none; display: grid; place-items: center; width: var(--alpy-space-32); height: var(--alpy-space-32); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.kit-score-missing__mark > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); }
+.kit-score-missing__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--alpy-space-2); }
+.kit-score-missing__title { margin: 0; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--md-sys-color-on-surface); }
+.kit-score-missing__body { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); }
+/* The no-score marker as a map button only (offseason, noscore; the static tile pictures stay as they are): the 48 dp target of the number marker, the body stays on its anchor */
+button.kit-score-marker--none { min-height: var(--alpy-size-touch-target); min-width: var(--alpy-size-touch-target); justify-content: flex-end; }
+/* State cells (5 Nov, D275). Score missing in a list row (Home "Tomorrow in your areas"): words in the row pill's trailing place, Body/Medium ink, the same shape as kit-opening-date (no disc, no number, no bar, D137) */
+.kit-score-missing--row { flex: none; align-items: center; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); white-space: nowrap; }
+/* Orchestrator tweak (5 Nov, after the fix round): the your-area heart on a no-score marker is 16 dp like on the number markers (the base rule at ~line 227 sizes every icon in __value at 20).
+   Scoped to the button markers of row 8 (map screens), so the approved picture tiles keep their look; finish step: one rule for all. */
+button.kit-score-marker--none .kit-score-marker__value > .kit-score-marker__fav { --alpy-icon-size: var(--alpy-space-16); }
+/* END ROW 8 */
+
+/* ==========================================================================
+   D280 (6 Nov, Rahul via Erfan): MAP CONTROLS ON THE SHEET EDGE (kit/map-controls.md, "Changed 6 Nov")
+   One row 12 dp above the map sheet's top edge, anchored to it, so it moves with the sheet (thumb reach):
+   day pill at the start, the layer / mode switch (horizontal) at the end, the 3D map tools stacked above the end.
+   z-index 9 < sheet 10. The row follows the sheet up to its half detent, then fades out (QA D280 #6); the 3D tools show only while the sheet rests
+   at its low detent (kit-map-sheet--raised hides them); a modal sheet or the first-visit explainer hides the row. build.py moves the controls after the sheet.
+   ========================================================================== */
+.kit-map-sheet { anchor-name: --kit-map-sheet; }
+.kit-frame { anchor-scope: --kit-map-sheet; }   /* each frame anchors to its own sheet */
+.kit-map-dock {
+  position: absolute; z-index: 9; position-anchor: --kit-map-sheet;
+  left: var(--alpy-space-16); right: var(--alpy-space-16); bottom: calc(anchor(top) + var(--alpy-space-12));
+  display: flex; align-items: center; justify-content: space-between; gap: var(--alpy-space-8); pointer-events: none;
+}
+.kit-map-dock > * { pointer-events: auto; }
+.kit-map-dock > .kit-map-control.kit-map-control,
+.kit-map-dock > .kit-map-layer-pill.kit-map-layer-pill { position: relative; inset: auto; }
+/* The switch is horizontal (dock and gallery): 40 x 32 dp buttons 8 dp apart in a 96 x 40 pill, 48 x 48 dp touch targets that never overlap (QA D280 #1) */
+.kit-map-dock > .kit-map-layer-pill, .kit-map-layer-pill.kit-map-layer-pill--static { flex-direction: row; gap: var(--alpy-space-8); }
+.kit-map-dock > .kit-map-layer-pill > button, .kit-map-layer-pill--static > button { width: var(--alpy-size-container-s); height: var(--alpy-size-container-xs); }
+.kit-map-dock > .kit-map-layer-pill > button::after, .kit-map-layer-pill--static > button::after { inset: calc(var(--alpy-space-8) * -1) calc(var(--alpy-space-4) * -1); }
+.kit-map-dock > .kit-map3d-tools { position: absolute; inset: auto var(--alpy-space-4) calc(100% + var(--alpy-space-8)) auto; gap: var(--alpy-space-8); }
+/* D281: the tools match the switch they sit on: 40 dp (M3 small FAB size, the row's height), 20 dp icons, 48 dp touch targets; centred over the switch's end button */
+.kit-map-dock .kit-map3d-tool { width: var(--alpy-size-container-s); height: var(--alpy-size-container-s); }
+.kit-map-dock .kit-map3d-tool > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); }
+.kit-map-dock .kit-map3d-tool::after { content: ""; position: absolute; inset: calc(var(--alpy-space-4) * -1); }
+/* D280 rule removed (12 Nov, QA 2 M8 fix): it hid the dock while the one-time explainer (kit-coach) was open, because the D280 dock sat on the sheet's
+   edge next to the coach. Since D368 (1) the controls sit at the top of the map, far from the coach, so they stay visible on the onboarding maps
+   (D370 (1): every map has them). If a later layout makes them overlap, move the explainer, never hide the controls. */
+/* QA D280: the 3D tools fade out while the sheet is raised (a lift or piste selected, expanded, the Day scores list): they would cover map content such as a closed lift's tag */
+.kit-map-sheet--raised ~ .kit-map-dock > .kit-map3d-tools { visibility: hidden; }
+/* QA D280: a modal sheet (What's on the map) hides the row: no half pills peeking above it */
+.kit-frame:has(> .alpy-bottom-sheet--modal) .kit-map-dock { visibility: hidden; }
+
+/* ==========================================================================
+   D368 (11 Nov design review, Erfan and Falco): THE MAP CONTROLS GO BACK TO THE TOP AND STAY THERE (replaces D280's position)
+   On the sheet's edge they jumped with every sheet height, between the Map tab and an area's sheet. The row keeps D280 / D289's anatomy
+   (day pill at the start, the horizontal score / sun switch at the end, 48 dp targets) but sits fixed under the status bar, 8 dp below it.
+   The 3D map tools (compass, what's on the map) stack under the switch's end. The sheet (z 10) passes over the row when fully raised.
+   build.py still moves the controls into .kit-map-dock (markup unchanged); only the position changes here.
+   ========================================================================== */
+.kit-map-dock { position-anchor: auto; top: calc(var(--alpy-space-24) + var(--alpy-space-8)); bottom: auto; }
+.kit-map-dock > .kit-map3d-tools { inset: calc(100% + var(--alpy-space-8)) var(--alpy-space-4) auto auto; }
+.kit-map-sheet--raised ~ .kit-map-dock > .kit-map3d-tools { visibility: visible; }   /* at the top they no longer cover the raised sheet's content */
+/* D370 (1): under a top app bar (the 3D map, a pushed map page) the row starts below the bar, never behind it (it had hidden the day pill and the
+   switch on the 3D map and let the tools peek out under the bar): status bar 24 + app bar + 12, the old --under-bar position */
+.kit-map-dock:has(> .kit-map-control--under-bar), .kit-frame:has(.alpy-top-app-bar) > .kit-map-dock { top: calc(var(--alpy-space-24) + var(--alpy-size-top-app-bar) + var(--alpy-space-12)); }
+
+/* ==========================================================================
+   D300, D311 (6 Nov, Erfan): NAMED MARKERS WITH BARS, SELECTED = DARK CARD, FAVOURITE ON THE MAP SHEET
+   (kit/score-marker.md, kit/map-sheet.md, "Changed 6 Nov")
+   Every marker shows its number and its hour bars again (replaces D251 point 3) and names its area on the map, centred under the pointer tip.
+   The dark card marks the area the sheet shows: the tapped one, or the top pick while nothing is tapped; its name is the prominent label.
+   ========================================================================== */
+.kit-score-marker__label {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: var(--alpy-space-2);
+  font: var(--alpy-type-label-small-prominent); color: var(--alpy-title); white-space: nowrap; pointer-events: none;
+  text-shadow: 0 0 2px var(--kit-map-land), 0 0 2px var(--kit-map-land), 0 0 3px var(--kit-map-land), 0 0 4px var(--kit-map-land), 0 0 6px var(--kit-map-land);
+}
+.kit-score-marker__label--prominent { font: var(--alpy-type-title-small); }
+.kit-map-tile__scene .kit-score-marker__label { display: none; }
+/* the dark card: no ring when selected (the dark body says it); a favourite's heart in the dark card's ink */
+.kit-score-marker--top.is-selected .kit-score-marker__body { box-shadow: var(--alpy-elevation-4); }
+.kit-score-marker--top .kit-score-marker__fav { color: var(--md-sys-color-on-surface); }
+/* the base map's own labels (no day score) one step lighter, so the ski areas lead (D311) */
+:root { --kit-map-label: var(--alpy-prim-slate-500); --kit-map-country-label: var(--alpy-prim-slate-300); --kit-map-water-label: var(--alpy-prim-blue-300); }
+
+/* Map sheet head: the context label in regular weight (was bold, D300), and the one favourite control of every map sheet (D312):
+   a 28 dp heart at the top right of the head, no words; a 48 dp target whose icon edge sits on the content edge.
+   kit-sheet-fav (not the Resort tab's kit-fav-toggle, row 7). */
+.kit-top-pick__context { font: var(--alpy-type-body-small); }
+.kit-top-pick--stack { position: relative; }
+.kit-sheet-fav {
+  position: absolute; top: calc(var(--alpy-space-12) * -1); right: calc(var(--alpy-space-12) * -1); display: grid; place-items: center;
+  width: var(--alpy-size-touch-target); height: var(--alpy-size-touch-target); padding: 0; border: 0; border-radius: var(--md-sys-shape-corner-full); background: none;
+  color: var(--md-sys-color-on-surface-variant); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.kit-sheet-fav__icon { --alpy-icon-size: calc(var(--alpy-size-icon) + var(--alpy-space-4)); }   /* 28 dp: between the 24 dp icon and the 32 dp large one */
+.kit-sheet-fav[aria-pressed="true"] { color: var(--kit-favourite); }
+.kit-sheet-fav:is(:hover, .is-hovered) { background: var(--alpy-state-hover-layer); }
+.kit-sheet-fav:is(:active, .is-pressed) { background: var(--alpy-state-pressed-layer); }
+.kit-sheet-fav:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: calc(var(--alpy-stroke-focus) * -1); }
+.kit-top-pick--stack:has(> .kit-top-pick__row > .kit-sheet-fav) > .kit-top-pick__row,
+.kit-top-pick--stack:has(> .kit-top-pick__row > .kit-sheet-fav) > .kit-top-pick__name { padding-right: var(--alpy-space-40); }   /* text never runs under the heart */
+/* D311: the no-score marker, selected, is the dark card too (no ring) */
+.kit-score-marker--none.is-selected .kit-score-marker__body { box-shadow: var(--alpy-elevation-4); color: var(--md-sys-color-on-surface); }
+.kit-score-marker--none.is-selected .kit-score-marker__fav { color: var(--md-sys-color-on-surface); }

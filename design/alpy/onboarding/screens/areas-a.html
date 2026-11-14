@@ -6,11 +6,14 @@
 <title>areas-a · Onboarding · Favourite ski area · A</title>
 <link rel="stylesheet" href="../../design-system/alpy.css">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit-visual.css">
 </head>
-<!-- Variant A, rework (D170): one crisp ski-area illustration on top (story 2 art, lifts, huts, snow), plain top bar, two full-width popular rows (the same shape as search results), Kitzbuehel picked so Skip is gone. Skip = skipped when nothing is picked. -->
+<!-- Variant A, rework (D170): one crisp ski-area illustration on top (story 2 art, lifts, huts, snow), plain top bar, two full-width popular rows (the same shape as search results), Kitzbuehel picked so Skip is gone. Skip = skipped when nothing is picked. VISUAL LAYER (r6 + D325 to D339; Fix 2, 8 Nov): this frame is drawn by the r6 visual layer: kit-visual.css after kit.css, written by visual.py after the generator (kit/visual-*.md; the characters and snow loads: kit/visual-peek.md, kit/visual-cap.md). Where an older sentence above names another look (a spot, a status disc, a hairline, a button size, a tile or an example value), the drawn frame, its data-c notes and those specs win. -->
 <body class="kit-stage">
 <div class="kit-frame kit-page-onboarding" data-screen="areas-a" data-c="kit-frame onboarding">
-  <div class="kit-hero kit-hero--ski-area" aria-hidden="true" data-c="kit-hero ski-area"><img src="../assets/story-sunshade.svg" alt=""></div>
+  <div class="kv-page" aria-hidden="true" data-c="kv-page (kit-visual, kit/visual-page.md) · the snow page: Light #f3f8ff with tiny faint Alpy snowflakes (kit/visual-snowflake.md, D341, D342) and the near snow layer below the header; Dark the night sky. Static"></div>
+  <div class="kv-crystals" aria-hidden="true" style="background-image:url(../assets/visual/placed/areas-a.crystals.svg)" data-c="kv-crystals (kit-visual) · crystals 5 to 9 dp placed in measured empty page areas (place_visual.py); Light only"></div>
+  <div class="kit-hero kit-hero--ski-area kv-band-art" aria-hidden="true" data-c="kit-hero ski-area + kv-band-art (kit-visual section 3, kit/visual-hero.md 3j) · D327 #7: Home's header art, the blue-hour mountain with its lift, referenced as the file itself (assets/visual/band-home-bluehour.svg), so the band pick (D325, D328) follows; Dark: the night band (CSS); cropped from the bottom at Home's band height, Back on its plain sky, the title on the page under it; no snowfall (no place or time, D322). Art needed"><img src="../assets/visual/band-home-bluehour.svg" alt=""></div>
   <div class="kit-status-bar" data-c="kit-status-bar">
     <span>17:41</span>
     <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
@@ -29,8 +32,8 @@
         <p class="alpy-screen-header__subtitle">Pick one or more. We score them for tomorrow.</p>
       </header>
       <div class="alpy-search-bar" role="search" style="margin-top: var(--alpy-space-20)" data-c="alpy-search-bar"><span class="alpy-icon alpy-icon--search"></span><span class="alpy-search-bar__placeholder">Search ski areas or villages</span></div>
-      <h2 class="kit-section-label" style="margin: var(--alpy-space-24) 0 var(--alpy-space-12)" data-c="kit-section-label">Popular</h2>
-      <ul class="kit-area-list" aria-label="Popular ski areas" data-c="kit-area-list">
+      <h2 class="kit-section-label kv-headroom" style="--kv-peek-edge:66.8px; margin-bottom: var(--alpy-space-12)" data-c="kit-section-label + kv-headroom (kit-visual 14b) · the peek's room is made above the head, so the head and its card move down together (proximity kept); the drawing rises beside the head, 12 dp under the card above">Popular</h2>
+      <div class="kv-perch kv-perch--beside" style="--kv-peek-w:92.8px;--kv-peek-h:78.0px;--kv-peek-edge:66.8px" data-c="kv-perch kv-perch--beside (kit-visual 14) · the room for the peek above its card: art height above the edge + air"><img class="kv-peek" src="../assets/visual/peek-choosing-nussi.svg" data-dark-src="../assets/visual/peek-choosing-nussi-dark.svg" alt="" aria-hidden="true" data-c="kv-peek (kit-visual 14, kit/visual-peek.md) · the favourite list (onboarding): the player's character with binoculars, choosing (D333 D1 "binoculars over Popular"; a context, no data: always shown), beside "Popular" behind the first row's top edge; placeholder art in the game's hand, art needed"><ul class="kit-area-list kv-area-list" aria-label="Popular ski areas" data-c="kit-area-list + kv-area-list (kit/visual-list.md 1c) · the Popular rows (and the search results that replace them) as one card group on the snow page: the card light under the group instead of each row's Elevation/1; the selected row keeps its 2 dp ring">
         <li><button class="kit-area-card kit-area-card--glyph" role="checkbox" aria-checked="false" aria-label="Hintertux, Glacier, skiing all year" data-state-description="Not a favourite" data-c="kit-area-card glyph">
           <span class="kit-area-card__glyph" aria-hidden="true"><span class="alpy-icon alpy-icon--resorts"></span></span>
           <span class="kit-area-card__text"><span class="kit-area-card__name">Hintertux</span><span class="kit-area-card__meta">Glacier, skiing all year</span></span>
@@ -41,7 +44,7 @@
           <span class="kit-area-card__text"><span class="kit-area-card__name">Kitzbühel</span><span class="kit-area-card__meta">Home of the Streif</span></span>
           <span class="kit-area-card__select" aria-hidden="true"><span class="alpy-icon alpy-icon--favorite"></span><span class="alpy-icon alpy-icon--favorite-filled"></span></span>
         </button></li>
-      </ul>
+      </ul></div>
     </div>
   </div>
   <div class="kit-action-bar" data-c="kit-action-bar">

@@ -6,8 +6,9 @@
 <title>privacy · Onboarding · Privacy choices</title>
 <link rel="stylesheet" href="../../design-system/alpy.css">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit-visual.css">
 </head>
-<!-- Flow: Onboarding · Privacy choices (D36, D155). Opens on Let's go from any story, over the paused story (shown over story 1). Modal, required: no handle, the scrim does not close it, Back does not close it. Deny and Accept equal, both Filled; both go to areas. -->
+<!-- Flow: Onboarding · Privacy choices (D36, D155). Opens on Let's go from any story, over the paused story (shown over story 1). Modal, required: no handle, the scrim does not close it, Back does not close it. Deny and Accept equal, both Filled; both go to areas-a (Fix 2 #3, 8 Nov: areas was replaced by areas-a, D171). VISUAL LAYER (r6 + D325 to D339; Fix 2, 8 Nov): this frame is drawn by the r6 visual layer: kit-visual.css after kit.css, written by visual.py after the generator (kit/visual-*.md; the characters and snow loads: kit/visual-peek.md, kit/visual-cap.md). Where an older sentence above names another look (a spot, a status disc, a hairline, a button size, a tile or an example value), the drawn frame, its data-c notes and those specs win. -->
 <body class="kit-stage">
 <div class="kit-frame kit-page-onboarding" data-screen="privacy" data-c="kit-frame onboarding">
 
@@ -75,7 +76,7 @@
 <path class="kit-map-motorway-casing" d="M99.4 329.6 Q99.4 329.6 103.8 342.6 Q108.2 355.5 111.5 365.2 Q114.8 375.0 119.2 389.5 Q123.6 404.1 117.0 425.2 Q110.4 446.2 122.5 464.1 Q134.6 481.9 145.6 496.5 Q156.6 511.0 147.8 530.5 Q139.0 549.9 118.1 564.5 Q97.2 579.1 79.6 626.1 Q62.0 673.0 52.1 721.6 L42.2 770.2" stroke-width="5.4"/><path class="kit-map-motorway" d="M99.4 329.6 Q99.4 329.6 103.8 342.6 Q108.2 355.5 111.5 365.2 Q114.8 375.0 119.2 389.5 Q123.6 404.1 117.0 425.2 Q110.4 446.2 122.5 464.1 Q134.6 481.9 145.6 496.5 Q156.6 511.0 147.8 530.5 Q139.0 549.9 118.1 564.5 Q97.2 579.1 79.6 626.1 Q62.0 673.0 52.1 721.6 L42.2 770.2" stroke-width="3.2"/>
 <g class="kit-map-labels">
 <text class="kit-map-country-label" x="146" y="113" text-anchor="middle">DEUTSCHLAND</text>
-<text class="kit-map-country-label" x="306" y="338" text-anchor="middle">ÖSTERREICH</text>
+<text class="kit-map-country-label kit-map-label--hidden" x="306" y="338" text-anchor="middle">ÖSTERREICH</text>
 <text class="kit-map-country-label" x="245" y="524" text-anchor="middle">ITALIA</text>
 <text class="kit-map-water-label" x="3" y="344">Inn</text>
 <circle class="kit-map-town kit-map-town--2" cx="99.4" cy="326.4" r="3.8" stroke-width="1.4"/>
@@ -95,7 +96,7 @@
 <circle class="kit-map-town kit-map-town--1" cx="35.6" cy="255.1" r="3" stroke-width="1.4"/>
 <text class="kit-map-town-label kit-map-town-label--1" x="41.6" y="259.1" text-anchor="start">Garmisch</text>
 <circle class="kit-map-town kit-map-town--0" cx="108.2" cy="447.9" r="2.4" stroke-width="1.4"/>
-<text class="kit-map-town-label kit-map-town-label--0" x="102.2" y="451.9" text-anchor="end">Sterzing</text>
+<text class="kit-map-town-label kit-map-town-label--0 kit-map-label--hidden" x="102.2" y="451.9" text-anchor="end">Sterzing</text>
 <circle class="kit-map-town kit-map-town--0" cx="158.8" cy="504.6" r="2.4" stroke-width="1.4"/>
 <text class="kit-map-town-label kit-map-town-label--0" x="164.8" y="508.6" text-anchor="start">Brixen</text>
 <circle class="kit-map-town kit-map-town--0" cx="220.4" cy="481.9" r="2.4" stroke-width="1.4"/>
@@ -105,45 +106,25 @@
 <circle class="kit-map-town kit-map-town--1" cx="48.8" cy="520.8" r="3" stroke-width="1.4"/>
 <text class="kit-map-town-label kit-map-town-label--1" x="42.8" y="524.8" text-anchor="end">Meran</text>
 <circle class="kit-map-town kit-map-town--0" cx="125.8" cy="413.8" r="2.4" stroke-width="1.4"/>
-<text class="kit-map-town-label kit-map-town-label--0" x="131.8" y="417.8" text-anchor="start">Brenner</text>
+<text class="kit-map-town-label kit-map-town-label--0 kit-map-label--hidden" x="131.8" y="417.8" text-anchor="start">Brenner</text>
 </g>
 <!--basemap:end--></svg>
 
 
-  <div class="kit-score-marker" style="--x: 209px; --y: 214px" role="img" aria-label="Spitzingsee: poor ski day tomorrow, 3.4" data-c="kit-score-marker default">
-    <div class="kit-score-marker__body">
-      <span class="kit-score-marker__value">3.4</span>
-      <span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span>
-    </div>
+  <div class="kit-score-marker" style="--x: 209px; --y: 214px" role="img" aria-label="Spitzingsee: poor ski day tomorrow, 3.4" data-c="kit-score-marker default · bars + name label (D300)">
+    <span class="kit-score-marker__body"><span class="kit-score-marker__value">3.4</span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i></span></span><span class="kit-score-marker__label" aria-hidden="true">Spitzingsee</span>
   </div>
-
-  <div class="kit-score-marker" style="--x: 319px; --y: 268px" role="img" aria-label="Kitzbühel, your area: great ski day tomorrow, 7.8" data-c="kit-score-marker favourite">
-    <div class="kit-score-marker__body">
-      <span class="kit-score-marker__value">7.8<span class="alpy-icon alpy-icon--favorite-filled kit-score-marker__fav" data-c="alpy-icon favorite-filled"></span></span>
-      <span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span>
-    </div>
+  <div class="kit-score-marker" style="--x: 319px; --y: 268px" role="img" aria-label="Kitzbühel, your area: great ski day tomorrow, 7.8" data-c="kit-score-marker favourite · bars + name label (D300)">
+    <span class="kit-score-marker__body"><span class="kit-score-marker__value">7.8<span class="alpy-icon alpy-icon--favorite-filled kit-score-marker__fav" data-c="alpy-icon favorite-filled"></span></span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i></span></span><span class="kit-score-marker__label" aria-hidden="true">Kitzbühel</span>
   </div>
-
-  <div class="kit-score-marker" style="--x: 214px; --y: 318px" role="img" aria-label="Hochzillertal, your area: great ski day tomorrow, 8.2" data-c="kit-score-marker favourite">
-    <div class="kit-score-marker__body">
-      <span class="kit-score-marker__value">8.2<span class="alpy-icon alpy-icon--favorite-filled kit-score-marker__fav" data-c="alpy-icon favorite-filled"></span></span>
-      <span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span>
-    </div>
+  <div class="kit-score-marker" style="--x: 214px; --y: 318px" role="img" aria-label="Hochzillertal, your area: great ski day tomorrow, 8.2" data-c="kit-score-marker favourite · bars + name label (D300)">
+    <span class="kit-score-marker__body"><span class="kit-score-marker__value">8.2<span class="alpy-icon alpy-icon--favorite-filled kit-score-marker__fav" data-c="alpy-icon favorite-filled"></span></span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i></span></span><span class="kit-score-marker__label" aria-hidden="true">Hochzillertal</span>
   </div>
-
-  <div class="kit-score-marker" style="--x: 44px; --y: 420px" role="img" aria-label="Stubaier Gletscher: good ski day tomorrow, 6.1" data-c="kit-score-marker default">
-    <div class="kit-score-marker__body">
-      <span class="kit-score-marker__value">6.1</span>
-      <span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span>
-    </div>
+  <div class="kit-score-marker" style="--x: 44px; --y: 420px" role="img" aria-label="Stubaier Gletscher: good ski day tomorrow, 6.1" data-c="kit-score-marker default · bars + name label (D300)">
+    <span class="kit-score-marker__body"><span class="kit-score-marker__value">6.1</span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i></span></span><span class="kit-score-marker__label" aria-hidden="true">Stubai</span>
   </div>
-
-  <div class="kit-score-marker kit-score-marker--top" style="--x: 158px; --y: 398px" role="img" aria-label="Top pick tomorrow: Hintertux, great ski day, 9.0, best from 08 to 13" data-c="kit-score-marker top">
-    <div class="kit-score-marker__body" data-theme="dark">
-      <span class="kit-score-marker__name">Hintertux</span>
-      <span class="kit-score-marker__value">9.0</span>
-      <span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i></span>
-    </div>
+  <div class="kit-score-marker kit-score-marker--top" style="--x: 158px; --y: 398px" role="img" aria-label="Top pick tomorrow: Hintertux, great ski day, 9.0, best from 08 to 13" data-c="kit-score-marker top · dark = the sheet's area · name as map label (D300, D311)">
+    <span class="kit-score-marker__body" data-theme="dark"><span class="kit-score-marker__value">9.0</span><span class="kit-hour-bars" data-c="kit-hour-bars mini"><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--great"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--good"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--poor"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i><i class="kit-hour-bars__bar kit-hour-bars__bar--closed"></i></span></span><span class="kit-score-marker__label kit-score-marker__label--prominent" aria-hidden="true">Hintertux</span>
   </div>
 
   <div class="kit-story-veil" data-c="kit-story-veil"></div>
@@ -163,19 +144,14 @@
     <span class="kit-story-bar__seg" data-c="kit-story-bar seg"></span>
   </div>
 
-  <!-- Example 19:00 notification: an illustration, not tappable (D49). Names the map's top pick (Hintertux 9.0) and one more highlight. -->
-  <div class="kit-notification kit-notification--story" role="img" aria-label="Example notification at 19:00: Hintertux: great ski day tomorrow, 9.0. Best from 08 to 13. Skip Spitzingsee." data-c="kit-notification story">
-    <div class="kit-notification__header"><span class="kit-notification__app"><span class="alpy-icon alpy-icon--resorts-filled"></span></span><span class="kit-notification__meta">Alpy · 19:00</span></div>
-    <p class="kit-notification__title">Hintertux: great ski day tomorrow, 9.0</p>
-    <p class="kit-notification__body">Best from 08 to 13. Skip Spitzingsee.</p>
-  </div>
+  <!-- D327 #6 (7 Nov): no example notification over the map: the score map and the sheet tell the story (was the 19:00 alert, D49). -->
   <div class="kit-scrim alpy-scrim" aria-hidden="true" data-c="alpy-scrim"></div>
   <section class="alpy-bottom-sheet alpy-bottom-sheet--modal kit-story-sheet kit-story-sheet--modal" role="dialog" aria-modal="true" aria-labelledby="pv-title" data-c="alpy-bottom-sheet modal + kit-story-sheet modal">
     <h2 class="kit-story-sheet__title kit-story-sheet__title--s" id="pv-title" data-c="kit-story-sheet title · Headline/Small">Your privacy choices</h2>
     <p class="kit-story-sheet__body" data-c="kit-story-sheet body · Body/Large">Alpy works fully without tracking. If you agree, we measure app use with Firebase to improve it. You can change this anytime in Profile. <a class="kit-inline-link" href="#privacy-policy" data-c="kit-inline-link">Privacy policy</a></p>
     <div class="kit-story-sheet__actions kit-story-sheet__actions--split">
-      <button class="alpy-button alpy-button--filled alpy-button--m" data-to="areas" data-c="alpy-button filled m">Deny</button>
-      <button class="alpy-button alpy-button--filled alpy-button--m" data-to="areas" data-c="alpy-button filled m">Accept</button>
+      <button class="alpy-button alpy-button--filled alpy-button--m" data-to="areas-a" data-c="alpy-button filled m">Deny</button>
+      <button class="alpy-button alpy-button--filled alpy-button--m" data-to="areas-a" data-c="alpy-button filled m">Accept</button>
     </div>
   </section>
   <div class="kit-gesture-bar" style="z-index: 32" data-c="kit-gesture-bar" style="z-index: 32"></div>

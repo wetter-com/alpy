@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+<!-- Ski brief on (success: green-300 / green-700 / green-900, white check). Alpy status mark in the spot style (D178, D226): soft disc lit from the top left (warm, as the spot faces), symbol raised by a soft offset, snow ground, sparkle out of the disc.
+     Raw hex = DS primitive values only (tokens.css): see kit/brief-on.md. Proposed DS addition (session asset). -->
+<defs>
+<linearGradient id="on_ground" x1="16" y1="27" x2="16" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#DCEBFA"/><stop offset="1" stop-color="#B9D6F4"/></linearGradient>
+<linearGradient id="on_disc" x1="7" y1="4.5" x2="25" y2="25.5" gradientUnits="userSpaceOnUse"><stop stop-color="#7FD3A2"/><stop offset="0.5" stop-color="#155A39"/><stop offset="1" stop-color="#12301F"/></linearGradient>
+<radialGradient id="on_light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(10.5 8.5) rotate(45) scale(11 9)"><stop stop-color="#FFF5D2" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF5D2" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="translate(-2.5 -1.8)">
+<ellipse cx="16" cy="28.2" rx="9.5" ry="1.6" fill="url(#on_ground)"/>
+<circle cx="16" cy="15" r="12.5" fill="url(#on_disc)"/>
+<circle cx="16" cy="15" r="12.5" fill="url(#on_light)"/>
+<path d="M26.2 19.6A11.2 11.2 0 0 1 19.6 25.6" stroke="#DCEBFA" stroke-opacity="0.32" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M10.6 15.2L14.4 18.9L21.6 11.6" transform="translate(0.3 1.1)" stroke="#12301F" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6 15.2L14.4 18.9L21.6 11.6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.3 2.6C28.3 4.33 29.17 5.2 30.900000000000002 5.2C29.17 5.2 28.3 6.07 28.3 7.800000000000001C28.3 6.07 27.43 5.2 25.7 5.2C27.43 5.2 28.3 4.33 28.3 2.6Z" fill="#F5D25B"/>
+<path d="M29.6 10.3C29.6 11.03 29.97 11.4 30.700000000000003 11.4C29.97 11.4 29.6 11.77 29.6 12.5C29.6 11.77 29.23 11.4 28.5 11.4C29.23 11.4 29.6 11.03 29.6 10.3Z" fill="#F5D25B"/>
+</g>
+</svg>

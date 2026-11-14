@@ -57,13 +57,13 @@ One row: `[hour + sun tag] [named strip] [Play]`, 16 margins, 12 gaps.
 | Part | Spec | Token |
 | --- | --- | --- |
 | Hour | "11:00" Title/Large, tabular, min width 56 | `alpy-title` |
-| Sun tag `.kit-sun-tag` | under the hour: the subject's state at that hour. `--sun`: DS `sun` icon 16 + "Sun"; `--shade`: DS `shade` icon + "Shade". 20 high, pill, Label/Medium. Same look as the pins, so it doubles as a live key. Also the hut rows' "Sun 09 to 14" (24 high there), never the pale library Info chip sun (D199) | `--kit-map3d-sun` / `-shade` + their ink |
-| Strip label | "Kristallhütte · Sun 09 to 14": the subject and its sun hours in words (answer first), Title/Small, one line, ellipsis | `on-surface` |
+| Sun tag `.kit-sun-tag` | under the hour: the subject's state at that hour. `--sun`: DS `sun` icon 16 + "Sun"; `--shade`: DS `shade` icon + "Shade". 20 high, pill, Label/Medium. Same look as the pins, so it doubles as a live key. Also the hut rows' "Sunny 09 to 12" (24 high there), never the pale library Info chip sun (D199) | `--kit-map3d-sun` / `-shade` + their ink |
+| Strip label | "Kristallhütte · Sunny 09 to 12": the subject and its sun hours in words (answer first), Title/Small, one line, ellipsis | `on-surface` |
 | Strip `.kit-sun-strip__track` | one cell per hour 08 to 16 (9), 16 high, 2 gaps, corner 2 (ends 8); a cell is sun or shade at that hour for the subject | `--kit-map3d-sun`, `--kit-map3d-shade` |
 | Thumb (lens) | a white 3 dp ring (cell + 6 wide, 28 high, corner 8) with a hairline ink edge inside and out and Elevation/2; hollow, so the chosen hour's colour shows through. White, raised and larger than a cell: it never reads as a segment (D199). Dragged: Elevation/3 | `surface-container-lowest`, `on-surface` |
 | Axis | every hour under its cell, Label/Small tabular; the chosen hour Label/Small Prominent | `alpy-on-surface-secondary` (7:1), `on-surface` |
 | Play | library Icon button outlined (40, 48 target); Pause while playing, one hour per second | |
-Interaction: the strip is one `role="slider"` (08 to 16, step 1 hour); tap or drag anywhere on it; arrow keys step. It drives the tint, the pins (they switch sun/shade tag), the sun tag and the "Clouds by hour" layer. Value text: "11:00, Kristallhütte in the sun. Sun 09 to 14".
+Interaction: the strip is one `role="slider"` (08 to 16, step 1 hour); tap or drag anywhere on it; arrow keys step. It drives the tint, the pins (they switch sun/shade tag), the sun tag and the "Clouds by hour" layer. Value text: "11:00, Kristallhütte in the sun. Sunny 09 to 12".
 
 ### Default subject (D199: "a named thing")
 The strip always shows ONE named thing, and the map rings its pin. When nothing is chosen: **the hut with the most sun hours tomorrow** (here Kristallhütte, 5 h). Why: a hut is a point, so sun or shade per hour is unambiguous (a piste spans sunny and shaded sides); huts in the sun are the concrete plan this map sells (USP 2, "huts in the sun"); the sunniest one is the best answer to "where do I sit in the sun". Changing it: tap another hut pin or a hut row (expanded). Open call: let a tapped piste be the subject (sun on most of its length; needs Muhammad's per-segment sun data).
@@ -88,7 +88,7 @@ The strip always shows ONE named thing, and the map rings its pin. When nothing 
 | Today (no frame) | read-only, the strip ends at the current hour | context "Sun and shade today" |
 
 ## Data
-Example data, not from a source: hut sun hours (Kristallhütte 09 to 14, Wedelhütte 12 to 14), piste scores (= Pistes list), lift hours. Coordinates in `style` and SVG paths are projected from the 3D scene (data).
+Example data, not from a source: hut sun hours (Kristallhütte 09 to 12, Wedelhütte 09 to 11), piste scores (= Pistes list), lift hours. Coordinates in `style` and SVG paths are projected from the 3D scene (data).
 
 ## Compose and iOS
 Compose: Muhammad's `AndroidView`; pins as view annotations (`Surface(shape = CircleShape, color = sun/shade, border = 2.dp white)`); chrome as `Surface(CircleShape)` controls; `BottomSheetScaffold(sheetPeekHeight = 136.dp)`, expanded 244; the strip as a custom `Slider` track (`SliderDefaults.Track` replaced by a `Row` of 9 cells, thumb = a ring). iOS: same structure, `.sheet` with `.presentationDetents([.height(136), .height(244)])`; the strip as a custom `Slider` style; no rethink needed.
@@ -109,3 +109,7 @@ Compose: Muhammad's `AndroidView`; pins as view annotations (`Surface(shape = Ci
 7. Score copy on this map is "9.2 Great" in the pins and the list (QA, fix round); copy system C (`day-score.md`) and the Pistes tab still write rows "Great 9.2". One order should win everywhere.
 
 8. D205 removes source lines from the lift and piste sheets. The Sun and shade key line and the "Best pistes tomorrow" head still show "Forecast · 17:00" (not in the round 5 scope). D205's wording ("on the 3D map sheets") could cover them too; removing them saves no height there. Say if they go as well.
+## Changed 4 Nov 2026 (D251)
+Day scores mode: head "Conditions tomorrow", score pins without the difficulty mark, piste sheet "9.2 Great conditions tomorrow" (details in `map3d-sheets.md`). Sun and shade mode unchanged.
+
+Changed 8 Nov 2026 (Fix 2 #1, QA B-M2): the example Saturday is r6's snow day (sun 07 to 12, snow from 13): Kristallhütte "Sunny 09 to 12" (still the hut with the most sun, the default subject, in the sun at 11:00), Wedelhütte "Sunny 09 to 11" (in the shade at 11:00, as the map's tint shows); the piste sheet's strip on the Kristallabfahrt: great 09 to 13, good 13 to 16, "Best skiing 09 to 13" (the area's window).

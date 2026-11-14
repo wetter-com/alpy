@@ -1,0 +1,36 @@
+# Screens: Ski areas tab, game Profile and Settings
+
+Part `part-7`, package date 2026-11-12. Frame 360 x 800 dp, Android, light. Open `screens/<id>.html` in Chrome: the HTML is the reference (a preview picture of each screen is in `previews/<id>.webp` (to look at; the HTML wins where they differ); Dark comes through the design system, no Dark frames). Taps into other parts name the target id; those screens come in their part package.
+
+## Row 7: Ski areas, Profile, Settings (approved; NEW in this delivery)
+
+Flow: the **Ski areas** tab (the nav item was "Resort"; it is "Ski areas" on every nav bar, D375) lists every ski area as a photo card with search and two sorts; a card opens the ski area page. The Profile tab is the bridge into the Snow Rush game (no account in MVP 1): Nussi in the mood of your streak, Play, the streak, the leaderboard, Privacy and data at the bottom; its gear opens Settings, the only gear in the app. The Profile icon in the nav bar is the animal itself (nav avatar) in the same mood; before the first game it is the neutral new-user pose. All top bars scroll away with the page; the bottom nav is sticky.
+
+| Id | Screen | What it does | Taps (data-to) | Notes |
+| --- | --- | --- | --- | --- |
+| `resorts` | Ski areas tab, Friday 11 Dec 19:40 | Title "Ski areas" over the short sky, the Search bar ("Search ski areas or villages", filters in place), two sort chips (single select: "Nearest to Kaltenbach" default, "Snow height"), "♥ Your favourites", then "All ski areas", each head with "Day score tomorrow" at its right end. Each area is its own card (V2b "Postcard, revised"): the photo (328 x 136) with the Open / Closed badge top left and the favourite heart top right, the name on the photo's veil; three facts, value over meaning: the weather now (icon + one range, coldest to warmest), snow height, mountain height; the piste km with ONE continuous difficulty bar (numbers and colour only); a hairline; the season on the left, tomorrow's Day score on the right | Card → page; heart toggles (Snackbar + Undo); search and chips act in place; nav → hometom, map, profile | No distance, no "Tomorrow" label on the card, no top-valley diagram. Outside the 61 areas: "No live status" badge, no score. Smallest text 12 px. Photos are PLACEHOLDERS. No healthy Freshness line: source and age in each card's accessible name. States in `row7-states` (row 1, 16 cells) |
+| `profile` | Profile tab, Friday 19:41, played today (happy) | Hero card: Nussi big at the top right (144 dp) with his speech bubble "Nailed it today!" / "Day 13 is calling!"; "Nussi · Squirrel" + Change; the one Filled "Play Snow Rush". "Your streak": "12 days in a row", the week as the Carving line (a slalom course, one gate per day), "1 skip ready · covers one missed day". "Snow Rush": two tiles (Points record, Flakes to spend), then the "Leaderboard today" card with the top three on a podium. **"Privacy and data" at the bottom** (Privacy choices, Data sources), as in Settings | Gear → settings; Privacy choices → privacy; nav | Play, Change and the leaderboard card open the game (not designed here). One card, one destination. A streak day counts when you **play** Snow Rush that day (D382 (2), for now). The hero follows the state (happy, waiting, frozen, first visit), copy per state in `kit/game-profile.md`. Animals are PLACEHOLDERS. States in `row7-states` (row 2) |
+| `settings` | Settings (pushed from the Profile gear) | Notifications first, five switches: Evening brief "19:00 before your ski days", Morning update "06:30 and on any change", Lift closures "Where you ski that day", Last lift home "12:30 reminder on ski days", Streak reminder "20:00 if you haven't played"; Your ski trip: Where you stay, Ski days (optional); App: Units, Language; Privacy and data: Privacy choices, Data sources, About Alpy | Back → profile; Where you stay → place; Privacy choices → privacy; Ski days: no target (the picker is not designed) | Switching a push on first asks Android's notification permission. Notifications blocked: the "Alerts can't reach you" card, switches unavailable. States in `row7-states` (row 3, 7 cells) |
+| `resorts-full`, `profile-full`, `settings-full` | Full length | The whole scroll | | Reference only |
+| `row7-main` | Main states | Ski areas, Profile played today, not played yet, streak broken, first visit, Settings | | Reference only |
+| `row7-states` | States page | Row 1 Ski areas on the V2b card: outside the 61, before the season / closed today, no score, loading, photo missing or loading, search with and without results, sorted by Snow height, no favourites yet, heart tapped, data out of date, resort websites not loading, forecast late or not loading, offline (also in Dark). Row 2 Profile: not played yet, streak broken (skip used up, no skip yet), skip just used, first visit, offline, offline scrolled, Snow Rush didn't start. Row 3 Settings: notifications never turned on, ski days not set, notifications blocked, Evening brief off, streak reminder off, measuring app use not allowed, privacy from Settings | | Reference only; `?row=N` shows one row |
+| `row7-kit` | Kit cells | The row 7 kit parts in every state (`?part=1`, `?part=2`) | | Reference only. Ski areas: the card spec `kit/visual-resort-card.md` replaces the old list rows |
+| `nav-avatar` | Nav avatar | The Profile tab icon as the animal in its modes, selected and not, at true size and enlarged | | Reference only. Every nav bar shows it (labels Home · Map · Ski areas · Profile) |
+| `char-placeholders` | Animals | Nussi, Pips, Hops in their moods, with their nav avatars | | PLACEHOLDER art until the game art |
+
+Targets in other parts: page, map (part-1), place, hometom (part-4), privacy (onboarding).
+
+## Kit parts first used in this part
+
+The Ski areas card and its states (`kit/visual-resort-card.md`; CSS `kit-visual.css` sections 24 and 27; the B2a list rows of `kit/resort-list.md` are superseded), the game Profile (`kit/game-profile.md`; kit-visual section 22; art `assets/visual/profile-*.svg`), nav avatar (`kit/nav-avatar.md`), settings rows and the blocked card (`kit/settings-list.md`), the privacy sheet from Settings (`kit/privacy-sheet.md`). The "Row 7 HISTORY" sub-block of `kit.css` holds retired review-only parts: do not build them. Art: `assets/char-placeholder-<n>-<mode>.svg`, `assets/char-nav-<n>-<mode>.svg`.
+
+## Open points (product and data, not design)
+
+- Game: the streak day rule (playing, for now), the skip rule, whether Snow Rush ships inside Alpy (assumed) (Falco); the game art replaces the placeholders (Muhammad); gamification brand check open.
+- Ski areas data (Falco): season dates and mountain height for every area, current temperature range, piste km per difficulty, coordinates for Nearest. Sorting by score is not offered (11 Nov meeting).
+- Notification load: five switches, the 20:00 streak reminder an hour after the 19:00 brief.
+- Places, numbers, game values and photos are example data.
+
+## Changed since delivery 2026-11-02
+
+New part: nothing to migrate. The Ski areas cards (V2b) replace the list rows the part had on 5 Nov; the Profile is the 11 Nov version. The changelog entries that name `resorts`, `profile` or `settings` describe how they got here; the frames are the final state.

@@ -15,14 +15,12 @@
     <string name="ski_alpy_forecast_broken">Les prévisions ne se chargent pas</string>
     <string name="ski_alpy_nav_home">Accueil</string>
     <string name="ski_alpy_nav_map">Carte</string>
-    <string name="ski_alpy_nav_resort">Station</string>
     <string name="ski_alpy_nav_profile">Profil</string>
     <string name="ski_alpy_nav_weather">Météo</string>
     <string name="ski_alpy_nav_lifts">Remontées</string>
     <string name="ski_alpy_nav_pistes">Pistes</string>
     <string name="ski_alpy_nav_3d_map">Carte 3D</string>
     <string name="ski_alpy_back">Retour</string>
-    <string name="ski_alpy_coming_soon">Bientôt disponible</string>
     <string name="ski_alpy_top_pick_tomorrow">Le meilleur choix demain</string>
     <string name="ski_alpy_best_tomorrow">Le meilleur demain</string>
     <string name="ski_alpy_your_area_tomorrow">Votre domaine · demain</string>
@@ -251,4 +249,7 @@
     <string name="ski_alpy_map_consent_text">Images satellite d\'Esri, relief d\'Amazon Web Services et polices de carte de MapLibre. Ces entreprises reçoivent votre adresse IP lors du chargement de la carte.</string>
     <string name="ski_alpy_map_consent_allow">Autoriser les services de carte</string>
     <string name="ski_alpy_map_consent_choose_first">Faites d\'abord votre choix de confidentialité.</string>
+    <string name="ski_alpy_nav_ski_areas">Domaines</string>
+    <string name="ski_alpy_nav_profile_no_streak">Profil, pas encore de série</string>
+    <string name="ski_alpy_to_be_continued">À suivre…</string>
 </resources>

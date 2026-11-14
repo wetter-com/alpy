@@ -15,15 +15,15 @@ sealed interface PlannerRoute {
  * part-3), and [Planned] for every screen the design has not delivered yet.
  */
 sealed interface TabRoute {
-    /** Home (design/alpy rows 4 to 6): not designed yet. */
+    /** Home (design/alpy parts 4 to 6, 8): not built yet. */
     @Serializable data object Home : TabRoute
 
     @Serializable data object Map : TabRoute
 
-    /** Resort (row 7): not designed yet. */
-    @Serializable data object Resort : TabRoute
+    /** Ski areas (part-7 `resorts`): not built yet. */
+    @Serializable data object SkiAreas : TabRoute
 
-    /** Profile (row 7): not designed yet. */
+    /** Profile (part-7 `profile`): not built yet. */
     @Serializable data object Profile : TabRoute
 
     // inside a ski area: the in-area bar replaces the global one
@@ -43,6 +43,6 @@ sealed interface TabRoute {
         val feature: String? = null
     ) : TabRoute
 
-    /** A screen the design has not delivered yet (design/alpy PROGRESS.md "Planned"): "Coming soon". */
+    /** A screen of the design that is not built yet (the brief, the live cam, the piste map): "To be continued…". */
     @Serializable data class Planned(val title: String) : TabRoute
 }

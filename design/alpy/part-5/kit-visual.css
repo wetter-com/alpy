@@ -1,0 +1,1492 @@
+/* ======================================================================================================
+   kit-visual.css · the Alpy visual layer "r6" (approved 6 Nov 2026, D297 to D323) · version 1 (step 1 of the rollout)
+   ------------------------------------------------------------------------------------------------------
+   ONE layer, loaded AFTER kit.css (and kit-map3d.css where a screen uses it). It changes look only: tokens, surfaces, art and
+   the anatomy of a few kit parts; every screen keeps its content, data states and taps. The markup it styles is written by
+   visual.py (the last pass of build.py) on the screens in VISUAL_SCREENS only. Specs: kit/visual-*.md.
+   Rules of this file:
+   - Final values only: no rule here is overridden by a later rule of this file (checked by computed-style equivalence, step 1).
+   - Every block says what it is: "token change" (with the value it replaces) or "proposed DS addition" (a new kit part or variant)
+     or "kit refinement" (a value change on an existing kit part, same class, same anatomy).
+   - Raw values only where no token exists; each says why. Art lives in assets/visual/ (gen_visual_art.py), per-screen placed art in
+     assets/visual/placed/ (place_visual.py). Typography (Figtree) and the icon set are unchanged (D298).
+   - Light: the near-white snow page #f3f8ff with light pools under card groups. Dark: the night page (#0f1d33), no crystals.
+   - D337 (8 Nov): the page crystals are switched off (section 2); the middle of pages gets the D1 + D2 mix: the player's game character
+     peeking from behind a card it can react to (section 14, kv-peek) and the snow load on plain cards (section 15, kv-cap).
+   ====================================================================================================== */
+
+
+/* ========== 1 · Tokens ========== */
+
+/* token change (Light): the page, D322 "brighter plus character". Was slate-50 #f1f5f8 (approved). Raw: no primitive holds this
+   near-white blue (between slate-0 and ice-50); proposed primitive --alpy-prim-snow-50. Scoped to the app frame. */
+html:not([data-theme="dark"]) .kit-frame, body.kv-review {   /* body.kv-review: the kit galleries (review only) carry the page and its tokens */
+  --md-sys-color-background: #f3f8ff;
+  --md-sys-color-surface: #f3f8ff;
+  /* proposed token --kv-pass-light: the card light. White cards on #f3f8ff are 1.07:1, so a card's edge comes from its light:
+     a tight slate-900 contact shadow plus a soft blue-400 pool under it (r6, "light pools under card groups"). */
+  --kv-pass-light: drop-shadow(0 1px 2px color-mix(in srgb, var(--alpy-prim-slate-900) 8%, transparent)) drop-shadow(0 10px 22px color-mix(in srgb, var(--alpy-prim-blue-400) 26%, transparent));
+}
+
+/* token change (Dark): the night page, Sundial's bluer navy (D302, kept by r6). Was surface and background night-900 #0b1622,
+   surface-container-lowest night-800 #142636, surface-container-low night-850 #0f1c2a. Raw: no night primitive holds these blues;
+   proposed primitives --alpy-prim-night-blue-900 / 800 / 850. Also applies to the dark top-pick marker card on the map ([data-theme] on its body). */
+[data-theme="dark"] {
+  /* Fix 1 #3 (8 Nov, QA A-M2): the no-lift bars recompute their red wherever Dark starts, so the dark marker card on the Light map (its body
+     carries data-theme="dark") draws them in the Dark error ink (#ff8a80, 6.9:1 on #182a44), the same red as its poor bars; was the Light
+     red inherited from the frame (2.6:1) */
+  --kv-closed-bar: var(--kit-score-poor);
+  --md-sys-color-surface: #0f1d33;
+  --md-sys-color-background: #0f1d33;
+  --md-sys-color-surface-container-lowest: #182a44;
+  --md-sys-color-surface-container-low: #132440;
+}
+
+/* proposed tokens of the layer (all on the frame, so screens can be themed per frame; body.kv-review: the kit galleries) */
+.kit-frame, body.kv-review {
+  /* the hour strip (D295): 12 bars 07 to 18, narrower, round caps, no-lift hours red */
+  --kv-bar-gap: var(--alpy-space-6);                                    /* proposed token: bar gap 6 (kit: 4) */
+  --kv-bar-cap: calc(var(--alpy-space-8) + var(--alpy-space-2));        /* proposed token: bar cap radius 10 */
+  --kv-closed-bar: var(--kit-score-poor);                               /* proposed token: no-lift hours red (D295, call 1 of the rollout) */
+  --kv-best-mark: var(--md-sys-color-tertiary);                         /* the best-window line above the bars */
+  --kv-best-band: var(--md-sys-color-tertiary-container);               /* the best-window band in the hour-by-hour chart */
+  --kv-on-best-band: var(--md-sys-color-on-tertiary-container);
+  --kv-score-ink-great: var(--kit-score-great);                         /* the past value Great on the change card, in its band colour (D294 #4) */
+  --kv-opener-row: var(--alpy-size-touch-target);                       /* an opener row is one touch target high */
+  --kv-calm-wash: linear-gradient(118deg, var(--alpy-prim-sun-50) 0%, var(--md-sys-color-surface-container-lowest) 55%, var(--alpy-prim-ice-50) 100%);   /* Follow the sun card */
+  --kv-snow-bar: var(--alpy-chart-summit);                              /* snow bars in the hour-by-hour chart */
+  --kv-gust-strong: var(--alpy-prim-rust-700);                          /* wind arrows from 50 km/h gusts (rust stays the art accent, D161) */
+  /* Home's band and its dawn light */
+  --kv-dawn-horizon: #f1d8d2;                                           /* raw: the band art's horizon peach (art palette, no token) */
+  --kv-dawn-wash: color-mix(in srgb, var(--kv-dawn-horizon) 55%, var(--md-sys-color-background));
+  --kv-band-h: 186px;                                                   /* raw: the band art's own height (art size, dp) */
+  /* the hero sheet */
+  --kv-sheet: var(--md-sys-color-surface-container-lowest);
+  --kv-foot: 28px;                                                      /* raw: the curved foot of every header (D307), between corner-extra-large 28 */
+  --kv-art-h: 248px;                                                    /* raw: art box height per header type (art size, dp) */
+  --kv-content-top: 172px;                                              /* raw: where the first text starts on the sheet (art keep-out, dp) */
+  /* the perforation (tear line, D302, D318) */
+  --kv-notch: 9px;                                                      /* raw: notch radius (half of an 18 dp punch) */
+  --kv-perf: var(--md-sys-color-outline);
+  --kv-dash: 6px;                                                       /* raw: dash length */
+  --kv-dash-gap: 5px;                                                   /* raw: dash gap */
+  /* surfaces */
+  --kv-band: var(--alpy-prim-ice-50);                                   /* the Pistes group head band */
+  --kv-night-a: #1d4373;                                                /* raw: the brief card's night (Dark), top */
+  --kv-night-b: #10233c;                                                /* raw: the brief card's night (Dark), foot */
+  /* the page in Dark: sky to snow */
+  --kv-drift-end: 1600px;                                               /* raw: where the Dark page reaches its snow tone (dp) */
+  --kv-near-until: 1800px;                                              /* raw: where the near snow layer fades to 70 % (dp) */
+  --kv-pass-light: drop-shadow(0 4px 12px color-mix(in srgb, var(--alpy-prim-slate-900) 9%, transparent));   /* Dark: a soft shadow only */
+  /* the D1 + D2 mix (D334 to D337; sections 14 and 15, kit/visual-peek.md, kit/visual-cap.md) */
+  --kv-peek-air: var(--alpy-space-12);                                  /* proposed token: air above a peek's drawing (the card above to the art box) */
+  --kv-peek-air-brief: var(--alpy-space-16);                            /* proposed token: D337 #2, the hero's card edge to the brief peek (was 8) */
+  --kv-peek-inset: var(--alpy-space-16);                                /* proposed token: a peek's distance from its card's right edge */
+  --kv-peek-inset-brief: var(--alpy-space-8);                           /* proposed token: the brief peek sits closer to the corner (D336) */
+  --kv-cap-onto: var(--alpy-space-4);                                   /* proposed token: a snow load takes 4 dp of the gap above its card */
+  --kv-cap-air: var(--alpy-space-6);                                    /* proposed token: extra air under a section head before a capped card */
+  /* D335 #2, D336 #2 (part 2 of the D337 rollout): the element pictures (section 16) and the change card's windsock spot (section 7) */
+  --kv-why-pic: var(--alpy-space-32);                                   /* proposed token: a Why picture, 32 x 32 dp (D336 #2: 40 still big; was the 32 disc) */
+  --kv-spot-pic: var(--alpy-space-40);                                  /* proposed token: the change card's windsock spot, 40 dp (was 48) */
+  --kv-ready-w: 80px;                                                   /* proposed token: the countdown character's slot; raw: the fitted art's width comes inline */
+}
+[data-theme="dark"] .kit-frame, .kit-frame[data-theme="dark"] {
+  --kv-dawn-horizon: #2a3a63;                                           /* raw: the night band's horizon */
+  --kv-dawn-wash: color-mix(in srgb, var(--kv-dawn-horizon) 45%, var(--md-sys-color-background));
+  --kv-page-snow: #142844;                                              /* raw: the Dark page's foot (snow under the night) */
+  --kv-perf: var(--alpy-prim-frost-400);
+  --kv-band: #1d3150;                                                   /* raw: the group head band at night */
+  /* token change (Dark), Fix 1 #4 (8 Nov, QA A-B1, B-B2): the Follow the sun card's calm wash at night. The Light wash runs from sun-50 to
+     ice-50, two Light primitives, so in Dark the card was pale under light text (2.2:1). Night tones of the same idea: a warm sun-900 and a
+     cool ice-900 corner around the card surface, each mixed 55 % into it, so the text keeps 4.5:1 and the chevron 3:1 */
+  --kv-calm-wash: linear-gradient(118deg, color-mix(in srgb, var(--alpy-prim-sun-900) 55%, var(--md-sys-color-surface-container-lowest)) 0%,
+                  var(--md-sys-color-surface-container-lowest) 55%, color-mix(in srgb, var(--alpy-prim-ice-900) 55%, var(--md-sys-color-surface-container-lowest)) 100%);
+}
+
+
+/* ========== 2 · The page (proposed DS addition: kit-visual page · kv-page, kv-crystals, kv-ending; kit/visual-page.md) ========== */
+
+/* kv-page: the page tone with tiny faint Alpy snowflakes (D341, D342; Light #9fc2ea, Dark blue-300 at low alpha), plus a near snow layer that starts below
+   the header. Sits first in the frame, under everything. Static vector tiles; no motion.
+   Raw values here: tile sizes and offsets are the art's own (dp); the near layer is masked out above 300 (under the header art) and
+   fades in to 380; #000 in a mask is alpha, not a colour. */
+.kv-page {
+  position: absolute; z-index: 0; inset: 0; pointer-events: none;
+  background-color: var(--md-sys-color-background);
+  background-image: url("assets/visual/snow-dust-pellet.svg"); background-size: 240px 300px; background-repeat: repeat; background-position: 30px 380px;
+}
+.kv-page::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("assets/visual/snow-near-pellet.svg") -20px 300px / 360px 520px repeat;
+  mask-image: linear-gradient(180deg, transparent 0, transparent 300px, #000 380px, #000 900px, rgb(0 0 0 / .7) var(--kv-near-until));
+}
+[data-theme="dark"] .kv-page {
+  background-color: var(--kv-page-snow);
+  background-image: url("assets/visual/snow-dust-dark.svg"), linear-gradient(180deg, var(--md-sys-color-background) 0, var(--md-sys-color-background) 420px, var(--kv-page-snow) var(--kv-drift-end));
+  background-size: 240px 300px, 100% 100%; background-repeat: repeat, no-repeat; background-position: 30px 380px, 0 0;
+}
+[data-theme="dark"] .kv-page::before { background-image: url("assets/visual/snow-near-dark.svg"); }
+
+/* kv-crystals: 0 to 5 six-armed crystals per screen, 5 to 9 dp, placed by place_visual.py in measured empty page areas
+   (centre 24 dp + radius from any text, 8 dp + radius from any card or control). The SVG is set inline per screen. Light only.
+   D337 default 1 (8 Nov, OPEN_CALLS): OFF everywhere (D333 "a little annoying to the eye"; the mix samples Erfan approved show none). The layer,
+   its placed files and place_visual.py stay: delete "display: none" here (and set PAGE_CRYSTALS = True in gen_visual_art.py for the tiles'
+   own crystals) to bring them back. */
+.kv-crystals { display: none; position: absolute; z-index: 0; inset: 0; pointer-events: none; background-repeat: no-repeat; background-position: 0 0; background-size: 100% auto; }
+
+/* kv-ending: the page ends on settled snow; Light: a small lift over a soft ridge with firs and the dashed trail (D322);
+   Dark: settled snow and firs. Last child of the scroll, scrolls with the content, never behind text. */
+.kv-ending {   /* raw: 190 and 140 are the ending art's own heights (dp) */
+  flex: none; height: 190px; pointer-events: none;
+  margin: var(--alpy-space-8) calc(var(--alpy-space-16) * -1) calc(var(--alpy-space-32) * -1);
+  background: url("assets/visual/ground-lift.svg") 50% 100% / 360px 190px no-repeat;
+}
+[data-theme="dark"] .kv-ending { height: 140px; background-image: url("assets/visual/ground-dark.svg"); background-size: 360px 140px; }
+/* D346 #5 (8 Nov, Erfan: "it makes the screen so much busy"): a screen whose main content is a big illustration (the library empty state as
+   the page: offline, broken, no results) ends without the ending art above the navigation bar: one illustration per screen. Compose: the
+   page's empty-state branch leaves the ending out */
+.kit-frame:has(.alpy-empty-state.kit-empty-state--page) .kv-ending { display: none; }
+/* kit refinement: full-length review frames end with the ending above the nav bar (was the kit's shorter bottom padding).
+   :where() keeps the specificity of the rule as it was; a pushed page without a nav bar (kit-scroll--page: Settings) has its own rule below */
+.kit-frame--full .kit-scroll:where(:not(.kit-scroll--page)) { padding-bottom: calc(var(--alpy-size-navigation-bar) + var(--alpy-space-24) + var(--alpy-space-32)); }
+/* kit refinement (part-7): a full-length pushed page (Settings: no nav bar) ends with the ending at the gesture inset (24; the ending bleeds 32 below its box) */
+.kit-frame--full .kit-scroll.kit-scroll--page { padding-bottom: calc(var(--alpy-space-24) + var(--alpy-space-32)); }
+
+
+/* ========== 3 · The hero sheet (proposed DS addition: kit-visual hero · kv-hero; kit/visual-hero.md) ==========
+   ONE header anatomy for Home, the ski area page, Weather and Pistes: the art bleeds to the frame edges and melts into the sheet's
+   white; the answer stands on the white; the sheet ends in the curved foot (D307) over the page. */
+.kit-scroll:has(> .kv-hero) { padding-top: 0; }
+.kit-scroll > .kv-hero {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  margin: 0 calc(var(--alpy-space-16) * -1) var(--alpy-space-8); filter: var(--kv-pass-light);
+}
+.kv-hero--band, .kv-hero--short, .kv-hero__main {
+  position: relative; isolation: isolate; background: var(--kv-sheet);
+  padding: var(--kv-content-top) var(--alpy-space-16) var(--alpy-space-24);
+}
+.kv-hero--band, .kv-hero--short { border-radius: 0 0 var(--kv-foot) var(--kv-foot); }
+.kv-hero__art {
+  position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: var(--kv-art-h); overflow: hidden; pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0, #000 52%, transparent 100%);
+}
+.kv-hero__art > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* the stub under a hero (Weather's facts): torn off by the perforation (section 5) */
+.kv-hero__stub {
+  position: relative; margin-top: 0; background: var(--kv-sheet); border-radius: 0 0 var(--kv-foot) var(--kv-foot);
+  padding: var(--alpy-space-20) var(--alpy-space-16) var(--alpy-space-24);
+}
+/* --photo: the ski area page; the area's photo (D284, "art needed") with a night scrim under the status bar */
+.kv-hero--photo { --kv-art-h: 232px; --kv-content-top: 214px; }   /* raw: art box and first-text line per header type (dp), the art's keep-out */
+.kv-hero--photo .kv-hero__art { mask-image: linear-gradient(180deg, #000 0, #000 48%, transparent 92%); }
+.kv-hero--photo .kv-hero__art > img { object-position: 50% 40%; }
+.kv-hero--photo .kv-hero__art::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: var(--alpy-space-64);
+  background: linear-gradient(color-mix(in srgb, var(--alpy-prim-night-950) 50%, transparent), transparent);
+}
+.kv-hero--photo .alpy-screen-header { padding: 0; gap: var(--alpy-space-2); }
+.kv-hero--photo .alpy-screen-header__title { overflow-wrap: anywhere; }
+.kv-hero .alpy-screen-header + .kv-lead { margin-top: var(--alpy-space-4); }
+.kv-hero--solo > .kv-hero__main { border-radius: 0 0 var(--kv-foot) var(--kv-foot); mask: none; padding-bottom: var(--alpy-space-24); }
+/* --weather: the snow day's blurred sky */
+.kv-hero--weather { --kv-content-top: 168px; }
+.kv-hero--weather .kv-lead > .kit-card__body { gap: var(--alpy-space-8); }
+/* --short: Pistes, a short sky over the facts */
+.kv-hero--short { --kv-art-h: 156px; --kv-content-top: 132px; padding-bottom: var(--alpy-space-20); }
+.kv-hero--short .kv-hero__art { mask-image: linear-gradient(180deg, #000 0, #000 40%, transparent 88%); }
+[data-theme="dark"] .kv-hero__art { mask-image: linear-gradient(180deg, #000 0, #000 45%, transparent 82%); }
+/* D332 #3 (7 Nov), Dark night sky for the short hero (Pistes, Lifts; the Resort tab's --search shares it): the approved r6 showed the LIGHT
+   sky art (head-clear) in Dark, so the light title was lost on it. In Dark the art box is a night sky gradient (night blue to the sheet);
+   the still flakes stay. Android: a values-night drawable (a plain vertical gradient), no baked PNG. Raw: Home's night band tones (#0b1830
+   top, #132a4a mid; no primitive holds them, the band art's palette, gen_visual_art.py), ending on the sheet token */
+[data-theme="dark"] .kv-hero--short > .kv-hero__art > img { visibility: hidden; }
+[data-theme="dark"] .kv-hero--short > .kv-hero__art { background: linear-gradient(180deg, #0b1830 0, #132a4a 55%, var(--kv-sheet) 100%); }
+/* --band: Home's band (Sundial's blue-hour art with the small lifts, D314, D320 #7) over the dawn light */
+.kv-hero--band { --kv-content-top: 180px; background: linear-gradient(180deg, var(--kv-dawn-wash) 0, var(--kv-dawn-wash) 160px, var(--kv-sheet) 420px); }
+.kv-hero--band > .kv-hero__art { height: var(--kv-band-h); mask-image: none; }
+.kv-hero--band > .kv-hero__art > img { object-fit: cover; object-position: 50% 100%; }
+.kit-scroll > .kv-hero--weather + .alpy-card, .kit-scroll > .kv-hero + .kv-brief { margin-top: var(--alpy-space-8); }
+/* --brief (part-4, proposed DS addition; kit/visual-hero.md 3f): the light brief: Home's band over the dawn light on the main part (the
+   answer), the pick's why and its opener torn off as the stub (the Weather anatomy with Home's art). Same values as --band. */
+.kv-hero--brief > .kv-hero__main, .kv-hero--trip > .kv-hero__main { --kv-content-top: 180px; }
+.kv-hero--brief > .kv-hero__main { background: linear-gradient(180deg, var(--kv-dawn-wash) 0, var(--kv-dawn-wash) 160px, var(--kv-sheet) 420px); }   /* raw: as --band */
+.kv-hero--brief > .kv-hero__main > .kv-hero__art, .kv-hero--trip > .kv-hero__main > .kv-hero__art { height: var(--kv-band-h); mask-image: none; }
+.kv-hero--brief > .kv-hero__main > .kv-hero__art > img, .kv-hero--trip > .kv-hero__main > .kv-hero__art > img { object-position: 50% 100%; }
+/* --trip (part-6, proposed DS addition; kit/visual-hero.md 3g): Home before the trip (homebefore): the same main part as --brief (Home's band,
+   the countdown on the white), the first brief and "Edit ski days" torn off as the stub (kv-trip-stub, section 5). The main part is short (it
+   ends under the date, about 300), so the dawn light reaches the sheet white at the tear (100 %), never a tinted main over a white stub */
+.kv-hero--trip > .kv-hero__main { background: linear-gradient(180deg, var(--kv-dawn-wash) 0, var(--kv-dawn-wash) 160px, var(--kv-sheet) 100%); }
+/* D327 #7 (7 Nov; kit/visual-hero.md 3j): the favourite-area page's top art is Home's band, referenced as the file (a new band pick
+   follows, D325, D328), cropped from the bottom at the band's own height as on Home. No page-colour veil from the top: Back sits on the
+   band's plain sky, as Home's status bar and place chip do. The kit's 64 dp fade into the page stays, so the art has ended before the title.
+   Dark: the night band (Android: a values-night drawable). Written by visual.py areas_hero */
+.kit-hero--ski-area.kv-band-art { height: var(--kv-band-h); }
+.kit-hero--ski-area.kv-band-art > img { object-position: 50% 100%; }
+.kit-hero--ski-area.kv-band-art::before { content: none; }
+[data-theme="dark"] .kit-hero--ski-area.kv-band-art > img { content: url("assets/visual/band-home-night.svg"); }
+/* Dark: the night band's stars sat next to Back (on Home the place chip covers that sky): a soft veil in the night sky's own tone centred
+   on Back hides them (the brief title's pattern above). The tone is the page night with 16 % of the night card's blue: #11213d against the
+   sky there (#0f1d38 to #11203d), about 1.03:1, so the veil itself does not show; the page night alone (#0f1d33) left a dark halo */
+[data-theme="dark"] .kit-hero--ski-area.kv-band-art::before {
+  content: ""; z-index: 1; top: var(--alpy-space-24); left: calc(var(--alpy-space-24) * -1); right: auto;
+  width: calc(var(--alpy-space-48) * 2); height: var(--alpy-space-64);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--kv-night-a) 16%, var(--md-sys-color-background)) 62%, transparent);
+}
+/* kit refinement (part-4, brief in Dark): the night band's own stars sat under the brief's title (on Home the place chip covers that
+   sky): a soft veil in the page's night tone behind the title, at rest only, Dark only (the Light band has no flakes there); the
+   section-head veil's pattern (OPEN_CALLS 17). The night tone #0f1d33 against the art's sky at the title (#0f1d37 to #132343) is 1.05:1, so
+   the veil does not show, it only hides the stars under the words. */
+[data-theme="dark"] .kit-frame:has(.kv-hero--brief) .kv-bar-over-art:not(.is-scrolled) .alpy-top-app-bar__title { position: relative; isolation: isolate; width: fit-content; max-width: 100%; }
+[data-theme="dark"] .kit-frame:has(.kv-hero--brief) .kv-bar-over-art:not(.is-scrolled) .alpy-top-app-bar__title::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(var(--alpy-space-8) * -1) calc(var(--alpy-space-16) * -1);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--kv-night-a) 16%, var(--md-sys-color-background)) 62%, transparent);   /* solid under the words, no edge */
+}
+/* Fix 1 #11d (QA C-m5): the veil read as a faint dark pill: the page night (#0f1d33) is darker than the band's sky behind the title (#122240).
+   The veil now takes the areas-a veil's tone (the page night with 16 % of the night card's blue, #11213d): about 1.02:1 against that sky, so
+   only the stars under the words disappear, no patch shows */
+
+/* --search (part-7, proposed DS addition; kit/visual-hero.md 3h): the Resort tab's top: the short clear sky of the lists (--short: the same art,
+   heights and mask as Pistes and Lifts) behind the tab title, the elevated library search bar on the sheet where Pistes has its fact cells (the main
+   way in, D223: white with Elevation/2, it keeps its own surface and its 56 height); data banners on the sheet above it */
+.kv-hero--search > .alpy-search-bar { flex: none; }
+
+/* the top bar over the art: transparent, controls carry their own background (D112) */
+.alpy-top-app-bar.kv-bar-over-art, .alpy-top-app-bar.kv-bar-on-page { background: transparent; }   /* kv-bar-on-page: a screen without header art (lastlift) */
+.alpy-top-app-bar.kv-bar-over-art.is-scrolled, .alpy-top-app-bar.kv-bar-on-page.is-scrolled { background: var(--md-sys-color-surface-container-lowest); }   /* scrolled: the library surface */
+.kv-toprow { justify-content: flex-start; padding: 0 var(--alpy-space-16); }
+.kit-place-button.kv-place-chip {
+  max-width: 100%; height: var(--alpy-space-40); padding: 0 var(--alpy-space-12) 0 var(--alpy-space-8);
+  border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-1);
+}
+.kit-place-button.kv-place-chip::after { content: ""; position: absolute; inset: calc(var(--alpy-space-4) * -1) 0; }   /* 48 dp target */
+.kv-bar-inset > .alpy-top-app-bar__row { padding: 0 var(--alpy-space-16); }                                           /* equal insets (D318) */
+.kv-bar-inset .alpy-icon-button { position: relative; }
+.kv-bar-inset .alpy-icon-button::after { content: ""; position: absolute; inset: calc(var(--alpy-space-4) * -1); border-radius: var(--md-sys-shape-corner-full); }
+.kv-daypill { flex: none; border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); background: var(--kv-sheet); }
+.kv-region { display: flex; align-items: center; gap: var(--alpy-space-4); color: var(--alpy-on-surface-secondary); }
+.kv-region > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); color: var(--md-sys-color-on-surface-variant); }
+
+/* kv-snowfall: the falling-snow layer inside header art only (D321, D322): still by default, it falls only where snow is forecast
+   for the shown place and time (motion: kit/visual-hero.md). Placed per screen by place_visual.py (12 dp keep-out from text and controls). */
+.kv-snowfall { position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat; background-position: 0 0; background-size: 100% 100%; }
+
+
+/* ========== 4 · The lead and the answer block (proposed DS addition: kv-lead, kv-answer, kv-opener; kit/visual-answer.md) ========== */
+
+/* kv-lead: a card's content opened onto the hero sheet (no card chrome); kv-answer: context row · name · Day score pill */
+.kv-lead { position: relative; z-index: 1; display: flex; flex-direction: column; padding: 0; background: none; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+.kv-lead > .kit-card__body { padding: 0; gap: var(--alpy-space-12); background: none; }
+.kv-answer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-6); min-width: 0; }
+.kv-answer > .kit-card__row { align-self: stretch; }
+.kv-hero .kv-answer > .kit-card__row, .kv-hero .kv-lead > .kit-card__body > .kit-card__row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--alpy-space-8); min-height: var(--alpy-size-touch-target);
+}
+.kv-hero .kv-answer > .kit-card__row { margin: calc(var(--alpy-space-8) * -1) 0 calc(var(--alpy-space-2) * -1); }
+.kv-answer__name { margin: 0; color: var(--alpy-title); white-space: normal; overflow-wrap: anywhere; font: var(--alpy-type-headline-medium); letter-spacing: var(--alpy-tracking-headline-medium, 0); }
+.kv-answer > .kit-day-score--pill { margin-top: var(--alpy-space-2); }
+.kv-answer__chart { align-self: stretch; }
+.kv-lead .kv-answer__chart { border-top: 0; padding-top: var(--alpy-space-4); }
+
+/* kit refinement: the hour strip (D295): 12 bars 07 to 18 with round caps, no-lift hours red (three colours, no neutral),
+   the best window as a thin tertiary line above the bars and as the plain caption (kv-best) */
+.kit-hour-strip { gap: var(--alpy-space-6); }
+.kit-hour-strip__head { min-height: var(--alpy-space-20); }
+.kit-hour-strip__best.kv-best {
+  padding: 0; height: auto; border-radius: 0; background: transparent; color: var(--alpy-title);
+  font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); font-variant-numeric: tabular-nums;
+}
+/* D348 #5 (9 Nov, Erfan: "a little texty"): a clock icon (16 dp, the title ink) leads the caption, so its text starts 20 dp in (icon 16 + the
+   kit's gap 4); the score pill above it takes a 20 dp start padding, so "9.0" and "Best skiing" begin on one vertical line. Only where a pill
+   stands over a strip with this caption (the answer blocks: Home, the brief, the ski area page, the share picture) */
+.kv-best__icon { color: var(--alpy-title); }
+:has(> .kv-answer__chart .kv-best) .kit-day-score--pill { padding-left: var(--alpy-space-20); }
+.kit-hour-strip__bars { gap: var(--kv-bar-gap); padding: var(--alpy-space-6) 0 0; margin-bottom: 0; border-bottom: 0; height: calc(var(--kit-bar-large-great) + var(--alpy-space-6)); }
+.kit-hour-strip__seg { border-radius: var(--kv-bar-cap) var(--kv-bar-cap) var(--alpy-shape-extraextrasmall) var(--alpy-shape-extraextrasmall); }
+.kit-hour-strip__seg--closed { background: var(--kv-closed-bar); }
+.kit-hour-bars__bar--closed { background: var(--kv-closed-bar); }   /* the mini bars on map markers and tiles follow (call 1) */
+.kit-hour-strip__window {
+  top: 0; bottom: auto; z-index: 0; height: var(--alpy-stroke-indicator); border-radius: var(--md-sys-shape-corner-full); background: var(--kv-best-mark);
+  left: calc(var(--from) * (100% + var(--kv-bar-gap))); width: calc(var(--span) * (100% + var(--kv-bar-gap)) - var(--kv-bar-gap));
+}
+.kit-hour-strip__axis { position: relative; gap: var(--kv-bar-gap); padding: 0; }
+.kit-hour-strip__tick { overflow: visible; white-space: nowrap; }
+/* accessibility: the yellow (Good) bar gets a hairline edge so it reaches 3:1 against white (Light only) */
+.kit-hour-strip__seg--good, .kit-hour-bars__bar--good { box-shadow: inset 0 0 0 var(--alpy-stroke-hairline) color-mix(in srgb, var(--alpy-prim-sun-700) 70%, transparent); }
+[data-theme="dark"] .kit-hour-strip__seg--good, [data-theme="dark"] .kit-hour-bars__bar--good { box-shadow: none; }   /* Fix 1 #3: the dark marker card's Good bars too (no Light hairline on navy) */
+
+/* kv-notice (part-5): a data banner on the hero sheet, above the answer (banners stay on top of Home, kit/home-today.md) */
+.kv-hero > .kv-notice { position: relative; z-index: 1; margin-bottom: var(--alpy-space-16); }
+/* kv-notice on the ski area page (part-1, page-states offline): the banner stays under the title (kit/area-page.md), on the photo sheet,
+   16 under the region line, the answer 12 under it (the context row's 48 dp target is pulled up 8, so the text sits 16 below).
+   On Weather (part-2, forecast-states cached) the banner opens the sheet at the content line, the answer 12 under it. */
+.kv-hero__main > .kv-notice { position: relative; z-index: 1; }
+.kv-hero--photo > .kv-hero__main > .kv-notice { margin-top: var(--alpy-space-16); }
+.kv-hero__main > .kv-notice + .kv-lead { margin-top: var(--alpy-space-12); }
+/* kv-dayrow (part-5): no answer opens onto the sheet (on the mountain without news, forecast broken): the day switch alone at the
+   top right, where the answer's context row holds it */
+.kv-dayrow { position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; min-height: var(--alpy-size-touch-target); margin-top: calc(var(--alpy-space-8) * -1); }
+/* a degraded or saved forecast on the pick: its Freshness line under the context row (the row keeps the day switch) */
+.kv-answer > .alpy-freshness { margin: calc(var(--alpy-space-2) * -1) 0 var(--alpy-space-2); }
+/* the closure lead (part-5, `live`): the kit-closure parts on the sheet; the day switch in its context row; the live region wraps the
+   news only (kv-lead__status, display contents, so the kit's gaps hold) */
+.kv-lead.kit-closure > .kit-card__body { gap: var(--alpy-space-16); }
+.kv-hero .kv-lead.kit-closure > .kit-card__body > .kit-card__row { margin: calc(var(--alpy-space-8) * -1) 0 calc(var(--alpy-space-4) * -1); }
+.kv-lead__status { display: contents; }
+.kv-lead__status > .alpy-freshness { align-self: flex-start; margin-top: calc(var(--alpy-space-4) * -1); }
+/* D330 (7 Nov; replaces D326 #2's Outlined M): the closure's one action on the sheet stays the full-width blue Filled button, one size smaller:
+   the library S (40 high; its 48 dp touch target is the library's). OPEN_CALLS 33 (M for gloves) is answered by Erfan: S */
+.alpy-button.kv-lead-action { align-self: stretch; }
+/* part-6 (kit/visual-answer.md 1f): Home without a top pick: the countdown (homebefore) or the rest card (restday) opens onto the sheet.
+   The rest card keeps the kit's body gap 8 (kit/rest-day.md: the link close to the text it acts on); the day switch above it is kv-dayrow.
+   The countdown's art is the brief's picture (brief-phone, 80 since D326, was the kit's 88 slot); Dark: the night drawing (a values-night drawable) */
+.kv-lead.kit-rest > .kit-card__body { gap: var(--alpy-space-8); }
+[data-theme="dark"] .kit-trip__art.kv-trip-art { content: url("assets/visual/brief-phone.svg"); }
+.kit-trip__art.kv-trip-art { width: 80px; }   /* D326 #6: the redrawn brief art at its own 80 x 72, as on the Get card (was the kit's 88 slot); raw: the art's width (dp) */
+/* part-8 (kit/visual-answer.md 1g): off-season with nothing open within reach, the season card (the rest card without its link) leads Home: on the
+   sheet with the rest lead's rhythm (the day switch, 8, the title) */
+.kv-lead.kv-season > .kit-card__body { gap: var(--alpy-space-8); }
+
+/* kv-opener: the answer block's way in on Home: the library Outlined button, full width, neutral ink (D320 #1); the border uses
+   outline (3.4:1) as M3's Outlined spec does (the library uses outline-variant); 40 high, 48 dp target */
+.alpy-button.kv-opener { position: relative; width: 100%; margin-top: var(--alpy-space-8); border-color: var(--md-sys-color-outline); }
+.alpy-button.kv-opener::before { content: ""; position: absolute; inset: calc(var(--alpy-space-4) * -1) 0; }
+
+
+/* ========== 5 · The pass: perforated tear line (proposed DS addition: kv-pass, kv-tear, kv-tiles; kit/visual-pass.md) ==========
+   A card in two or more parts, torn by a dashed line with a half-circle notch cut out at each edge (D302, D318): no outline, no seam,
+   only the dashes, centred on the notches. The card's edge comes from the card light (--kv-pass-light), which follows the notches. */
+.alpy-card.kv-pass { background: transparent; box-shadow: none; border: 0; outline: 0; overflow: visible; isolation: auto; filter: var(--kv-pass-light); }
+.kv-pass > .kv-pass__main, .kv-pass > .kv-pass__stub, .kv-pass > .kv-pass__part { position: relative; background: var(--md-sys-color-surface-container-lowest); }
+.kv-pass > .kv-pass__main { border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0; }
+.kv-pass > .kv-pass__stub { border-radius: 0 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large); }
+.kv-pass > .kv-pass__main.kit-card__body { padding-bottom: var(--alpy-space-16); }
+.kv-pass > .kv-pass__stub.kit-card__body { padding-top: var(--alpy-space-16); }
+.kv-pass__part + .kv-pass__part { margin-top: 0; }
+.kv-pass__part:first-child { border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0; }
+.kv-pass__part:last-child { border-radius: 0 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large); }
+/* the notches: masks (Android: one Compose Shape with two arcs cut per tear) */
+.kv-pass__main, .kv-hero__main, .kv-pass__part:first-child {
+  mask: radial-gradient(circle at 0 100%, transparent var(--kv-notch), #000 calc(var(--kv-notch) + .5px)) 0 0 / 51% 100% no-repeat,
+        radial-gradient(circle at 100% 100%, transparent var(--kv-notch), #000 calc(var(--kv-notch) + .5px)) 100% 0 / 51% 100% no-repeat;
+}
+.kv-pass__stub, .kv-hero__stub, .kv-pass__part:last-child {
+  mask: radial-gradient(circle at 0 0, transparent var(--kv-notch), #000 calc(var(--kv-notch) + .5px)) 0 0 / 51% 100% no-repeat,
+        radial-gradient(circle at 100% 0, transparent var(--kv-notch), #000 calc(var(--kv-notch) + .5px)) 100% 0 / 51% 100% no-repeat;
+}
+.kv-pass__part:not(:first-child):not(:last-child) {
+  mask: radial-gradient(circle at 0 0, transparent var(--kv-notch), #000 calc(var(--kv-notch) + .5px)) 0 0 / 51% 51% no-repeat,
+        radial-gradient(circle at 100% 0, transparent var(--kv-notch), #000 calc(var(--kv-notch) + .5px)) 100% 0 / 51% 51% no-repeat,
+        radial-gradient(circle at 0 100%, transparent var(--kv-notch), #000 calc(var(--kv-notch) + .5px)) 0 100% / 51% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, transparent var(--kv-notch), #000 calc(var(--kv-notch) + .5px)) 100% 100% / 51% 51% no-repeat;
+}
+/* the dashes: on the top edge of the part below the tear */
+.kv-tear::before, .kv-pass__part + .kv-pass__part::before {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  top: calc(var(--alpy-stroke-indicator) / -2); left: calc(var(--kv-notch) + var(--alpy-space-8)); right: calc(var(--kv-notch) + var(--alpy-space-8));
+  height: var(--alpy-stroke-indicator); border-radius: 1px;   /* raw: 1 dp rounding of the dash ends */
+  background: repeating-linear-gradient(90deg, var(--kv-perf) 0 var(--kv-dash), transparent var(--kv-dash) calc(var(--kv-dash) + var(--kv-dash-gap)));
+}
+
+/* kit refinement (part-5): a link card that is a pass (Last lift home, the page's Weather card) draws its hover and pressed layer on
+   its parts, so the notches stay clear; the focus ring stays on the card (kit-link-card) */
+.alpy-card.kit-link-card.kv-pass::after { display: none; }
+.kit-link-card.kv-pass > .kv-pass__main, .kit-link-card.kv-pass > .kv-pass__stub { background-image: linear-gradient(var(--_state, transparent), var(--_state, transparent)); }
+/* the way down (Last lift home card) and the answer (countdown) under the tear: the tear replaces their hairline */
+.kv-pass > .kv-pass__stub > .kit-lastlift__route, .kv-pass > .kv-pass__stub > .kit-countdown__text { padding-top: 0; border-top: 0; }
+
+/* kv-tiles: Home's two map tiles (D309), each ONE whole rounded card: the picture, then the opener row with its chevron. No tear line and
+   no notches (D324, 6 Nov: "too small to look good with the pattern", back to the plain edge of the approved tile); the edge comes
+   from the card light like every card on the r6 page. */
+.kv-tiles { filter: var(--kv-pass-light); }
+.kv-tiles > .kit-map-tile { box-shadow: none; border: 0; background: var(--md-sys-color-surface-container-lowest); }
+.kv-tiles .kit-map-tile__caption { position: relative; height: var(--kv-opener-row); }
+.kv-tiles:has(.kit-map-tile__line) > .kit-map-tile { --kv-opener-row: calc(var(--alpy-size-touch-target) + var(--alpy-space-8)); }   /* a state line ("No forecast today"): the opener row grows to 56, in both tiles of the pair (part-4: the grid makes them equal, so the notches stay on the tear) */
+.kv-tiles .kit-map-tile__caption:has(> .kit-map-tile__line) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: 0 var(--alpy-space-4); }
+.kv-tiles .kit-map-tile__caption > .kit-map-tile__line { grid-column: 1; }
+.kv-tiles .kit-map-tile__caption > .kit-map-tile__line ~ .kit-row-chevron { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.kv-tiles .kit-map-tile__media--sun > .kit-map-tile__art { transform: none; width: 100%; height: 100%; object-fit: cover; object-position: 30% 38%; }
+/* kit refinement (part-4, row4-kit states): the card light (a filter on the pair) would clip an outside ring, so the focus ring is
+   drawn inside the tile's edge, on its state layer (z 2, over the picture); a disabled tile keeps the library disabled container
+   (the white of kv-tiles had won) */
+.kv-tiles > .kit-map-tile:is(:focus-visible, .is-focused) { outline: 0; }
+.kv-tiles > .kit-map-tile:is(:focus-visible, .is-focused)::after { box-shadow: inset 0 0 0 var(--alpy-stroke-focus) var(--alpy-focus-indicator); }
+.kv-tiles > .kit-map-tile:is(:disabled, .is-disabled) { background: var(--alpy-state-disabled-container); }
+
+/* kv-why-stub (part-4, proposed DS addition; kit/visual-pass.md 2c): the brief's why (tinted discs, D261, D263) and the Outlined opener
+   under the tear of the brief's hero; the tear replaces the kit's hairline above "Why" */
+.kv-why-stub { display: flex; flex-direction: column; gap: var(--alpy-space-12); }
+.kv-why-stub > .kit-pick__why { margin: 0; padding: 0; border: 0; }
+/* kv-trip-stub (part-6, proposed DS addition; kit/visual-pass.md 2d): the countdown's first brief and its one link ("Edit ski days", Text S)
+   under the tear of Home's hero before the trip; the tear replaces the kit's hairline; 8 between the line and the link (the kit's 12 - 4);
+   16 under the link (the Text button's own 40 height carries the rest, as the kit's 8) */
+.kv-trip-stub { display: flex; flex-direction: column; gap: var(--alpy-space-8); padding-bottom: var(--alpy-space-16); }
+.kv-trip-stub > .kit-trip__brief { margin: 0; padding-top: 0; border-top: 0; }
+
+/* kv-share (part-4, proposed DS addition; kit/visual-pass.md 2c): the share picture as a pass: Home's band at the top of the main part over
+   the dawn light, the answer on the white, "Also great" under the tear. No outline (the kit's hairline goes, D318): its edge is the card
+   light, also on the white sheet. Not interactive. The PNG is rendered from this layout (Light). */
+.alpy-card.kit-share-card.kv-share { pointer-events: none; user-select: none; }
+.kv-share > .kv-pass__main {
+  --_art: 72px;   /* raw: the art's height in the 312 picture (art size, dp). N2 fix (8 Nov): 72, was 96: the key line (Fix 1 #2) made the sheet 24 dp taller, so its top cut the page title; the band shows a little less sky instead */
+  padding-top: calc(var(--_art) - var(--alpy-space-4));
+  background: linear-gradient(180deg, var(--kv-dawn-wash) 0, var(--kv-dawn-wash) var(--_art), var(--md-sys-color-surface-container-lowest) calc(var(--_art) * 2.4));
+}
+.kv-share__art { position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: var(--_art); overflow: hidden; pointer-events: none; border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0; }
+.kv-share__art > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }   /* D347 #3: anchored at 72 % with the fade below, so the summit and the gondola sit mid-band (QA E-m2 had 38 %, before that the foot) */
+/* D347 #3 (9 Nov, Erfan: "cropped in an inappropriate way"): the art no longer ends on a hard line: its box reaches 20 dp further down, behind
+   the brand line, and fades out into the dawn light over its lower half (as Home's band melts into its sheet). QA F-B1 (9 Nov): the box ends
+   4 dp ABOVE the brand line (64 dp; the line starts at 68), fully faded there, so nothing of the art sits behind the words (the wash's 5.5:1).
+   Compose: a vertical alpha gradient on the image (Brush + BlendMode.DstIn) */
+.kv-share__art { height: calc(var(--_art) - var(--alpy-space-8)); border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 50%, rgb(0 0 0 / .45) 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 50%, rgb(0 0 0 / .45) 78%, transparent 100%); }   /* QA E-m2: anchored at 38 % (was the foot), so the 72 dp band keeps the summit and the gondola's top station */
+[data-theme="dark"] .kv-share__art > img { content: url("assets/visual/band-home-night.svg"); }   /* Android: a values-night drawable */
+
+
+/* ========== 6 · Fact cells (proposed DS addition: kv-facts; kit/visual-facts.md) ==========
+   Three equal columns, centred, hairlines between; label · value · note on the same rows in every cell (D320 #5, #6).
+   Used by Weather's stub, the ski area page's Weather card and the Pistes header. */
+.kv-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+.kv-facts--pistes, .kv-facts--lifts { margin: var(--alpy-space-4) 0 0; }   /* --lifts (part-2): the Lifts tab's head, the same short hero */
+.kv-facts--one { grid-template-columns: minmax(0, 1fr); }   /* part-2: the ski area directory knows one fact only (Pistes fallback): one centred cell, no fake cells */
+.kv-facts--day { margin: var(--alpy-space-16) 0 0; }   /* part-6: the day sheet's stats (Summit, Valley, New snow) as these cells; the sheet keeps the kit's frame: 16 under the header, hairlines above and below, padding 16 */
+/* part-2: a visible Freshness of the facts (stale, directory; D256) closes the short hero's sheet under the cells, as on the page's Weather card */
+.kv-hero--short > .kv-hero__fresh { position: relative; z-index: 1; align-self: flex-start; margin-top: var(--alpy-space-16); }
+.kit-weather.kv-pass .kit-weather__stats { margin: 0; }
+.kv-facts > .kit-weather__stat {
+  gap: 0; padding: 0 var(--alpy-space-8); align-items: center; text-align: center; background: none; box-shadow: none; border-radius: 0;
+}
+.kv-facts > .kit-weather__stat + .kit-weather__stat { border-left: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kv-facts > .kit-weather__stat > .kit-weather__stat-head { justify-content: center; margin-bottom: var(--alpy-space-6); }
+.kv-facts .kit-weather__value { font: var(--alpy-type-data-small); letter-spacing: var(--alpy-tracking-data-small); font-variant-numeric: tabular-nums; }
+.kv-facts > .kit-weather__stat > .kit-weather__when { margin-top: var(--alpy-space-2); }
+
+/* 6b · D332 #3 (7 Nov): the Pistes facts as V1 "Berg und Tal" (proposed DS addition: kv-pf, kv-pf1, kv-ribbon; kit/visual-facts.md 6b;
+   explored in _d327p, carried over unchanged). Replaces the Pistes fact cells; since D358 #3 the Lifts tab takes the same anatomy with its own picture (section 20), its cells (--lifts above) are no longer written.
+   The mountain section starts under the app bar and bleeds to the frame edges; the hero art stays the sky above it, the scene's own sky
+   continues it. The two values stand on the scene's sky at their measuring points (the art's I-beams); "Pistes open today" and the open
+   kilometres close the block with a piste ribbon. Directory fallback (60 km in total): the row alone (kv-pf1--one), no picture, on the
+   short hero's usual content line (no --pf1). Android: ONE Compose Canvas draws the layer from the two values; the labels are Text. */
+.kv-hero--pf1 { --kv-content-top: 88px; }   /* raw: the scene's first line, 8 under the app bar (dp) */
+.kv-pf { position: relative; z-index: 1; margin: 0; }
+.kv-pf1__value, .kv-pf1__km { font: var(--alpy-type-data-small); letter-spacing: var(--alpy-tracking-data-small); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.kv-pf1__note { font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+.kv-pf1__label { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+.kv-pf1__scene { position: relative; margin: 0 calc(var(--alpy-space-16) * -1); height: 190px; }   /* raw: 190 = the art's own height (dp) */
+.kv-pf1__scene > img { display: block; width: 100%; height: 190px; }
+/* the labels' places come from the art (gen_visual_art.py PF_X_TB, PF_X_VB, PF_LAB_*_BOTTOM) as --x and --b on each label: 40 = the label's two lines */
+.kv-pf1__lab { position: absolute; bottom: calc(190px - var(--b)); display: flex; flex-direction: column; }   /* the label ends at --b (was top: --b - 40, its two lines) */
+/* D334 #3 (7 Nov): the two snow depths one type size up, Data/Medium with the unit in Title/Small (as the kit's official values);
+   "no report" stays words in Data/Small. The label grows upward from the same bottom line */
+.kv-pf1__value--big { font: var(--alpy-type-headline-small); letter-spacing: var(--alpy-tracking-headline-small); font-variant-numeric: tabular-nums; }   /* D347 #2 (9 Nov): one level smaller (Headline/Small 24, was Data/Medium 28); the label still ends at --b, so the air under the title stays */
+.kv-pf1__unit { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.kv-pf1__lab--top { right: calc(100% - var(--x) - 6px); align-items: flex-end; text-align: right; }
+.kv-pf1__lab--valley { left: calc(var(--x) - 6px); align-items: flex-start; }
+.kv-pf1__open { display: flex; flex-direction: column; gap: var(--alpy-space-8); margin-top: var(--alpy-space-4); }
+.kv-pf1__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--alpy-space-8); }
+/* the open share: a piste ribbon (proposed token: ribbon 10 dp, the empty part slate-150; Dark blue-300 on night-600). Graphics 7.2:1 */
+.kv-ribbon { position: relative; display: block; height: 10px; border-radius: 5px; background: var(--alpy-prim-slate-150); overflow: hidden; }   /* raw: 10 high, 5 round */
+.kv-ribbon > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 5px; background: var(--alpy-prim-blue-600); }
+[data-theme="dark"] .kv-ribbon { background: var(--alpy-prim-night-600); }
+[data-theme="dark"] .kv-ribbon > i { background: var(--alpy-prim-blue-300); }
+/* the ski area page's "Today on the mountain" rows: the same ribbon under each count (lifts 18 of 21, pistes 52 of 60 km), 6 high, at most 200 */
+.kv-ribbon--row { height: 6px; margin-top: var(--alpy-space-6); max-width: 200px; }   /* raw: 6 high, 200 wide at most (dp) */
+.kv-today--pf1 .alpy-list-item__text { justify-content: center; }
+/* 6b · larger text (QA G2-M1, 11 Nov; kit/visual-facts.md 1b and 1c "Larger text"): the labels on the scene's sky are placed for 1x text.
+   Above fontScale 1.3, or when two label boxes come within 8 dp of each other or of the app bar's title or icons, the block takes
+   kv-pf1--stack (set by the page's fit measure, visual.py PF1_FIT; Compose: LocalDensity.current.fontScale and the labels' onTextLayout
+   bounds): the labels leave the scene, their values become rows of the open block in the normal flow, above the open row ("Snow at the top
+   160 cm", "Snow in the valley 45 cm"; "First lift 08:30", "Last lift 16:00"; the open row's style: Body/Medium label, Data/Small value),
+   and the scene stays as decoration without its leaders (its -plain art, kv-pf1__plain). A row whose value does not fit wraps the value
+   under its label, at the start ("52 of 60 km"), never cut; the label itself wraps between words. At 1x nothing stacks and every row fits,
+   so 1x is unchanged. Raw: 1.3 = the switch's font scale (Android's 130 % step) */
+.kv-pf1__row { flex-wrap: wrap; row-gap: var(--alpy-space-2); }
+.kv-pf1__label { white-space: normal; }
+.kv-pf1__row--fact { display: none; }
+.kv-pf1__scene > img.kv-pf1__plain { display: none; }
+.kv-pf1--stack .kv-pf1__lab, .kv-pf1--stack .kv-pf1__scene > img:not(.kv-pf1__plain) { display: none; }
+.kv-pf1--stack .kv-pf1__scene > img.kv-pf1__plain { display: block; }
+.kv-pf1--stack .kv-pf1__row--fact { display: flex; }
+.kv-pf1--stack .kv-pf1__row--fact + .kv-pf1__row:not(.kv-pf1__row--fact) { margin-top: var(--alpy-space-4); }   /* the open row and its ribbon a step apart from the facts (12 = gap 8 + 4) */
+
+
+/* ========== 7 · The change card (kit refinement of kit-change + proposed DS addition: the windsock spot; kit/visual-change-card.md) ==========
+   Home Today after the 06:30 note: a pass (title and delta box above the tear, the two action lines below), the windsock spot
+   40 dp (--kv-spot-pic; was 48) at the top right inside the padding for a wind cause (kv-change--wind; D320 #2, "art needed"; other
+   causes: no spot yet, OPEN_CALLS 4), the delta as "Now leads" with a red strike on last night's value (D329; was the neutral box of D320 #3).
+   D337 (part 2): the spot is the Why's blue and white windsock (D335 #2, one drawing for both: assets/visual/windsock-spot.svg). */
+.kit-change .kit-status-card__title { gap: 0; }
+.kit-change.kv-change--wind .kit-status-card__title, .kit-change.kv-change--wind .kv-pass__main > .kit-card__row:first-child { padding-right: calc(var(--kv-spot-pic) + var(--alpy-space-8)); }   /* the text ends 8 before the spot */
+.kit-change.kv-pass .kv-pass__main > .kit-card__row:first-child { flex-wrap: wrap; row-gap: var(--alpy-space-2); }   /* a saved or stale forecast: its Freshness line under the context (the spot keeps its corner) */
+.kit-change.kv-pass .kv-pass__main > .kit-card__row:first-child > .alpy-freshness { flex: 1 0 100%; }
+/* D329 (7 Nov; replaces D320 #3's neutral box): "Now leads": no box; the new score as the big pill with "now" after it, under it last night's
+   value struck through with "in your brief". The strike is red (the error role, 2 dp: the indicator stroke), so the change reads at once; the
+   struck text keeps the secondary ink. The wrapper keeps role="img" and its aria-label (both values, words + numbers). Not interactive. */
+.kit-change .kit-change__delta.kv-delta--lead { display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-8); padding: 0; border: 0; border-radius: 0; background: none; }
+.kit-change.kv-pass .kit-change__delta { margin-bottom: 0; }
+.kit-change .kit-status-card__title + .kit-change__delta.kv-delta--lead { margin-top: var(--alpy-space-12); }
+.kv-delta--lead .kv-delta__now { display: inline-flex; align-items: baseline; gap: var(--alpy-space-8); }
+.kv-delta--lead .kit-day-score--row { height: auto; align-items: baseline; padding: var(--alpy-space-6) var(--alpy-space-16); gap: var(--alpy-space-8); }   /* verdict and number on one baseline */
+.kv-delta--lead .kit-day-score__verdict { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }
+.kv-delta--lead .kit-day-score__value { font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); font-variant-numeric: tabular-nums; }
+.kv-delta--lead .kv-delta__cap { font: var(--alpy-type-body-large); letter-spacing: var(--alpy-tracking-body-large); color: var(--alpy-on-surface-secondary); }
+.kv-delta--lead .kv-delta__was { padding-left: var(--alpy-space-16); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kv-delta--lead .kv-delta__old { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); font-variant-numeric: tabular-nums; color: var(--alpy-on-surface-secondary);
+  text-decoration: line-through; text-decoration-thickness: var(--alpy-stroke-indicator); text-decoration-color: var(--md-sys-color-error); }
+/* Fix 1 #11a (QA A-m1): a change for the better (the new score higher than last night's, kv-delta--better, set by visual.py from the two values)
+   strikes last night's value in its own secondary ink: red (the error role) stays the mark of a change for the worse (D329) */
+.kv-delta--lead.kv-delta--better .kv-delta__old { text-decoration-color: var(--alpy-on-surface-secondary); }
+.kit-change.kv-change--wind.kv-pass > .kv-pass__main {
+  background: url("assets/visual/windsock-spot.svg") right var(--alpy-space-16) top var(--alpy-space-16) / var(--kv-spot-pic) var(--kv-spot-pic) no-repeat,
+              var(--md-sys-color-surface-container-lowest);
+}
+[data-theme="dark"] .kit-change.kv-change--wind.kv-pass > .kv-pass__main { background-image: url("assets/visual/windsock-spot-dark.svg"); }
+
+
+/* ========== 8 · The brief card (proposed DS addition: kv-brief; kit/visual-brief-card.md) ==========
+   "Get your ski brief": its own section (D317). Light: a white card with the phone-at-night art (D320 #4); Dark: the night card. */
+.alpy-card.kv-brief {
+  border: 0; overflow: hidden; border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); box-shadow: var(--alpy-elevation-1);
+}
+[data-theme="dark"] .alpy-card.kv-brief {
+  box-shadow: none;
+  background: url("assets/visual/snow-dust-dark.svg") 0 0 / 240px 300px, linear-gradient(160deg, var(--kv-night-a) 0, var(--kv-night-b) 100%);
+}
+.kv-brief .kit-card__body { padding: var(--alpy-space-16); gap: var(--alpy-space-16); }
+.kv-brief .kit-brief-cta__top { align-items: center; }
+.kv-brief .kit-brief-cta__title { color: var(--alpy-title); }
+.kv-brief .kit-brief-cta__body { color: var(--alpy-on-surface-secondary); }
+/* D326 #6 (7 Nov): the art is the phone and its notification only (no night disc, no moon, no mountain), at its own 80 x 72, inside the top row
+   (no bleed): its lowest point stays 16 dp or more above "Start my ski brief" (the body gap) */
+.kv-brief .kit-brief-cta__art { width: 80px; height: auto; margin: 0 calc(var(--alpy-space-4) * -1) 0 0; }   /* raw: 80 = the art's own width (dp) */
+[data-theme="dark"] .kv-brief .kit-brief-cta__art { content: url("assets/visual/brief-phone.svg"); }   /* Android: a values-night drawable */
+/* the brief-on states (part-3, kit/visual-brief-card.md section 2: on, on before 19:00, notifications denied) on this surface. The art keeps
+   the kit's status size 64 (kit/brief-on.md: the status title needs the width; OPEN_CALLS 20). Kit refinement: the on card with its Text
+   link at the foot keeps the kit's rhythm (gap 12, 8 under the link: the button's own 40 height carries the space, as kit/brief-on.md) */
+.kv-brief.kit-brief-cta--on > .kit-card__body:has(> .kit-button--edge:last-child) { gap: var(--alpy-space-12); padding-bottom: var(--alpy-space-8); }
+/* kit refinement: the compact brief entry (D296 #4): title size kept, one short line, the button S and full width */
+.kit-brief-cta--compact .kit-brief-cta__top { gap: var(--alpy-space-16); }
+.kit-brief-cta--compact .kit-brief-cta__body { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.kit-brief-cta--compact .kit-brief-cta__text { gap: var(--alpy-space-4); padding-top: var(--alpy-space-2); }
+.kit-brief-cta--compact .alpy-button--filled.alpy-button--s { width: 100%; }
+
+
+/* ========== 9 · Follow the sun (kit refinement of the splash card + kv-glyph) ========== */
+/* part-7: the Snow Rush game hero (kit-game-hero, a Splash card whose two glows carry the streak mood, D266, D267, D271) keeps the game's own look
+   (BRIEF): it is left out with :where(), which keeps the specificity of these rules as they were for every other Splash card */
+.alpy-card.alpy-card--splash:where(:not(.kit-game-hero)) { background: var(--kv-calm-wash); border: var(--alpy-stroke-hairline) solid var(--alpy-outline-float); box-shadow: var(--alpy-elevation-1); }
+.alpy-card.alpy-card--splash:where(:not(.kit-game-hero))::before, .alpy-card.alpy-card--splash:where(:not(.kit-game-hero))::after { display: none; }
+.kv-glyph { width: var(--alpy-space-48); height: var(--alpy-space-48); }   /* the family sun glyph, 48 dp */
+
+
+/* ========== 10 · Weather (kit refinements + proposed DS addition: kv-hours; kit/visual-hours.md) ========== */
+.kit-forecast-summary { align-items: center; }
+/* D327 #1 (7 Nov): no day label beside the day switch ("Tomorrow, Saturday" was too texty): the switch alone at the right of the
+   answer's first row says the day; the label stays as screen-reader text (kv-dayonly, written by visual.py _weather_hero) */
+.kv-hero .kv-lead > .kit-card__body > .kit-card__row.kv-dayonly { justify-content: flex-end; }
+.kit-forecast-summary__title { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); }
+.kit-forecast-summary__line { color: var(--alpy-on-surface-secondary); }
+.kv-pass > .kit-card__body--hourly { gap: var(--alpy-space-12); }
+.kit-hourly-head .kit-map-control--static { box-shadow: none; border: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }   /* Summit | Valley as the day pill (D288) */
+.kit-hourly-head .kit-card__caption { white-space: normal; }   /* kit refinement (part-2): a long height caption ("At 560 m in Kaltenbach") wraps beside the larger pill, never under it */
+.kit-next-snow__art { width: var(--alpy-space-64); margin: 0; }
+.kv-hours-caption { margin: 0; font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--alpy-title); font-variant-numeric: tabular-nums; }
+/* kv-hours: hour by hour: the hours with the best band and the sky · temperature curve · snow bars · wind arrows; sticky keys;
+   horizontal scroll, 48 dp per hour, snaps per hour */
+.kv-hours {
+  --_col: var(--alpy-space-48); --_keys: var(--alpy-space-40); --_head-h: calc(var(--alpy-space-24) + var(--alpy-space-4) + var(--alpy-size-container-xs));
+  --_wind-h: calc(var(--alpy-space-24) + var(--alpy-space-16)); --_temp-h: calc(var(--alpy-space-64) + var(--alpy-space-8)); --_snow-h: var(--alpy-space-40);
+  --_fade: var(--alpy-space-40); --_gap: var(--alpy-space-12);
+  position: relative; display: flex; gap: var(--alpy-space-4); margin-top: calc(var(--alpy-space-4) * -1);
+}
+.kv-hours__keys { flex: none; width: var(--_keys); display: grid; grid-template-rows: var(--_head-h) var(--_temp-h) var(--_snow-h) var(--_wind-h); row-gap: var(--_gap); justify-items: start; }
+.kv-hours__key { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-width: 0; font: var(--alpy-type-label-small); letter-spacing: 0; line-height: var(--alpy-space-16); color: var(--alpy-on-surface-secondary); white-space: nowrap; }
+.kv-hours__key > .alpy-icon { --alpy-icon-size: var(--alpy-size-icon-sm); color: var(--md-sys-color-on-surface-variant); }
+.kv-hours__key--temp { justify-content: center; color: var(--alpy-chart-summit); }
+.kv-hours__key--wind { display: grid; grid-template-rows: var(--alpy-space-24) var(--alpy-space-16); align-items: center; }
+.kv-hours__key--head { height: var(--alpy-space-24); }
+.kv-hours__viewport { position: relative; flex: 1 1 auto; min-width: 0; }
+.kv-hours__viewport::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: var(--_fade); background: linear-gradient(to right, transparent, var(--md-sys-color-surface-container-lowest)); pointer-events: none; }
+.kv-hours__viewport::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: var(--alpy-space-16); display: none; background: linear-gradient(to left, transparent, var(--md-sys-color-surface-container-lowest)); pointer-events: none; }
+.kv-hours.is-scrolled .kv-hours__viewport::before { display: block; }
+.kv-hours__scroll { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.kv-hours__scroll::-webkit-scrollbar { display: none; }
+.kv-hours__scroll:focus-visible { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: calc(var(--alpy-stroke-focus) * -1); border-radius: var(--md-sys-shape-corner-small); }
+.kv-hours__track { position: relative; display: grid; grid-template-rows: var(--_head-h) var(--_temp-h) var(--_snow-h) var(--_wind-h); row-gap: var(--_gap); width: calc(var(--n) * var(--_col)); padding-right: var(--alpy-space-16); }
+.kv-hours__row { display: flex; align-items: flex-end; }
+.kv-hours__cell { flex: none; width: var(--_col); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--alpy-space-2); scroll-snap-align: start; min-width: 0; }
+.kv-hours__row--head { position: relative; align-items: flex-start; }
+.kv-hours__row--head .kv-hours__cell { justify-content: flex-start; gap: var(--alpy-space-4); }
+.kv-hours__hour { position: relative; z-index: 1; height: var(--alpy-space-24); display: inline-flex; align-items: center; font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kv-hours__band { position: absolute; z-index: 0; top: 0; height: var(--alpy-space-24); left: calc(var(--from) * var(--_col) + var(--alpy-space-2)); width: calc(var(--span) * var(--_col) - var(--alpy-space-4)); border-radius: var(--md-sys-shape-corner-full); background: var(--kv-best-band); }
+.kv-hours__cell.is-best .kv-hours__hour { color: var(--kv-on-best-band); }
+.kv-hours__icon { width: var(--alpy-size-container-xs); height: var(--alpy-size-container-xs); display: block; }
+.kv-hours__chart { display: block; width: calc(var(--n) * var(--_col)); height: 100%; overflow: visible; }
+.kv-hours__line { fill: none; stroke: var(--alpy-chart-summit); stroke-width: var(--alpy-stroke-indicator); stroke-linecap: round; stroke-linejoin: round; }
+.kv-hours__dot { fill: var(--md-sys-color-surface-container-lowest); stroke: var(--alpy-chart-summit); stroke-width: var(--alpy-stroke-indicator); }
+.kv-hours__chart text { text-anchor: middle; font-variant-numeric: tabular-nums; }
+.kv-hours__t { font: var(--alpy-type-title-small); letter-spacing: 0; fill: var(--md-sys-color-on-surface); }
+.kv-hours__bar { flex: none; width: var(--alpy-space-12); border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) var(--alpy-shape-extraextrasmall) var(--alpy-shape-extraextrasmall); background: var(--kv-snow-bar); }
+.kv-hours__cm { height: var(--alpy-space-16); font: var(--alpy-type-label-small-prominent); letter-spacing: 0; line-height: var(--alpy-space-16); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kv-hours__row--snow { border-bottom: var(--alpy-stroke-hairline) solid var(--alpy-chart-grid); }
+.kv-hours__row--snow .kv-hours__cell { height: 100%; }
+.kv-hours__wind { display: grid; grid-template-rows: var(--alpy-space-24) var(--alpy-space-16); justify-items: center; align-items: center; width: 100%; }
+.kv-hours__arrow { display: block; width: var(--alpy-space-24); height: var(--alpy-space-24); color: var(--alpy-chart-axis); }
+.kv-hours__arrow.is-strong { color: var(--kv-gust-strong); }
+.kv-hours__arrow-tail { fill: none; stroke: currentColor; stroke-width: var(--alpy-stroke-control); stroke-linecap: round; }
+.kv-hours__arrow-head { fill: currentColor; }
+.kv-hours__w { font: var(--alpy-type-label-small); letter-spacing: 0; line-height: var(--alpy-space-16); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kv-hours-legend { display: flex; flex-wrap: wrap; gap: var(--alpy-space-6) var(--alpy-space-16); font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--md-sys-color-on-surface-variant); }
+.kv-pass__stub > .kv-hours-legend { border-top: 0; padding-top: 0; }
+.kv-hours-legend__item { display: inline-flex; align-items: center; gap: var(--alpy-space-6); white-space: nowrap; }
+.kv-hours-legend__gust { display: inline-block; width: var(--alpy-space-16); height: var(--alpy-space-8); border-radius: var(--md-sys-shape-corner-full); background: var(--kv-gust-strong); }
+.kv-hours-legend__arrow { width: var(--alpy-space-16); height: var(--alpy-space-12); overflow: visible; color: var(--alpy-chart-axis); }
+
+/* ========== 10b · Weather, 16 days (D368 (4), 11 Nov; proposed DS additions kv-days, kv-dayfc; kit/visual-days.md) ==========
+   The top takes half the art (128, was 248; content from 92, under the app bar): the answer arrives about 40 dp sooner. Today | Tomorrow
+   becomes the picker of the 16 forecast days (wetter.com daily data, data only): Today and Tomorrow first, a hairline where hour by hour ends,
+   then weekday and date. ROUND 2 (D370 (8), 11 Nov): every day a tile, ONE temperature per day (the day's average at the top), the big
+   weather icon back beside the answer (56). ROUND 3 (D372 (6), 12 Nov: "the borders are maybe too much ... more minimal visual beauty"):
+   the tiles lose their outlines: soft ice tiles (blue-50, corner large) still read as buttons (a container, as the tonal chips); the
+   selected day is a white tile lifted by Elevation/1, its name bold navy and a 3 dp navy bar under its temperature (the indicator at 10:1:
+   selected never by the lift or the fill alone); the cut fifth tile and the fade say "more". From day 3 (no hourly data) the hour by hour
+   card is replaced by the day card kv-dayfc, round 3: ONE idea, the Pistes top's Berg und Tal for temperature (the mountain, "−9° at the
+   top", "1° in the valley"). The avalanche danger is its own section after the top card (23d). Compose: LazyRow of selectable tonal
+   Surfaces (Role.RadioButton, contentPadding 16, the selected day scrolled into view); the day card a Card with a Canvas and two Texts. */
+.kv-hero--days { --kv-art-h: 128px; --kv-content-top: 92px; }   /* raw: art box (half of 248) and the first line, 4 under the app bar (dp) */
+.kv-hero--days .kv-hero__art { mask-image: linear-gradient(180deg, #000 0, #000 46%, transparent 100%); }
+.kv-hero--days .kv-hero__art > img { position: absolute; left: 0; top: -72px; width: 120%; height: auto; object-fit: fill; }   /* raw: the baked sky at 120 %, 72 up: the sun right of the title, the cloud at the top right */
+.kv-hero--days .kv-lead > .kit-card__body { gap: var(--alpy-space-12); }
+/* Dark: the short hero's night sky (D332 #3, section 3): the light baked sky would put the light title on light art; the still flakes stay. Raw: Home's night band tones, as there */
+[data-theme="dark"] .kv-hero--days .kv-hero__art > img { visibility: hidden; }
+[data-theme="dark"] .kv-hero--days .kv-hero__art { background: linear-gradient(180deg, #0b1830 0, #132a4a 55%, var(--kv-sheet) 100%); }
+.kv-days { position: relative; margin: 0 calc(var(--alpy-space-16) * -1); }
+.kv-days__scroll { display: flex; align-items: stretch; gap: var(--alpy-space-8); padding: var(--alpy-space-2) var(--alpy-space-16) var(--alpy-space-12); overflow-x: auto;   /* round 3: 12 under the tiles, the room of the selected tile's lift */ overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--alpy-space-16); scrollbar-width: none; }
+.kv-days__scroll::-webkit-scrollbar { display: none; }
+.kv-days__scroll { mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--alpy-space-32)), transparent 100%); }   /* the cut day fades out (the days themselves, no white band over the art) */
+.kv-days.is-scrolled > .kv-days__scroll { mask-image: linear-gradient(to right, transparent 0, #000 var(--alpy-space-16), #000 calc(100% - var(--alpy-space-32)), transparent 100%); }
+.kv-day {
+  --_state: transparent; position: relative; flex: none; box-sizing: border-box; min-width: var(--alpy-space-64);   /* 64: one width for every day ("Tomorrow"); grows with larger text */
+  display: flex; flex-direction: column; align-items: center; gap: var(--alpy-space-4); margin: 0; padding: var(--alpy-space-8) var(--alpy-space-4) var(--alpy-space-12);
+  border: 0; border-radius: var(--md-sys-shape-corner-large);   /* round 3: no outline (round 2's borders were too heavy); the soft container still reads as a button */
+  background: var(--kv-day-tile); color: var(--md-sys-color-on-surface); font: inherit; cursor: pointer; scroll-snap-align: start;
+}
+/* proposed token --kv-day-tile: the soft ice tile, Light blue-50 (#eef5fc on the white sheet), Dark night-750 (the surface container on the night sheet) */
+.kv-days { --kv-day-tile: var(--alpy-prim-blue-50); }
+[data-theme="dark"] .kv-days { --kv-day-tile: var(--md-sys-color-surface-container); }
+.kv-day::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--_state); pointer-events: none; }
+.kv-day:is(:hover, .is-hovered) { --_state: var(--alpy-state-hover-layer); }
+.kv-day:is(:active, .is-pressed) { --_state: var(--alpy-state-pressed-layer); }
+.kv-day:focus-visible { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: calc(var(--alpy-stroke-focus) * -1); }
+.kv-day__name { font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.kv-day__icon { display: block; width: var(--alpy-size-container-xs); height: var(--alpy-size-container-xs); }
+.kv-day__temp { font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); white-space: nowrap; }   /* ONE temperature: the day's average at the top (D370 (8)) */
+/* selected (round 3): the white tile lifted by Elevation/1 out of the soft row, the name bold in the title navy, the temperature navy, and a 3 dp
+   navy bar 6 dp under the temperature (the tab indicator's idea: 10:1 on white; Dark blue-200 on night-600 6.9:1). Three cues, none of them colour
+   alone; no border. The icons keep a light ground (their dark-blue flakes would vanish on a navy fill). Dark: the tile one step lighter (night-600) */
+/* D377 (12 Nov): the selected day = the app's selectable-card pattern (D4 option A "Selection ring"): a 2 dp secondary ring outside the tile
+   (as kit-area-card, the postcard, the tapped map marker, the hour segment), Elevation/1, the name bold, text ink; no underline (D373 (4)).
+   Dark: the lighter tile with the Dark secondary ring, no shadow. The tile's padding is balanced again (no bar room). */
+.kv-day.is-selected { background: var(--md-sys-color-surface-container-lowest); box-shadow: 0 0 0 var(--alpy-stroke-control) var(--md-sys-color-secondary), var(--alpy-elevation-1); }
+.kv-days .kv-day { padding-block: calc(var(--alpy-space-8) + var(--alpy-space-2)); }
+.kv-day.is-selected .kv-day__name { font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); color: var(--md-sys-color-on-surface); }
+.kv-day.is-selected .kv-day__temp { color: var(--md-sys-color-on-surface); }
+[data-theme="dark"] .kv-day.is-selected { background: var(--md-sys-color-surface-container-highest); box-shadow: 0 0 0 var(--alpy-stroke-control) var(--md-sys-color-secondary); }
+[data-theme="dark"] .kv-day.is-selected :is(.kv-day__name, .kv-day__temp) { color: var(--md-sys-color-on-surface); }
+.kv-days__split { flex: none; align-self: center; width: var(--alpy-stroke-hairline); height: var(--alpy-space-64); margin: 0 var(--alpy-space-2); background: var(--md-sys-color-outline-variant); }
+/* the big weather icon beside the answer (round 2: "what is the weather" at a glance; the kit's 56, container-m) */
+.kv-hero--days .kit-forecast-summary.kv-answer-wx { gap: var(--alpy-space-12); }
+/* the day card (a day without hourly data), round 3 (D372 (6): "just make it simplified"): ONE idea, the Pistes top's Berg und Tal (6b) for
+   temperature. Head as Hour by hour (the title "Average temperature" says what the numbers are, the caption when hour by hour comes); the
+   picture bleeds to the card edges (328 x 146): the summit = the top point, the village = the valley point, a dotted leader from each point up
+   to its label on the picture's sky. Two labels in the Pistes labels' classes (kv-pf1__value --big Headline/Small ink, kv-pf1__note Label/Small):
+   "−9°" "at the top", "1°" "in the valley". No low / high, no wind, no snow line, no columns (round 2's were too much text). The labels' places
+   come from the art (gen_d2_art.py T_PEAK, T_VX, T_LAB_*_BOTTOM) as --x and --b; at fontScale 1.3 the two boxes stay 4 dp apart (checked by
+   their sizes, not rendered); above that, the Pistes rule applies (the labels leave the picture as rows, kit/visual-facts.md 1b). */
+.kv-dayfc > .kit-card__body { gap: var(--alpy-space-8); }
+.kv-dayfc__scene { position: relative; margin: 0 calc(var(--alpy-space-16) * -1); height: 146px; }   /* raw: the art's own height (dp); it bleeds to the card edges */
+.kv-dayfc__scene > img { display: block; width: 100%; height: 146px; }   /* Dark: data-dark-src (-dark.svg, the app's swap; Android drawable-night) */
+.kv-dayfc__lab { position: absolute; bottom: calc(146px - var(--b)); display: flex; flex-direction: column; }   /* the label ends at --b (scene y) */
+.kv-dayfc__lab--top { right: calc(100% - var(--x) - 6px); align-items: flex-end; text-align: right; }   /* raw: 6 = the label's edge past its leader, as Pistes */
+.kv-dayfc__lab--valley { left: calc(var(--x) - 6px); align-items: flex-start; }
+.kv-dayfc__none { color: var(--alpy-on-surface-secondary); }   /* the valley without a forecast: "No forecast" in words (Data/Small, Pistes' "no report"), 9:1 */
+/* More snow opens its day (D368, one destination D363): the app's trailing chevron after the snowfall art */
+.kv-ns-link .kv-ns-chevron { flex: none; margin-left: calc(var(--alpy-space-8) * -1); color: var(--md-sys-color-on-surface-variant); }
+.kv-could--strong { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }   /* the day sheet's strong note, read on the hero */
+
+
+/* ========== 11 · Lists (proposed DS additions: kv-group, kv-cond, kv-when; kit/visual-list.md) ==========
+   Long lists grouped by tomorrow's verdict: one pass, one part per group, torn by the tear line; the group head on the card's white (D310, D316;
+   D341: the soft blue band behind the head removed, "too much noise");
+   the row anatomy = the "Today in your areas" row: name + line left, the pill alone right, centred, then the chevron (D321). */
+.kv-group__head {
+  position: relative; overflow: hidden; display: flex; align-items: baseline; gap: var(--alpy-space-8); min-height: var(--alpy-space-48);
+  padding: var(--alpy-space-16) var(--alpy-space-16) var(--alpy-space-8); background: var(--md-sys-color-surface-container-lowest);   /* D341 #4: no band (the blue gradient was noise); the tear line above stays */
+}
+.kv-pass__part:first-child > .kv-group__head { border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0; }
+.kv-group__title { margin: 0; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--alpy-title); }
+.kv-group__count { font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); color: var(--alpy-on-surface-secondary); font-variant-numeric: tabular-nums; }
+.kit-piste-cond.kv-cond { flex-direction: row; align-items: center; align-self: center; gap: 0; }
+.kv-when { font-variant-numeric: tabular-nums; }
+/* kit refinement (Dark), Fix 1 #5 (8 Nov, QA B-B3): the difficulty mark is the information on Pistes (D191: no word), so it needs 3:1 against
+   the night card and page. The piste colours stay reserved and the same in both themes (tokens.css); like the black diamond already, the blue
+   circle and the red square get the 1.5 dp on-piste (white) outline in Dark: white against #182a44 is 14:1, the colour inside unchanged.
+   Not a token change: --alpy-stroke-piste-outline and --alpy-on-piste exist; the chips' marks on the night page follow */
+[data-theme="dark"] :is(.kit-piste-mark--easy, .kit-piste-mark--intermediate)::before { box-shadow: 0 0 0 var(--alpy-stroke-piste-outline) var(--alpy-on-piste); }
+.kv-hero ~ .kit-diff-filter, .kv-hero ~ .kit-filter-row { position: relative; z-index: 1; }   /* the difficulty chips (Pistes) and the sort and filter chips (Lifts, part-2) stay above the hero's light */
+/* kv-area-list (onboarding, proposed DS addition; kit/visual-list.md 1c): the favourite-area rows (kit-area-card, D170, D171) as one card group on
+   the snow page: the card light under the group, as the map tiles (white on #f3f8ff is 1.07:1, the edge is the light); each row's own Elevation/1
+   goes, the selected row keeps its 2 dp secondary ring (kit/area-card.md). Rows, sizes, states and the heart unchanged */
+.kv-area-list { filter: var(--kv-pass-light); }
+.kv-area-list > li > .kit-area-card { box-shadow: none; }
+.kv-area-list > li > .kit-area-card:is(.is-selected, [aria-checked="true"]) { box-shadow: inset 0 0 0 var(--alpy-stroke-control) var(--md-sys-color-secondary); }
+
+
+/* ========== 12 · Kit refinements shared by these screens ========== */
+.alpy-card > .kit-card__body, .alpy-card > .kit-next-snow__body, .alpy-card > .alpy-list-item, .alpy-card > div { position: relative; z-index: 1; }
+.kit-today-card { z-index: 1; }
+.kit-section-head__title { position: relative; z-index: 1; }
+/* kit refinement (rollout, OPEN_CALLS 17; D295 #1 "no flakes under floating labels"): the page tiles repeat, so on longer pages a pellet
+   or a tile crystal can land under a section head's words. r4's soft veil comes back behind the title, in the page tone (not white,
+   so it does not show as a halo over the light pools): it only shows where it hides a flake. Light only. Android: a flat pill in
+   the page colour, baked blur (9-patch). */
+html:not([data-theme="dark"]) .kit-frame .kit-section-head__title::before, body.kv-review .kit-section-head__title::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(var(--alpy-space-4) * -1) calc(var(--alpy-space-8) * -1);
+  border-radius: var(--md-sys-shape-corner-full); filter: blur(4px);
+  background: color-mix(in srgb, var(--md-sys-color-background) 88%, transparent);
+}
+/* kit refinement (part-7, OPEN_CALLS 17 extended): a top bar transparent at rest on the snow page (kv-bar-on-page: lastlift, Profile, Settings, the
+   broken states) lets the tile's pellets and crystals run under its title (the tile puts one at 113, 49, under "Settings" and "Last lift home"). The same
+   veil in the page tone sits on the title itself (its overflow clips content, not its own shadow, so the soft edge is the box shadow). Light only, at rest */
+html:not([data-theme="dark"]) .kit-frame .alpy-top-app-bar.kv-bar-on-page:not(.is-scrolled) .alpy-top-app-bar__title {
+  width: fit-content; max-width: 100%;
+  background: color-mix(in srgb, var(--md-sys-color-background) 88%, transparent);
+  box-shadow: 0 0 var(--alpy-space-6) var(--alpy-space-4) color-mix(in srgb, var(--md-sys-color-background) 88%, transparent);
+}
+/* kit refinement (onboarding, OPEN_CALLS 17 extended): the favourite-area page's title, its line and the "Popular" label stand on the snow page (no
+   card, no hero sheet), so the same page-tone veil keeps the tile's pellets and crystals out from under their words (one sat 2 dp left of "Pick").
+   The label's box shrinks to its words so its veil does not clear the whole row. Light only; areas.html and areas-b.html do not load this layer */
+html:not([data-theme="dark"]) .kit-page-onboarding .kit-page-body :is(.alpy-screen-header__title, .alpy-screen-header__subtitle, .kit-section-label) { position: relative; z-index: 1; }
+html:not([data-theme="dark"]) .kit-page-onboarding .kit-page-body .kit-section-label { width: fit-content; }
+html:not([data-theme="dark"]) .kit-page-onboarding .kit-page-body :is(.alpy-screen-header__title, .alpy-screen-header__subtitle, .kit-section-label)::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(var(--alpy-space-4) * -1) calc(var(--alpy-space-8) * -1);
+  border-radius: var(--md-sys-shape-corner-large); filter: blur(4px);   /* corner-large, not full: the title and its line run over two lines, a pill would leave their corners open */
+  background: color-mix(in srgb, var(--md-sys-color-background) 88%, transparent);
+}
+.kit-page-section + .kit-today-card { margin-top: 0; }   /* the Today card keeps the section rhythm under the live cams, as approved in r6 (the kit adds 8) */
+.kit-link-card__head > .kit-link-card__title { flex: 0 1 auto; }
+.kit-link-card__head > .alpy-icon:last-child { margin-left: auto; }   /* the chevron at the trailing edge: one opener pattern */
+.kit-day-card__score { gap: var(--alpy-space-8); align-items: center; }
+.kit-map-tile > .kit-map-tile__caption { z-index: 1; }
+.kit-map-tile__media { aspect-ratio: 16 / 9; }
+.kit-map-tile__caption { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--alpy-space-4); padding: var(--alpy-space-8); min-height: var(--kv-opener-row); }
+.kit-map-tile__caption > .kit-map-tile__title { flex: 1 1 auto; min-width: 0; }
+.kit-map-tile__caption > .kit-row-chevron { flex: none; margin: 0; color: var(--md-sys-color-on-surface-variant); }
+/* QA G2 (11 Nov), larger text (found by the G1 probe): the row pill (kit-day-score--row: Home Today's areas, Pistes, the Resort tab, the map
+   sheet, the brief) kept its fixed 32 and its text spilled at fontScale 2.0: it grows with its text (min-height = the library 32, border-box
+   so a pill with its own padding keeps its height), as the area card's pill since G1-B1. 1x unchanged (layout snapshot of 43 frames).
+   Compose: the pill Surface with Modifier.heightIn(min = 32.dp). Not fixed here (it would change 1x): Home's map tile title "Sun and shade"
+   overruns its column by 2.9 dp at 1x and reaches its chevron from 1.15 (NOTES "QA G2 fixes", a call for Erfan) */
+.kit-day-score--row { box-sizing: border-box; height: auto; min-height: var(--alpy-size-container-xs); }
+.kit-map-sheet .kit-map-sheet__content { gap: var(--alpy-space-12); }
+.kit-map-sheet--compact .kit-map-sheet__actions { margin-top: var(--alpy-space-4); }
+/* kit refinement (part-3, optin; D318 "equal insets"): the 06:30 label on the opt-in art ended past the sheet's edge and was cut by it
+   (left 88 + its own width > the 312 content width); it now ends at the sheet's content inset, same row (kit/visual-brief-card.md, opt-in) */
+.kit-optin__hero--spot > .kit-optin__badge--morning { left: auto; right: var(--alpy-space-0); }
+/* D327 #3 (7 Nov): more air between the opt-in art (the spot and its two labels) and the title: the text starts 32 under the art
+   (was the kit's 24), so 40 from the 06:30 label to the title (was 32) */
+.kit-optin__hero--spot + .kit-optin__text { margin-top: var(--alpy-space-32); }
+
+/* D332 #1 (7 Nov): the opt-in art keeps one label, "19:00 every evening" (the 06:30 label is gone, less chaos); the hero is the
+   spot's own height (168 wide, 4:3), so the text still starts 32 under the art */
+.kit-optin__hero--spot { height: calc((var(--alpy-size-container-xl) + var(--alpy-space-32)) * 3 / 4); }
+
+/* D332 #2 (7 Nov): every story gets a dark top scrim behind the status bar and the story bar, so the progress lines read on any art
+   (replaces the kit's light veil in the page tone); the status bar turns light over it. One treatment on story 1 to 3 and the
+   privacy sheet's story behind */
+/* Fix 1 #6 (8 Nov, QA D-B1): the scrim holds its depth down to just under the story bar (the bar row ends at 44) and only then fades, so the
+   white tracks reach 3:1 and the status bar time 4.5:1 on the lightest art (story 1's map); was 72 % fading from the top, about 49 % at the
+   bars (blue 2:1). The blue progress stays (D89) and sits on a 1 dp white keyline round every segment, so blue meets white (4.9:1), never the
+   scrim. Raw: the stop positions are the story bar's own geometry (dp) */
+/* D346 #1 (8 Nov, Erfan: "too dark and intense"): a lighter scrim (was 88 % at the top, 80 % under the story bar). QA E-M3 (9 Nov): the status
+   bar row (0 to 24 dp) holds 62 % so the time and icons keep about 3.5:1 on the lightest art (story 1's map; 46 % measured 2.5:1), then 38 %
+   under the story bar, fading out by 86 dp: the open white tracks about 2.5:1 (the trade Erfan accepted for a light look; the blue progress
+   keeps its white keyline, 4.9:1). OPEN_CALLS 103 */
+.kit-story-veil {
+  height: calc(var(--alpy-space-48) + var(--alpy-space-64));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--kv-night-a) 62%, transparent) 0,
+              color-mix(in srgb, var(--kv-night-a) 60%, transparent) 24px, color-mix(in srgb, var(--kv-night-a) 38%, transparent) 46px,
+              color-mix(in srgb, var(--kv-night-a) 14%, transparent) 68px, color-mix(in srgb, var(--kv-night-a) 4%, transparent) 86px, transparent 100%);
+}
+.kit-story-bar__seg { box-shadow: 0 0 0 var(--alpy-stroke-hairline) var(--alpy-on-image); }   /* the keyline: on the done, the playing and the open segments */
+.kit-status-bar:has(~ .kit-story-bar) { color: var(--alpy-on-image); }
+/* Fix 1 #6: the status bar is the system's, drawn over an app's modal scrim (privacy over story 1), never dimmed by it: z 33 (the scrim
+   is 30, a scrim over a sheet 32); the story bar under the scrim stays dimmed with the story (inactive content behind a modal) */
+.kit-frame:has(> .kit-scrim) > .kit-status-bar:has(~ .kit-story-bar) { z-index: 33; }
+
+/* ========== 13 · Review frames only (not app UI) ========== */
+/* the long-name review frame: two halves of a 360 x 800 frame (Home top, ski area page top) */
+.kv-split {   /* the frame size tokens, with the frame's own 360 x 800 as the fallback */
+  width: var(--kit-frame-width, 360px); height: var(--kit-frame-height, 800px); display: flex; flex-direction: column; gap: var(--alpy-space-16); }
+.kv-split__half { position: relative; flex: 1 1 0; overflow: hidden; border-radius: var(--md-sys-shape-corner-extra-large); box-shadow: var(--alpy-elevation-4); }
+.kv-split__half > .kit-frame { border-radius: 0; box-shadow: none; }
+.kv-split__half > .kit-frame .kit-nav-inset, .kv-split__half > .kit-frame .kit-gesture-bar { display: none; }
+[data-theme="dark"] body.kit-stage { background: #05090f; }
+/* the kit gallery (row5-kit): a piece of Home's hero sheet, the closure lead on it (square top: the sheet runs up into the art) */
+.kv-kit-sheet { align-self: stretch; box-sizing: border-box; padding: var(--alpy-space-16) var(--alpy-space-16) var(--alpy-space-24); background: var(--kv-sheet); border-radius: 0 0 var(--kv-foot) var(--kv-foot); filter: var(--kv-pass-light); }   /* raw: the review stage at night (presentation only) */
+/* the kit gallery (row4-kit, part-4): a piece of the brief's hero, the answer on the sheet and the why torn off (square top: the sheet runs up into the art) */
+.kv-kit-hero { align-self: stretch; display: flex; flex-direction: column; filter: var(--kv-pass-light); }
+.kv-kit-hero > .kv-hero__main { --kv-content-top: var(--alpy-space-16); }
+body.kv-review .kv-tiles .kit-map-tile__caption { box-sizing: border-box; }   /* the galleries have no app frame (its border-box rule): the opener row stays 48 / 56, the notches on the tear */
+/* full-length review frames (part-7, resorts-full): the "ranks left out" marker (kit-review-skip, never UI) as the last thing of a verdict group: the tear
+   is its lower edge, so its own dashed bottom line goes (it doubled the tear) */
+.kv-pass__part > .kit-review-skip:last-child { border-bottom: 0; }
+body.kv-review .kv-group__head { box-sizing: border-box; }   /* part-7 (row7-kit sample): the galleries have no app frame (its border-box rule): the band head stays 48, as in the app */
+
+
+/* ========== 14 · The peek (proposed DS addition: kv-perch, kv-peek; kit/visual-peek.md; D334 #4, D335, D336, D337) ==========
+   The player's game character (the Profile pick, Nussi by default) peeks from behind the top edge of a card whose data it reacts to (the
+   brief card: the evening phone; Follow the sun: sunglasses). The card stands in front (z 1), the drawing behind it ends exactly at the card's
+   top edge, so the card hides the lower body; never over text or a target (pointer-events none, aria-hidden). The perch (the wrapper) makes
+   the room: its margin-top = the art's height above the edge + the air - the gap that is already there (16, or 24 under the hero sheet).
+   The art's own size comes inline from the generated art (characters.json): --kv-peek-w, --kv-peek-h, --kv-peek-edge (raw: art size, dp).
+   Motion (spec, not rendered): the peek rises 12 dp from behind the edge on the first view per session (240 ms, emphasized decelerate) plus one
+   beat (the brief: the banner slides 2 dp down onto the screen and the bell swings once, 150 ms). Reduce Motion: drawn in place. */
+.kv-perch { position: relative; flex: none; margin-top: calc(var(--kv-peek-edge) + var(--_peek-air, var(--kv-peek-air)) - var(--_peek-gap, var(--alpy-space-16))); }
+.kv-perch--brief { --_peek-air: var(--kv-peek-air-brief); --_peek-inset: var(--kv-peek-inset-brief); }
+.kit-scroll > .kv-hero + .kv-perch { --_peek-gap: calc(var(--alpy-space-16) + var(--alpy-space-8)); }   /* under the hero sheet: the page gap 16 + the sheet's own 8 */
+.kv-perch > .alpy-card { position: relative; z-index: 1; }
+.kv-peek {
+  position: absolute; z-index: 0; pointer-events: none; display: block;
+  width: var(--kv-peek-w); height: var(--kv-peek-h); right: var(--_peek-inset, var(--kv-peek-inset)); top: calc(var(--kv-peek-edge) * -1);
+}
+/* 14b · a peek beside a head (D337 part 3: the Profile's streak friends beside "Your streak", Choosing beside the onboarding list's "Popular").
+   The head keeps its 8 / 12 dp to its card (proximity): the perch adds no room (--beside), the drawing rises beside the head on the right,
+   and the head's container makes the room ABOVE the head (kv-headroom, --kv-peek-edge inline), so the drawing's top stays --kv-peek-air
+   under the card or control above. What already stands there: a Home section 16 (the page gap) + 24 (its head) + 8 (head to card); the
+   list label 20 (its line) + 12 (label to list). The streak friends sit 4 dp from the card's right edge (the approved D335 sample). */
+.kv-perch--beside { margin-top: 0; }
+.kv-perch--friends { --_peek-inset: var(--alpy-space-4); }
+.kv-perch--warn { --_peek-inset: var(--alpy-space-24); }
+.kv-perch--warn.kv-perch--quiet > .kv-peek { display: none; }   /* QA E-m3: larger text (fontScale over 1.3) or a head title within 12 dp of the drawing: the peek is not drawn (visual.py WARN_GUARD; Compose: fontScale and TextMeasurer) */   /* D346 #6: the worried peek over the warning card, 24 dp from its right edge (clear of the chevron's column), beside the section head */
+.kv-perch > .kit-area-list { position: relative; z-index: 1; }   /* the onboarding favourite list (one card group) stands in front, as a card */
+.kit-scroll > .kit-home-section.kv-headroom { margin-top: calc(var(--kv-peek-edge) + var(--kv-peek-air) - var(--alpy-space-16) - var(--alpy-space-20) - var(--alpy-space-4)); }   /* D354: the head is 20 tall, 4 over its card */
+.kit-section-label.kv-headroom { margin-top: calc(var(--kv-peek-edge) + var(--kv-peek-air) - var(--alpy-space-20) - var(--alpy-space-12)); }
+/* 14c · the character inside a card (D337 part 3: "Season starts soon" on the off-season Home; rule 4: it takes the spot's place). The
+   player's character asleep in the evening nightcap rises from the card's foot: its box sits on the row's foot and reaches down through the
+   card's bottom padding (16), so the card's bottom edge cuts the drawing exactly where a peek's card edge would (--kv-peek-edge: the same
+   visible part); the card clips the rest (the library card's overflow hidden). 16 dp from the card's right edge, so the rounded corner never
+   touches the tail; 12 dp from the text column (the row's gap). No hit area, aria-hidden. Dark: the -dark file (drawable-night). */
+.kit-status-card__art.kv-asleep {
+  width: var(--kv-peek-w); height: var(--kv-peek-h); align-self: flex-end; pointer-events: none;
+  margin-bottom: calc((var(--alpy-space-16) + var(--kv-peek-h) - var(--kv-peek-edge)) * -1);
+}
+
+
+/* ========== 15 · The snow load (proposed DS addition: kv-capped, kv-cap; kit/visual-cap.md; D334 #4, D335 #5) ==========
+   Snow settled on the top edge of a plain card: a pillow of soft mounds whose round ends droop over the card's corners, no icicles. Its depth
+   is a tier from the card's own data (settled 6 needs none; 1-9 cm 12, 10-24 cm 18, 25 cm+ 24). Drawn over the card's top (z 3) but only on
+   the card's edge and the gap above it: 12 dp or more from any text, pointer-events none, aria-hidden. The wrapper makes the room: margin-top =
+   the snow's height above the edge - 4 (it takes 4 dp of the gap above) + 6 under a section head. Art size inline from characters.json:
+   --kv-cap-w, --kv-cap-h, --kv-cap-edge, --kv-cap-ov (the drooping ends reach past the card's sides; raw: art size, dp).
+   Motion (spec): the snow settles in on the first open after new snow (400 ms). Reduce Motion: drawn in place. */
+.kv-capped { position: relative; flex: none; margin-top: calc(var(--kv-cap-edge) - var(--kv-cap-onto) + var(--_cap-air, var(--alpy-space-0))); }
+.kit-section-head + .kv-capped { --_cap-air: var(--kv-cap-air); }
+.kv-capped > .alpy-card { position: relative; }
+/* Fix 1 #11b (QA A-m2, C-m4): focus is never hidden under the snow: while the card or a row inside it has focus, the card rises above its load
+   (z 4), so its focus ring (or the row's) shows whole; the load stays, its part over the card's edge tucks behind the card for that time */
+.kv-capped:has(:is(:focus-visible, .is-focused)) > .alpy-card, .kv-capped > .alpy-card:is(:focus-visible, .is-focused) { z-index: 4; }
+.kv-cap {
+  position: absolute; z-index: 3; pointer-events: none; display: block;
+  left: calc(var(--kv-cap-ov) * -1); top: calc(var(--kv-cap-edge) * -1); width: var(--kv-cap-w); height: var(--kv-cap-h);
+}
+/* the countdown's character (D334 #6, picked D335 #4: "the countdown keeps the phone art with Nussi Ready"): the player's character ready for
+   the first ski day (goggles up, skis) in the countdown's art slot, in place of the phone at night. The fitted art's own width comes inline
+   (--kv-ready-w, characters.json); it bleeds 8 dp above and below the slot and 4 dp to the right, as drawn (_d336c). Calm frames keep the
+   phone (rule 3). Dark: the -dark file (visual.dark_art, drawable-night). */
+.kit-trip__art.kv-ready { pointer-events: none; width: var(--kv-ready-w); margin: calc(var(--alpy-space-8) * -1) calc(var(--alpy-space-4) * -1) calc(var(--alpy-space-8) * -1) 0; }
+/* 15b · the rest figure (D340 #3, 8 Nov: "No ski day tomorrow" gets the character resting, in the spirit of the countdown's Ready): the player's
+   character sitting with a big steaming mug held in front, eyes closed, no ski gear (D346 #4), in the rest card's art slot in place of the quiet
+   evening spot (kit/rest-day.md). The fitted art's own width comes inline (--kv-rest-w, characters.json: 74.6 x 82.5 dp); like Ready it bleeds 8 dp
+   above and below the slot and 4 dp to the right, so the sheet keeps its height. Calm frames (a data banner, broken data) keep the spot (rule 3).
+   "Your ski days are over" keeps the spot (another message). Dark: the -dark file (visual.dark_art, drawable-night). No hit area, aria-hidden. */
+.kit-status-card__art.kv-rest { pointer-events: none; width: var(--kv-rest-w); align-self: center; margin: calc(var(--alpy-space-8) * -1) calc(var(--alpy-space-4) * -1) calc(var(--alpy-space-8) * -1) 0; }
+
+
+/* ========== 16 · The Why pictures (kv-why-pic, kv-whypic; D335 #2, D336 #2): removed 9 Nov (QA F-m7a). The reason list (16b) replaced it
+   on every frame (D349 to D352); visual.py still writes the old rows first and reason_lists() turns them into 16b. ========== */
+
+
+/* 16b · the reason list (Why V3; D349, D350, D351, D352; kit/why-rows.md): the brief's Why, Home Today's change card reasons and Before you go
+   in one pattern. One reason per row (64 dp, 12 above and below): its picture (40 dp, 65 %: the element pictures of D348, the change card's
+   clock and flag; a reason without a picture keeps its library icon in the slot), 16 dp to the text, the value at Title/Medium over its
+   meaning at Body/Medium, both in ink (no tone colour; the tone stays a screen-reader word). A hairline divider between rows across the full
+   content width (the same padding left and right). The list sits flush: its first and last rows' padding is taken back (-12). Compose: a
+   Column of rows with HorizontalDivider between them; Image with alpha .65 */
+.kv-reasons { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--alpy-space-8); }
+.kv-reasons__list { list-style: none; margin: calc(var(--alpy-space-12) * -1) 0; padding: 0; }
+.kv-reasons__list.kv-reasons--plain { display: block; }
+.kv-reasons__item { position: relative; display: grid; grid-template-columns: var(--alpy-space-40) minmax(0, 1fr); column-gap: var(--alpy-space-16); align-items: center;
+  min-height: 64px; padding: var(--alpy-space-12) 0; }   /* raw: 64 = the M3 two-line list row */
+.kv-reasons__item + .kv-reasons__item::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alpy-stroke-hairline); background: var(--md-sys-color-outline-variant); }
+.kv-reasons__pic { display: block; width: var(--alpy-space-40); height: var(--alpy-space-40); opacity: .65; }   /* raw: .65 (D351) */
+.kv-reasons__ico { display: grid; place-items: center; width: var(--alpy-space-40); height: var(--alpy-space-40); color: var(--md-sys-color-on-surface-variant); }
+.kv-reasons__value { display: block; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--md-sys-color-on-surface); font-variant-numeric: tabular-nums; }
+.kv-reasons__meaning { display: block; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); }
+
+
+/* ========== 17 · Snow news, "Snowfall on the line" (proposed DS addition: kv-sl --top + kv-sn on the kit-snow card; kit/snow-news.md;
+   D334 #1, D335 #6, D336 #1, D337 #1) ==========
+   The white library card; its picture at the head: a cross-section of the new snow at your areas (to scale from zero: the leader 34 dp),
+   (D340 #1) one smooth curve over last night's surface (a hairline), a dot under each amount, the amount riding its own surface; a few Alpy
+   snowflakes in the air over the line (D341, D342: 0.3 per reported cm, 4.2 to 8 dp; none over an area without a report), 12 dp or more from
+   every text. The names (Title/Small) under the base line. Drawn from the values as ONE inline picture (visual.py snow_news; Compose: one Canvas). Inks: the
+   Styleguide blue ramp and white in Light; Dark the Pistes facts night snow (raw, as D335). Ported from _d334s/d334s.css (the --top layout)
+   and _d336s/d336s.css (V2). The snow load on top is section 15 (its tier from the card's own max). */
+/* D340 #1 (8 Nov, Erfan: "too colourful for no reason, a bit chaotic"): the picture is now minimal: ONE smooth curve (eased between the
+   areas, flat at each amount), a pale fill that fades to nothing at the base, a solid hairline base (last night's surface; no dashes), a
+   small dot where each amount sits (no I-beams), a few snowflakes (THE Alpy snowflake, snowflake.py, D341: the glassy beads read as water drops; 0.3 per reported cm, D342 smaller). */
+.kit-frame, body.kv-review {
+  --kv-sn-fill: var(--alpy-prim-blue-100);                              /* proposed token: the new snow's pale fill under the curve */
+  --kv-sn-fill-a: 1;                                                    /* raw: its opacity at the curve */
+  --kv-sn-fill-b: .2;                                                   /* raw: ... and at the base */
+  --kv-sn-surf: var(--alpy-prim-blue-300);                              /* proposed token: the curve (decoration: every amount is text) */
+  --kv-sn-dot: var(--alpy-prim-blue-400);                               /* proposed token: the dot under each amount (ring on the card) */
+  --kv-sn-base: var(--md-sys-color-outline-variant);                    /* the base line, a hairline (library role) */
+  --kv-sn-ring: var(--alpy-prim-blue-300);                              /* proposed token: the hollow marker of an area without a report */
+  --kv-sn-flake: var(--alpy-prim-blue-300);                             /* proposed token: the snowflake on a white card (D341) */
+}
+[data-theme="dark"] .kit-frame, .kit-frame[data-theme="dark"] {
+  --kv-sn-fill: var(--alpy-prim-frost-100);
+  --kv-sn-fill-a: .14;
+  --kv-sn-fill-b: 0;
+  --kv-sn-surf: var(--alpy-prim-frost-200);
+  --kv-sn-dot: var(--alpy-prim-frost-100);
+  --kv-sn-ring: var(--alpy-prim-frost-300);
+  --kv-sn-flake: #ffffff;
+}
+.kv-sn-st-fill0 { stop-color: var(--kv-sn-fill); stop-opacity: var(--kv-sn-fill-a); }
+.kv-sn-st-fill1 { stop-color: var(--kv-sn-fill); stop-opacity: var(--kv-sn-fill-b); }
+.kv-sn-surf { fill: none; stroke: var(--kv-sn-surf); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.kv-sn-base { fill: none; stroke: var(--kv-sn-base); stroke-width: 1; }
+.kv-sn-dot { fill: var(--md-sys-color-surface-container-lowest); stroke: var(--kv-sn-dot); stroke-width: 1.5; }
+.kv-sn-ring { fill: var(--md-sys-color-surface-container-lowest); stroke: var(--kv-sn-ring); stroke-width: 1.25; }
+.kv-sn-flake { stroke: var(--kv-sn-flake); }   /* D341: THE Alpy snowflake (snowflake.py) on the card */
+[data-theme="dark"] .kv-sn-flake { opacity: .6; }   /* Dark: as quiet as the night snowfall */
+/* the card: the picture at its head (edge to edge, clipped by the card's corners), the title on its air, the names under the line */
+.kv-sl { position: relative; overflow: hidden; }
+.kv-sl .kit-card__body, .kv-sl__list, .kv-sl__item { position: static; }   /* the amounts and the title are placed on the card (the picture's coordinates) */
+.kv-sl .kit-card__body { padding-top: 0; gap: var(--alpy-space-8); }
+.kv-sl .kit-snow__title { position: absolute; left: var(--alpy-space-16); top: var(--alpy-space-16); margin: 0; }
+.kv-sl__pic { position: static; }
+.kv-sl__art { display: block; width: 100%; height: auto; }
+.kv-sl__list { list-style: none; margin: var(--alpy-space-6) calc(var(--alpy-space-16) * -1) 0; padding: 0 var(--alpy-space-12);
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.kv-sl__item { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0 var(--alpy-space-2); }
+.kv-sl__name { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--alpy-title); text-align: center;
+  text-wrap: balance; overflow-wrap: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }   /* Fix 1 #9: a name wraps between words only (was overflow-wrap anywhere: "Hochzillert / al" at 1.3x); a word too long for its column stacks the card (17b) */
+.kv-sl__amt, .kv-sl__none { position: absolute; left: var(--x); top: var(--ay); transform: translateX(-50%); line-height: var(--alpy-space-20); white-space: nowrap; color: var(--md-sys-color-on-surface); }
+.kv-sl__amt { display: inline-flex; align-items: baseline; gap: var(--alpy-space-2); }
+.kv-sl__num { font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); font-variant-numeric: tabular-nums; }
+.kv-sl__unit { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }
+.kv-sl__none { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); }   /* a state of key data: ink, quiet by weight */
+.kv-sl__fresh { margin: 0; }
+/* 17c · the More snow / Next snow card on Weather (D340 #4, 8 Nov: "two illustrations is too much"): its spot picture goes; the card's art slot
+   holds the minimal snowfall of this section instead (five Alpy snowflakes, D341, D342), 92 x 72 dp; the player's character (more
+   snow, 10 cm+) peeks over the card. Decoration, aria-hidden. */
+.kit-next-snow__art.kv-ns-fall { width: 92px; height: 72px; margin: 0 var(--alpy-space-4) 0 0; }   /* raw: the art's size (dp) */   /* a not-fresh report (stale, directory, saved): its Freshness line closes the card */
+/* 17b · larger text (Fix 1 #9, 8 Nov, QA C-M4; kit/snow-news.md "Larger text"): the picture's text (the title on its air, the amounts on their
+   surfaces) and its flakes are placed for 1x text, and three names share 304 dp. So when the text is larger than 1x (Android fontScale > 1.0)
+   or the longest word of a name does not fit its column, the card STACKS (kv-sl--stack): the title in the card's flow above the picture (it
+   wraps freely), the picture without text (the base line, the curve and its dots, the flakes; its empty top air tucked under the title, the
+   flakes stay 12 dp or more under it), then one row per area in rank order: the name at the start (wraps between words), the amount at the end.
+   Nothing overlaps at any scale; the screen reader reads the same list (the rows keep their aria-labels). HTML: visual.py SN_REFLOW measures
+   it (a frame at 1x never stacks); Compose: LocalDensity.current.fontScale and TextMeasurer on the names. Raw: 40 = the picture's empty air
+   above its highest flake (57) less the 12 dp keep-out and the title's 4 dp lift (dp) */
+.kv-sl.kv-sl--stack .kv-sl__pic { display: flex; flex-direction: column; }
+.kv-sl.kv-sl--stack .kit-snow__title { position: relative; inset: auto; z-index: 1; order: -1; padding: var(--alpy-space-16) var(--alpy-space-16) 0; }
+.kv-sl.kv-sl--stack .kv-sl__art { margin-top: -40px; }
+.kv-sl.kv-sl--stack .kv-sl__list { grid-template-columns: minmax(0, 1fr); row-gap: var(--alpy-space-8); margin: var(--alpy-space-8) 0 0; padding: 0; }
+.kv-sl.kv-sl--stack .kv-sl__item { flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: var(--alpy-space-12); padding: 0; }
+.kv-sl.kv-sl--stack .kv-sl__name { display: block; text-align: start; overflow-wrap: break-word; hyphens: auto; -webkit-line-clamp: unset; }
+.kv-sl.kv-sl--stack :is(.kv-sl__amt, .kv-sl__none) { position: static; transform: none; flex: none; }
+/* motion (spec, not rendered): on the first open after a new report the new snow rises from the dashed line to its surface (480 ms, emphasized
+   decelerate, 60 ms stagger by rank); the flakes fall 12 dp and stop (1.6 s), nothing loops (the snow has fallen; D322). Remove animations: drawn in place. */
+
+
+/* ========== 18 · Section headings and list names (D352 to D354, 9 Nov; kit/visual-list.md "Headings and names") ==========
+   Variant A (picked D354): the section heading above a card or a list is the outer title: Title/Small 14/700 in the title navy, 4 dp over
+   its card (the kit's gap 8 less the head's -4), 16 dp above each section. Every list item name (Home's areas, the brief's lists, the Resort tab,
+   Pistes, Lifts, This week, Snow news) is ink (on-surface): navy on lists of items read as more headings (D353, D354). Navy stays for the
+   outer titles only: section headings, group heads in a list ("Great tomorrow"), the answer's name, top bars. Compose: the heading
+   Text(style = titleSmall, color = title), the row headline Text(color = onSurface) */
+.kit-section-head__title { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.kit-home-section { gap: var(--alpy-space-8); }
+.kit-scroll > .kit-home-section { margin-top: var(--alpy-space-16); }
+.kit-section-head { min-height: var(--alpy-space-20); }
+:is(.kit-name-row, .kit-area-row, .kit-week__row, .kit-feature-entry, .alpy-list-item) .alpy-list-item__headline, .alpy-list-item__headline, .kv-sl__name { color: var(--md-sys-color-on-surface); }
+/* D355 (9 Nov, Erfan: "cluttered, stuck together"): a chip row under a section heading (the Resort tab's sort chips under "All 61 ski areas")
+   stands 12 dp under the heading (was 0: the kit's -4 lift met the smaller head) and 12 dp over its list (was 8) */
+.kit-home-section > .kit-sort-chips { margin-top: var(--alpy-space-8); margin-bottom: var(--alpy-space-4); }
+/* QA F (9 Nov): the rest of D354. F-M1: the Map tab's sheet and the 3D map's piste sheet line "9.0" up with "Best skiing" too. F-M3: the
+   section help line (Last lift home, "In the order you ride them") keeps its air under the smaller heading. F-M4: every list name in ink (the
+   onboarding and stay/place area cards, the season's opening list, the webcam names); the list labels ("Popular", "Near Hochzillertal") are
+   section headings, so navy Title/Small like them (one look per job). F-m2: in Dark the headings take blue-200 (the title blue-100 equals the
+   names' ink there; blue-200 on the night page 11:1) [token change, Dark]. F-m4: reason rows count their padding (68 dp with two lines) */
+.kit-map-sheet__content:has(.kv-best) .kit-day-score--pill { padding-left: var(--alpy-space-20); }
+.kit-home-section > .kit-section-help { margin-top: 0; }
+.kit-area-card__name, .kit-opening-list__name, .kit-webcam__name { color: var(--md-sys-color-on-surface); }
+.kit-section-label { color: var(--alpy-title); }
+[data-theme="dark"] :is(.kit-section-head__title, .kit-section-label) { color: var(--alpy-prim-blue-200); }
+.kv-reasons__item { box-sizing: border-box; }
+.kv-reasons__ico { opacity: .65; }   /* QA F-m3: a reason without its own picture (the library icon) as quiet as the pictures */
+
+
+/* ========== 19 · ONE Alpy snowflake (D357, 10 Nov; kit/visual-snowflake.md "Swap table") ==========
+   Erfan: one snowflake everywhere, only the colour may differ. The library icons with a snowflake glyph draw THE Alpy snowflake (snowflake.py
+   path_d): visual-layer copies in assets/visual/ (gen_one_flake.py); the Styleguide's fresh_snow.svg and snow_depth.svg stay untouched until
+   the DS update. Declared as the mask image here (not as --alpy-icon), so the URL resolves against this file. The weather icons with snow and
+   the 3D map stand-ins are swapped by visual.py (one_flake). Android: the vector drawables of the same names replaced (fresh_snow, snow_depth). */
+.alpy-icon--fresh-snow { -webkit-mask-image: url("assets/visual/icon-fresh-snow.svg"); mask-image: url("assets/visual/icon-fresh-snow.svg"); }
+.alpy-icon--snow-depth { -webkit-mask-image: url("assets/visual/icon-snow-depth.svg"); mask-image: url("assets/visual/icon-snow-depth.svg"); }
+
+
+/* ========== 20 · The Lifts top, V1 "Peak to peak" (D358 #3, D360; proposed DS addition kv-lf1 = the kv-pf1 anatomy as it is; kit/visual-facts.md 1c) ==========
+   The lift day as the cable between two stations on two snowy knolls, each station at its time on the app's 07 to 18 day; the two times label
+   the stations exactly as the Pistes depths label their I-beams (kv-pf1__lab, kv-pf1__value--big: Headline/Small 24, the note Label/Small 12;
+   D358 #3a), and "Lifts open today 18 of 21" closes the block over the Pistes ribbon (kv-pf1__open + kv-ribbon, continuous; D358 #3b). The art
+   (assets/visual/lifts-section.svg, -dark, and the larger-text -plain set) is drawn from the two times by gen_d358_art.py lifts_scene (QA G2-m4,
+   11 Nov: moved out of the review folder _d357/lifts/, byte-identical); visual.py (_lift_facts) places the labels from the same times
+   (x = 16 + (h - 7) / 11 * 328; the label ends 40 over its station). The labels stand left and right BY TIME on the 07 to 18 day; the
+   classes --valley / --top only name the anchor side (QA G2-m3f). Every rule is section 6b's, the larger-text layout included (kv-pf1--stack):
+   no own sizes, colours or tokens. The review's segment ribbon (kv-seg) and day track (kv-span) were not picked and are not here.
+   Directory (kv-lf1--usual): the usual times with the healthy notes ("first lift", "last lift"; QA G2-M1: the banner says usual hours) and
+   the row "Lifts in total 21" without a ribbon (no live status). */
+.kv-lf1 { position: relative; }   /* the kv-pf / kv-pf1 rules of section 6b carry the block; this hook only names it for the developer */
+
+/* 20b · D368 (11 Nov design review): the Lifts top runs VALLEY TO MOUNTAIN (kv-lf1--up; kit/visual-facts.md 1c "Changed 11 Nov (D368)";
+   written by d368_c.py). Lifts run from the valley up, not peak to peak: the valley lift (Hochzillertal I, example data) from its valley
+   station in the village (left, low) up to its top station (right, high); art assets/visual/lifts-up.svg, -dark, -plain, -plain-dark
+   (gen_d358_art.py lifts_up_scene: the D358 sky, far massif, knoll, station, cabin, cable, firs and foot kept as they were). Every rule is
+   section 6b's (the two labels, the open row, the ribbon, larger text); the notes say "first ride up" and "last ride down". Only new: the
+   lift's NAME along its cable, as piste maps name a lift (kv-lf1__name): Label/Medium on-surface-variant, rotated to the cable's angle (--a),
+   its bottom centre 3 dp over the cable (--x, --y from the art's cable). It is a kv-pf1__lab, so the fit measure keeps it 8 dp from the
+   times and the larger-text layout (kv-pf1--stack) takes it out with them (the fact row "First ride up, Hochzillertal I" names the lift).
+   Android: drawText on the same Canvas with rotate(). */
+.kv-lf1__name { top: var(--y); bottom: auto; left: var(--x); flex-direction: row; white-space: nowrap; transform: translate(-50%, -100%) rotate(var(--a)); transform-origin: 50% 100%;
+  font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); color: var(--md-sys-color-on-surface-variant); }
+
+
+/* ========== 21 · Home the evening before (D359, D360; proposed DS addition kv-arearows, kv-arearow; kit/visual-arearow.md) ==========
+   "Tomorrow in your areas" (Home the evening before, the brief, Home with the brief off, Home before a rest day): ONE plain card per area
+   (one whole rounded card on the page's card light, as the tiles and Before you go), 12 apart. Row 1 is Home Today's area row unchanged (the
+   two-line list item: name Title/Medium ink over its line, the row pill right, the chevron; D321): its line is the best window led by the
+   hero's clock (the 16 dp schedule icon, gap 4), in the list's supporting style. Then a SOLID hairline across the content width, 16 dp in on
+   both sides (D350, the reason list's divider): D360 line rule, the row below describes the SAME area (a dashed tear line only ever separates
+   two different elements). Row 2 is the Why V3 reason row unchanged (kv-reasons, the 68 dp row + 4 = 72; a card with a reason is 144, row 1 alone 72 or 56). The whole card is one target (kit-link-card states);
+   the rows inside are not separate controls. A card without a score or without a reason is row 1 alone (no hairline).
+   Compose: Card(onClick) { ListItem(headline, supporting = Row(Icon(schedule, 16.dp), Text), trailing = Row(DayScorePill, Icon(chevron)));
+   HorizontalDivider(Modifier.padding(horizontal = 16.dp)); ReasonRow }. The section's snow load sits on the first card (kit/visual-cap.md). */
+.kv-arearows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--alpy-space-12); }
+.kv-arearows > li { display: block; }
+.kv-arearows > .kv-capped:first-child { --_cap-air: var(--kv-cap-air); }   /* the head's extra air before a capped card (section 15), now through the list */
+.kv-arearow { display: block; color: inherit; text-decoration: none; }
+.kv-arearow__best { display: inline-flex; align-items: flex-start; gap: var(--alpy-space-4); font-variant-numeric: tabular-nums; white-space: normal; }
+.kv-arearow__best > .alpy-icon { --alpy-icon-size: var(--alpy-space-16); flex: none; color: currentColor; margin-top: calc((1lh - var(--alpy-space-16)) / 2); }   /* centred on the first line (1x: 2 dp in the 20 line, as before) */
+/* QA G1-B1 (11 Nov), larger text: row 1 wraps, never cuts. The name wraps (no ellipsis); the window wraps only after "Best skiing" (both halves
+   kept whole: kv-arearow__keep; Compose "Best\u00A0skiing 09\u00A0to\u00A013", softWrap = true, no maxLines). When a word still does not fit its
+   column, or the name would need more than two lines beside the pill, the pill drops under the text (kv-arearow--stack, set by the page's
+   fit measure, visual.py AREAROW_FIT; Compose: TextMeasurer at the current fontScale, then switch). At 1x with the example names nothing moves.
+   The row pill's height grows with its text here (min-height = the library 32, so 1x is unchanged; at 2x its text no longer spills). */
+.kv-arearow__keep { white-space: nowrap; }
+/* D368 (11 Nov): "Best conditions 09 to 13" is 16 dp wider than "Best skiing 09 to 13" and wrapped at 1x beside the row pill (176 needed, 160 free).
+   The area rows keep their window on one line by leaving out the clock (the answer's caption keeps it); larger text wraps as QA G1-B1 says. Call to confirm. */
+.kv-arearow__best > .alpy-icon { display: none; }
+.kv-arearow > .kv-arearow__head .alpy-list-item__headline { white-space: normal; }
+.kv-arearow .kit-day-score--row { height: auto; min-height: var(--alpy-size-container-xs); }
+.kv-arearow--stack > .kv-arearow__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--alpy-space-16); row-gap: var(--alpy-space-8); align-items: center; }
+.kv-arearow--stack > .kv-arearow__head > .alpy-list-item__text { grid-column: 1; grid-row: 1; }
+.kv-arearow--stack > .kv-arearow__head > :is(.kit-day-score, .kit-score-missing) { grid-column: 1; grid-row: 2; justify-self: start; }
+.kv-arearow--stack > .kv-arearow__head > .kit-row-chevron { grid-column: 2; grid-row: 1 / span 2; margin-left: 0; justify-self: end; }
+.kv-arearow > .kv-arearow__head { padding-top: var(--alpy-space-12); padding-bottom: var(--alpy-space-12); }
+.kv-arearow > .kv-arearow__head::after { display: none; }   /* the list's own inset divider gives way to the reason list's divider below */
+.kv-arearow__why { position: relative; padding: 0 var(--alpy-space-16) var(--alpy-space-4); }
+.kv-arearow__why::before {   /* the reason list's divider (D350): across the content width, the same 16 dp left and right; solid (D360) */
+  content: ""; position: absolute; top: 0; left: var(--alpy-space-16); right: var(--alpy-space-16);
+  height: var(--alpy-stroke-hairline); background: var(--md-sys-color-outline-variant);
+}
+.kv-arearow__why > .kv-reasons__list { margin: 0; }   /* the row keeps its own 12 dp above and below: it sits as a list row, not flush */
+
+/* Before you go on Home the evening before (D357 V2, D358 #2a, D360): the brief's card, same content, with the player's character in goggles and
+   buff tucked 16 dp further behind the card (--kv-peek-edge inline = the art's edge − 16) at the usual 16 dp inset; none on a calm frame (rule 3).
+   D360: 12 dp more air between the last area card and the character's head than a peek's own air, so the two parts read apart (raw: 12 = space-12). */
+.kv-perch--tucked { --_peek-inset: var(--alpy-space-16); }
+.kv-beforego { --kv-peek-air: calc(var(--alpy-space-12) + var(--alpy-space-12)); }   /* the air above the drawing 12 + 12 (D360); section 14's kv-headroom margin reads it, so no rule of this file is overridden */
+
+/* ========== 22 · The Profile (D362 to D367, 11 Nov; proposed DS additions kv-say, kv-week, kv-skip, kv-stat-tiles, kv-podium; kit/game-profile.md) ==========
+   The approved Profile (D365 board with the D366 tweaks, approved D367): the hero with Nussi in the mood of the state and his speech bubble,
+   "Your streak" as the Carving line week, Snow Rush as two tiles plus the leaderboard link card with the podium. Written by visual.py
+   (profile_game, the last part of the PROFILE recipe); art from gen_profile_art.py (assets/visual/profile-*.svg). One set: the stylesheets of
+   the D362 to D365 review files (history, not shipped) folded together, rejected variants left out, renamed to kv- classes, the same computed
+   styles (renders checked against the D365 board). Tokens only; raw values marked (the art's measured sizes and places).
+   Larger text and long copy (QA H, 11 Nov): one measure per page, window.kvProfileFit (visual.py PF_FIT; at load and again on
+   document.fonts.ready) switches three parts: the bubble under Nussi (22a, kv-game-stage--stack), the tiles into one column and the offline
+   leaderboard's hint under its title (22c, kv-stat-tiles--stack, kv-board--wrap). The count, the leaderboard title and the podium (ranks,
+   nicknames) wrap or grow by CSS alone. At 1x with every English copy the pass writes nothing switches. */
+.kit-frame, body.kv-review {
+  --kv-podium-gold: var(--alpy-prim-sun-300);        /* proposed token: 1st place (the medal colour = the place, a meaning) */
+  --kv-podium-silver: var(--alpy-prim-frost-200);    /* proposed token: 2nd place */
+  --kv-podium-bronze: var(--alpy-prim-rust-300);     /* proposed token: 3rd place (rust stays the art accent, D161) */
+  --kv-podium-block: var(--alpy-prim-blue-50);       /* proposed token: the podium blocks */
+  --kv-you: var(--md-sys-color-secondary-container); /* your place: the tint + the word "You" (never colour alone) */
+}
+[data-theme="dark"] .kit-frame, .kit-frame[data-theme="dark"], [data-theme="dark"] body.kv-review { --kv-podium-block: var(--alpy-prim-night-700); }
+
+/* 22a · the hero: Nussi big at the top right of the content box (inside the card's 16 dp padding, D366), the bubble beside his head.
+   raw: the stage is 140 high (the art's 144 x 147 box less what reaches under the name row's empty top); the art 144 wide; the bubble's top per
+   pose so its tail sits at his head (happy jumps, arms up: higher). The art never takes a tap: its bottom reaches 3 dp under the name row's top
+   (all four moods), and the row sits above it (Compose: the Image before the Row, no click modifier), so Change keeps its whole 48 dp target */
+.kv-game-stage { position: relative; height: 140px; }
+.kit-game-hero__art.kv-game-art { position: absolute; top: 0; right: 0; width: 144px; height: auto; margin: 0; pointer-events: none; }
+.kv-game-hero .kit-game-hero__row { position: relative; z-index: 1; }
+.kv-game-hero--happy { --kv-say-top: 17px; }
+.kv-game-hero--neutral, .kv-game-hero--hello { --kv-say-top: 31px; }
+.kv-game-hero--frozen { --kv-say-top: 33px; }
+/* the speech bubble (proposed DS addition kv-say): 168 wide (raw: its tail tip lands at his cheek), ONE bold line Title/Medium ink + ONE small
+   line Body/Medium secondary, each one line at 1x for every English copy the pass writes (140 dp of text; the longest, "Your skip saved us!",
+   139.1); the card light as its edge; the tail from its right edge, 40 dp below its top, pointing at his mouth (raw: the tail tucks 1 dp under
+   the bubble's edge, so no seam shows). Neither line is nowrap: a line that would need a second line here stacks the stage (below) */
+.kv-say { position: absolute; z-index: 1; left: 0; top: var(--kv-say-top); box-sizing: border-box; width: 168px; margin: 0;
+  padding: var(--alpy-space-12) calc(var(--alpy-space-12) + var(--alpy-space-2)); border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-lowest); filter: var(--kv-pass-light); }
+.kv-say b { display: block; font: var(--alpy-type-title-medium); letter-spacing: var(--alpy-tracking-title-medium); color: var(--md-sys-color-on-surface); }
+.kv-say span { display: block; margin-top: var(--alpy-space-2); text-wrap: pretty;
+  font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kv-say::after { content: ""; position: absolute; right: calc(var(--alpy-space-16) * -1 + 1px); top: calc(var(--alpy-space-40) - var(--alpy-space-8));
+  width: var(--alpy-space-16); height: var(--alpy-space-16); background: inherit; clip-path: polygon(0 0, 100% 58%, 0 100%); }
+[data-theme="dark"] .kv-say { background: var(--md-sys-color-surface-container-high); }   /* Dark: night-700, its own shape on the night hero */
+/* larger text and long copy (QA H-B1; kv-game-stage--stack, set by window.kvProfileFit): when a bubble line would need a second line beside
+   Nussi, or the bubble would end less than 8 dp above the name row, the stage stacks: Nussi stays at the top right (in flow, the same 144), the
+   bubble goes full width under him (268 dp of text; its bold line wraps only if even that is too short, balanced), the tail on its top edge
+   pointing up at his snow, 12 dp of air to the name row (8 + the body's 4). Nothing covers Nussi or "Nussi · Squirrel".
+   raw: the tail's tip under the art's centre (72 dp in from the stage's right edge = 64 + half the tail).
+   Compose: TextMeasurer on the 140 dp text width at the current fontScale; when a line needs two, a Column (Image End, then the bubble) */
+.kv-game-stage--stack { height: auto; display: flex; flex-direction: column; padding-bottom: var(--alpy-space-8); }
+.kv-game-stage--stack .kit-game-hero__art.kv-game-art { position: static; align-self: flex-end; }
+.kv-game-stage--stack .kv-say { order: 1; position: relative; top: auto; width: auto; margin-top: var(--alpy-space-8); }   /* under him (the markup reads the bubble first, as beside) */
+.kv-game-stage--stack .kv-say b { text-wrap: balance; }
+.kv-game-stage--stack .kv-say::after { top: calc(var(--alpy-space-16) * -1 + 1px); right: 64px; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+
+/* 22b · Your streak: the count (or the title), the Carving line week, the skip after a solid hairline (the same element, D361) */
+.kv-streak .kit-card__body { gap: var(--alpy-space-8); }
+/* larger text (QA H-M2): the count never cuts: "days in a row" stays beside the number while it fits, else it drops under the number (the wrap
+   after the number) and wraps there between words. Compose: FlowRow(itemVerticalAlignment = baseline) { number; words } */
+.kv-streak .kit-streak__count { flex-wrap: wrap; row-gap: 0; }
+.kv-streak .kit-streak__words { min-width: 0; white-space: normal; }
+/* the week (proposed DS addition kv-week): the art spans the card (328, the 16 dp padding bled), its seven columns over the day letters on the
+   content width (296). The art is aria-hidden; each letter carries its day's state in its accessible name */
+.kv-week { display: flex; flex-direction: column; margin: var(--alpy-space-4) calc(var(--alpy-space-16) * -1) 0; }
+.kv-week__art { display: block; width: 100%; height: auto; }
+.kv-week__days { margin: calc(var(--alpy-space-4) * -1) 0 0; padding: 0 var(--alpy-space-16); list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.kv-week__day { display: flex; justify-content: center; }
+.kv-week__day > span { min-width: var(--alpy-space-20); padding: var(--alpy-space-2) var(--alpy-space-6); border-radius: var(--md-sys-shape-corner-full); text-align: center;
+  font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); color: var(--md-sys-color-on-surface-variant); }
+.kv-week__day.is-today > span { font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent);
+  color: var(--md-sys-color-on-surface); background: var(--md-sys-color-tertiary-container); }   /* today = the sun disc under its letter, in every state */
+/* the skip (proposed DS addition kv-skip): its picture 32 high (the jump: ready in colour, none in frost greys) + one line, the status bold */
+.kv-skip { margin: var(--alpy-space-4) 0 0; padding-top: var(--alpy-space-12); border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant);
+  display: flex; align-items: center; gap: var(--alpy-space-8); font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--md-sys-color-on-surface); }
+.kv-skip b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); }
+.kv-skip__art { flex: none; height: var(--alpy-space-32); width: auto; }
+
+/* 22c · Snow Rush: two tiles (proposed DS addition kv-stat-tiles: picture, number, what it is; not targets, no chevron) */
+.kv-stat-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--alpy-space-12); }
+.kv-stat-tile { display: flex; flex-direction: column; padding: var(--alpy-space-16); }
+.kv-stat-tile__art { width: var(--alpy-space-48); height: var(--alpy-space-48); margin: calc(var(--alpy-space-4) * -1) 0 var(--alpy-space-8) calc(var(--alpy-space-4) * -1); }
+.kv-stat-tile__num { font: var(--alpy-type-data-medium); letter-spacing: var(--alpy-tracking-data-medium); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kv-stat-tile__label { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+/* larger text (QA H-M1; kv-stat-tiles--stack, set by window.kvProfileFit): a number (or a word of the label) never cuts: when one does not fit
+   its tile, the two tiles stack into one column, each the full width (as the Pistes top stacks its rows). Compose: TextMeasurer on the tile's
+   content width at the current fontScale, then a Column */
+.kv-stat-tiles--stack { grid-template-columns: minmax(0, 1fr); }
+/* the leaderboard: the kit's Section link card (kit/link-card.md; ONE card, ONE destination, D363, D364) under the tiles: 16 dp from the tiles
+   to its edge (the section's 8 + 8), so its settled snow load (9 dp above the edge, section 15) keeps 7 dp clear of the tiles */
+.kv-stat-tiles + .kv-capped { margin-top: var(--alpy-space-8); }
+/* larger text (QA H-M1): the title wraps between words, the two icons keep their size, so the chevron (the card's "this opens" cue) stays in
+   the card. The offline head keeps its one-line title until kv-board--wrap (below) */
+.kv-board:not(.is-disabled) .kit-link-card__title, .kv-board--wrap .kit-link-card__title { min-width: 0; white-space: normal; }
+.kv-board .kit-link-card__head > .alpy-icon { flex: none; }
+/* the podium (proposed DS addition kv-podium): the top three, 2 · 1 · 3, the body of the link card (12 dp under its head, the body's gap).
+   Three rows shared by the three places (subgrid): the stands (the animal on its block) stand on one floor, the nicknames start on one line,
+   the points share one line, so a nickname on two lines never lifts its block (QA H-M1).
+   raw: the blocks 52 / 38 / 28 at 1x (the art's proportions), drawn as padding around the rank: (block − the 4 dp edge − the rank's 1x line) / 2;
+   at larger text the rank's line grows its block, so the rank never leaves it and the three keep their order of height */
+.kv-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: var(--alpy-space-8); row-gap: 0; }
+.kv-podium__place { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: center; min-width: 0; }
+.kv-podium__stand { align-self: end; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.kv-podium__place--1 { order: 2; --_medal: var(--kv-podium-gold); --_pad: calc((52px - var(--alpy-space-4) - 28px) / 2); }
+.kv-podium__place--2 { order: 1; --_medal: var(--kv-podium-silver); --_pad: calc((38px - var(--alpy-space-4) - 28px) / 2); }
+.kv-podium__place--3 { order: 3; --_medal: var(--kv-podium-bronze); --_pad: calc((28px - var(--alpy-space-4) - 24px) / 2); --_rank-font: var(--alpy-type-title-medium); }
+.kv-podium__place.is-you { --_name-font: var(--alpy-type-title-small); --_name-pad: 0 var(--alpy-space-8); --_name-bg: var(--kv-you); --_name-corner: var(--md-sys-shape-corner-full); }   /* your place: tinted and named You */
+.kv-podium__av { width: var(--alpy-space-40); height: var(--alpy-space-40); margin-bottom: var(--alpy-space-4); }
+.kv-podium__block { box-sizing: border-box; width: 100%; padding-block: var(--_pad); display: grid; place-items: center;
+  border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0 0; background: var(--kv-podium-block); border-top: var(--alpy-space-4) solid var(--_medal); }
+.kv-podium__rank { font: var(--_rank-font, var(--alpy-type-title-large)); letter-spacing: var(--alpy-tracking-title-large); color: var(--md-sys-color-on-surface); }
+/* nicknames (the game allows 3 to 16 characters, to confirm, OPEN_CALLS 137) wrap instead of an ellipsis: at word breaks first, inside a word
+   only when it is wider than the column (a 16-character nickname takes two lines at 1x); the whole nickname is always drawn */
+.kv-podium__name { align-self: start; box-sizing: border-box; max-width: 100%; margin-top: var(--alpy-space-6); padding: var(--_name-pad, 0); border-radius: var(--_name-corner, 0); background: var(--_name-bg, transparent);
+  text-align: center; overflow-wrap: anywhere; font: var(--_name-font, var(--alpy-type-label-medium)); letter-spacing: var(--alpy-tracking-label-medium); color: var(--md-sys-color-on-surface); }
+.kv-podium__pts { align-self: start; font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); font-variant-numeric: tabular-nums; color: var(--alpy-on-surface-secondary); }
+/* offline (D367, the approved row 7 wording): the board is live, so the card says it before the tap: the head only, its hint "When you're
+   online" (kit-link-card__hint, readable) in the chevron's place, icon and title in the library disabled content; no podium, no state layer
+   (a tap gets the library Snackbar, as Follow the sun offline: never a dead tap). Larger text (QA H-B2; kv-board--wrap, set by
+   window.kvProfileFit): when the hint does not fit beside the title, the hint goes on its own line under the title, at the title's start, and
+   wraps there; the title wraps too. The words are never cut. Compose: the hint in a Column under the title once TextMeasurer says the Row does
+   not hold both */
+.alpy-card.kit-link-card.kv-board.is-disabled { cursor: default; }
+.alpy-card.kit-link-card.kv-board.is-disabled::after { background: transparent; }
+.kv-board.is-disabled .kit-link-card__head > :is(.alpy-icon, .kit-link-card__title) { color: var(--alpy-state-disabled-content); }
+.kv-board.is-disabled .kit-link-card__hint { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kv-board--wrap .kit-link-card__head { flex-wrap: wrap; row-gap: var(--alpy-space-2); }
+.kv-board--wrap .kit-link-card__hint { box-sizing: border-box; flex-basis: 100%; margin-left: 0; padding-left: calc(var(--alpy-space-20) + var(--alpy-space-8)); white-space: normal; }
+
+
+/* ========== 23 · Avalanche danger and the official piste map (D368 (2), D369, D370 (7), (9), D372 (1) to (4), D373, D376; 11 and 12 Nov, parts E to E5;
+   proposed DS additions kv-aval, kv-aval--severe, kv-aval-split, kv-plan, kv-viewer, kv-zoom; kit/visual-avalanche.md; markup by d368_e.py) ==========
+   The avalanche card IS the official warning card (kit-warning-card, one look for official notices, D288) with the LIBRARY avalanche warning
+   icon of its level (assets/warnings-flat/avalanches_*.svg, flat copies as the wind warning): danger levels 1 and 2 tolerable (yellow),
+   3 difficult (orange), 4 danger (red), 5 extreme (dark red); never green, never a number (D372 (1)): the official word carries the level.
+   Places: the ski area page after "Get your ski brief", before the Weather card; Home Today, Home Tomorrow and the brief: the FIRST item of
+   "Official warnings" (D372 (2)). E3 (12 Nov): round 1's numbered tile, its --kv-aval-* tokens, the level variables and the raw orange are
+   deleted (nothing used them any more); the kv-lvl-N classes stay in the markup as plain level hooks (no style of their own). */
+/* the card: the official warning card as it is (kit.css kit-warning-card: the 32 dp icon, Title/Medium title, Body/Medium line, the chevron,
+   12 dp gaps); the avalanche card adds only: the title wraps at larger text, and the degraded Freshness line closes a stale card. Levels 1
+   to 3 have no wash, no badge, no art; levels 4 and 5 are the severe card (23f). */
+.kv-aval .kit-warning__title { overflow-wrap: anywhere; }
+.kv-aval__fresh { margin-top: var(--alpy-space-2); }
+
+/* 23f · High and Very high (levels 4 and 5): the severe card, E5 "A2" = option A "Danger zone" WITHOUT the picture band (D376, 12 Nov;
+   E4's 56 dp mountain band removed as "extra, overwhelming"; E3's solid deep red card rejected as "bloody red"; proposed DS addition
+   kv-aval--severe, for ANY kit-warning-card: the avalanche card on the ski area page, Home, the brief and Weather's kv-aval-split card, no
+   markup of its own). Serious, calm, compact: a red TINT, not a red block; the card keeps the official warning card's own size and rhythm.
+   - Fill: the error container tint (red-50), with A's deeper top kept as a short glow: red-100 at the edge, red-50 by 16 dp (the body's
+     padding), so every word sits on red-50. Dark: red-900 mixed into night-800 (75 % at the edge, 40 % from 16 dp).
+   - Edge: the error role, 1 dp (Light red-700 5.3:1 on the page, Dark red-300 7.4:1): the card reads as an alert from its outline too.
+   - Words: the title in the red status text (--alpy-error-text: red-750 7.1:1 on red-50; Dark red-200 7.8:1), the line and the band
+     rows in ink (13:1). The library icon on a 40 dp white disc (its red keeps its edge on the tint). The chevron in ink.
+   - Padding: the card's own (16 even; Weather's 8): nothing added since the band went.
+   - Status never by colour alone: the word (High, Very high) and the icon carry the level. Level 3 stays the normal card (call E3 1).
+   - Home: the worried peek (D373 (2)) rises beside "Official warnings" and rests its paws on this card's top edge. */
+:root { --kv-sev-glow: var(--alpy-space-16); --kv-sev-top: var(--alpy-prim-red-100); --kv-sev-end: var(--md-sys-color-error-container);
+  --kv-sev-plate: var(--alpy-prim-slate-0); }
+[data-theme="dark"] { --kv-sev-top: color-mix(in srgb, var(--alpy-prim-red-900) 75%, var(--alpy-prim-night-800));
+  --kv-sev-end: color-mix(in srgb, var(--alpy-prim-red-900) 40%, var(--alpy-prim-night-800)); }
+.alpy-card.kit-warning-card.kv-aval--severe { border-color: var(--md-sys-color-error);
+  background: linear-gradient(180deg, var(--kv-sev-top) 0, var(--kv-sev-end) var(--kv-sev-glow), var(--kv-sev-end) 100%); }
+.kit-warning-card.kv-aval--severe .kit-warning__title { color: var(--alpy-error-text); }
+.kit-warning-card.kv-aval--severe :is(.kit-warning__icon, .kv-aval-split__icon) { box-sizing: content-box;
+  width: calc(var(--alpy-size-container-s) - 2 * var(--alpy-space-6)); height: calc(var(--alpy-size-container-s) - 2 * var(--alpy-space-6));
+  padding: var(--alpy-space-6); border-radius: var(--md-sys-shape-corner-full); background: var(--kv-sev-plate); }
+[data-theme="dark"] .kit-warning-card.kv-aval--severe :is(.kit-warning__icon, .kv-aval-split__icon) { --kv-sev-plate: var(--alpy-prim-frost-100); }
+.kit-warning-card.kv-aval--severe .kv-aval-split__row + .kv-aval-split__row { border-top-color: color-mix(in srgb, var(--md-sys-color-error) 30%, transparent); }
+
+/* 23b · the official piste map on every ski area page (E2, D370 (7)): Home's map tile pattern (kv-tiles: one whole card, the picture, the
+   opener row with its icon, title and chevron; a button), after Today on the mountain. The picture is the resort's own map (its image, or the
+   first page of its PDF), cropped to the tile (the review uses a GENERIC stand-in, assets/visual/pisteplan-standin.svg). One map: one tile at
+   full width, a wider picture (21:9); with a cross-country map: the two tiles of Home's pair. No map from the resort: one quiet line
+   (kit-warning-none) in the tile's place. */
+.kv-plan--one { grid-template-columns: minmax(0, 1fr); }
+.kv-plan--one .kv-plan-tile__media { aspect-ratio: 21 / 9; }
+.kv-plan-tile__media { background: var(--md-sys-color-surface-container); }
+.kv-tiles .kv-plan-tile__media > .kv-plan-tile__art { transform: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.kv-plan-none { padding: 0 var(--alpy-space-4); }
+
+/* 23e · the piste map viewer (screens/pisteplan.html; proposed DS additions kv-viewer, kv-zoom): full screen, no navigation bar. The pinned top
+   app bar (Back, the resort's name, "Official piste map" or the degraded Freshness line), the canvas (surface-container) with the map fitted
+   to the width (pinch to zoom, drag to pan: --kv-zoom and --kv-zoom-at draw a zoomed state), the zoom pill at the canvas's bottom right (two
+   48 dp buttons, the map controls' white pill), the hint chip on the first open, the actions bar (Download Filled, Share Outlined, M 56 dp
+   for gloves) over the gesture bar. Dark: the same, the night tokens; the picture keeps its own colours. */
+.kv-viewer { background: var(--md-sys-color-surface-container); }
+.kv-viewer > .kv-viewer__bar { background: var(--md-sys-color-surface-container-lowest); }
+.kv-viewer__bar .alpy-top-app-bar__titles { gap: 0; }
+.kv-viewer__what { margin: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); color: var(--alpy-on-surface-secondary); }
+.kv-viewer__canvas {
+  position: absolute; z-index: 1; left: 0; right: 0; overflow: hidden;
+  top: calc(var(--alpy-space-24) + var(--alpy-size-top-app-bar)); bottom: calc(var(--alpy-space-24) + var(--alpy-size-container-m) + var(--alpy-space-24));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--alpy-space-16);
+}
+.kv-viewer__canvas--end { bottom: var(--alpy-space-24); }
+.kv-viewer__map { display: block; width: 100%; height: auto; flex: none; transform-origin: var(--kv-zoom-at, 50% 50%); transform: scale(var(--kv-zoom, 1)); box-shadow: var(--alpy-elevation-1); }
+.kv-viewer__hint { flex: none; }
+.kv-viewer__empty { width: 100%; }
+.kv-viewer__glyph { width: calc(var(--alpy-space-48) * 2); height: auto; }
+.kv-zoom {
+  position: absolute; right: var(--alpy-space-16); bottom: var(--alpy-space-16); display: flex; flex-direction: column;
+  border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-2); overflow: hidden;
+}
+.kv-zoom > button { width: var(--alpy-size-touch-target); height: var(--alpy-size-touch-target); display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--md-sys-color-on-surface); cursor: pointer; }
+.kv-zoom > button + button { box-shadow: inset 0 var(--alpy-stroke-hairline) 0 var(--md-sys-color-outline-variant); }
+.kv-zoom > button:disabled { color: var(--alpy-state-disabled-content); cursor: default; }
+.kv-viewer__actions {
+  position: absolute; z-index: 12; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--alpy-space-12);
+  padding: var(--alpy-space-12) var(--alpy-space-16) calc(var(--alpy-space-24) + var(--alpy-space-12));
+  background: var(--md-sys-color-surface-container-lowest); box-shadow: inset 0 var(--alpy-stroke-hairline) 0 var(--md-sys-color-outline-variant);
+}
+.kv-viewer__actions > .alpy-button { width: 100%; min-width: 0; }
+.kv-viewer__snack { position: absolute; z-index: 13; left: var(--alpy-space-16); right: var(--alpy-space-16); bottom: calc(var(--alpy-space-24) + var(--alpy-size-container-m) + var(--alpy-space-24) + var(--alpy-space-8)); }
+
+/* 23c · for part D (Weather): the two elevation bands (kv-aval-split), the higher band first; one row per band: the 32 dp library icon, the word
+   (Title/Small, ink), the band (Body/Medium, ink), 48 dp rows, a hairline between them (the same element, D360) */
+.kv-aval-split { display: flex; flex-direction: column; }
+.kv-aval-split__row { display: flex; align-items: center; gap: var(--alpy-space-12); min-height: var(--alpy-space-48); }
+.kv-aval-split__row + .kv-aval-split__row { border-top: var(--alpy-stroke-hairline) solid var(--md-sys-color-outline-variant); }
+.kv-aval-split__word { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); }
+.kv-aval-split__band { font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kv-aval-split__icon { flex: none; display: block; width: var(--alpy-space-32); height: var(--alpy-space-32); }   /* E2: the library icon (flat copy) in place of round 1's tile, the warning card's 32 dp */
+
+/* 23d · the avalanche danger on Weather, its OWN section (part D round 3, D372 (6), 12 Nov; d368_d.py; kit/visual-days.md 5): after the top
+   card (summary + Sun, Snow, Gusts), before Hour by hour; Today and Tomorrow only. The section heading (kit-section-head, D354: Title/Small
+   navy, 4 dp over its card) over ONE official warning card (alpy-card outlined + kit-warning-card + kv-aval: white, the hairline, D288) that
+   holds the bulletin's bands as 23c rows (icon 32, word, band; a solid hairline between them, one element). Not a target: no chevron, no
+   state layer. Its vertical padding 8 (the 48 dp rows carry the rhythm; a one-band card is one 48 dp row plus 16). Levels 4 and 5: part E's
+   kv-aval--severe on the same card (23f; nothing here). The Hour by hour card's snow load keeps 16 dp from this card (the cap's own room + 16). */
+.kv-aval-weather > .kit-card__body { padding-top: var(--alpy-space-8); padding-bottom: var(--alpy-space-8); }
+.kv-aval-weather .kv-aval__fresh { margin: 0 0 var(--alpy-space-8); }
+.kit-scroll > .kv-aval-sec + .kv-capped { margin-top: calc(var(--kv-cap-edge) - var(--kv-cap-onto) + var(--alpy-space-16)); }
+
+/* D370 (4) (orchestrator, 11 Nov): no lift name along the cable on the Lifts top (too texty); the group's accessible name keeps it */
+.kv-lf1--up .kv-lf1__name { display: none; }
+
+/* ========== 24 · Resort cards: the Resort tab, V2b "Postcard, revised" (D368 (8), D370 (6), D372 (5), D373 (3); 12 Nov, part A4;
+   proposed DS additions kv-rc (the card), kv-rc__badge (the library Info chip on a photo), kv-rc__fav (Icon button on-photo XS as a toggle),
+   kv-rc-val (value over its meaning), kv-rc-pistes + kv-rc-bar (piste km and ONE continuous difficulty bar), kv-rc-season, kv-rc-head-day;
+   kit/visual-resort-card.md). Moved from review/resorts-v372.css (V2b only; V4 rejected, D373 (3)). Tokens only. Smallest text 12 px
+   (Body/Small, Label/Small Prominent: the design system's minimum, foundations.md), never below ========== */
+/* 24a · the top: the tab title over the short sky, the search bar and the two sort chips on its sheet (they sort the whole page) */
+.kv-hero.kv-rc-hero { --kv-content-top: calc(var(--alpy-space-24) + var(--alpy-size-top-app-bar) + var(--alpy-space-8)); gap: var(--alpy-space-16); padding-bottom: var(--alpy-space-20); }
+.kv-rc-hero > .kit-filter-row { position: relative; }
+.kv-rc-hero > .kit-filter-row > .alpy-chip:not(.is-selected) { background: var(--kv-sheet); }
+/* the day of the scores once per section, at the right end of the section head, its end on the pills' end (the head is 4 in, the pill 16 in) */
+.kv-rc-head-day { flex: none; margin-right: var(--alpy-space-12); font: var(--alpy-type-label-medium); letter-spacing: var(--alpy-tracking-label-medium); color: var(--alpy-on-surface-secondary); white-space: nowrap; }
+
+/* 24b · the list: separate cards, 12 apart, on the page's card light; the card's one target under the heart (one card, one destination, D363) */
+.kv-rc-list { display: flex; flex-direction: column; gap: var(--alpy-space-12); }
+.kv-rc-list > .kit-review-skip { position: relative; margin: 0; }
+.alpy-card.kv-rc { filter: var(--kv-pass-light); box-shadow: none; }
+.kv-rc__link { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+.kv-rc__link:is(:focus-visible, .is-focused) { outline: var(--alpy-stroke-focus) solid var(--alpy-focus-indicator); outline-offset: calc(var(--alpy-stroke-focus) * -1); }
+
+/* 24c · the photo (328 x 136) with its two badges and the name on the night veil (text never on the sharp photo) */
+.kv-rc__head { position: relative; }
+.kv-rc__photo { position: relative; overflow: hidden; height: var(--alpy-size-container-xl); background: var(--md-sys-color-surface-container-high); }
+.kv-rc__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* kv-rc__badge: the library Info chip (32, corner small 8, Label Medium, icon 18) on the photo's opaque surface (surface-container-lowest + Elevation/2):
+   readable on bright snow and dark rock alike; never under the heart (German or larger text wraps) */
+.alpy-info-chip.kv-rc__badge {
+  position: absolute; z-index: 1; top: var(--alpy-space-8); left: var(--alpy-space-8);
+  max-width: calc(100% - var(--alpy-space-8) * 3 - var(--alpy-size-container-xs));
+  height: auto; min-height: var(--alpy-size-container-xs); white-space: normal;
+  background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--alpy-elevation-2);
+}
+.kv-rc__badge--open { color: var(--alpy-success); }
+.kv-rc__badge--closed { color: var(--alpy-error-text); }
+.kv-rc__badge--closed > .alpy-icon { color: var(--md-sys-color-error); }
+.kv-rc__badge--nolive { color: var(--md-sys-color-on-surface); }   /* outside the 61: neutral (nothing official, nothing broken) */
+.kv-rc__badge--nolive > .alpy-icon { color: var(--md-sys-color-on-surface-variant); }
+/* the favourite: the library Icon button on-photo XS (white 32 disc, Elevation/2, icon 20) as a toggle; 48 target */
+.alpy-icon-button.kv-rc__fav { position: absolute; z-index: 1; top: var(--alpy-space-8); right: var(--alpy-space-8); color: var(--md-sys-color-on-surface-variant); }
+.alpy-icon-button.kv-rc__fav.is-selected { color: var(--kit-favourite); }
+.alpy-icon-button.kv-rc__fav::after { content: ""; position: absolute; inset: calc(var(--alpy-space-8) * -1); border-radius: var(--md-sys-shape-corner-full); }
+.kv-rc__title { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 0 var(--alpy-space-16) var(--alpy-space-12); pointer-events: none; }
+/* the night veil belongs to the name: 40 dp of fade above it, 66 % at its first line, 80 % at the foot */
+.kv-rc__title::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: calc(var(--alpy-space-40) * -1);
+  background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--alpy-prim-night-950) 66%, transparent) var(--alpy-space-40), color-mix(in srgb, var(--alpy-prim-night-950) 80%, transparent) 100%);
+}
+.kv-rc__name { min-width: 0; margin: 0; font: var(--alpy-type-title-large); letter-spacing: var(--alpy-tracking-title-large); color: var(--alpy-on-image); overflow-wrap: anywhere; }
+
+/* 24d · the facts (now, snow height, mountain height) and the piste line; at larger text a fact that no longer fits drops to a second line */
+.kv-rc__body { display: flex; flex-direction: column; gap: var(--alpy-space-12); padding: var(--alpy-space-12) var(--alpy-space-16); }
+.kv-rc__facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--alpy-space-8) var(--alpy-space-12); }
+.kv-rc-val { display: grid; grid-template-columns: minmax(0, auto); align-content: start; min-width: 0; }
+.kv-rc-val__v { display: inline-flex; align-items: center; gap: var(--alpy-space-4); font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.kv-rc-val__v--quiet { color: var(--md-sys-color-on-surface-variant); }
+.kv-rc-val__m { font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); color: var(--alpy-on-surface-secondary); white-space: nowrap; }
+/* the weather now: the library weather icon (night set after dark) beside ONE range, coldest to warmest on the mountain now; "now" under the value */
+.kv-rc-val--wx { grid-template-columns: auto minmax(0, auto); column-gap: var(--alpy-space-4); }
+.kv-rc-val--wx > .kv-rc-val__v { display: contents; }
+.kv-rc-val__icon { grid-row: 1 / span 2; align-self: center; width: var(--alpy-size-icon-lg); height: var(--alpy-size-icon-lg); }
+.kv-rc-val--wx > .kv-rc-val__m { grid-column: 2; }
+.kv-rc-range { white-space: nowrap; }
+.kv-rc-to { font-weight: 400; }   /* "−9° to −3°": the numbers carry the weight */
+.kv-rc-pistes { display: flex; align-items: center; gap: var(--alpy-space-8); min-width: 0; }
+.kv-rc-pistes__km { flex: none; font: var(--alpy-type-body-small); letter-spacing: var(--alpy-tracking-body-small); color: var(--alpy-on-surface-secondary); white-space: nowrap; }
+.kv-rc-pistes__km > b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); color: var(--md-sys-color-on-surface); font-variant-numeric: tabular-nums; }
+/* ONE continuous difficulty bar (no gaps): easy, intermediate, difficult, each km inside its segment (Label/Small Prominent 12, on-piste) */
+.kv-rc-bar { flex: 1 1 auto; display: flex; min-width: 0; height: var(--alpy-space-16); border-radius: var(--md-sys-shape-corner-full); overflow: hidden; }
+.kv-rc-bar > i { flex: var(--v) 1 0; min-width: var(--alpy-space-20); display: grid; place-items: center; font-style: normal; font: var(--alpy-type-label-small-prominent); letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--alpy-on-piste); }
+.kv-rc-bar__easy { background: var(--alpy-piste-blue); }
+.kv-rc-bar__intermediate { background: var(--alpy-piste-red); }
+.kv-rc-bar__difficult { background: var(--alpy-piste-black); }
+[data-theme="dark"] .kv-rc-bar { box-shadow: inset 0 0 0 var(--alpy-stroke-hairline) var(--alpy-on-piste); }   /* Dark: the black end shows on the night card */
+
+/* 24e · the footer under a SOLID hairline (the same card, D360): the season left, tomorrow's Day score right (its day in the section head) */
+.kv-rc__foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--alpy-space-12); padding: var(--alpy-space-12) var(--alpy-space-16); }
+.kv-rc__foot::before { content: ""; position: absolute; top: 0; left: var(--alpy-space-16); right: var(--alpy-space-16); height: var(--alpy-stroke-hairline); background: var(--md-sys-color-outline-variant); }
+.kv-rc-season { min-width: 0; font: var(--alpy-type-body-medium); letter-spacing: var(--alpy-tracking-body-medium); font-variant-numeric: tabular-nums; color: var(--md-sys-color-on-surface); }
+.kv-rc-season > b { font: var(--alpy-type-title-small); letter-spacing: var(--alpy-tracking-title-small); white-space: nowrap; }
+.kv-rc-score { flex: none; display: grid; justify-items: end; align-content: start; }
+.kv-rc-score > .kit-score-missing--row, .kv-rc-score > .kit-opening-date { min-height: var(--alpy-size-container-xs); align-items: center; }
+
+/* ========== 25 · Review fixes (D380, 12 Nov; part F; d368_f.py) ========== */
+/* 25a · the official maps as row cards (proposed DS addition kv-plancard = kit-feature-entry, the Follow the sun anatomy: 48 dp art, Title/Medium,
+   one Body line, chevron; kit/visual-avalanche.md 7 "Changed 12 Nov (D380, D381)"). Replaces 23b's map tile (it "looks a bit gigantic").
+   D381 (12 Nov): on WHITE like the official warning cards (surface-container-lowest, no wash, no gradient); the card's hairline and lift stay.
+   A cross-country map is the same card as a second row, 12 apart (kv-plancards). No map from the resort: no card at all (D381 (2)). */
+.kv-plancards { display: flex; flex-direction: column; gap: var(--alpy-space-12); }
+.alpy-card.alpy-card--splash.kv-plancard { background: var(--md-sys-color-surface-container-lowest); }
+.kv-plancard .kv-plancard__art { flex: none; width: var(--alpy-space-48); height: var(--alpy-space-48); }
+
+/* 25b · the no-score map marker says it in a word (D381 (3), option B; kit/score-marker.md "Changed 12 Nov (D381)"): never a bare dash, never an
+   icon. Off season: the opening date ("From 20 Nov"; "Closed" while the date is not out); no score for any other reason: "No score yet".
+   Label/Small prominent in the number's place; colour from the existing --none rules (on-surface-variant, on-surface on the selected dark card).
+   Edge rule (any marker near the frame edge, a real map would pan): the BODY stays inside the frame's 8 dp margin and grows inward, the pointer
+   and the name stay on the location. d368_f.py sets kv-marker--end / --start from the anchor and the body's width; the geometry is exact here. */
+.kv-marker-word { font: var(--alpy-type-label-small-prominent); letter-spacing: var(--alpy-tracking-label-small-prominent); line-height: var(--alpy-space-20); white-space: nowrap; color: inherit; }
+.kit-score-marker.kv-marker--end { left: auto; right: var(--alpy-space-8); transform: translateY(-100%); }
+.kit-score-marker.kv-marker--end .kit-score-marker__body::after { left: auto; margin-left: 0; right: calc(var(--kit-frame-width) - var(--alpy-space-8) - var(--x) - var(--alpy-space-6)); }
+.kit-score-marker.kv-marker--end .kit-score-marker__label { left: auto; right: calc(var(--kit-frame-width) - var(--alpy-space-8) - var(--x)); transform: translateX(50%); }
+.kit-score-marker.kv-marker--start { left: var(--alpy-space-8); transform: translateY(-100%); }
+.kit-score-marker.kv-marker--start .kit-score-marker__body::after { margin-left: 0; left: calc(var(--x) - var(--alpy-space-8) - var(--alpy-space-6)); }
+.kit-score-marker.kv-marker--start .kit-score-marker__label { left: calc(var(--x) - var(--alpy-space-8)); }
+
+/* ========== 26 · QA fix round (12 Nov; d368_g.py) ========== */
+/* 26a · a frame drawn SCROLLED (data-review-scroll) shows the page after its top has scrolled away (D380 (3), kit/scroll-behaviour.md): Home's
+   place bar and the ski area page's Back / heart are NOT sticky. The bar stays in the markup at its rest position (the review script measures
+   from it) but is not drawn (kv-top-gone); the system status bar sits over the page in the page colour (edge to edge). Review frames only. */
+.kit-frame .alpy-top-app-bar.kv-top-gone { visibility: hidden; }
+.kit-frame:has(.kv-top-gone) > .kit-status-bar { background: var(--md-sys-color-background); color: var(--md-sys-color-on-surface); }
+/* 26b · the no-score marker word is key data (season dates, "No score yet"): ink at 7:1 (QA 2 M6; was on-surface-variant, 6.3:1). It stays quieter
+   than a score through its style (Label/Small, not the prominent weight), not through a lighter colour. The selected dark card keeps its own ink. */
+.kit-score-marker--none .kv-marker-word { font: var(--alpy-type-label-small); letter-spacing: var(--alpy-tracking-label-small); line-height: var(--alpy-space-20); color: var(--md-sys-color-on-surface); }
+
+/* ========== 27 · Ski areas tab states (D382 (3), 12 Nov; part H; Sessions/2026-11-11_meeting-changes/parts/gen_resorts_h.py) ========== */
+/* proposed DS additions on the V2b card (kv-rc, section 24; kit/visual-resort-card.md "States"): kv-rc--loading (first load in library Skeleton
+   parts, the card's own size), kv-rc__photo--none (no preview: the slot tone + ONE neutral glyph, D170), kv-rc__photo--loading, kv-rc__fresh (the
+   degraded Freshness line closing the body of a card whose data is not fresh, D256). A banner on the tab's hero sheet sits 16 above the search. */
+.kv-rc-hero > .kv-notice { margin-bottom: 0; }
+.kv-rc__photo--none { display: grid; place-items: center; padding-bottom: var(--alpy-space-40); }
+.kv-rc__glyph { --alpy-icon-size: var(--alpy-space-48); width: var(--alpy-space-48); height: var(--alpy-space-48); color: var(--md-sys-color-on-surface-variant); }
+/* no photo, no veil: the name in ink on the slot's tone (a veil over a flat tone reads as a dark smear); a LOADING photo keeps its veil, so the
+   name does not change colour when the photo arrives */
+.kv-rc__head:has(> .kv-rc__photo--none) > .kv-rc__title::before { display: none; }
+.kv-rc__head:has(> .kv-rc__photo--none) .kv-rc__name { color: var(--md-sys-color-on-surface); }
+.kv-rc .alpy-skeleton.kv-rc-sk__photo { width: 100%; height: 100%; border-radius: 0; }
+.kv-rc--loading .kv-rc__head { height: var(--alpy-size-container-xl); }
+.kv-rc--loading .alpy-skeleton { flex: none; }
+.kv-rc-sk__fact { width: calc(var(--alpy-size-container-l) - var(--alpy-space-24)); height: var(--alpy-size-container-xs); border-radius: var(--md-sys-shape-corner-small); }
+.kv-rc-sk__km { width: var(--alpy-size-container-m); }
+.kv-rc .alpy-skeleton.kv-rc-sk__bar { flex: 1 1 auto; width: auto; height: var(--alpy-space-16); }
+.kv-rc-sk__season { width: var(--alpy-size-container-xl); }
+.kv-rc-sk__pill { width: calc(var(--alpy-size-container-l) - var(--alpy-space-8)); height: var(--alpy-size-container-xs); border-radius: var(--md-sys-shape-corner-full); }
+.kv-rc__body > .alpy-freshness.kv-rc__fresh { align-self: flex-start; }

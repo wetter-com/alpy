@@ -6,13 +6,14 @@
 <title>story2 · Onboarding · Story 2 · Sun and shade</title>
 <link rel="stylesheet" href="../../design-system/alpy.css">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit-visual.css">
 </head>
-<!-- Flow: Onboarding · Story 2 of 3 · 3D Sun & Shade Map (D69). Light only. Timer 3.5 s; tap right = story3, tap left = story1; Let's go = privacy. -->
+<!-- Flow: Onboarding · Story 2 of 3 · 3D Sun & Shade Map (D69). Light only. Timer 3.5 s; tap right = story3, tap left = story1; Let's go = privacy. VISUAL LAYER (r6 + D325 to D339; Fix 2, 8 Nov): this frame is drawn by the r6 visual layer: kit-visual.css after kit.css, written by visual.py after the generator (kit/visual-*.md; the characters and snow loads: kit/visual-peek.md, kit/visual-cap.md). Where an older sentence above names another look (a spot, a status disc, a hairline, a button size, a tile or an example value), the drawn frame, its data-c notes and those specs win. -->
 <body class="kit-stage">
 <div class="kit-frame kit-page-onboarding" data-screen="story2" data-c="kit-frame onboarding">
-  <img class="kit-story-art" src="../assets/story-sunshade.svg" alt="A mountain with its left face in the sun and its right face in shade, two lifts and two huts." data-c="kit-story-art sunshade">
-  <span class="kit-art-badge" style="--x: 64px; --y: 236px" data-c="kit-art-badge sun"><img src="../assets/badge-sun.svg" alt="">11:00</span>
-  <span class="kit-art-badge" style="--x: 232px; --y: 300px" data-c="kit-art-badge shade"><span class="alpy-icon alpy-icon--shade"></span>Shade</span>
+  <img class="kit-story-art" src="../assets/story-sunshade.svg" alt="A mountain with its left face in the sun and its right face in shade, two lifts and a hut." data-c="kit-story-art sunshade">
+  <span class="kit-art-badge" style="--x: 64px; --y: 214px" data-c="kit-art-badge sun"><img src="../assets/badge-sun.svg" alt="">11:00</span>
+  <span class="kit-art-badge" style="--x: 266px; --y: 258px" data-c="kit-art-badge shade"><span class="alpy-icon alpy-icon--shade"></span>Shade</span>
   <div class="kit-story-veil" data-c="kit-story-veil"></div>
   <button class="kit-story-tap kit-story-tap--prev" aria-label="Previous story" data-c="kit-story-tap prev"></button>
   <button class="kit-story-tap kit-story-tap--next" aria-label="Next story" data-to="story3" data-c="kit-story-tap next"></button>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Row 5 kit parts (review)</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit-visual.css">
+<style>
+  /* Review layout only (tokens only) */
+  body { margin: 0; padding: var(--alpy-space-32); background: var(--md-sys-color-background); font-family: var(--alpy-font); color: var(--md-sys-color-on-surface); width: max-content; -webkit-font-smoothing: antialiased; }
+  h2 { margin: 0 0 var(--alpy-space-4); font: var(--alpy-type-title-medium); color: var(--alpy-title); }
+  .note { margin: 0 0 var(--alpy-space-16); font: var(--alpy-type-body-medium); color: var(--alpy-on-surface-secondary); max-width: calc(var(--kit-frame-width) * 3); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--alpy-space-32); align-items: flex-start; margin-bottom: var(--alpy-space-40); max-width: calc(var(--kit-frame-width) * 4 + var(--alpy-space-32) * 3); }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--alpy-space-8); }
+  figcaption { font: var(--alpy-type-label-medium); color: var(--alpy-on-surface-secondary); }
+  .w { width: calc(var(--kit-frame-width) - var(--alpy-space-32)); }
+  .w > article { width: 100%; }
+  .d { display: inline-flex; flex-direction: column; align-items: center; gap: var(--alpy-space-8); margin-right: var(--alpy-space-24); font: var(--alpy-type-label-small); color: var(--alpy-on-surface-secondary); }
+  .list { width: calc(var(--kit-frame-width) - var(--alpy-space-32)); }
+  .list > .kit-home-section { width: 100%; }
+</style>
+</head>
+<!-- REVIEW ONLY: the new kit parts of row 5 (proposed DS additions). Specs: kit/status-card.md, kit/last-lift.md, kit/home-today.md (module order), kit/day-score.md (--was). VISUAL LAYER (r6 + D325 to D339; Fix 2, 8 Nov): this frame is drawn by the r6 visual layer: kit-visual.css after kit.css, written by visual.py after the generator (kit/visual-*.md; the characters and snow loads: kit/visual-peek.md, kit/visual-cap.md). Where an older sentence above names another look (a spot, a status disc, a hairline, a button size, a tile or an example value), the drawn frame, its data-c notes and those specs win. D368 (11 Nov, design review): Last lift home is only the last lift down to the valley station: "Last lift down" over 16:15 (Hochzillertal I, the valley gondola; no calculation from your position, no chain of lifts, no alternatives), the time-left ring counts to it (full ring = the valley lift's day 08:30 to 16:15), under the tear "Hochzillertal I to Kaltenbach"; the card is NOT interactive, it opens nothing (D370 (5)); Lifts, whose top answers the same question, is in the in-area bar; the 12:30 push says "Last lift down 16:15" / "Hochzillertal I to Kaltenbach." and opens Lifts; the Last lift home screen left the app. Where a sentence above names lastlift, "Your last lift", 16:00 or a chain of lifts, this line wins. -->
+<body class="kv-review">
+<h2>Status disc · error modifier and cause glyphs · kit/status-card.md (D229 disc)</h2>
+<p class="note">The chosen flat 24 dp disc (D229) with any DS line glyph. Row 5 adds the cause glyph (wind, snow) and the error colour (closed, under 30 min: red, D238). Decorative: the title words carry the status.</p>
+<div class="row"><figure><div><span class="d"><span class="kit-status-disc" aria-hidden="true" data-c="kit-status-disc on · check"><span class="alpy-icon alpy-icon--check"></span></span><small>on · check</small></span><span class="d"><span class="kit-status-disc" aria-hidden="true" data-c="kit-status-disc on · fresh-snow"><span class="alpy-icon alpy-icon--fresh-snow"></span></span><small>on · cause (snow)</small></span><span class="d"><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true" data-c="kit-status-disc alert · priority-high"><span class="alpy-icon kit-icon--priority-high"></span></span><small>alert · exclamation</small></span><span class="d"><span class="kit-status-disc kit-status-disc--alert" aria-hidden="true" data-c="kit-status-disc alert · wind-gust"><span class="alpy-icon alpy-icon--wind-gust"></span></span><small>alert · cause (wind)</small></span><span class="d"><span class="kit-status-disc kit-status-disc--error" aria-hidden="true" data-c="kit-status-disc error · block"><span class="alpy-icon kit-icon--block"></span></span><small>error · closed</small></span><span class="d"><span class="kit-status-disc kit-status-disc--error" aria-hidden="true" data-c="kit-status-disc error · priority-high"><span class="alpy-icon kit-icon--priority-high"></span></span><small>error · head down now</small></span></div><figcaption>Not interactive: one state</figcaption></figure></div>
+
+<h2>Status card · change variant (page card) · kit/status-card.md</h2>
+<p class="note">What changed since last night's brief, in plain words (D221): disc + title, one line, library spot, then "In your brief" (the old value as plain text, kit-day-score--was) → "Now" (row pill). Not interactive. r6 (kit/visual-change-card.md): a pass, no disc in the title: the windsock spot for a wind cause, no spot for other causes yet (OPEN_CALLS 4); the delta "Now leads" (D329): the new pill + "now" first, last night's value struck through under it + "in your brief", the strike red when worse and in the secondary ink when better (Fix 1 #11a); no box.</p>
+<div class="row">
+  <figure class="w">    <article class="alpy-card kit-card--page kit-status-card kit-change kv-pass kv-change--wind" aria-labelledby="td-change" data-c="alpy-card + kit-card--page · kit-status-card change + kv-pass (kit/visual-change-card.md) · the windsock spot 48 at the top right (art needed), the delta as Now leads (D329), the action lines torn off below">
+      <div class="kit-card__body kv-pass__main">
+        <div class="kit-card__row"><span class="kit-card__context">Changed since last night's brief</span><span class="kit-sr-only" data-c="alpy-freshness healthy · not drawn, read by screen readers (D256)">Forecast · 06:00</span></div>
+        <h2 class="kit-status-card__title" id="td-change" data-c="kit-status-card title · disc + plain words, one line (D221, D229, D260)"><span>Wind at Hochzillertal</span></h2>
+        <div class="kit-change__delta kv-delta kv-delta--lead" role="img" aria-label="Hochzillertal today: in your brief great, 8.2; now good, 5.4" data-c="kit-change delta + kv-delta--lead · Now leads (D329): the new pill and &quot;now&quot;; under it last night's value struck through in red and &quot;in your brief&quot;; no box">
+          <span class="kv-delta__now"><span class="kit-day-score kit-day-score--row kit-day-score--good" data-c="kit-day-score row pill · now good"><span class="kit-day-score__verdict">Good</span><span class="kit-day-score__value">5.4</span></span><span class="kv-delta__cap">now</span></span>
+          <span class="kv-delta__was"><s class="kv-delta__old">Great 8.2</s> in your brief</span>
+        </div>
+        </div>
+      <div class="kit-card__body kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · what to do, under the perforation">
+        <ul class="kv-reasons__list kv-reasons kv-reasons--plain" data-c="kv-reasons (kit-visual 16, kit/why-rows.md; D349, D350, D351, D352: Why V3) · one reason per 64 dp row: its picture (40 dp at 65 %, aria-hidden), the value at Title/Medium over its meaning at Body/Medium, both in ink (no tone colour; the tone stays a screen-reader word); full-width hairline dividers between rows"><li class="kv-reasons__item"><img class="kv-reasons__pic" src="../assets/visual/reason-clock.svg" data-dark-src="../assets/visual/reason-clock-dark.svg" alt="" aria-hidden="true"><span class="kv-reasons__text"><b class="kv-reasons__value">Wind from 10:00</b><span class="kv-reasons__meaning">so ski there early</span></span></li><li class="kv-reasons__item"><img class="kv-reasons__pic" src="../assets/visual/reason-flag.svg" data-dark-src="../assets/visual/reason-flag-dark.svg" alt="" aria-hidden="true"><span class="kv-reasons__text"><b class="kv-reasons__value">Hintertux</b><span class="kv-reasons__meaning">still your top pick</span></span></li></ul>
+      </div>
+    </article><figcaption>Worse: wind (the windsock spot)</figcaption></figure>
+  <figure class="w">    <article class="alpy-card kit-card--page kit-status-card kit-change kv-pass" aria-labelledby="td-change" data-c="alpy-card + kit-card--page · kit-status-card change + kv-pass (kit/visual-change-card.md) · the windsock spot 48 at the top right (art needed), the delta as Now leads (D329), the action lines torn off below">
+      <div class="kit-card__body kv-pass__main">
+        <div class="kit-card__row"><span class="kit-card__context">Changed since last night's brief</span><span class="kit-sr-only" data-c="alpy-freshness healthy · not drawn, read by screen readers (D256)">Forecast · 06:00</span></div>
+        <h2 class="kit-status-card__title" id="td-change" data-c="kit-status-card title · disc + plain words, one line (D221, D229, D260)"><span>More fresh snow at Kitzbühel</span></h2>
+        <div class="kit-change__delta kv-delta kv-delta--lead kv-delta--better" role="img" aria-label="Kitzbühel today: in your brief great, 7.8; now great, 8.6" data-c="kit-change delta + kv-delta--lead --better · Now leads (D329): the new pill and &quot;now&quot;; under it last night's value struck through in the secondary ink (a change for the better, Fix 1 #11a) and &quot;in your brief&quot;; no box">
+          <span class="kv-delta__now"><span class="kit-day-score kit-day-score--row kit-day-score--great" data-c="kit-day-score row pill · now great"><span class="kit-day-score__verdict">Great</span><span class="kit-day-score__value">8.6</span></span><span class="kv-delta__cap">now</span></span>
+          <span class="kv-delta__was"><s class="kv-delta__old">Great 7.8</s> in your brief</span>
+        </div>
+        </div>
+      <div class="kit-card__body kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · what to do, under the perforation">
+        <ul class="kv-reasons__list kv-reasons kv-reasons--plain" data-c="kv-reasons (kit-visual 16, kit/why-rows.md; D349, D350, D351, D352: Why V3) · one reason per 64 dp row: its picture (40 dp at 65 %, aria-hidden), the value at Title/Medium over its meaning at Body/Medium, both in ink (no tone colour; the tone stays a screen-reader word); full-width hairline dividers between rows"><li class="kv-reasons__item"><img class="kv-reasons__pic" src="../assets/visual/why-snow.svg" data-dark-src="../assets/visual/why-snow-dark.svg" alt="" aria-hidden="true"><span class="kv-reasons__text"><b class="kv-reasons__value">Better than last night's forecast</b></span></li><li class="kv-reasons__item"><img class="kv-reasons__pic" src="../assets/visual/reason-flag.svg" data-dark-src="../assets/visual/reason-flag-dark.svg" alt="" aria-hidden="true"><span class="kv-reasons__text"><b class="kv-reasons__value">Hintertux</b><span class="kv-reasons__meaning">still your top pick</span></span></li></ul>
+      </div>
+    </article><figcaption>Better: fresh snow (no spot yet, OPEN_CALLS 4)</figcaption></figure>
+  <figure class="w">    <article class="alpy-card kit-card--page kit-status-card kit-change kv-pass kv-change--wind" aria-labelledby="td-change" data-c="alpy-card + kit-card--page · kit-status-card change + kv-pass (kit/visual-change-card.md) · the windsock spot 48 at the top right (art needed), the delta as Now leads (D329), the action lines torn off below">
+      <div class="kit-card__body kv-pass__main">
+        <div class="kit-card__row"><span class="kit-card__context">Changed since last night's brief</span><span class="alpy-freshness alpy-freshness--fallback" data-c="alpy-freshness fallback"><span class="alpy-icon alpy-icon--history"></span>Saved · forecast 06:00</span></div>
+        <h2 class="kit-status-card__title" id="td-change" data-c="kit-status-card title · disc + plain words, one line (D221, D229, D260)"><span>Wind at Hochzillertal</span></h2>
+        <div class="kit-change__delta kv-delta kv-delta--lead" role="img" aria-label="Hochzillertal today: in your brief great, 8.2; now good, 5.4" data-c="kit-change delta + kv-delta--lead · Now leads (D329): the new pill and &quot;now&quot;; under it last night's value struck through in red and &quot;in your brief&quot;; no box">
+          <span class="kv-delta__now"><span class="kit-day-score kit-day-score--row kit-day-score--good" data-c="kit-day-score row pill · now good"><span class="kit-day-score__verdict">Good</span><span class="kit-day-score__value">5.4</span></span><span class="kv-delta__cap">now</span></span>
+          <span class="kv-delta__was"><s class="kv-delta__old">Great 8.2</s> in your brief</span>
+        </div>
+        </div>
+      <div class="kit-card__body kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · what to do, under the perforation">
+        <ul class="kv-reasons__list kv-reasons kv-reasons--plain" data-c="kv-reasons (kit-visual 16, kit/why-rows.md; D349, D350, D351, D352: Why V3) · one reason per 64 dp row: its picture (40 dp at 65 %, aria-hidden), the value at Title/Medium over its meaning at Body/Medium, both in ink (no tone colour; the tone stays a screen-reader word); full-width hairline dividers between rows"><li class="kv-reasons__item"><img class="kv-reasons__pic" src="../assets/visual/reason-clock.svg" data-dark-src="../assets/visual/reason-clock-dark.svg" alt="" aria-hidden="true"><span class="kv-reasons__text"><b class="kv-reasons__value">Wind from 10:00</b><span class="kv-reasons__meaning">so ski there early</span></span></li><li class="kv-reasons__item"><img class="kv-reasons__pic" src="../assets/visual/reason-flag.svg" data-dark-src="../assets/visual/reason-flag-dark.svg" alt="" aria-hidden="true"><span class="kv-reasons__text"><b class="kv-reasons__value">Hintertux</b><span class="kv-reasons__meaning">still your top pick</span></span></li></ul>
+      </div>
+    </article><figcaption>Offline: saved, the forecast keeps its age (fallback Freshness)</figcaption></figure>
+  <figure class="w">    <p class="kit-warning-none kit-no-change" role="status" data-c="kit-warning-none look · quiet line, no change overnight (no 06:30 note was sent)"><span class="alpy-icon alpy-icon--check-circle"></span>No change since last night's brief</p><figcaption>No change: one quiet line instead of the card</figcaption></figure>
+</div>
+
+<h2>Closure card (kit-closure) · kit/status-card.md · rework D237, polish D238</h2>
+<p class="note">Serious at a glance: the context row (area), a 40 dp red mark with the white block sign top-aligned with the red title (a 2-line title keeps it on the first line), one "why · since" line, ONE Filled M action (56 dp, gloves). r6: on Home the closure opens onto the hero sheet under the band art (the answer of the moment); these cells show that piece of the sheet. Several closures: a small table across the card, the lift over why, when it closed on the right (the ride rows' time column). Reopened: the calm counterpart, no action. Not live: the caution Freshness last, left, above the action.</p>
+<div class="row">
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Lift closed in Hochzillertal: Wedelexpress, wind at the top, since 10:42." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp error disc + block sign (closed)"><span class="alpy-icon kit-icon--block"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, error text role (D160, D163)">Wedelexpress closed</h2><p class="kit-closure__body">Wind at the top · since 10:42</p></div>
+          </div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kv-lead-action" data-review-to="lifts" data-c="alpy-button filled s + kv-lead-action · the closure's one action on the hero sheet: the full-width blue Filled button, one size smaller (S, 40 high, 48 dp touch target; D330, replaces D326's Outlined M) → lifts">See open lifts</button>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>One closure (enabled)</figcaption></figure>
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Two lifts closed in Hochzillertal: Wedelexpress, wind at the top, since 10:42; Marchkopfbahn, technical fault, since 10:51." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp error disc + block sign (closed)"><span class="alpy-icon kit-icon--block"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, error text role (D160, D163)">2 lifts closed</h2></div>
+          </div>
+          <ul class="kit-closure__items" aria-label="Closed lifts" data-c="kit-closure items · a small table across the card: the lift over why, when it closed on the right (V4)">
+          <li class="alpy-list-item alpy-list-item--two kit-closure__item" data-c="alpy-list-item two-line (not interactive) + kit-closure__item · name over why, trailing the time it closed (kit-ride-time, V4)"><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Wedelexpress</span><span class="alpy-list-item__supporting">Wind at the top</span></div><span class="kit-ride-time" data-c="kit-ride-time · when it closed over 'closed'"><span class="kit-ride-time__value">10:42</span><span class="kit-ride-time__note">closed</span></span></li>
+          <li class="alpy-list-item alpy-list-item--two kit-closure__item" data-c="alpy-list-item two-line (not interactive) + kit-closure__item · name over why, trailing the time it closed (kit-ride-time, V4)"><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Marchkopfbahn</span><span class="alpy-list-item__supporting">Technical fault</span></div><span class="kit-ride-time" data-c="kit-ride-time · when it closed over 'closed'"><span class="kit-ride-time__value">10:51</span><span class="kit-ride-time__note">closed</span></span></li>
+          </ul>
+          <button class="alpy-button alpy-button--filled alpy-button--s kv-lead-action" data-review-to="lifts" data-c="alpy-button filled s + kv-lead-action · the closure's one action on the hero sheet: the full-width blue Filled button, one size smaller (S, 40 high, 48 dp touch target; D330, replaces D326's Outlined M) → lifts">See open lifts</button>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>Two closures: one card, a small table: the lift over why, when it closed on the right</figcaption></figure>
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure kit-closure--reopened" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Wedelexpress in Hochzillertal reopened at 11:50." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp success disc + check"><span class="alpy-icon alpy-icon--check"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, success">Wedelexpress reopened</h2><p class="kit-closure__body">Since 11:50</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>Reopened: green, no action, leaves after 30 min</figcaption></figure>
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Lift closed in Hochzillertal: Wedelexpress, wind at the top, since 10:42." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp error disc + block sign (closed)"><span class="alpy-icon kit-icon--block"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, error text role (D160, D163)">Wedelexpress closed</h2><p class="kit-closure__body">Wind at the top · since 10:42</p></div>
+          </div>
+          <span class="alpy-freshness alpy-freshness--fallback" data-c="alpy-freshness fallback"><span class="alpy-icon alpy-icon--history"></span>Saved · 10:43</span>
+          <button class="alpy-button alpy-button--filled alpy-button--s kv-lead-action" data-review-to="lifts" data-c="alpy-button filled s + kv-lead-action · the closure's one action on the hero sheet: the full-width blue Filled button, one size smaller (S, 40 high, 48 dp touch target; D330, replaces D326's Outlined M) → lifts">See open lifts</button>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>Offline: saved, the age last, above the action (V5)</figcaption></figure>
+</div>
+<div class="row">
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Five lifts closed in Hochzillertal: Kreuzjoch, wind at the top, since 11:02; Sonnenjet, wind at the top, since 11:05; Gartalm, technical fault, since 11:08; and 2 more." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp error disc + block sign (closed)"><span class="alpy-icon kit-icon--block"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, error text role (D160, D163)">5 lifts closed</h2></div>
+          </div>
+          <ul class="kit-closure__items" aria-label="Closed lifts" data-c="kit-closure items · a small table across the card: the lift over why, when it closed on the right (V4)">
+          <li class="alpy-list-item alpy-list-item--two kit-closure__item" data-c="alpy-list-item two-line (not interactive) + kit-closure__item · name over why, trailing the time it closed (kit-ride-time, V4)"><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Kreuzjoch</span><span class="alpy-list-item__supporting">Wind at the top</span></div><span class="kit-ride-time" data-c="kit-ride-time · when it closed over 'closed'"><span class="kit-ride-time__value">11:02</span><span class="kit-ride-time__note">closed</span></span></li>
+          <li class="alpy-list-item alpy-list-item--two kit-closure__item" data-c="alpy-list-item two-line (not interactive) + kit-closure__item · name over why, trailing the time it closed (kit-ride-time, V4)"><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Sonnenjet</span><span class="alpy-list-item__supporting">Wind at the top</span></div><span class="kit-ride-time" data-c="kit-ride-time · when it closed over 'closed'"><span class="kit-ride-time__value">11:05</span><span class="kit-ride-time__note">closed</span></span></li>
+          <li class="alpy-list-item alpy-list-item--two kit-closure__item" data-c="alpy-list-item two-line (not interactive) + kit-closure__item · name over why, trailing the time it closed (kit-ride-time, V4)"><div class="alpy-list-item__text"><span class="alpy-list-item__headline">Gartalm</span><span class="alpy-list-item__supporting">Technical fault</span></div><span class="kit-ride-time" data-c="kit-ride-time · when it closed over 'closed'"><span class="kit-ride-time__value">11:08</span><span class="kit-ride-time__note">closed</span></span></li>
+          <li class="kit-closure__more" data-c="kit-closure more · more than 3 closures: the 3 newest, then one line (Body/Medium)">And 2 more</li>
+          </ul>
+          <button class="alpy-button alpy-button--filled alpy-button--s kv-lead-action" data-review-to="lifts" data-c="alpy-button filled s + kv-lead-action · the closure's one action on the hero sheet: the full-width blue Filled button, one size smaller (S, 40 high, 48 dp touch target; D330, replaces D326's Outlined M) → lifts">See open lifts</button>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>More than 3: the 3 newest, then "And 2 more"; the title keeps the total</figcaption></figure>
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Lift closed in Hochzillertal: Hochzillertal II, strong wind, since 14:02." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp error disc + block sign (closed)"><span class="alpy-icon kit-icon--block"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, error text role (D160, D163)">Hochzillertal&nbsp;II closed</h2><p class="kit-closure__body">Strong wind · since 14:02</p></div>
+          </div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kv-lead-action" data-review-to="lifts" data-c="alpy-button filled s + kv-lead-action · the closure's one action on the hero sheet: the full-width blue Filled button, one size smaller (S, 40 high, 48 dp touch target; D330, replaces D326's Outlined M) → lifts">See open lifts</button>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>A lift down closed (14:10): the same card; Home moves the last lift card (Q3)</figcaption></figure>
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Lift closed in Hochzillertal: Wedelexpress, wind at the top, since 10:42." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp error disc + block sign (closed)"><span class="alpy-icon kit-icon--block"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, error text role (D160, D163)">Wedelexpress closed</h2><p class="kit-closure__body">Wind at the top · since 10:42</p></div>
+          </div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kv-lead-action is-hovered" data-review-to="lifts" data-c="alpy-button filled s + kv-lead-action · the closure's one action on the hero sheet: the full-width blue Filled button, one size smaller (S, 40 high, 48 dp touch target; D330, replaces D326's Outlined M) → lifts">See open lifts</button>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>Action hovered (8 % layer)</figcaption></figure>
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Lift closed in Hochzillertal: Wedelexpress, wind at the top, since 10:42." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp error disc + block sign (closed)"><span class="alpy-icon kit-icon--block"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, error text role (D160, D163)">Wedelexpress closed</h2><p class="kit-closure__body">Wind at the top · since 10:42</p></div>
+          </div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kv-lead-action is-pressed" data-review-to="lifts" data-c="alpy-button filled s + kv-lead-action · the closure's one action on the hero sheet: the full-width blue Filled button, one size smaller (S, 40 high, 48 dp touch target; D330, replaces D326's Outlined M) → lifts">See open lifts</button>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>Action pressed (10 % layer)</figcaption></figure>
+  <figure class="w">    <div class="kv-kit-sheet" data-c="review only · a piece of Home's hero sheet (kit-visual section 13): on `live` the closure opens onto it">
+<section class="kv-lead kit-closure" data-c="kv-lead + kit-closure · the lift news opened onto the sheet: no card chrome, the kit-closure parts unchanged (kit/status-card.md, D237 to D240)">
+      <div class="kit-card__body">
+        <div class="kit-card__row" data-c="kit-card row · context (area)"><span class="kit-card__context">Hochzillertal</span></div>
+        <div class="kv-lead__status" role="status" aria-label="Lift closed in Hochzillertal: Wedelexpress, wind at the top, since 10:42." data-c="kv-lead status · the live region holds the news only (display: contents)">
+          <div class="kit-closure__head" data-c="kit-closure head · mark top-aligned with the title (2-line titles keep it on the first line, M6); status never by colour alone">
+          <span class="kit-closure__mark" aria-hidden="true" data-c="kit-closure mark · 40 dp error disc + block sign (closed)"><span class="alpy-icon kit-icon--block"></span></span>
+          <div class="kit-closure__text"><h2 class="kit-closure__title" data-c="kit-closure title · Title/Large, error text role (D160, D163)">Wedelexpress closed</h2><p class="kit-closure__body">Wind at the top · since 10:42</p></div>
+          </div>
+          <button class="alpy-button alpy-button--filled alpy-button--s kv-lead-action is-focused" data-review-to="lifts" data-c="alpy-button filled s + kv-lead-action · the closure's one action on the hero sheet: the full-width blue Filled button, one size smaller (S, 40 high, 48 dp touch target; D330, replaces D326's Outlined M) → lifts">See open lifts</button>
+        </div>
+      </div>
+    </section>
+    </div><figcaption>Action focused (3 dp ring)</figcaption></figure>
+</div>
+
+<h2>Lift timer (kit-lift-timer) and last lift card (kit-lastlift) · kit/last-lift.md · rework D237, polish D238, IA ring D239</h2>
+<p class="note">D368 (11 Nov): the card is the last lift down to the valley station only ("Last lift down" 16:15, Hochzillertal I to Kaltenbach under the tear; no chain of lifts, no alternatives) and opens Lifts; the countdown card left with the Last lift home screen. The IA ring (D239): a full circle = the valley lift's day, from its first lift up (08:30) to its last lift down (16:15); the deep blue arc = the time left, from 12 o'clock clockwise, never shorter than 12 degrees. The centre: ONE bold value ("5:16", under an hour "24") over ONE small line ("h left" / "min left"), optically centred. Under 30 min the arc, the value AND its line turn RED together. The card: "Last lift down" 16:15 first and biggest (Data/Large), the ring 112 beside it supports it; the valley lift to Kaltenbach full width under the tear (r6, was a hairline) (under 30 min the red disc, the words in ink); the whole card is one target.</p>
+<div class="row">
+  <figure class="w">    <article class="alpy-card kit-card--page kit-lastlift kv-pass" aria-label="Last lift home: last lift down 16:15, Hochzillertal I to Kaltenbach. 5 hours 31 minutes left." data-c="alpy-card + kit-card--page + · kit-lastlift + kv-pass (kit/visual-pass.md) · the deadline and the ring above the tear, the way down below (was the hairline) · NOT interactive (D370 (5)): the card opens nothing; no state layers, no focus ring, no chevron (Lifts is in the in-area bar)">
+      <div class="kit-card__body kit-card__body--even kv-pass__main">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Last lift home</h2></div>
+        <div class="kit-lastlift__main" data-c="kit-lastlift main · the deadline first and biggest (left), the lift timer S supports it (right, D239)">
+          <div class="kit-lastlift__text"><p class="kit-lastlift__label">Last lift down</p><p class="kit-lastlift__value" data-c="kit-lastlift value · Data/Large, the biggest and first thing on the card (D239)">16:15</p></div>
+          <div class="kit-lift-timer" role="img" aria-label="5 hours 31 minutes left. Hochzillertal I runs from 08:30 to its last lift down at 16:15." data-c="kit-lift-timer s 112 · full ring = the valley lift's day 08:30 to 16:15 (D368), arc from 12 o'clock = time left">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="kit-lift-timer__track" cx="50" cy="50" r="45" stroke-width="8"/><circle class="kit-lift-timer__left" cx="50" cy="50" r="45" stroke-width="8" pathLength="360" stroke-dasharray="256.3 360" transform="rotate(-90 50 50)"/></svg>
+            <p class="kit-lift-timer__centre"><span class="kit-lift-timer__value">5:31</span><span class="kit-lift-timer__unit">h left</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="kit-card__body kit-card__body--even kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · the way down under the perforation">
+        <p class="kit-lastlift__route" data-c="kit-lastlift route · full width under the tear: the last lift down, the valley lift (Title/Small) to the valley station (D368: no calculation from your position, no chain of lifts, no alternatives)"><span><b>Hochzillertal&nbsp;I</b> to Kaltenbach</span></p>
+      </div>
+    </article><figcaption>Last lift card · 10:44 (enabled): the last lift down 16:15 first and biggest, the ring beside it (D368)</figcaption></figure>
+  <figure class="w">    <article class="alpy-card kit-card--page kit-lastlift kv-pass" aria-label="Last lift home: head down now, last lift down 16:15, Hochzillertal I to Kaltenbach. 24 minutes left." data-c="alpy-card + kit-card--page + · kit-lastlift + kv-pass (kit/visual-pass.md) · the deadline and the ring above the tear, the way down below (was the hairline) · NOT interactive (D370 (5)): the card opens nothing; no state layers, no focus ring, no chevron (Lifts is in the in-area bar)">
+      <div class="kit-card__body kit-card__body--even kv-pass__main">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Last lift home</h2></div>
+        <div class="kit-lastlift__main" data-c="kit-lastlift main · the deadline first and biggest (left), the lift timer S supports it (right, D239)">
+          <div class="kit-lastlift__text"><p class="kit-lastlift__label">Last lift down</p><p class="kit-lastlift__value" data-c="kit-lastlift value · Data/Large, the biggest and first thing on the card (D239)">16:15</p></div>
+          <div class="kit-lift-timer kit-lift-timer--soon" role="img" aria-label="24 minutes left. Hochzillertal I runs from 08:30 to its last lift down at 16:15." data-c="kit-lift-timer s 112 · soon: arc, value and its line RED (D238, D239) · full ring = today's lift day 08:30 to 16:00, arc from 12 o'clock = time left">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="kit-lift-timer__track" cx="50" cy="50" r="45" stroke-width="8"/><circle class="kit-lift-timer__left" cx="50" cy="50" r="45" stroke-width="8" pathLength="360" stroke-dasharray="18.6 360" transform="rotate(-90 50 50)"/></svg>
+            <p class="kit-lift-timer__centre"><span class="kit-lift-timer__value">24</span><span class="kit-lift-timer__unit">min left</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="kit-card__body kit-card__body--even kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · the way down under the perforation">
+        <p class="kit-lastlift__route kit-lastlift__route--soon" data-c="kit-lastlift route · full width under the tear: the last lift down, the valley lift (Title/Small) to the valley station (D368: no calculation from your position, no chain of lifts, no alternatives)"><span class="kit-status-disc kit-status-disc--error" aria-hidden="true" data-c="kit-status-disc error · priority-high"><span class="alpy-icon kit-icon--priority-high"></span></span><span><b>Head down now</b><br>Hochzillertal&nbsp;I to Kaltenbach</span></p>
+      </div>
+    </article><figcaption>Under 30 min (15:51): arc, value and its line red; the route line gets the red disc, words in ink</figcaption></figure>
+  <figure class="w">    <article class="alpy-card kit-card--page kit-lastlift kv-pass" aria-label="Last lift home: last lift down 16:15, Hochzillertal I to Kaltenbach. 5 hours 31 minutes left. Lift times from the resort website at 09:10, may have changed." data-c="alpy-card + kit-card--page + · kit-lastlift + kv-pass (kit/visual-pass.md) · the deadline and the ring above the tear, the way down below (was the hairline) · NOT interactive (D370 (5)): the card opens nothing; no state layers, no focus ring, no chevron (Lifts is in the in-area bar)">
+      <div class="kit-card__body kit-card__body--even kv-pass__main">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Last lift home</h2></div>
+        <div class="kit-lastlift__main" data-c="kit-lastlift main · the deadline first and biggest (left), the lift timer S supports it (right, D239)">
+          <div class="kit-lastlift__text"><p class="kit-lastlift__label">Last lift down</p><p class="kit-lastlift__value" data-c="kit-lastlift value · Data/Large, the biggest and first thing on the card (D239)">16:15</p></div>
+          <div class="kit-lift-timer" role="img" aria-label="5 hours 31 minutes left. Hochzillertal I runs from 08:30 to its last lift down at 16:15." data-c="kit-lift-timer s 112 · full ring = the valley lift's day 08:30 to 16:15 (D368), arc from 12 o'clock = time left">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="kit-lift-timer__track" cx="50" cy="50" r="45" stroke-width="8"/><circle class="kit-lift-timer__left" cx="50" cy="50" r="45" stroke-width="8" pathLength="360" stroke-dasharray="256.3 360" transform="rotate(-90 50 50)"/></svg>
+            <p class="kit-lift-timer__centre"><span class="kit-lift-timer__value">5:31</span><span class="kit-lift-timer__unit">h left</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="kit-card__body kit-card__body--even kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · the way down under the perforation">
+        <p class="kit-lastlift__route" data-c="kit-lastlift route · full width under the tear: the last lift down, the valley lift (Title/Small) to the valley station (D368: no calculation from your position, no chain of lifts, no alternatives)"><span><b>Hochzillertal&nbsp;I</b> to Kaltenbach</span></p>
+        <span class="alpy-freshness alpy-freshness--degraded" data-c="alpy-freshness degraded"><span class="alpy-icon alpy-icon--warning"></span>Resort website · 09:10</span>
+      </div>
+    </article><figcaption>Stale: degraded line at the bottom</figcaption></figure>
+  <figure class="w">    <article class="alpy-card kit-card--page kit-lastlift kv-pass" aria-label="Last lift home: last lift down 16:15, Hochzillertal I to Kaltenbach. 5 hours 31 minutes left. Saved at 10:43." data-c="alpy-card + kit-card--page + · kit-lastlift + kv-pass (kit/visual-pass.md) · the deadline and the ring above the tear, the way down below (was the hairline) · NOT interactive (D370 (5)): the card opens nothing; no state layers, no focus ring, no chevron (Lifts is in the in-area bar)">
+      <div class="kit-card__body kit-card__body--even kv-pass__main">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Last lift home</h2></div>
+        <div class="kit-lastlift__main" data-c="kit-lastlift main · the deadline first and biggest (left), the lift timer S supports it (right, D239)">
+          <div class="kit-lastlift__text"><p class="kit-lastlift__label">Last lift down</p><p class="kit-lastlift__value" data-c="kit-lastlift value · Data/Large, the biggest and first thing on the card (D239)">16:15</p></div>
+          <div class="kit-lift-timer" role="img" aria-label="5 hours 31 minutes left. Hochzillertal I runs from 08:30 to its last lift down at 16:15." data-c="kit-lift-timer s 112 · full ring = the valley lift's day 08:30 to 16:15 (D368), arc from 12 o'clock = time left">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="kit-lift-timer__track" cx="50" cy="50" r="45" stroke-width="8"/><circle class="kit-lift-timer__left" cx="50" cy="50" r="45" stroke-width="8" pathLength="360" stroke-dasharray="256.3 360" transform="rotate(-90 50 50)"/></svg>
+            <p class="kit-lift-timer__centre"><span class="kit-lift-timer__value">5:31</span><span class="kit-lift-timer__unit">h left</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="kit-card__body kit-card__body--even kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · the way down under the perforation">
+        <p class="kit-lastlift__route" data-c="kit-lastlift route · full width under the tear: the last lift down, the valley lift (Title/Small) to the valley station (D368: no calculation from your position, no chain of lifts, no alternatives)"><span><b>Hochzillertal&nbsp;I</b> to Kaltenbach</span></p>
+        <span class="alpy-freshness alpy-freshness--fallback" data-c="alpy-freshness fallback"><span class="alpy-icon alpy-icon--history"></span>Saved · 10:43</span>
+      </div>
+    </article><figcaption>Offline: saved, the ring keeps counting</figcaption></figure>
+</div>
+<div class="row">
+  <figure class="w">    <article class="alpy-card kit-card--page kit-lastlift kv-pass" aria-label="Last lift home: usually last lift down 16:15, Hochzillertal I to Kaltenbach. 5 hours 31 minutes left. Usual hours from the ski area directory, no live status." data-c="alpy-card + kit-card--page + · kit-lastlift + kv-pass (kit/visual-pass.md) · the deadline and the ring above the tear, the way down below (was the hairline) · NOT interactive (D370 (5)): the card opens nothing; no state layers, no focus ring, no chevron (Lifts is in the in-area bar)">
+      <div class="kit-card__body kit-card__body--even kv-pass__main">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Last lift home</h2></div>
+        <div class="kit-lastlift__main" data-c="kit-lastlift main · the deadline first and biggest (left), the lift timer S supports it (right, D239)">
+          <div class="kit-lastlift__text"><p class="kit-lastlift__label">Usual last lift down</p><p class="kit-lastlift__value" data-c="kit-lastlift value · Data/Large, the biggest and first thing on the card (D239)">16:15</p></div>
+          <div class="kit-lift-timer" role="img" aria-label="5 hours 31 minutes left. Hochzillertal I runs from 08:30 to its last lift down at 16:15." data-c="kit-lift-timer s 112 · full ring = the valley lift's day 08:30 to 16:15 (D368), arc from 12 o'clock = time left">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="kit-lift-timer__track" cx="50" cy="50" r="45" stroke-width="8"/><circle class="kit-lift-timer__left" cx="50" cy="50" r="45" stroke-width="8" pathLength="360" stroke-dasharray="256.3 360" transform="rotate(-90 50 50)"/></svg>
+            <p class="kit-lift-timer__centre"><span class="kit-lift-timer__value">5:31</span><span class="kit-lift-timer__unit">h left</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="kit-card__body kit-card__body--even kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · the way down under the perforation">
+        <p class="kit-lastlift__route" data-c="kit-lastlift route · full width under the tear: the last lift down, the valley lift (Title/Small) to the valley station (D368: no calculation from your position, no chain of lifts, no alternatives)"><span><b>Hochzillertal&nbsp;I</b> to Kaltenbach</span></p>
+        <span class="alpy-freshness alpy-freshness--fallback" data-c="alpy-freshness fallback"><span class="alpy-icon alpy-icon--history"></span>Ski area directory · usual hours</span>
+      </div>
+    </article><figcaption>Directory only: "Usual last lift down"</figcaption></figure>
+  <figure class="w">    <article class="alpy-card kit-card--page kit-lastlift" aria-label="Lifts closed for today: the last lift down to Kaltenbach left at 16:15." data-c="alpy-card + kit-card--page + · kit-lastlift (over) · NOT interactive (D370 (5)): the card opens nothing; no state layers, no focus ring, no chevron (Lifts is in the in-area bar)">
+      <div class="kit-card__body kit-card__body--even">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Lifts closed for today</h2></div>
+        <p class="kit-lastlift__line kit-lastlift__line--answer" data-c="kit-lastlift line · answer (after the last ride, no timer, no big figure, QA Q17)">The last lift down left at 16:15.</p>
+      </div>
+    </article><figcaption>After the last ride: no ring, the answer</figcaption></figure>
+  <figure class="w">    <article class="alpy-card kit-card--page kit-lastlift kv-pass" aria-label="Last lift home: last lift down 16:15, Hochzillertal I to Kaltenbach. 2 hours 5 minutes left." data-c="alpy-card + kit-card--page + · kit-lastlift + kv-pass (kit/visual-pass.md) · the deadline and the ring above the tear, the way down below (was the hairline) · NOT interactive (D370 (5)): the card opens nothing; no state layers, no focus ring, no chevron (Lifts is in the in-area bar)">
+      <div class="kit-card__body kit-card__body--even kv-pass__main">
+        <div class="kit-link-card__head" data-c="kit-link-card head"><span class="alpy-icon alpy-icon--gondola"></span><h2 class="kit-link-card__title">Last lift home</h2></div>
+        <div class="kit-lastlift__main" data-c="kit-lastlift main · the deadline first and biggest (left), the lift timer S supports it (right, D239)">
+          <div class="kit-lastlift__text"><p class="kit-lastlift__label">Last lift down</p><p class="kit-lastlift__value" data-c="kit-lastlift value · Data/Large, the biggest and first thing on the card (D239)">16:15</p></div>
+          <div class="kit-lift-timer" role="img" aria-label="2 hours 5 minutes left. Hochzillertal I runs from 08:30 to its last lift down at 16:15." data-c="kit-lift-timer s 112 · full ring = the valley lift's day 08:30 to 16:15 (D368), arc from 12 o'clock = time left">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="kit-lift-timer__track" cx="50" cy="50" r="45" stroke-width="8"/><circle class="kit-lift-timer__left" cx="50" cy="50" r="45" stroke-width="8" pathLength="360" stroke-dasharray="96.8 360" transform="rotate(-90 50 50)"/></svg>
+            <p class="kit-lift-timer__centre"><span class="kit-lift-timer__value">2:05</span><span class="kit-lift-timer__unit">h left</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="kit-card__body kit-card__body--even kv-pass__stub kv-tear" data-c="kv-pass stub + kv-tear · the way down under the perforation">
+        <p class="kit-lastlift__route" data-c="kit-lastlift route · full width under the tear: the last lift down, the valley lift (Title/Small) to the valley station (D368: no calculation from your position, no chain of lifts, no alternatives)"><span><b>Hochzillertal&nbsp;I</b> to Kaltenbach</span></p>
+      </div>
+    </article><figcaption>A lift down closed (14:10): no change, the last lift down stays (D368)</figcaption></figure>
+</div>
+
+</body>
+</html>

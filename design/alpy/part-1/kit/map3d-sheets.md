@@ -11,7 +11,7 @@ Goal (D201): every sheet as small as possible, so the map stays usable. Heights 
 Content gap 8, padding 0 16 16. Handle: the library handle as a `button` (`.kit-map3d-sheet__handle`, 48 target, `aria-expanded`, "Expand / Collapse sun and shade panel"), tap toggles, drag snaps; TalkBack custom actions. The time row keeps its place in both detents (persistent control); expanding only adds the huts below it.
 
 ### Huts (expanded)
-`role="radiogroup"` "Show the sun hours of". Each row: library List item one-line interactive (48): `hut` icon, name, `kit-sun-tag --sun` "Sun 09 to 14" (24 high; sun-300 like the key and pins, not the pale library Info chip, D199). **Selected** (kit modifier, proposed for the library List item): `secondary-container` fill, `on-secondary-container` ink = the strip's subject = the ringed pin. Tap = choose (the camera flies to the hut). In the Broken state the rows are information only (`--info`, no selection).
+`role="radiogroup"` "Show the sun hours of". Each row: library List item one-line interactive (48): `hut` icon, name, `kit-sun-tag --sun` "Sunny 09 to 12" (24 high; sun-300 like the key and pins, not the pale library Info chip, D199). **Selected** (kit modifier, proposed for the library List item): `secondary-container` fill, `on-secondary-container` ink = the strip's subject = the ringed pin. Tap = choose (the camera flies to the hut). In the Broken state the rows are information only (`--info`, no selection).
 
 ## Best pistes (Day scores mode, D201.2)
 | Row | Content | Token |
@@ -46,7 +46,7 @@ The map under a lift sheet keeps the Sun and shade tint (the selection lives ins
 | --- | --- |
 | Head | "Kristallabfahrt" "Open today" ........ close / red square "Intermediate" (no source line while healthy, D205) |
 | Score row `.kit-map3d-score-row` | `kit-day-score` pill great "9.2 Great on this piste", alone (round 4 had "Forecast · 17:00" beside it, removed in D205). An outdated or cached forecast brings its caution line back here (D205) |
-| Hours | `kit-hour-strip` (`hour-bars.md`): "Best skiing 09 to 14" with the day-score icon (`kit-icon--day-score`), not the sun icon: it is the best skiing window, not the sunniest (fix round), legend Great / Good / Poor, bars 07 to 18, "Lifts 08:30 to 16:00" |
+| Hours | `kit-hour-strip` (`hour-bars.md`): "Best skiing 09 to 13" with the day-score icon (`kit-icon--day-score`), not the sun icon: it is the best skiing window, not the sunniest (fix round), legend Great / Good / Poor, bars 07 to 18, "Lifts 08:30 to 16:00" |
 Top 446, 266 high (the tallest sheet: the hour bars are the piste's answer). Open call: the difficulty as the mark before the name (as on the pins and the Pistes list) would drop line 2 and save 22 dp; not done, the word helps beginners (D191).
 
 ## Ride panel (`.kit-ride-panel`)
@@ -64,3 +64,8 @@ Modal over `.kit-map3d-scrim`. Title "What's on the map" (the control's accessib
 | Winter look | `fresh-snow` | off (cosmetic; "Snowy terrain" read like snow data) |
 Attribution Body/Small: "Pistes and lifts © OpenStreetMap · imagery Esri · terrain AWS Terrain Tiles". 260 high instead of the six switch rows (about half). Dismiss: drag down, scrim, back.
 Compose: `ModalBottomSheet { FlowRow { FilterChip(leadingIcon) } }`. iOS: `.sheet` with toggle chips in a flow layout.
+
+## Changed 4 Nov 2026 (D251): piste scores read as conditions
+- Day scores sheet head "Best pistes tomorrow" → **"Conditions tomorrow"** (same as the Pistes list).
+- Piste sheet score pill "9.2 Great on this piste" → **"9.2 Great conditions tomorrow"**; difficulty stays under the name, apart from the score.
+- Score pins on the map: the difficulty mark is **removed** from the pin's name line (the piste line on the map already carries the colour), so the pin is name + "9.2 Great" and never reads as part of the piste's difficulty. Accessible names say "great conditions tomorrow".

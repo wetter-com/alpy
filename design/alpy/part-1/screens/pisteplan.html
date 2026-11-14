@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pisteplan · Piste map viewer · Hochzillertal</title>
+<link rel="stylesheet" href="../../design-system/alpy.css">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit-visual.css">
+</head>
+<!-- Flow: the official piste map viewer (D370 (7), 11 Nov; written by d368_e.py, part E2). Opened from the "Piste map" row card on every ski area
+     page (D380 (2)) (after Today on the mountain); Back returns to the page. Full screen, no navigation bar: the resort's name and "Official piste map" in
+     the top app bar, the resort's own map (an image, or the first page of a PDF) fitted to the width on the canvas, pinch to zoom and pan, two
+     zoom buttons for gloves and screen readers, Download (the one Filled action: saves the file to the phone and keeps it for offline) and
+     Share (the file). The picture is a GENERIC STAND-IN (assets/visual/pisteplan-standin.svg), never a real resort's artwork. States (zoomed,
+     saved, last season's map, offline, the file gone after the tap (D381 (2)), Dark): review/d368-avalanche-states.html, row 9. Spec: kit/visual-avalanche.md 7, 8.
+     Source of the maps and whether the app keeps a downloaded map for offline: to confirm (Falco, Muhammad). -->
+<body class="kit-stage">
+<div class="kit-frame kv-viewer" data-screen="pisteplan" data-c="kit-frame + kv-viewer (proposed DS addition, kit-visual 23e) · the piste map viewer, main">
+  <div class="kit-status-bar" data-c="kit-status-bar">
+    <span>19:24</span>
+    <span class="kit-status-bar__icons"><i class="kit-status-bar__icon kit-status-bar__icon--signal"></i><i class="kit-status-bar__icon kit-status-bar__icon--wifi"></i><i class="kit-status-bar__icon kit-status-bar__icon--battery"></i></span>
+  </div>
+  <header class="alpy-top-app-bar kit-top-app-bar--fixed is-scrolled kv-viewer__bar" data-c="alpy-top-app-bar small, pinned + kv-viewer__bar · Back, the resort's name, what this is (two lines: long names stay whole on the first)">
+    <div class="alpy-top-app-bar__row">
+      <button class="alpy-icon-button" aria-label="Back" data-to="page" data-c="alpy-icon-button standard · back to the ski area page"><span class="alpy-icon alpy-icon--arrow-back"></span></button>
+      <div class="alpy-top-app-bar__titles"><h1 class="alpy-top-app-bar__title">Hochzillertal</h1><p class="kv-viewer__what">Official piste map</p></div>
+    </div>
+  </header>
+  <main class="kv-viewer__canvas" aria-label="Piste map of Hochzillertal (stand-in picture). Pinch or use the zoom buttons to zoom." data-c="kv-viewer__canvas · the map on the canvas (surface-container), fitted to the width"><img class="kv-viewer__map" src="../assets/visual/pisteplan-standin.svg" alt="The official piste map of Hochzillertal (stand-in picture)" data-c="kv-viewer__map · STAND-IN picture (assets/visual/pisteplan-standin.svg, d368_e.py): a GENERIC piste map drawn for the review, not this resort's artwork; the resort's own image or PDF (its first page) fills it; fitted to the width; pinch to zoom (up to 4x), drag to pan, double tap zooms in"><span class="alpy-info-chip alpy-info-chip--shade kv-viewer__hint" data-c="alpy-info-chip shade · the first open only, then gone"><span class="alpy-icon alpy-icon--zoom-in"></span>Pinch to zoom</span><div class="kv-zoom" role="group" aria-label="Zoom" data-c="kv-zoom (proposed DS addition, kit-visual 23e) · two 48 dp icon buttons on a white pill (the map controls' look): zoom without pinching (gloves, screen readers)"><button aria-label="Zoom in" data-c="icon button 48"><span class="alpy-icon alpy-icon--zoom-in"></span></button><button aria-label="Zoom out" data-c="icon button 48" disabled><span class="alpy-icon alpy-icon--zoom-out"></span></button></div></main>
+  <div class="kv-viewer__actions" data-c="kv-viewer__actions (kit-visual 23e) · two M buttons (56 dp, gloves): Download is the one Filled action, Share Outlined">
+    <button class="alpy-button alpy-button--filled alpy-button--m" data-c="alpy-button filled m · saves the file to the phone (Downloads) and keeps it for offline"><span class="alpy-icon alpy-icon--download"></span>Download</button>
+    <button class="alpy-button alpy-button--outlined alpy-button--m" data-c="alpy-button outlined m · the system share sheet with the file"><span class="alpy-icon alpy-icon--share"></span>Share</button>
+  </div>
+  
+  <div class="kit-gesture-bar" data-c="kit-gesture-bar"></div>
+</div>
+</body>
+</html>

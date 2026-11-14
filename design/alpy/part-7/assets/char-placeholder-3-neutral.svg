@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+<defs><linearGradient id="disc" x1="34" y1="30" x2="126" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#EAF0F4"/><stop offset="1" stop-color="#C2CDD7"/></linearGradient>
+<linearGradient id="snow" x1="80" y1="132" x2="80" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#DCEBFA"/><stop offset="1" stop-color="#B9D6F4"/></linearGradient></defs>
+<circle cx="80" cy="84" r="60" fill="url(#disc)"/>
+<ellipse cx="80" cy="141" rx="64" ry="8.5" fill="url(#snow)"/>
+<path d="M22 122L15.5 138.5H28.5Z" fill="#17406F"/><path d="M32 129L27.5 139.5H36.5Z" fill="#245A8C"/>
+<g transform="translate(0 0)">
+<ellipse cx="69" cy="40" rx="8" ry="23" fill="#9FB2C3" transform="rotate(-8 69 40)"/>
+<ellipse cx="69" cy="42" rx="3.8" ry="15.5" fill="#FFDAD6" transform="rotate(-8 69 42)"/>
+<ellipse cx="91" cy="40" rx="8" ry="23" fill="#9FB2C3" transform="rotate(8 91 40)"/>
+<ellipse cx="91" cy="42" rx="3.8" ry="15.5" fill="#FFDAD6" transform="rotate(8 91 42)"/>
+<ellipse cx="69" cy="137" rx="10" ry="4.5" fill="#7E93A6"/>
+<ellipse cx="91" cy="137" rx="10" ry="4.5" fill="#7E93A6"/>
+<ellipse cx="80" cy="113" rx="21" ry="24" fill="#9FB2C3"/>
+<circle cx="101" cy="125" r="6" fill="#FFFFFF"/>
+<ellipse cx="80" cy="118" rx="13" ry="15" fill="#FFFFFF"/>
+<ellipse cx="80" cy="77" rx="23" ry="20" fill="#9FB2C3"/>
+<circle cx="75.5" cy="86" r="6" fill="#FFFFFF"/>
+<circle cx="84.5" cy="86" r="6" fill="#FFFFFF"/>
+<ellipse cx="80" cy="81.5" rx="3" ry="2.2" fill="#FFA59C"/>
+<circle cx="71.5" cy="76" r="2.7" fill="#0D243C"/>
+<circle cx="88.5" cy="76" r="2.7" fill="#0D243C"/>
+<path d="M77 92.5Q80 94.5 83 92.5" fill="none" stroke="#0D243C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 63Q80 55 102 63" fill="none" stroke="#17406F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="67" y="54" width="26" height="11" rx="5.5" fill="#F5D25B" stroke="#17406F" stroke-width="2.4"/>
+<path d="M61 103L56.5 117" fill="none" stroke="#9FB2C3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="56" cy="119" r="4.5" fill="#7E93A6"/>
+<path d="M99 103L103.5 117" fill="none" stroke="#9FB2C3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="104" cy="119" r="4.5" fill="#7E93A6"/>
+</g>
+
+</svg>
