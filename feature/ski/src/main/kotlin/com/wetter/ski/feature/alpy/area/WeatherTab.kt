@@ -90,7 +90,8 @@ fun AreaWeatherScreen(areaId: String, actions: AreaActions) {
     // Tomorrow from 17:00, before that Today (D368 (8))
     val first = if (LocalTime.now().isBefore(TOMORROW_FROM)) today else today.plusDays(1)
     var selected by rememberSaveable { mutableLongStateOf(first.toEpochDay()) }
-    val date = LocalDate.ofEpochDay(selected)
+    // a day saved before midnight may be past now: show today instead
+    val date = maxOf(LocalDate.ofEpochDay(selected), today)
     AlpyStatusBar()
     AreaScaffold(resort.name, AreaTab.WEATHER, actions) {
         val day = if (date == today) state.today else state.tomorrow
@@ -384,9 +385,16 @@ private fun DayFacts(
     )
 }
 
+/** "09 to 13": the first run of back-to-back [hours] (a gap ends it, so "09 to 16" never spans a cloudy 12). */
 @Composable
-private fun hourRange(hours: List<MountainHour>): String? = hours.takeIf { it.isNotEmpty() }?.let {
-    stringResource(R.string.ski_alpy_hours_range, hourLabel(it.first().start.hour), hourLabel(it.last().start.hour + 1))
+private fun hourRange(hours: List<MountainHour>): String? {
+    val first = hours.firstOrNull() ?: return null
+    var last = first
+    for (h in hours.drop(1)) {
+        if (h.start != last.start.plusHours(1)) break
+        last = h
+    }
+    return stringResource(R.string.ski_alpy_hours_range, hourLabel(first.start.hour), hourLabel(last.start.hour + 1))
 }
 
 /**
@@ -408,8 +416,13 @@ private fun AvalancheSection(avalanche: Avalanche, modifier: Modifier = Modifier
         ) {
             Image(painterResource(avalancheIcon(level)), null, Modifier.size(AlpyDimens.space32))
             Text(
-                level?.let { stringResource(AVALANCHE_LEVEL_WORDS.getValue(it.coerceIn(1, AVALANCHE_LEVELS))) }
-                    ?: stringResource(R.string.ski_alpy_aval_none_title),
+                stringResource(
+                    when {
+                        level != null -> avalancheWord(level, short = true)
+                        avalanche == Avalanche.Broken -> R.string.ski_alpy_aval_broken
+                        else -> R.string.ski_alpy_aval_none_title
+                    },
+                ),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -498,7 +511,6 @@ private const val HALF_HOUR = 30L
 private const val SUNNY_EIGHTHS = 3
 private const val STRONG_GUSTS = 50
 private const val MORE_SNOW_PEEK_CM = 10
-private const val AVALANCHE_LEVELS = 5
 private const val DAYFC_RATIO = 328f / 160f
 private val FOOT = 28.dp
 private val SKY = 240.dp
@@ -510,12 +522,3 @@ private val SELECTED_RING = 2.dp
 /** The day tiles' soft fill on the sky. */
 private val TileFill = Color(TILE_FILL)
 private const val TILE_FILL = 0x99FFFFFF
-
-@Suppress("MagicNumber") // the European scale, 1 to 5
-private val AVALANCHE_LEVEL_WORDS = mapOf(
-    1 to R.string.ski_alpy_aval_word_1,
-    2 to R.string.ski_alpy_aval_word_2,
-    3 to R.string.ski_alpy_aval_word_3,
-    4 to R.string.ski_alpy_aval_word_4,
-    5 to R.string.ski_alpy_aval_word_5,
-)

@@ -215,6 +215,7 @@
     <string name="ski_alpy_aval_latest">Latest official bulletin</string>
     <string name="ski_alpy_aval_none_title">No bulletin for this area</string>
     <string name="ski_alpy_aval_none_text">Ask the resort before you go off-piste</string>
+    <string name="ski_alpy_aval_broken">Avalanche bulletin not loading</string>
     <string name="ski_alpy_aval_description">Avalanche danger at %1$s: level %2$d of 5, %3$s. Official avalanche bulletin. Opens the weather.</string>
     <string name="ski_alpy_stat_snow">Snow</string>
     <string name="ski_alpy_from_hour">from %1$s</string>

@@ -1,6 +1,9 @@
+@file:Suppress("TooManyFunctions") // the ski area page's cards, one file
+
 package com.wetter.ski.feature.alpy.area
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -95,8 +99,11 @@ fun BriefGetCard(onStart: () -> Unit, modifier: Modifier = Modifier) {
 fun AvalancheCard(avalanche: Avalanche, areaName: String, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val level = (avalanche as? Avalanche.Level)?.level
     val severe = level != null && level >= SEVERE_FROM
-    val title = level?.let { stringResource(AVALANCHE_WORDS.getValue(it.coerceIn(1, MAX_LEVEL))) }
-        ?: stringResource(R.string.ski_alpy_aval_none_title)
+    val title = when {
+        level != null -> stringResource(avalancheWord(level))
+        avalanche == Avalanche.Broken -> stringResource(R.string.ski_alpy_aval_broken)
+        else -> stringResource(R.string.ski_alpy_aval_none_title)
+    }
     val line = if (level != null) {
         stringResource(R.string.ski_alpy_aval_latest)
     } else {
@@ -105,11 +112,12 @@ fun AvalancheCard(avalanche: Avalanche, areaName: String, onOpen: () -> Unit, mo
     val description = level?.let { stringResource(R.string.ski_alpy_aval_description, areaName, it, title) }
         ?: "$title. $line"
     val shape = AlpyShapes.large
+    val glow = with(LocalDensity.current) { AlpyDimens.space16.toPx() }
     Row(
         modifier.fillMaxWidth().clip(shape)
             .background(
                 if (severe) {
-                    Brush.verticalGradient(listOf(SEVERE_TOP, SEVERE_FILL), endY = SEVERE_GLOW)
+                    Brush.verticalGradient(listOf(SEVERE_TOP, MaterialTheme.colorScheme.errorContainer), endY = glow)
                 } else {
                     Brush.verticalGradient(
                         listOf(
@@ -324,23 +332,26 @@ internal fun Chevron() {
     AlpyIcon(R.drawable.ski_alpy_ic_chevron_right, tint = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
+/** The official word for an avalanche [level] (1 to 5): "High avalanche danger", or [short] "High" under a heading. */
 @Suppress("MagicNumber") // the European scale, 1 to 5
-private val AVALANCHE_WORDS = mapOf(
-    1 to R.string.ski_alpy_aval_1,
-    2 to R.string.ski_alpy_aval_2,
-    3 to R.string.ski_alpy_aval_3,
-    4 to R.string.ski_alpy_aval_4,
-    5 to R.string.ski_alpy_aval_5,
-)
+@StringRes
+internal fun avalancheWord(level: Int, short: Boolean = false): Int = when (level.coerceIn(1, MAX_LEVEL)) {
+    1 -> if (short) R.string.ski_alpy_aval_word_1 else R.string.ski_alpy_aval_1
+    2 -> if (short) R.string.ski_alpy_aval_word_2 else R.string.ski_alpy_aval_2
+    3 -> if (short) R.string.ski_alpy_aval_word_3 else R.string.ski_alpy_aval_3
+    4 -> if (short) R.string.ski_alpy_aval_word_4 else R.string.ski_alpy_aval_4
+    else -> if (short) R.string.ski_alpy_aval_word_5 else R.string.ski_alpy_aval_5
+}
+
 private const val SEVERE_FROM = 4
 private const val MAX_LEVEL = 5
 
-/** The severe card (levels 4 and 5, kv-aval--severe): red-100 at the top edge to red-50 by 16 dp. */
-private val SEVERE_TOP = Color(RED_100)
-private val SEVERE_FILL = Color(RED_50)
-private const val RED_100 = 0xFFFFDAD6
-private const val RED_50 = 0xFFFDECEC
-private const val SEVERE_GLOW = 48f // px: about 16 dp, the body's padding
+/**
+ * The severe card's glow (levels 4 and 5, kv-aval--severe `--kv-sev-top`): primitive red-100 at the top edge, to the
+ * error container (red-50) by 16 dp. No colour role carries red-100 in Light (the generated theme has roles only).
+ */
+private val SEVERE_TOP = Color(KV_SEV_TOP)
+private const val KV_SEV_TOP = 0xFFFFDAD6
 private val RIBBON_MAX = 200.dp
 private val RIBBON_H = 6.dp
 private val ART = 48.dp

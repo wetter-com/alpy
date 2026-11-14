@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions") // the Map tab's parts, one file
+
 package com.wetter.ski.feature.alpy.map
 
 import androidx.compose.foundation.background
@@ -41,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
@@ -214,6 +217,7 @@ private fun MapSheetContent(
                 stringResource(context),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.forecastAge(forecastAge(shown)),
             )
             ForecastFreshness(shown)
             Text(shown.resort.name, style = MaterialTheme.typography.titleLarge, color = AlpyTheme.colors.title)
@@ -364,23 +368,24 @@ fun ScoreExplainer(onClose: () -> Unit) {
 
 /**
  * The forecast's Freshness: only when it is not fresh (D256): broken without a forecast. Healthy, the source and age
- * ("Forecast · 17:00") are for screen readers only.
+ * are for screen readers only: [forecastAge] on a neighbour's [Modifier.forecastAge].
  */
 @Composable
 fun ForecastFreshness(day: AreaDay, modifier: Modifier = Modifier) {
-    val at = day.fetchedAt?.format(TIME)
-    when {
-        day.score == null -> FreshnessLine(
-            stringResource(R.string.ski_alpy_forecast_broken),
-            modifier,
-            Freshness.BROKEN
-        )
-        at != null -> {
-            val healthy = stringResource(R.string.ski_alpy_forecast_at, at)
-            Box(modifier.size(0.dp).semantics { contentDescription = healthy })
-        }
+    if (day.score == null) {
+        FreshnessLine(stringResource(R.string.ski_alpy_forecast_broken), modifier, Freshness.BROKEN)
     }
 }
+
+/** The healthy forecast's source and age ("Forecast · 17:00"), null when it is not fresh or has no time. */
+@Composable
+fun forecastAge(day: AreaDay?): String? {
+    val at = day?.takeIf { it.score != null }?.fetchedAt?.format(TIME) ?: return null
+    return stringResource(R.string.ski_alpy_forecast_at, at)
+}
+
+/** Reads the healthy forecast's [age] after this element's own words (TalkBack), nothing on screen. */
+fun Modifier.forecastAge(age: String?): Modifier = if (age == null) this else semantics { stateDescription = age }
 
 @Composable
 private fun SheetHandle() {

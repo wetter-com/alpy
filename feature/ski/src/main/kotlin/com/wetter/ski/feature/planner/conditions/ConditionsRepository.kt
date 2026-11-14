@@ -52,15 +52,20 @@ class ConditionsRepository(private val api: MatlocqApi) {
     }
 
     suspend fun safety(resort: Resort, now: OffsetDateTime = OffsetDateTime.now()): Safety = coroutineScope {
-        val avalanche = async {
-            resort.skiAreaId?.let { id ->
-                runCatching { api.getSkiArea(id).avalancheInformation.warningLevel }.getOrNull()
-            }
-        }
+        val avalanche = async { avalanche(resort).getOrNull() }
         val warnings = async {
             runCatching { api.getWarningsNearby(resort.latitude, resort.longitude) }.getOrNull()?.active(now).orEmpty()
         }
-        Safety(avalanche.await()?.takeIf { it in AVALANCHE_LEVELS }, warnings.await())
+        Safety(avalanche.await(), warnings.await())
+    }
+
+    /**
+     * The ski area's official avalanche level (1 to 5): null when the area has no bulletin (no ski area, no level),
+     * a failure when the bulletin could not be loaded.
+     */
+    suspend fun avalanche(resort: Resort): Result<Int?> {
+        val id = resort.skiAreaId ?: return Result.success(null)
+        return runCatching { api.getSkiArea(id).avalancheInformation.warningLevel?.takeIf { it in AVALANCHE_LEVELS } }
     }
 
     suspend fun conditions(resort: Resort, today: LocalDate = LocalDate.now()): ResortConditions = coroutineScope {

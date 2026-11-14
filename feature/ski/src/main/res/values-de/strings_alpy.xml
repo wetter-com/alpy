@@ -215,6 +215,7 @@
     <string name="ski_alpy_aval_latest">Aktueller offizieller Lagebericht</string>
     <string name="ski_alpy_aval_none_title">Kein Lagebericht für dieses Gebiet</string>
     <string name="ski_alpy_aval_none_text">Frag im Skigebiet, bevor du abseits der Piste fährst</string>
+    <string name="ski_alpy_aval_broken">Lawinenlagebericht lädt nicht</string>
     <string name="ski_alpy_aval_description">Lawinengefahr in %1$s: Stufe %2$d von 5, %3$s. Offizieller Lawinenlagebericht. Öffnet das Wetter.</string>
     <string name="ski_alpy_stat_snow">Schnee</string>
     <string name="ski_alpy_from_hour">ab %1$s</string>

@@ -35,6 +35,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,7 +52,9 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.wetter.ski.core.host.LocateResult
@@ -514,10 +519,14 @@ private fun boldTimes(text: String) = buildAnnotatedString {
     }
 }
 
-/** Whether the app may post notifications (the brief's push). */
+/** Whether the app may post notifications (the brief's push); checked again on every resume (back from Settings). */
 @Composable
-fun notificationsAllowed(): Boolean =
-    NotificationManagerCompat.from(LocalContext.current).areNotificationsEnabled()
+fun notificationsAllowed(): Boolean {
+    val manager = NotificationManagerCompat.from(LocalContext.current)
+    var allowed by remember(manager) { mutableStateOf(manager.areNotificationsEnabled()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { allowed = manager.areNotificationsEnabled() }
+    return allowed
+}
 
 /** Flat status disc (variant A, D228): on = success + check; alert = amber + exclamation. */
 @Composable

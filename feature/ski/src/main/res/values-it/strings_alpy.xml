@@ -217,6 +217,7 @@
     <string name="ski_alpy_aval_latest">Ultimo bollettino ufficiale</string>
     <string name="ski_alpy_aval_none_title">Nessun bollettino per questa zona</string>
     <string name="ski_alpy_aval_none_text">Chiedi alla stazione prima di andare fuori pista</string>
+    <string name="ski_alpy_aval_broken">Il bollettino valanghe non si carica</string>
     <string name="ski_alpy_aval_description">Pericolo valanghe a %1$s: grado %2$d su 5, %3$s. Bollettino ufficiale. Apre il meteo.</string>
     <string name="ski_alpy_stat_snow">Neve</string>
     <string name="ski_alpy_from_hour">dalle %1$s</string>

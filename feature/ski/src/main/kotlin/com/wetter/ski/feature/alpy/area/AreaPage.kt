@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,6 +28,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -59,6 +62,7 @@ import com.wetter.ski.feature.alpy.data.liftsFrom
 import com.wetter.ski.feature.alpy.data.liftsTo
 import com.wetter.ski.feature.alpy.map.ForecastFreshness
 import com.wetter.ski.feature.alpy.map.ScoreExplainer
+import com.wetter.ski.feature.alpy.map.forecastAge
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
 import com.wetter.ski.feature.alpy.theme.AlpyStatusBar
@@ -155,9 +159,16 @@ fun AreaPageContent(
     val bottom = NAV_HEIGHT + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val briefOn = state.briefStay != null && state.briefAreaId == resort.id
     val notifications = notificationsAllowed()
-    AlpyStatusBar(darkIcons = false)
+    val scroll = rememberScrollState()
+    // light icons on the photo, dark once the photo has scrolled away from under the status bar
+    val density = LocalDensity.current
+    val statusBar = WindowInsets.statusBars.getTop(density)
+    val onPhoto by remember(density, statusBar) {
+        derivedStateOf { scroll.value < with(density) { PHOTO.roundToPx() } - statusBar }
+    }
+    AlpyStatusBar(darkIcons = !onPhoto)
     SnowPage(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = bottom)) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = bottom)) {
             PhotoHero(
                 state,
                 tomorrow,
@@ -318,7 +329,7 @@ private fun PhotoHero(state: AreaUiState, date: LocalDate, onBack: () -> Unit, o
                     ),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).forecastAge(forecastAge(day)),
                 )
                 day?.let { ForecastFreshness(it) }
             }

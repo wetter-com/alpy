@@ -217,6 +217,7 @@
     <string name="ski_alpy_aval_latest">Dernier bulletin officiel</string>
     <string name="ski_alpy_aval_none_title">Pas de bulletin pour ce domaine</string>
     <string name="ski_alpy_aval_none_text">Renseignez-vous auprès de la station avant le hors-piste</string>
+    <string name="ski_alpy_aval_broken">Le bulletin d\'avalanches ne se charge pas</string>
     <string name="ski_alpy_aval_description">Risque d\'avalanche à %1$s : niveau %2$d sur 5, %3$s. Bulletin officiel. Ouvre la météo.</string>
     <string name="ski_alpy_stat_snow">Neige</string>
     <string name="ski_alpy_from_hour">dès %1$s</string>

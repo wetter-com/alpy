@@ -29,7 +29,10 @@ data class AreaUiState(
     val favourite: Boolean = false,
     val briefStay: String? = null,
     val briefAreaId: String? = null,
-    /** The official avalanche bulletin: [Avalanche.None] when the area has no bulletin, null while loading. */
+    /**
+     * The official avalanche bulletin: [Avalanche.None] when the area has no bulletin, [Avalanche.Broken] when it did
+     * not load, null while loading.
+     */
     val avalanche: Avalanche? = null,
 )
 
@@ -65,13 +68,17 @@ class AreaViewModel(
         state.update { it.copy(loading = true) }
         viewModelScope.launch {
             val cams = async { livecams.nearby(resort.latitude, resort.longitude, distanceKm = LIVECAM_KM) }
+            val avalanche = async { conditions.avalanche(resort) }
             val today = LocalDate.now()
             val tomorrow = repository.day(resort, today.plusDays(1))
             val now = repository.day(resort, today)
             state.update { it.copy(tomorrow = tomorrow, today = now, loading = false) }
             state.update { it.copy(livecams = cams.await().take(MAX_CAMS)) }
-            val level = if (resort.skiAreaId == null) null else conditions.safety(resort).avalancheLevel
-            state.update { it.copy(avalanche = level?.let(Avalanche::Level) ?: Avalanche.None) }
+            val bulletin = avalanche.await().fold(
+                onSuccess = { level -> level?.let(Avalanche::Level) ?: Avalanche.None },
+                onFailure = { Avalanche.Broken },
+            )
+            state.update { it.copy(avalanche = bulletin) }
         }
     }
 
@@ -95,9 +102,12 @@ class AreaViewModel(
     }
 }
 
-/** The official avalanche danger of an area (European scale 1 to 5), or no bulletin for it. */
+/** The official avalanche danger of an area (European scale 1 to 5), no bulletin for it, or a bulletin not loading. */
 sealed interface Avalanche {
     data class Level(val level: Int) : Avalanche
 
     data object None : Avalanche
+
+    /** The bulletin could not be loaded (offline, server error): never shown as "no bulletin". */
+    data object Broken : Avalanche
 }

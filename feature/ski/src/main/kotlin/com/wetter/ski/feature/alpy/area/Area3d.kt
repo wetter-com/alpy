@@ -38,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -63,6 +64,7 @@ import com.wetter.ski.feature.alpy.map.ForecastFreshness
 import com.wetter.ski.feature.alpy.map.LayerPill
 import com.wetter.ski.feature.alpy.map.MapDay
 import com.wetter.ski.feature.alpy.map.MapLayer
+import com.wetter.ski.feature.alpy.map.forecastAge
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
@@ -191,6 +193,7 @@ fun Area3dScreen(areaId: String, sunMode: Boolean, feature: String?, actions: Ar
                             position.altitude > 0 && clouds <= SUNNY_EIGHTHS
                         }
                         Row(
+                            Modifier.semantics(mergeDescendants = true) {}.forecastAge(forecastAge(areaDay)),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
                         ) {

@@ -72,8 +72,7 @@ fun SnowPage(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> 
     val nearBrush = remember(near) { ShaderBrush(ImageShader(near, TileMode.Repeated, TileMode.Repeated)) }
     Box(
         modifier.background(SnowPageTone).drawBehind {
-            drawRect(farBrush)
-            // near snow: none above 300 dp, full from 380 to 900 dp, 70 % at 1800 dp
+            // near snow: none above 300 dp, full from 380 to 900 dp, 70 % at 1800 dp; the page tone masks it
             val y = { v: Dp -> v.toPx() / size.height }
             drawRect(nearBrush)
             drawRect(
@@ -84,6 +83,8 @@ fun SnowPage(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> 
                     y(NEAR_UNTIL) to SnowPageTone.copy(alpha = NEAR_END_FADE),
                 ),
             )
+            // the far snow everywhere, over the mask so the top of the page keeps it
+            drawRect(farBrush)
         },
         content = content,
     )
