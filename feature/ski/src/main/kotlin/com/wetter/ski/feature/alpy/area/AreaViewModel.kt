@@ -6,6 +6,7 @@ import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.feature.alpy.data.AlpyAreaRepository
 import com.wetter.ski.feature.alpy.data.AreaDay
 import com.wetter.ski.feature.planner.PlannerEvents
+import com.wetter.ski.feature.planner.conditions.ConditionsRepository
 import com.wetter.ski.feature.planner.data.LivecamRepository
 import com.wetter.ski.feature.planner.data.MapLivecamItem
 import com.wetter.ski.feature.planner.data.PlannerStore
@@ -28,6 +29,8 @@ data class AreaUiState(
     val favourite: Boolean = false,
     val briefStay: String? = null,
     val briefAreaId: String? = null,
+    /** The official avalanche bulletin: [Avalanche.None] when the area has no bulletin, null while loading. */
+    val avalanche: Avalanche? = null,
 )
 
 class AreaViewModel(
@@ -36,6 +39,7 @@ class AreaViewModel(
     private val livecams: LivecamRepository,
     private val store: PlannerStore,
     private val analytics: SkiAnalytics,
+    private val conditions: ConditionsRepository,
 ) : ViewModel() {
     private val state = MutableStateFlow(AreaUiState(resort = repository.area(areaId)))
     val ui: StateFlow<AreaUiState> = state.asStateFlow()
@@ -66,6 +70,8 @@ class AreaViewModel(
             val now = repository.day(resort, today)
             state.update { it.copy(tomorrow = tomorrow, today = now, loading = false) }
             state.update { it.copy(livecams = cams.await().take(MAX_CAMS)) }
+            val level = if (resort.skiAreaId == null) null else conditions.safety(resort).avalancheLevel
+            state.update { it.copy(avalanche = level?.let(Avalanche::Level) ?: Avalanche.None) }
         }
     }
 
@@ -73,8 +79,6 @@ class AreaViewModel(
         analytics.trackEvent(PlannerEvents.favouriteChanged(areaId, favourite = !state.value.favourite))
         store.toggleFavourite(areaId)
     }
-
-    fun shared() = analytics.trackEvent(PlannerEvents.areaShared(areaId))
 
     /** The brief is on for [stay], started from this area (row 3). */
     fun turnOnBrief(stay: String) {
@@ -89,4 +93,11 @@ class AreaViewModel(
         const val LIVECAM_KM = 15
         const val MAX_CAMS = 6
     }
+}
+
+/** The official avalanche danger of an area (European scale 1 to 5), or no bulletin for it. */
+sealed interface Avalanche {
+    data class Level(val level: Int) : Avalanche
+
+    data object None : Avalanche
 }

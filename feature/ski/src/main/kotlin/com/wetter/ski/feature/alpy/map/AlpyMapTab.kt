@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -21,22 +22,29 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.alpy.components.AlpyButton
-import com.wetter.ski.feature.alpy.components.AlpyButtonStyle
 import com.wetter.ski.feature.alpy.components.AlpyIcon
 import com.wetter.ski.feature.alpy.components.DayScorePill
 import com.wetter.ski.feature.alpy.components.DayScoreSquare
@@ -53,6 +61,7 @@ import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
 import com.wetter.ski.feature.alpy.theme.AlpyStatusBar
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import java.time.format.DateTimeFormatter
 
@@ -64,7 +73,6 @@ import java.time.format.DateTimeFormatter
 fun AlpyMapTab(
     onOpenArea: (String) -> Unit,
     onSunMap: (String) -> Unit,
-    onAddFavourites: (() -> Unit)? = null,
     viewModel: AlpyMapViewModel = koinViewModel(),
 ) {
     AlpyStatusBar()
@@ -76,7 +84,7 @@ fun AlpyMapTab(
         onOpenArea = onOpenArea,
         onSunMap = onSunMap,
         onDismissCoach = viewModel::dismissCoach,
-        onAddFavourites = onAddFavourites,
+        onFavourite = viewModel::toggleFavourite,
     )
 }
 
@@ -90,13 +98,33 @@ fun AlpyMapContent(
     onOpenArea: (String) -> Unit,
     onSunMap: (String) -> Unit,
     onDismissCoach: () -> Unit,
-    onAddFavourites: (() -> Unit)?,
+    onFavourite: (String) -> Unit,
 ) {
-    val sheet = rememberBottomSheetScaffoldState()
+    val snackbar = remember { SnackbarHostState() }
+    val sheet = rememberBottomSheetScaffoldState(snackbarHostState = snackbar)
     val shown = state.shown
+    val scope = rememberCoroutineScope()
+    val removed = stringResource(R.string.ski_alpy_favourite_removed)
+    val undo = stringResource(R.string.ski_alpy_undo)
+    fun toggle(day: AreaDay) {
+        val id = day.resort.id
+        val wasFavourite = id in state.favourites
+        onFavourite(id)
+        if (wasFavourite) {
+            scope.launch {
+                val result = snackbar.showSnackbar(
+                    removed.format(day.resort.name),
+                    undo,
+                    duration = SnackbarDuration.Short
+                )
+                if (result == SnackbarResult.ActionPerformed) onFavourite(id)
+            }
+        }
+    }
     BottomSheetScaffold(
         scaffoldState = sheet,
-        sheetPeekHeight = if (onAddFavourites != null) SHEET_PEEK + AlpyDimens.space8 else SHEET_PEEK,
+        snackbarHost = { SnackbarHost(it) },
+        sheetPeekHeight = SHEET_PEEK,
         sheetShape = RoundedCornerShape(topStart = AlpyDimens.space32 - 4.dp, topEnd = AlpyDimens.space32 - 4.dp),
         sheetContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         sheetShadowElevation = 6.dp,
@@ -109,7 +137,7 @@ fun AlpyMapContent(
                 verticalArrangement = Arrangement.spacedBy(AlpyDimens.space12),
             ) {
                 if (shown != null) {
-                    MapSheetContent(state, shown, onOpenArea, onAddFavourites)
+                    MapSheetContent(state, shown, onOpenArea) { toggle(shown) }
                 }
             }
         },
@@ -137,13 +165,14 @@ fun AlpyMapContent(
                     null
                 },
             )
+            // the map controls, fixed at the top (kit/map-controls.md, D368): day pill, score / sun switch
             Row(
                 Modifier.fillMaxWidth().statusBarsPadding().padding(
                     start = AlpyDimens.space16,
                     end = AlpyDimens.space16,
                     top = AlpyDimens.space8
                 ),
-                verticalAlignment = Alignment.Top,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 DayPill(state.day, onDay)
                 Spacer(Modifier.weight(1f))
@@ -155,13 +184,17 @@ fun AlpyMapContent(
     }
 }
 
+/**
+ * The sheet's low detent (kit/map-sheet.md): the context and the 28 dp heart, the name, the Day score pill, the hour
+ * strip and the full-width "Open <area>". The forecast's age shows only when it is not fresh.
+ */
 @Suppress("LongMethod")
 @Composable
 private fun MapSheetContent(
     state: MapUiState,
     shown: AreaDay,
     onOpenArea: (String) -> Unit,
-    onAddFavourites: (() -> Unit)?
+    onFavourite: () -> Unit,
 ) {
     val tomorrow = state.day == MapDay.TOMORROW
     val favourite = shown.resort.id in state.favourites
@@ -172,48 +205,54 @@ private fun MapSheetContent(
         favourite -> if (tomorrow) R.string.ski_alpy_your_area_tomorrow else R.string.ski_alpy_your_area_today
         else -> if (tomorrow) R.string.ski_alpy_area_tomorrow else R.string.ski_alpy_today
     }
-    Column(verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    Box(Modifier.fillMaxWidth()) {
+        Column(
+            Modifier.padding(end = AlpyDimens.space40),
+            verticalArrangement = Arrangement.spacedBy(AlpyDimens.space4)
+        ) {
             Text(
                 stringResource(context),
-                style = AlpyTheme.typography.labelSmallProminent,
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f),
             )
             ForecastFreshness(shown)
+            Text(shown.resort.name, style = MaterialTheme.typography.titleLarge, color = AlpyTheme.colors.title)
         }
-        Text(shown.resort.name, style = MaterialTheme.typography.titleLarge, color = AlpyTheme.colors.title)
-        DayScorePill(
-            shown.score,
-            stringResource(
-                if (tomorrow) R.string.ski_alpy_no_forecast_tomorrow else R.string.ski_alpy_no_forecast_today
-            ),
-        )
+        SheetHeart(shown.resort.name, favourite, onFavourite, Modifier.align(Alignment.TopEnd))
     }
+    DayScorePill(
+        shown.score,
+        stringResource(if (tomorrow) R.string.ski_alpy_no_forecast_tomorrow else R.string.ski_alpy_no_forecast_today),
+    )
     shown.score?.let { HourStrip(it, shown.resort.liftsFrom, shown.resort.liftsTo) }
-    Spacer(Modifier.height(AlpyDimens.space4))
-    if (onAddFavourites != null) {
-        Row(horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
-            AlpyButton(
-                stringResource(R.string.ski_alpy_add_favourites),
-                onAddFavourites,
-                style = AlpyButtonStyle.TEXT,
-                icon = R.drawable.ski_alpy_ic_favorite,
-            )
-            AlpyButton(
-                stringResource(R.string.ski_alpy_open_area, shown.resort.name),
-                { onOpenArea(shown.resort.id) },
-                modifier = Modifier.weight(1f),
-            )
-        }
+    AlpyButton(
+        stringResource(R.string.ski_alpy_open_area, shown.resort.name),
+        { onOpenArea(shown.resort.id) },
+        modifier = Modifier.fillMaxWidth().padding(top = AlpyDimens.space4),
+    )
+    ExpandedSheet(state, shown)
+}
+
+/** The sheet's favourite control (`kit-sheet-fav`): a 28 dp heart in a 48 dp target, no words. */
+@Composable
+private fun SheetHeart(name: String, favourite: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val label = if (favourite) {
+        stringResource(R.string.ski_alpy_favourite_is_in, name)
     } else {
-        AlpyButton(
-            stringResource(R.string.ski_alpy_open_area, shown.resort.name),
-            { onOpenArea(shown.resort.id) },
-            modifier = Modifier.fillMaxWidth(),
+        stringResource(R.string.ski_alpy_favourite_add_named, name)
+    }
+    Box(
+        modifier.offset(x = AlpyDimens.space12, y = -AlpyDimens.space12).size(AlpyDimens.sizeTouchTarget)
+            .clip(AlpyShapes.full).clickable(onClick = onClick, role = Role.Button)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        AlpyIcon(
+            if (favourite) R.drawable.ski_alpy_ic_favorite_filled else R.drawable.ski_alpy_ic_favorite,
+            tint = if (favourite) AlpyTheme.colors.favourite else MaterialTheme.colorScheme.onSurfaceVariant,
+            size = HEART,
         )
     }
-    ExpandedSheet(state, shown)
 }
 
 /** Expanded detent: facts, the explainer, your areas compared, where not to ski. */
@@ -323,7 +362,10 @@ fun ScoreExplainer(onClose: () -> Unit) {
     }
 }
 
-/** "Forecast · 17:00": Alpy's forecast and its time (never "Live"); broken without a forecast. */
+/**
+ * The forecast's Freshness: only when it is not fresh (D256): broken without a forecast. Healthy, the source and age
+ * ("Forecast · 17:00") are for screen readers only.
+ */
 @Composable
 fun ForecastFreshness(day: AreaDay, modifier: Modifier = Modifier) {
     val at = day.fetchedAt?.format(TIME)
@@ -333,7 +375,10 @@ fun ForecastFreshness(day: AreaDay, modifier: Modifier = Modifier) {
             modifier,
             Freshness.BROKEN
         )
-        at != null -> FreshnessLine(stringResource(R.string.ski_alpy_forecast_at, at), modifier)
+        at != null -> {
+            val healthy = stringResource(R.string.ski_alpy_forecast_at, at)
+            Box(modifier.size(0.dp).semantics { contentDescription = healthy })
+        }
     }
 }
 
@@ -388,5 +433,7 @@ private fun CoachMark(score: String, onClose: () -> Unit, modifier: Modifier = M
 
 private val TIME = DateTimeFormatter.ofPattern("HH:mm")
 
-/** The low detent: header, strip and the action (kit/map-sheet.md: about 326 dp + the lifts bracket). */
-private val SHEET_PEEK = 356.dp
+/** The low detent: head, pill, strip and the action, 16 dp under it (kit/map-sheet.md). */
+private val SHEET_PEEK = 304.dp
+
+private val HEART = 28.dp

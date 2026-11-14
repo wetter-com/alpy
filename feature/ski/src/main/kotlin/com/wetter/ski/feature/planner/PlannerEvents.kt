@@ -42,8 +42,6 @@ object PlannerEvents {
     /** The ski brief was turned on from a ski area (part-3). */
     fun briefActivated(resortId: String) = SkiEvent("brief_activate", mapOf("resort_id" to resortId))
 
-    fun areaShared(resortId: String) = SkiEvent("area_share", mapOf("resort_id" to resortId))
-
     /** Snow Rush opened: from the onboarding sheet or a link. */
     fun gameOpened(source: String) = SkiEvent("game_open", mapOf("source" to source))
 

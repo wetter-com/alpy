@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.wetter.ski.feature.R
+import com.wetter.ski.feature.alpy.components.MarkerTip
 import com.wetter.ski.feature.alpy.components.ScoreMarker
 import com.wetter.ski.feature.alpy.data.AreaDay
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
@@ -163,24 +165,25 @@ fun ScoreMap(
                         name = p.day.resort.name,
                         score = p.day.score,
                         favourite = p.day.resort.id in favourites,
-                        top = p.kind == MarkerKind.TOP,
-                        selected = p.day.resort.id == selectedId,
+                        // the dark card: the area the sheet shows (tapped, else the top pick)
+                        dark = p.day.resort.id == (selectedId ?: topPickId),
                         onClick = onMarker?.let { { it(p.day.resort.id) } },
                         modifier = Modifier.wrapContentSize(unbounded = true).anchoredAbove(x, y),
                     )
                 }
             }
             placed.firstOrNull { it.kind == MarkerKind.TOP }?.let { top ->
-                belowTopPick?.invoke(Modifier.offset(y = top.y.dp + AlpyDimens.space8))
+                belowTopPick?.invoke(Modifier.offset(y = top.y.dp + LABEL_H.dp + AlpyDimens.space8))
             }
         }
     }
 }
 
-/** Places a composable with its bottom centre on (x, y): the marker's pointer tip on the area. */
+/** Places a marker with its pointer tip ([MarkerTip], else its bottom centre) on (x, y). */
 private fun Modifier.anchoredAbove(x: Dp, y: Dp) = layout { measurable, constraints ->
     val p = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
-    layout(0, 0) { p.place(x.roundToPx() - p.width / 2, y.roundToPx() - p.height) }
+    val tip = p[MarkerTip].takeIf { it != AlignmentLine.Unspecified } ?: p.height
+    layout(0, 0) { p.place(x.roundToPx() - p.width / 2, y.roundToPx() - tip) }
 }
 
 private fun place(
@@ -203,8 +206,11 @@ private fun place(
     return order.map { day ->
         val p = toView(TyrolBasemap.x(day.resort.longitude), TyrolBasemap.y(day.resort.latitude))
         val top = day.resort.id == topPickId
-        val (w, h) = if (top) TOP_W to TOP_H else MARKER_W to MARKER_H
-        val box = Rect(p.x - w / 2 - GAP, p.y - h - GAP, p.x + w / 2 + GAP, p.y + GAP)
+        val dark = day.resort.id == (selectedId ?: topPickId)
+        // the marker above the point, its name (about 7 dp a letter) under it
+        val w = maxOf(if (dark) TOP_W else MARKER_W, day.resort.name.length * LETTER_W)
+        val h = if (dark) TOP_H else MARKER_H
+        val box = Rect(p.x - w / 2 - GAP, p.y - h - GAP, p.x + w / 2 + GAP, p.y + LABEL_H + GAP)
         val free = boxes.none { it.overlaps(box) }
         if (free) boxes += box
         Placed(day, p.x, p.y, if (!free) MarkerKind.DOT else if (top) MarkerKind.TOP else MarkerKind.MARKER)
@@ -225,7 +231,9 @@ private val DOT = 12.dp
 private const val MARKER_W = 60f
 private const val MARKER_H = 50f
 private const val TOP_W = 80f
-private const val TOP_H = 84f
+private const val TOP_H = 70f
+private const val LETTER_W = 7.5f
+private const val LABEL_H = 22f
 private const val GAP = 4f
 private const val MAX_ZOOM = 2.2f
 

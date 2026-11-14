@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
@@ -85,13 +84,16 @@ fun DayPill(day: MapDay, onDay: (MapDay) -> Unit, modifier: Modifier = Modifier)
 
 enum class MapLayer { SCORES, SUN }
 
-/** Layer pill at the right edge: Day scores | Sun and shade, icon only, the selected one filled `secondary`. */
+/**
+ * The score / sun switch (kit/map-controls.md, D280 sizes): horizontal, two 40 x 32 dp buttons 8 dp apart in a 96 x 40
+ * pill, 48 dp targets; the selected one filled `secondary`.
+ */
 @Composable
 fun LayerPill(layer: MapLayer, onLayer: (MapLayer) -> Unit, modifier: Modifier = Modifier) {
-    Column(
-        modifier.alpyShadow(AlpyTheme.elevation.level2, 24.dp).clip(AlpyShapes.full)
+    Row(
+        modifier.alpyShadow(AlpyTheme.elevation.level2, AlpyDimens.space24).clip(AlpyShapes.full)
             .background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(AlpyDimens.space4).selectableGroup(),
-        verticalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
     ) {
         LayerItem(
             R.drawable.ski_alpy_ic_day_score,
@@ -109,7 +111,7 @@ fun LayerPill(layer: MapLayer, onLayer: (MapLayer) -> Unit, modifier: Modifier =
 @Composable
 private fun LayerItem(@DrawableRes icon: Int, label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.size(AlpyDimens.sizeContainerS).clip(AlpyShapes.full)
+        Modifier.size(width = AlpyDimens.sizeContainerS, height = AlpyDimens.sizeContainerXs).clip(AlpyShapes.full)
             .background(
                 if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerLowest
             )

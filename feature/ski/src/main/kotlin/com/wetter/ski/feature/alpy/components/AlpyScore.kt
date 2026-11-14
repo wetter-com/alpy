@@ -4,15 +4,12 @@ package com.wetter.ski.feature.alpy.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,14 +18,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.HorizontalAlignmentLine
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -146,7 +147,7 @@ fun DayScoreSquare(score: Double?, modifier: Modifier = Modifier, size: Dp = Alp
     }
 }
 
-/** Mini hourly bars (markers, list rows): 12 bars 07 to 18, 3 wide, 1 apart, heights 12 / 8 / 4. */
+/** Mini hourly bars (markers): 12 bars 07 to 18, 3 wide, 1 apart, heights 12 / 8 / 4; no-lift hours red and low. */
 @Composable
 fun HourBarsMini(hours: List<HourScore>, modifier: Modifier = Modifier, dark: Boolean = false) {
     val colors = if (dark) {
@@ -160,66 +161,37 @@ fun HourBarsMini(hours: List<HourScore>, modifier: Modifier = Modifier, dark: Bo
         verticalAlignment = Alignment.Bottom
     ) {
         hours.forEach { h ->
-            val (height, color) = when (h.band) {
-                ScoreBand.GREAT -> MINI_GREAT to colors[0]
-                ScoreBand.GOOD -> MINI_GOOD to colors[1]
-                ScoreBand.POOR -> MINI_POOR to colors[2]
+            val (height, color) = when {
+                !h.lifts || h.band == ScoreBand.POOR -> MINI_POOR to colors[2]
+                h.band == ScoreBand.GREAT -> MINI_GREAT to colors[0]
+                else -> MINI_GOOD to colors[1]
             }
             Box(Modifier.width(MINI_WIDTH).height(height).clip(AlpyShapes.full).background(color))
         }
     }
 }
 
-/** The best hours chip: day score icon + "Best skiing 08 to 13", tertiary container. */
+/** The best window as the strip's caption: a 16 dp clock and "Best conditions 08 to 13" (Title/Small, title ink). */
 @Composable
-fun BestSkiingChip(from: Int, to: Int, modifier: Modifier = Modifier) {
+fun BestConditions(from: Int, to: Int, modifier: Modifier = Modifier) {
     Row(
-        modifier.height(AlpyDimens.space24).clip(AlpyShapes.small)
-            .background(MaterialTheme.colorScheme.tertiaryContainer).padding(horizontal = AlpyDimens.space8),
+        modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
     ) {
-        AlpyIcon(R.drawable.ski_alpy_ic_day_score, tint = MaterialTheme.colorScheme.onTertiaryContainer, size = 16.dp)
+        AlpyIcon(R.drawable.ski_alpy_ic_schedule, tint = AlpyTheme.colors.title, size = 16.dp)
         Text(
             stringResource(R.string.ski_alpy_best_skiing, hourLabel(from), hourLabel(to)),
-            style = AlpyTheme.typography.labelSmallProminent,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
-            maxLines = 1,
+            style = MaterialTheme.typography.titleSmall,
+            color = AlpyTheme.colors.title,
         )
     }
 }
 
-/** Legend: a mini bar of each height and its word (Great · Good · Poor). */
-@Composable
-fun HourLegend(modifier: Modifier = Modifier) {
-    Row(
-        modifier,
-        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        listOf(
-            ScoreBand.GREAT to MINI_GREAT,
-            ScoreBand.GOOD to MINI_GOOD,
-            ScoreBand.POOR to MINI_POOR
-        ).forEach { (band, h) ->
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space6)) {
-                Box(
-                    Modifier.padding(bottom = AlpyDimens.space2).width(AlpyDimens.space4).height(h)
-                        .clip(AlpyShapes.full).background(band.color()),
-                )
-                Text(
-                    band.word(),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
-}
-
 /**
- * The large hour strip (sheets and pages): best chip and legend, one segment per hour 07 to 18 with the best window
- * band behind, the axis every second hour and the lift hours bracket.
+ * The hour strip (kit hour strip, r6 kv-answer): the best conditions caption, 12 bars 07 to 18 with round top caps and
+ * a 3 dp tertiary line over the best hours, the axis every second hour. Lean (D256): no colour key, no lift bracket;
+ * the hours and the lift hours are in the accessible name. Hours without lifts are red at the poor height.
  */
 @Suppress("LongMethod")
 @Composable
@@ -228,66 +200,51 @@ fun HourStrip(
     liftsFrom: LocalTime,
     liftsTo: LocalTime,
     modifier: Modifier = Modifier,
-    background: Color = MaterialTheme.colorScheme.surfaceContainerLowest,
 ) {
     val hours = DayScoreCalculator.STRIP_HOURS.map { h -> score.hours.firstOrNull { it.hour == h } }
     val first = DayScoreCalculator.STRIP_HOURS.first
     val count = hours.size
     val description = stringResource(R.string.ski_alpy_lifts_from_to, liftsFrom.toString(), liftsTo.toString())
     Column(
-        modifier.semantics { contentDescription = description },
+        modifier.semantics(mergeDescendants = true) { contentDescription = description },
         verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
     ) {
-        Row(Modifier.fillMaxWidth().height(AlpyDimens.space24), verticalAlignment = Alignment.CenterVertically) {
-            if (score.bestFrom != null && score.bestTo != null) BestSkiingChip(score.bestFrom, score.bestTo)
-            Spacer(Modifier.weight(1f))
-            HourLegend()
-        }
-        BoxWithConstraints(Modifier.fillMaxWidth().height(LARGE_GREAT + AlpyDimens.space8)) {
-            val inner = maxWidth - AlpyDimens.space8
-            val step = (inner + AlpyDimens.space4) / count
+        if (score.bestFrom != null && score.bestTo != null) BestConditions(score.bestFrom, score.bestTo)
+        BoxWithConstraints(Modifier.fillMaxWidth().height(LARGE_GREAT + BEST_MARK + AlpyDimens.space4)) {
+            val step = (maxWidth + BAR_GAP) / count
             if (score.bestFrom != null && score.bestTo != null) {
                 val from = (score.bestFrom - first).coerceAtLeast(0)
                 val span = (score.bestTo - score.bestFrom).coerceAtLeast(1)
                 Box(
-                    Modifier.offset(x = step * from).width(step * span + AlpyDimens.space4).fillMaxHeight()
-                        .padding(
-                            bottom = 0.dp
-                        ).clip(AlpyShapes.small).background(MaterialTheme.colorScheme.tertiaryContainer),
+                    Modifier.offset(x = step * from).width(step * span - BAR_GAP).height(BEST_MARK)
+                        .clip(AlpyShapes.full).background(MaterialTheme.colorScheme.tertiary),
                 )
             }
             Row(
-                Modifier.fillMaxSize().padding(
-                    start = AlpyDimens.space4,
-                    end = AlpyDimens.space4,
-                    top = AlpyDimens.space4
-                ),
-                horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
+                Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(BAR_GAP),
                 verticalAlignment = Alignment.Bottom,
             ) {
                 hours.forEach { h ->
-                    val (height, color) = when (h?.band) {
-                        ScoreBand.GREAT -> LARGE_GREAT to ScoreBand.GREAT.color()
-                        ScoreBand.GOOD -> LARGE_GOOD to ScoreBand.GOOD.color()
-                        ScoreBand.POOR -> LARGE_POOR to ScoreBand.POOR.color()
-                        null -> 0.dp to Color.Transparent
+                    val (height, color) = when {
+                        h == null -> 0.dp to Color.Transparent
+                        !h.lifts || h.band == ScoreBand.POOR -> LARGE_POOR to ScoreBand.POOR.color()
+                        h.band == ScoreBand.GREAT -> LARGE_GREAT to ScoreBand.GREAT.color()
+                        else -> LARGE_GOOD to ScoreBand.GOOD.color()
                     }
                     Box(
                         Modifier.weight(1f).height(height)
-                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp, 4.dp, 2.dp, 2.dp))
+                            .clip(RoundedCornerShape(BAR_CAP, BAR_CAP, 2.dp, 2.dp))
                             .background(color),
                     )
                 }
             }
         }
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = AlpyDimens.space4),
-            horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4)
-        ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BAR_GAP)) {
             DayScoreCalculator.STRIP_HOURS.forEach { h ->
                 Text(
                     if ((h - first) % 2 == 0) hourLabel(h) else "",
-                    style = MaterialTheme.typography.labelSmall,
+                    style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
@@ -295,45 +252,13 @@ fun HourStrip(
                 )
             }
         }
-        LiftsBracket(liftsFrom, liftsTo, first, count, background)
-    }
-}
-
-/** A 2 dp outline dimension line from the first to the last lift, "Lifts 08:30 to 16:30" centred on it. */
-@Composable
-private fun LiftsBracket(from: LocalTime, to: LocalTime, firstHour: Int, hours: Int, background: Color) {
-    val start = ((from.hour + from.minute / MINUTES) - firstHour) / hours
-    val end = ((to.hour + to.minute / MINUTES) - firstHour) / hours
-    val outline = MaterialTheme.colorScheme.outline
-    BoxWithConstraints(Modifier.fillMaxWidth().height(AlpyDimens.space16).padding(horizontal = AlpyDimens.space4)) {
-        Canvas(Modifier.fillMaxSize()) {
-            val x0 = size.width * start.toFloat()
-            val x1 = size.width * end.toFloat()
-            val top = size.height / 2 - AlpyDimens.space4.toPx()
-            val bottom = top + AlpyDimens.space8.toPx()
-            val stroke = AlpyDimens.strokeIndicator.toPx()
-            val path = Path().apply {
-                moveTo(x0, top)
-                lineTo(x0, bottom)
-                lineTo(x1, bottom)
-                lineTo(x1, top)
-            }
-            drawPath(path, outline, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
-        }
-        Text(
-            stringResource(R.string.ski_alpy_lifts_from_to, from.toString(), to.toString()),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.align(Alignment.Center)
-                .offset(x = maxWidth * ((start + end) / 2 - HALF).toFloat())
-                .background(background).padding(horizontal = AlpyDimens.space6),
-        )
     }
 }
 
 /**
- * Score marker: white body with the day score and the mini bars, pointer down to the area; [top] is the dark top
- * pick with the name; no score shows `remove` (no number, no bar).
+ * Score marker (kit/score-marker.md, D300, D311, D380): white body with the day score (and the heart for your areas)
+ * and the mini bars, the pointer down to the area and the area's short name under the tip. [dark]: the area the sheet
+ * shows (tapped, or the top pick while nothing is tapped). Without a score a word ([noScore]) in the number's place.
  */
 @Suppress("CyclomaticComplexMethod", "LongMethod", "LongParameterList")
 @Composable
@@ -342,54 +267,37 @@ fun ScoreMarker(
     score: DayScore?,
     modifier: Modifier = Modifier,
     favourite: Boolean = false,
-    top: Boolean = false,
-    selected: Boolean = false,
+    dark: Boolean = false,
+    noScore: String = stringResource(R.string.ski_alpy_marker_no_score_word),
     onClick: (() -> Unit)? = null,
 ) {
-    val dark = top
     val body = if (dark) AlpyDarkScore.surface else MaterialTheme.colorScheme.surfaceContainerLowest
     val valueColor = if (dark) AlpyDarkScore.onSurface else AlpyTheme.colors.title
-    val corner = if (top) AlpyDimens.space16 else AlpyDimens.space12
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(corner)
+    val corner = if (dark) AlpyDimens.space16 else AlpyDimens.space12
+    val shape = RoundedCornerShape(corner)
     val description = score?.let { stringResource(R.string.ski_alpy_marker_description, name, it.label) }
         ?: stringResource(R.string.ski_alpy_marker_no_score, name)
     Column(
-        modifier.semantics { contentDescription = description }
-            .then(if (onClick != null) Modifier.clip(shape).clickable(onClick = onClick) else Modifier),
+        modifier.semantics(mergeDescendants = true) { contentDescription = description }
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
-            Modifier.alpyShadow(if (top || selected) AlpyTheme.elevation.level4 else AlpyTheme.elevation.level2, corner)
-                .then(
-                    if (selected) {
-                        Modifier.border(AlpyDimens.strokeControl, MaterialTheme.colorScheme.secondary, shape)
-                    } else {
-                        Modifier
-                    },
-                )
+            Modifier.alpyShadow(if (dark) AlpyTheme.elevation.level4 else AlpyTheme.elevation.level2, corner)
                 .clip(shape).background(body).widthIn(min = AlpyDimens.sizeContainerS)
                 .padding(
-                    start = if (top) AlpyDimens.space12 else AlpyDimens.space8,
-                    end = if (top) AlpyDimens.space12 else AlpyDimens.space8,
-                    top = if (top) AlpyDimens.space6 else AlpyDimens.space4,
-                    bottom = AlpyDimens.space8,
+                    horizontal = if (dark) AlpyDimens.space12 else AlpyDimens.space8,
+                    vertical = if (dark) AlpyDimens.space8 else AlpyDimens.space6,
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
         ) {
-            if (top) {
-                Text(
-                    name,
-                    style = AlpyTheme.typography.labelSmallProminent,
-                    color = AlpyDarkScore.onSurfaceVariant,
-                    maxLines = 1,
-                )
-            }
             if (score == null) {
-                AlpyIcon(
-                    R.drawable.ski_alpy_ic_remove,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    size = AlpyDimens.sizeIconSm
+                Text(
+                    noScore,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (dark) AlpyDarkScore.onSurface else MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
                 )
             } else {
                 Row(
@@ -398,13 +306,13 @@ fun ScoreMarker(
                 ) {
                     Text(
                         score.label,
-                        style = if (top) MaterialTheme.typography.titleLarge else AlpyTheme.typography.dataSmall,
+                        style = if (dark) MaterialTheme.typography.titleLarge else AlpyTheme.typography.dataSmall,
                         color = valueColor,
                     )
                     if (favourite) {
                         AlpyIcon(
                             R.drawable.ski_alpy_ic_favorite_filled,
-                            tint = AlpyTheme.colors.favourite,
+                            tint = if (dark) AlpyDarkScore.onSurface else AlpyTheme.colors.favourite,
                             size = 16.dp
                         )
                     }
@@ -412,7 +320,12 @@ fun ScoreMarker(
                 HourBarsMini(score.hours, dark = dark)
             }
         }
-        Canvas(Modifier.size(width = AlpyDimens.space12, height = AlpyDimens.space6)) {
+        Canvas(
+            Modifier.size(width = AlpyDimens.space12, height = AlpyDimens.space6).layout { measurable, constraints ->
+                val p = measurable.measure(constraints)
+                layout(p.width, p.height, mapOf(MarkerTip to p.height)) { p.place(0, 0) }
+            },
+        ) {
             val path = Path().apply {
                 moveTo(0f, 0f)
                 lineTo(size.width, 0f)
@@ -421,8 +334,26 @@ fun ScoreMarker(
             }
             drawPath(path, body)
         }
+        Text(
+            name,
+            style = if (dark) MaterialTheme.typography.titleSmall else AlpyTheme.typography.labelSmallProminent,
+            color = AlpyTheme.colors.title,
+            maxLines = 1,
+            modifier = Modifier.padding(top = AlpyDimens.space2).labelHalo(),
+        )
     }
 }
+
+/** Where the marker's pointer ends (its tip sits on the area; the name label hangs under it). */
+val MarkerTip = HorizontalAlignmentLine(::minOf)
+
+/** The land-colour halo behind a map label, so it reads over roads and rivers. */
+private fun Modifier.labelHalo(): Modifier = drawBehind {
+    drawRoundRect(LandHalo, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
+}
+
+private val LandHalo = Color(LAND_HALO)
+private const val LAND_HALO = 0xB3EEF2F6
 
 /** The Dark roles of the top pick marker (kit: its body is `data-theme="dark"`), from the generated tokens. */
 internal object AlpyDarkScore {
@@ -441,5 +372,6 @@ private val MINI_POOR = 4.dp
 private val LARGE_GREAT = 32.dp
 private val LARGE_GOOD = 20.dp
 private val LARGE_POOR = 8.dp
-private const val MINUTES = 60.0
-private const val HALF = 0.5
+private val BAR_GAP = 6.dp
+private val BAR_CAP = 10.dp
+private val BEST_MARK = 3.dp

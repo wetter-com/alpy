@@ -56,7 +56,7 @@ import com.wetter.ski.feature.alpy.components.AlpyButton
 import com.wetter.ski.feature.alpy.components.AlpyButtonStyle
 import com.wetter.ski.feature.alpy.components.AlpyIcon
 import com.wetter.ski.feature.alpy.components.AreaTab
-import com.wetter.ski.feature.alpy.components.BestSkiingChip
+import com.wetter.ski.feature.alpy.components.BestConditions
 import com.wetter.ski.feature.alpy.components.NAV_HEIGHT
 import com.wetter.ski.feature.alpy.components.alpyLocale
 import com.wetter.ski.feature.alpy.components.hourLabel
@@ -171,7 +171,7 @@ private fun ForecastHero(day: AreaDay, date: LocalDate) {
                 }
             }
         }
-        day.score?.let { s -> if (s.bestFrom != null && s.bestTo != null) BestSkiingChip(s.bestFrom, s.bestTo) }
+        day.score?.let { s -> if (s.bestFrom != null && s.bestTo != null) BestConditions(s.bestFrom, s.bestTo) }
         Row(horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
             // clear hours with the sun above the horizon (mid-hour), as on the 3D map's sun strip
             val sunny = hours.filter { h ->

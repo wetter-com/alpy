@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +43,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.ViewModel
@@ -435,89 +440,89 @@ private fun OptInStep(stay: String, onTurnOn: () -> Unit, onNotNow: () -> Unit) 
 }
 
 /**
- * The brief card after activation (brief-on.md): on (after 19:00 with the link, before 19:00 without), or
- * notifications denied with the way to turn them on.
+ * The brief card after activation (kit/visual-brief-card.md section 2, the white card): on (after 19:00 with "Open
+ * tomorrow's brief ›", before 19:00 without), or notifications denied with the way to turn them on. The peek over the
+ * card is the page's (not when denied: a caution state is calm).
  */
 @Suppress("LongMethod")
 @Composable
-fun BriefOnCard(stay: String, onOpenBrief: () -> Unit, modifier: Modifier = Modifier) {
+fun BriefOnCard(onOpenBrief: () -> Unit, notifications: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val notifications = NotificationManagerCompat.from(context).areNotificationsEnabled()
     val beforeBrief = LocalTime.now().isBefore(BRIEF_TIME)
-    SplashSurface(modifier) {
-        Row(verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
-                    StatusDisc(on = notifications, modifier = Modifier.padding(top = 2.dp))
-                    Text(
-                        stringResource(
-                            if (notifications) {
-                                R.string.ski_alpy_brief_on_title
-                            } else {
-                                R.string.ski_alpy_brief_denied_title
-                            }
-                        ),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = AlpyTheme.colors.title,
-                    )
-                }
+    WhiteCard(modifier, gap = if (notifications && !beforeBrief) AlpyDimens.space12 else AlpyDimens.space16) {
+        Column(verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12),
+            ) {
+                StatusDisc(on = notifications)
                 Text(
-                    when {
-                        !notifications -> stringResource(R.string.ski_alpy_brief_denied_text)
-                        beforeBrief -> stringResource(R.string.ski_alpy_brief_on_before, stay)
-                        else -> stringResource(R.string.ski_alpy_brief_on_text, stay)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AlpyTheme.colors.onSurfaceSecondary,
+                    stringResource(
+                        if (notifications) R.string.ski_alpy_brief_on_title else R.string.ski_alpy_brief_denied_title
+                    ),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = AlpyTheme.colors.title,
                 )
             }
-            Image(
-                painterResource(R.drawable.ski_alpy_spot_evening_brief),
-                null,
-                Modifier.width(AlpyDimens.space64).padding(start = AlpyDimens.space8)
+            Text(
+                if (!notifications) {
+                    AnnotatedString(stringResource(R.string.ski_alpy_brief_denied_text))
+                } else {
+                    boldTimes(
+                        stringResource(
+                            if (beforeBrief) R.string.ski_alpy_brief_on_before else R.string.ski_alpy_brief_on_text,
+                            BRIEF_EVENING,
+                            BRIEF_MORNING,
+                        ),
+                    )
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
-        if (!notifications) {
-            AlpyButton(
+        when {
+            !notifications -> AlpyButton(
                 stringResource(R.string.ski_alpy_brief_turn_on_notifications),
                 {
                     context.startActivity(
-                        Intent(
-                            Settings.ACTION_APP_NOTIFICATION_SETTINGS
-                        ).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     )
                 },
-                size = AlpyButtonSize.M,
                 modifier = Modifier.fillMaxWidth(),
             )
-            return@SplashSurface
-        }
-        ScheduleRow(R.drawable.ski_alpy_ic_dark_mode, "19:00", stringResource(R.string.ski_alpy_brief_schedule_evening))
-        ScheduleRow(R.drawable.ski_alpy_ic_sunrise, "06:30", stringResource(R.string.ski_alpy_brief_schedule_morning))
-        if (!beforeBrief) {
-            AlpyButton(
-                stringResource(R.string.ski_alpy_brief_open),
-                onOpenBrief,
-                style = AlpyButtonStyle.TEXT,
-                icon = null,
-                modifier = Modifier.offset(x = -AlpyDimens.space12)
-            )
+            !beforeBrief -> Row(
+                Modifier.heightIn(
+                    min = AlpyDimens.sizeTouchTarget
+                ).clickable(onClick = onOpenBrief, role = Role.Button),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
+            ) {
+                Text(
+                    stringResource(R.string.ski_alpy_brief_open),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                AlpyIcon(R.drawable.ski_alpy_ic_chevron_right, size = AlpyDimens.sizeIconSm)
+            }
         }
     }
 }
 
-@Composable
-private fun ScheduleRow(icon: Int, time: String, what: String) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
-    ) {
-        AlpyIcon(icon, tint = MaterialTheme.colorScheme.onSurfaceVariant, size = AlpyDimens.sizeIconSm)
-        Text(time, style = MaterialTheme.typography.titleSmall, color = AlpyTheme.colors.title)
-        Text(what, style = MaterialTheme.typography.bodyMedium, color = AlpyTheme.colors.onSurfaceSecondary)
+/** The brief's two times in bold ("**19:00** every evening, **06:30** and ..."). */
+private fun boldTimes(text: String) = buildAnnotatedString {
+    append(text)
+    listOf(BRIEF_EVENING, BRIEF_MORNING).forEach { time ->
+        val at = text.indexOf(time)
+        if (at >= 0) addStyle(SpanStyle(fontWeight = FontWeight.Bold), at, at + time.length)
     }
 }
+
+/** Whether the app may post notifications (the brief's push). */
+@Composable
+fun notificationsAllowed(): Boolean =
+    NotificationManagerCompat.from(LocalContext.current).areNotificationsEnabled()
 
 /** Flat status disc (variant A, D228): on = success + check; alert = amber + exclamation. */
 @Composable
@@ -535,8 +540,10 @@ private fun StatusDisc(on: Boolean, modifier: Modifier = Modifier) {
     }
 }
 
-/** When the brief for tomorrow is ready (19:00). */
+/** When the brief for tomorrow is ready (19:00), and the morning update (06:30). */
 val BRIEF_TIME: LocalTime = LocalTime.parse("19:00")
+private const val BRIEF_EVENING = "19:00"
+private const val BRIEF_MORNING = "06:30"
 
 private val TILE = 72.dp
 private val OPTIN_HERO = 168.dp

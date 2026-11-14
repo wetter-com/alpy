@@ -34,7 +34,7 @@ val skiFeatureModule: Module = module {
     single { AlpyAreaRepository(get(), get()) }
     single { PlaceRepository(get()) }
     viewModelOf(::AlpyMapViewModel)
-    viewModel { params -> AreaViewModel(params.get(), get(), get(), get(), get()) }
+    viewModel { params -> AreaViewModel(params.get(), get(), get(), get(), get(), get()) }
     viewModel { params -> StayViewModel(params.get(), get(), get()) }
     viewModelOf(::AlpyOnboardingViewModel)
 

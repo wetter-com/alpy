@@ -25,7 +25,7 @@ const ICONS = [
     "cloud", "cloud_off", "do_not_disturb_on", "drag_lift", "explore", "favorite", "favorite_filled", "fresh_snow",
     "gondola", "help", "home", "home_filled", "info", "live", "location_on",
     "magic_carpet", "map", "map_filled", "my_location", "piste", "play_arrow", "profile",
-    "profile_filled", "remove", "resorts", "resorts_filled", "schedule", "search", "shade", "share",
+    "profile_filled", "remove", "resorts", "resorts_filled", "schedule", "search", "shade",
     "snow_depth", "sort", "summit", "sun", "sunrise", "temperature", "update", "warning",
     "wind_gust", "cable_car", "pause", "dark_mode",
 ];
@@ -128,7 +128,7 @@ function rasteriseAt(svgFile, out, scale) {
         `--screenshot=${out}`, `file://${svgFile}`,
     ], { stdio: "ignore" });
 }
-const artNames = (n) => `ski_alpy_${snake(basename(n).replace(/-light$/, ""))}.png`;
+const artNames = (n) => `ski_alpy_${snake(basename(n).replace(/-light$/, "")).replace(/\./g, "_")}.png`;
 const only = process.argv.find((a) => a.startsWith("--art="));
 if (only) {
     const names = only.slice("--art=".length).split(",").filter(Boolean);

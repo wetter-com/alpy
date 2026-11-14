@@ -83,22 +83,15 @@ fun PlannerApp(
     val start: PlannerRoute = remember {
         if (settings.alpyOnboardingDone) PlannerRoute.Main else PlannerRoute.AlpyOnboarding
     }
-    var mapAfterOnboarding by rememberSaveable { mutableStateOf(MapEntry.RETURNING) }
     AlpyTheme(darkTheme = false) {
         NavHost(navController, startDestination = start) {
             composable<PlannerRoute.AlpyOnboarding> {
-                AlpyOnboarding(onFinished = { skipped ->
+                AlpyOnboarding(onFinished = {
                     navController.navigate(PlannerRoute.Main) { popUpTo(0) { inclusive = true } }
-                    mapAfterOnboarding = if (skipped) MapEntry.SKIPPED else MapEntry.FIRST
                 })
             }
             composable<PlannerRoute.Main> {
-                MainScreen(
-                    deepLink,
-                    onDeepLinkHandled,
-                    mapEntry = mapAfterOnboarding,
-                    onAddFavourites = { navController.navigate(PlannerRoute.AlpyOnboarding) },
-                )
+                MainScreen(deepLink, onDeepLinkHandled)
             }
         }
     }
@@ -107,12 +100,7 @@ fun PlannerApp(
 /** Main screen: the four tabs with the Alpy navigation bar, the ski areas with their in-area bar, the 3D map. */
 @Suppress("CyclomaticComplexMethod", "LongMethod")
 @Composable
-private fun MainScreen(
-    deepLink: String?,
-    onDeepLinkHandled: () -> Unit,
-    mapEntry: MapEntry,
-    onAddFavourites: () -> Unit,
-) {
+private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
     val nav = rememberNavController()
     val analytics: SkiAnalytics = koinInject()
     val repository: PlannerRepository = koinInject()
@@ -235,7 +223,6 @@ private fun MainScreen(
                     AlpyMapTab(
                         onOpenArea = { openArea(it, source = "map") },
                         onSunMap = { nav.navigate(TabRoute.Area3d(it, sun = true)) },
-                        onAddFavourites = if (mapEntry == MapEntry.SKIPPED) onAddFavourites else null,
                     )
                 }
             }
@@ -327,9 +314,6 @@ private fun screenName(destination: NavDestination): String? = when {
     destination.hasRoute<TabRoute.Planned>() -> "planned"
     else -> null
 }
-
-/** How the Map tab opens: after the onboarding (first visit, or areas skipped) or as usual. */
-enum class MapEntry { FIRST, SKIPPED, RETURNING }
 
 private const val TAB_FADE_MILLIS = 220
 private const val PUSH_MILLIS = 340

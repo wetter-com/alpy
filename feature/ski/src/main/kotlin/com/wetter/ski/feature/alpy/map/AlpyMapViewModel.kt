@@ -80,6 +80,12 @@ class AlpyMapViewModel(
 
     fun dismissCoach() = store.update { it.copy(alpyCoachSeen = true) }
 
+    /** The sheet's heart: adds or removes the area from the favourites. */
+    fun toggleFavourite(areaId: String) {
+        analytics.trackEvent(PlannerEvents.favouriteChanged(areaId, favourite = areaId !in state.value.favourites))
+        store.toggleFavourite(areaId)
+    }
+
     private fun load(day: MapDay) {
         state.update { it.copy(day = day, loading = true) }
         viewModelScope.launch {

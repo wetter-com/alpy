@@ -20,7 +20,8 @@ enum class ScoreBand {
 }
 
 /** One hour of the day strip (07 to 18): [hour] is its start. */
-data class HourScore(val hour: Int, val score: Double, val band: ScoreBand)
+/** One hour of the strip; [lifts] false before the first and after the last lift (drawn red at the poor height). */
+data class HourScore(val hour: Int, val score: Double, val band: ScoreBand, val lifts: Boolean = true)
 
 /**
  * Tomorrow's (or today's) ski day at an area: the day score over the lift hours, the hours 07 to 18 and the best
@@ -72,21 +73,19 @@ object DayScoreCalculator {
 
     fun score(forecast: MountainForecast, date: LocalDate, liftsFrom: LocalTime, liftsTo: LocalTime): DayScore? {
         val byHour = forecast.hours.filter { it.start.toLocalDate() == date }.associateBy { it.start.hour }
+        val from = liftsFrom.hour + liftsFrom.minute / MINUTES
+        val to = liftsTo.hour + liftsTo.minute / MINUTES
         val hours = STRIP_HOURS.mapNotNull { h ->
             byHour[h]?.let {
-                HourScore(
-                    h,
-                    hourScore(it),
-                    ScoreBand.of(hourScore(it))
-                )
+                val score = hourScore(it)
+                HourScore(h, score, ScoreBand.of(score), lifts = h + 1 > from && h < to)
             }
         }
         if (hours.size < STRIP_HOURS.count() / 2) return null
-        val from = liftsFrom.hour + liftsFrom.minute / MINUTES
-        val to = liftsTo.hour + liftsTo.minute / MINUTES
-        val liftHours = hours.filter { it.hour + 1 > from && it.hour < to }.ifEmpty { hours }
+        val liftHours = hours.filter { it.lifts }.ifEmpty { hours }
         val value = (liftHours.map { it.score }.average() * TENTHS).roundToInt() / TENTHS
-        val best = bestWindow(hours)
+        // the best window lies in the lift hours
+        val best = bestWindow(liftHours)
         return DayScore(date, value, hours, best?.first, best?.last?.plus(1))
     }
 

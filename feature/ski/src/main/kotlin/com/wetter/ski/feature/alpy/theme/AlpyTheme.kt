@@ -110,14 +110,17 @@ fun Modifier.alpyShadow(layers: List<AlpyShadow>, corner: Dp): Modifier = drawBe
     }
 }
 
-/** Dark status bar icons: the Alpy screens are light only for now (Dark is a draft), also in the system's dark mode. */
+/**
+ * The status bar icons: dark on the light Alpy screens ([darkIcons], also in the system's dark mode), light over a
+ * photo with its night scrim (the ski area page).
+ */
 @Composable
-fun AlpyStatusBar() {
+fun AlpyStatusBar(darkIcons: Boolean = true) {
     val view = LocalView.current
     if (view.isInEditMode) return
     SideEffect {
         val window = view.context.findActivity()?.window ?: return@SideEffect
-        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
+        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = darkIcons
     }
 }
 
