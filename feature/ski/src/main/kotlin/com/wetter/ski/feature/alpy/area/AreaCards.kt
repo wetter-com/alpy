@@ -200,17 +200,17 @@ fun WeatherCard(day: AreaDay?, date: LocalDate, onOpen: () -> Unit, modifier: Mo
                 val gusts = liftHours.mapNotNull { it.gustsKmh }.maxOrNull() ?: forecastDay.gustsKmh
                 FactCells(
                     listOf(
-                        Triple(
+                        Fact(
                             R.drawable.ski_alpy_ic_sun,
                             stringResource(R.string.ski_alpy_stat_sun),
                             stringResource(R.string.ski_alpy_value_hours, forecastDay.sunHours.toInt()),
                         ),
-                        Triple(
+                        Fact(
                             R.drawable.ski_alpy_ic_temperature,
                             stringResource(R.string.ski_alpy_stat_feels),
                             feels?.let { stringResource(R.string.ski_alpy_value_degrees, it) } ?: "–",
                         ),
-                        Triple(
+                        Fact(
                             R.drawable.ski_alpy_ic_wind_gust,
                             stringResource(R.string.ski_alpy_stat_gusts),
                             gusts?.let { stringResource(R.string.ski_alpy_value_kmh, it) } ?: "–",

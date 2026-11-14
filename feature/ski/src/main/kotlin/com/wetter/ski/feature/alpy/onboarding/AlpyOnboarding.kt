@@ -55,8 +55,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -84,14 +82,17 @@ import com.wetter.ski.feature.alpy.components.AlpyButtonSize
 import com.wetter.ski.feature.alpy.components.AlpyButtonStyle
 import com.wetter.ski.feature.alpy.components.AlpyIcon
 import com.wetter.ski.feature.alpy.components.ArtBadge
-import com.wetter.ski.feature.alpy.components.hourLabel
-import com.wetter.ski.feature.alpy.data.ScoreBand
 import com.wetter.ski.feature.alpy.map.AlpyMapViewModel
 import com.wetter.ski.feature.alpy.map.ScoreMap
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
+import com.wetter.ski.feature.alpy.theme.AlpyStatusBar
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import com.wetter.ski.feature.alpy.theme.alpyShadow
+import com.wetter.ski.feature.alpy.visual.Peek
+import com.wetter.ski.feature.alpy.visual.Peeking
+import com.wetter.ski.feature.alpy.visual.SnowPage
+import com.wetter.ski.feature.alpy.visual.SnowPageTone
 import com.wetter.ski.feature.game.GameMode
 import com.wetter.ski.feature.game.SnowRushOverlay
 import kotlinx.coroutines.launch
@@ -141,6 +142,7 @@ private fun GameStep(
     onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
 ) {
     var full by rememberSaveable { mutableStateOf(false) }
+    if (!full) AlpyStatusBar()
     val consent: ConsentProvider = koinInject()
     val allowed = consent.state.collectAsStateWithLifecycle().value.allows(ConsentPurpose.GAME_LEADERBOARD)
     val koin = getKoin()
@@ -204,6 +206,7 @@ private fun Stories(onPrivacyDone: (Boolean) -> Unit) {
         progress.animateTo(1f, tween(((1f - progress.value) * STORY_MILLIS).toInt(), easing = LinearEasing))
         if (story < STORIES - 1) story++ // the last story stays at 100 % and waits for Let's go
     }
+    AlpyStatusBar(darkIcons = false) // on the story veil
     // the privacy sheet cannot be dismissed: Back leaves the app as on any first screen
     BackHandler(enabled = story > 0 && !privacy) { story-- }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
@@ -245,6 +248,8 @@ private fun Stories(onPrivacyDone: (Boolean) -> Unit) {
             }
             if (!privacy) StorySheet(story) { privacy = true }
         }
+        // the veil reaches behind the status bar: drawn over the bar's padding as well
+        Box(Modifier.fillMaxWidth().background(StoryVeil).statusBarsPadding().height(VEIL_BELOW_STATUS))
         StoryBar(
             story,
             progress.value,
@@ -370,31 +375,19 @@ private fun StorySheet(story: Int, modifier: Modifier = Modifier, onGo: () -> Un
     }
 }
 
-/** Story 1: the score map for tomorrow (not interactive) and the 19:00 notification it sends. */
+/** Story 1: the score map for tomorrow (not interactive); no notification over it (D327 #6). */
 @Composable
 private fun StoryMapArt() {
     val map: AlpyMapViewModel = koinViewModel()
     val state by map.ui.collectAsStateWithLifecycle()
-    val top = state.topPick
     ScoreMap(
         areas = state.areas,
-        topPickId = top?.resort?.id,
+        topPickId = state.topPick?.resort?.id,
         selectedId = null,
         favourites = state.favourites,
         focusTop = 200.dp,
         focusBottom = 520.dp,
         modifier = Modifier.fillMaxSize(),
-    )
-    val score = top?.score ?: return
-    val (bestFrom, bestTo) = score.bestFrom?.let { f -> score.bestTo?.let { t -> f to t } } ?: return
-    val poorest = state.areas.filter { it.score?.band == ScoreBand.POOR }.minByOrNull { it.score?.value ?: 0.0 }
-    val from = hourLabel(bestFrom)
-    val to = hourLabel(bestTo)
-    NotificationPreview(
-        time = "19:00",
-        title = stringResource(R.string.ski_alpy_story_notification_title, top.resort.name, score.label),
-        text = poorest?.let { stringResource(R.string.ski_alpy_story_notification_skip, from, to, it.resort.name) }
-            ?: stringResource(R.string.ski_alpy_story_notification_text, from, to),
     )
 }
 
@@ -426,17 +419,13 @@ private fun StorySunShadeArt() {
     }
 }
 
-/** Story 3: the closed valley station, cropped around it, and the closure notification. */
+/** Story 3: the valley station at its closed gate (drawn for the frame, D358) and the closure notification. */
 @Composable
 private fun StoryLiftClosedArt() {
     Image(
-        painterResource(R.drawable.ski_alpy_story_lift_closed),
+        painterResource(R.drawable.ski_alpy_story_lift_gate),
         null,
-        Modifier.fillMaxSize().graphicsLayer {
-            scaleX = LIFT_CLOSED_SCALE
-            scaleY = LIFT_CLOSED_SCALE
-            transformOrigin = TransformOrigin(LIFT_CLOSED_ORIGIN_X, LIFT_CLOSED_ORIGIN_Y)
-        },
+        Modifier.fillMaxSize(),
         contentScale = ContentScale.Crop,
         alignment = Alignment.BottomCenter,
     )
@@ -566,28 +555,25 @@ private fun PrivacySheet(modifier: Modifier = Modifier, onDeny: () -> Unit, onAc
 private fun AreasStep(viewModel: AlpyOnboardingViewModel, onBack: () -> Unit, onDone: (Boolean) -> Unit) {
     val state by viewModel.areas.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    AlpyStatusBar()
     BackHandler(onBack = onBack)
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    SnowPage(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = ACTION_SPACE)) {
-            Box(Modifier.fillMaxWidth().height(AREAS_HERO)) {
+            // Home's band art at blue hour (D327 #7), bottom-anchored, fading into the page; the body starts under 168
+            Box(Modifier.fillMaxWidth().height(BAND_H)) {
                 Image(
-                    painterResource(R.drawable.ski_alpy_story_sunshade),
+                    painterResource(R.drawable.ski_alpy_band_home_bluehour),
                     null,
                     Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
-                    alignment = androidx.compose.ui.BiasAlignment(0f, HERO_BIAS),
+                    alignment = Alignment.BottomCenter,
                 )
                 Box(
-                    Modifier.fillMaxWidth().height(
-                        AlpyDimens.space64
-                    ).align(
-                        Alignment.BottomCenter
-                    ).background(
-                        Brush.verticalGradient(listOf(Color.Transparent, MaterialTheme.colorScheme.background))
-                    )
+                    Modifier.fillMaxWidth().height(BAND_FADE).align(Alignment.BottomCenter)
+                        .background(Brush.verticalGradient(0f to Color.Transparent, BAND_FADE_END to SnowPageTone)),
                 )
             }
-            Column(Modifier.padding(horizontal = AlpyDimens.space16)) {
+            Column(Modifier.padding(horizontal = AlpyDimens.space16).offset(y = BODY_TOP - BAND_H)) {
                 Text(
                     stringResource(R.string.ski_alpy_areas_title),
                     style = MaterialTheme.typography.headlineLarge,
@@ -600,23 +586,30 @@ private fun AreasStep(viewModel: AlpyOnboardingViewModel, onBack: () -> Unit, on
                     color = AlpyTheme.colors.onSurfaceSecondary,
                     modifier = Modifier.padding(start = AlpyDimens.space4, end = AlpyDimens.space4, top = 6.dp),
                 )
-                Spacer(Modifier.height(AlpyDimens.space24))
+                Spacer(Modifier.height(AlpyDimens.space20))
                 AreaSearchBar(state.query, viewModel::query)
-                Spacer(Modifier.height(AlpyDimens.space24))
                 Text(
                     stringResource(
                         if (state.results != null) R.string.ski_alpy_areas_results else R.string.ski_alpy_areas_popular
                     ),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = AlpyDimens.space4, bottom = AlpyDimens.space12),
+                    // the head keeps the room for the character beside it (kv-headroom)
+                    modifier = Modifier.padding(
+                        start = AlpyDimens.space4,
+                        top = POPULAR_TOP,
+                        bottom = AlpyDimens.space12
+                    ),
                 )
                 val rows = state.results ?: state.popular.map { r ->
                     val meta = stringResource(R.string.ski_alpy_areas_meta, r.region, r.countryName, r.pistesTotalKm)
                     AreaChoice(r.id, r.name, meta)
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
-                    rows.forEach { row -> AreaCard(row, row.id in state.picked) { viewModel.toggle(row.id) } }
+                // the player's character with binoculars over Popular, behind the first row's top edge (D337)
+                Peeking(Peek.CHOOSING, headroom = false) {
+                    Column(verticalArrangement = Arrangement.spacedBy(AlpyDimens.space8)) {
+                        rows.forEach { row -> AreaCard(row, row.id in state.picked) { viewModel.toggle(row.id) } }
+                    }
                 }
             }
         }
@@ -765,6 +758,19 @@ private fun AreaCard(row: AreaChoice, selected: Boolean, onToggle: () -> Unit) {
 
 private const val STORY_MILLIS = 3500
 private val FADE = 128.dp
+private val VEIL_BELOW_STATUS = 88.dp
+
+/** The story veil (kit-visual.css `.kit-story-veil`): the night blue fading out under the status and story bars. */
+@Suppress("MagicNumber") // the stops of kit-visual.css, at 0, 24, 46, 68 and 86 of 112 dp
+private val StoryVeil = Brush.verticalGradient(
+    0f to Color(NIGHT_A).copy(alpha = 0.62f),
+    0.21f to Color(NIGHT_A).copy(alpha = 0.6f),
+    0.41f to Color(NIGHT_A).copy(alpha = 0.38f),
+    0.61f to Color(NIGHT_A).copy(alpha = 0.14f),
+    0.77f to Color(NIGHT_A).copy(alpha = 0.04f),
+    1f to Color.Transparent,
+)
+private const val NIGHT_A = 0xFF1D4373
 private const val FADE_ALPHA = 0.7f
 private val SHEET_CORNER = 28.dp
 private const val GAME_INTRO_FRACTION = 0.5f
@@ -773,13 +779,13 @@ private val NOTIFICATION_TOP = 28.dp
 private const val ART_WIDTH = 360f
 private const val ART_HEIGHT = 517f
 private const val BADGE_SUN_X = 64f
-private const val BADGE_SUN_Y = 236f
-private const val BADGE_SHADE_X = 232f
-private const val BADGE_SHADE_Y = 300f
-private const val LIFT_CLOSED_SCALE = 1.5f
-private const val LIFT_CLOSED_ORIGIN_X = 0.26f
-private const val LIFT_CLOSED_ORIGIN_Y = 0.75f
-private val AREAS_HERO = 200.dp
-private const val HERO_BIAS = 0.32f
+private const val BADGE_SUN_Y = 214f
+private const val BADGE_SHADE_X = 266f
+private const val BADGE_SHADE_Y = 258f
+private val BAND_H = 186.dp
+private val BAND_FADE = 96.dp
+private const val BAND_FADE_END = 0.88f
+private val BODY_TOP = 168.dp
+private val POPULAR_TOP = 46.8.dp
 private val TILE = 72.dp
 private val ACTION_SPACE = 120.dp

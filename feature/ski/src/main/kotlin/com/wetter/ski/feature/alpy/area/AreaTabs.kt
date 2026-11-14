@@ -13,13 +13,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -39,18 +44,20 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wetter.ski.feature.R
 import com.wetter.ski.feature.alpy.components.AlpyIcon
 import com.wetter.ski.feature.alpy.components.AreaTab
-import com.wetter.ski.feature.alpy.components.DayScoreSquare
+import com.wetter.ski.feature.alpy.components.NAV_HEIGHT
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
+import com.wetter.ski.feature.alpy.theme.AlpyStatusBar
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
+import com.wetter.ski.feature.alpy.visual.CapTier
+import com.wetter.ski.feature.alpy.visual.PageEnding
+import com.wetter.ski.feature.alpy.visual.SnowCapped
+import com.wetter.ski.feature.alpy.visual.SnowPage
 import com.wetter.ski.feature.planner.data.LiftKind
 import com.wetter.ski.feature.planner.data.LiftState
 import com.wetter.ski.feature.planner.data.LiftStatus
@@ -70,91 +77,101 @@ import kotlinx.serialization.json.longOrNull
 import kotlin.math.abs
 import kotlin.math.cos
 
-/** Lifts tab (part-2 `lifts`): quick facts, one control row, lifts grouped (open first), closed last. */
+/**
+ * Lifts (part-2 `lifts`): the lift day from the first lift up to the last lift down and the open lifts, the Type
+ * filter, then the lifts (open first, closed last; the first card carries the snow load).
+ */
 @Suppress("LongMethod")
 @Composable
 fun AreaLiftsScreen(areaId: String, actions: AreaActions) {
     val state by areaViewModel(areaId).ui.collectAsStateWithLifecycle()
     val resort = state.resort ?: return
-    var openFirst by rememberSaveable { mutableStateOf(true) }
     var kinds by rememberSaveable { mutableStateOf(emptySet<String>()) }
+    AlpyStatusBar()
     AreaScaffold(resort.name, AreaTab.LIFTS, actions) {
-        TabPage(resort.name, actions.onBack) {
-            OfficialCard(onClick = {}) {
-                FactLine(
-                    R.drawable.ski_alpy_ic_gondola,
-                    pluralStringResource(
-                        R.plurals.ski_alpy_lifts_open_figure,
-                        resort.liftsTotal,
-                        resort.liftsOpen,
-                        resort.liftsTotal
+        TabScroll {
+            val open = stringResource(R.string.ski_alpy_of_total, resort.liftsOpen, resort.liftsTotal)
+            FactsHero(
+                resort.name,
+                actions.onBack,
+                scene = R.drawable.ski_alpy_lifts_up,
+                snowfall = R.drawable.ski_alpy_lifts_snowfall,
+                labels = listOf(
+                    SceneLabel(
+                        resort.openFrom,
+                        null,
+                        stringResource(R.string.ski_alpy_first_lift_up),
+                        LIFT_VALLEY_X,
+                        LIFT_VALLEY_B
                     ),
-                    stringResource(R.string.ski_alpy_lifts_open_suffix),
-                    resort.isLive
-                )
-                FactLine(
-                    R.drawable.ski_alpy_ic_schedule,
-                    stringResource(R.string.ski_alpy_lifts_run),
-                    stringResource(R.string.ski_alpy_hours_range, resort.openFrom, resort.openTo),
-                    boldFirst = false
-                )
-                OfficialSource(resort.freshness)
-            }
-            Row(
-                Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
+                    SceneLabel(
+                        resort.openTo,
+                        null,
+                        stringResource(R.string.ski_alpy_last_lift_down),
+                        LIFT_TOP_X,
+                        LIFT_TOP_B
+                    ),
+                ),
+                openLabel = stringResource(R.string.ski_alpy_lifts_open_today_label),
+                openValue = open,
+                share = resort.liftsOpen.toFloat() / resort.liftsTotal.coerceAtLeast(1),
+                freshness = resort.freshness,
+                description = stringResource(
+                    R.string.ski_alpy_lifts_scene,
+                    resort.name,
+                    open,
+                    resort.openFrom,
+                    resort.openTo,
+                ),
+            )
+            Column(
+                Modifier.padding(horizontal = AlpyDimens.space16),
+                verticalArrangement = Arrangement.spacedBy(AlpyDimens.space16),
             ) {
-                SortMenu(openFirst) { openFirst = it }
-                TypeMenu(resort.lifts.map { it.kind.name }.distinct(), kinds) { kinds = it }
+                Row(
+                    Modifier.padding(top = AlpyDimens.space24).horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
+                ) {
+                    TypeMenu(resort.lifts.map { it.kind.name }.distinct(), kinds) { kinds = it }
+                }
+                val shown = resort.lifts.filter { kinds.isEmpty() || it.kind.name in kinds }
+                    .sortedBy { it.state == LiftState.CLOSED }
+                if (shown.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(AlpyDimens.space4)) {
+                        SectionHead(
+                            stringResource(R.string.ski_alpy_lifts_all),
+                            pluralStringResource(
+                                R.plurals.ski_alpy_open_count,
+                                shown.count { it.state != LiftState.CLOSED },
+                                shown.count { it.state != LiftState.CLOSED },
+                            ),
+                        )
+                        SnowCapped(CapTier.of(resort.newSnowCm)) {
+                            ListCard {
+                                shown.forEachIndexed { i, lift ->
+                                    LiftRow(
+                                        lift,
+                                        i > 0
+                                    ) { actions.onShowOn3d(lift.name) }
+                                }
+                            }
+                        }
+                    }
+                }
             }
-            val shown = resort.lifts.filter { kinds.isEmpty() || it.kind.name in kinds }
-            val open = shown.filter {
-                it.state != LiftState.CLOSED
-            }.let { list -> if (openFirst) list else list.sortedBy { it.name } }
-            val closed = shown.filter { it.state == LiftState.CLOSED }
-            if (open.isNotEmpty()) {
-                SectionHead(
-                    stringResource(R.string.ski_alpy_lifts_all),
-                    pluralStringResource(R.plurals.ski_alpy_open_count, open.size, open.size)
-                )
-                ListCard { open.forEachIndexed { i, lift -> LiftRow(lift, i > 0) { actions.onShowOn3d(lift.name) } } }
-            }
-            if (closed.isNotEmpty()) {
-                SectionHead(stringResource(R.string.ski_alpy_closed_today), "${closed.size}")
-                ListCard { closed.forEachIndexed { i, lift -> LiftRow(lift, i > 0) { actions.onShowOn3d(lift.name) } } }
-            }
+            PageEnding(Modifier.padding(top = AlpyDimens.space8))
         }
     }
 }
 
-/** One quick fact: icon 24 and a plain sentence with its value bold. */
+/** A tab's page: the snow page and its scroll, ending above the in-area bar. */
 @Composable
-private fun FactLine(@DrawableRes icon: Int, first: String, second: String, boldFirst: Boolean = true) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12)
-    ) {
-        AlpyIcon(icon, tint = AlpyTheme.colors.title)
-        Text(
-            buildAnnotatedString {
-                if (boldFirst) {
-                    withStyle(
-                        SpanStyle(fontWeight = AlpyTheme.typography.dataSmall.fontWeight)
-                    ) { append(first) }
-                } else {
-                    append(first)
-                }
-                append(" ")
-                if (!boldFirst) {
-                    withStyle(
-                        SpanStyle(fontWeight = AlpyTheme.typography.dataSmall.fontWeight)
-                    ) { append(second) }
-                } else {
-                    append(second)
-                }
-            },
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
+internal fun TabScroll(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    val bottom = NAV_HEIGHT + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    SnowPage(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = bottom),
+            content = content,
         )
     }
 }
@@ -198,44 +215,6 @@ private fun FilterChip(
     }
 }
 
-/** Sort chip (selected look, as in the render) with its menu: Open first or A to Z. */
-@Composable
-private fun SortMenu(openFirst: Boolean, onPicked: (Boolean) -> Unit) {
-    var open by rememberSaveable { mutableStateOf(false) }
-    Box {
-        FilterChip(
-            stringResource(if (openFirst) R.string.ski_alpy_sort_open_first else R.string.ski_alpy_sort_a_to_z),
-            selected = true,
-            leading = R.drawable.ski_alpy_ic_sort,
-            trailing = true,
-        ) { open = true }
-        DropdownMenu(open, { open = false }, containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
-            listOf(
-                true to R.string.ski_alpy_sort_open_first,
-                false to R.string.ski_alpy_sort_a_to_z
-            ).forEach { (value, label) ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(label)) },
-                    leadingIcon = {
-                        if (value == openFirst) {
-                            AlpyIcon(
-                                R.drawable.ski_alpy_ic_check,
-                                size = 18.dp
-                            )
-                        } else {
-                            Spacer(Modifier.size(18.dp))
-                        }
-                    },
-                    onClick = {
-                        onPicked(value)
-                        open = false
-                    },
-                )
-            }
-        }
-    }
-}
-
 @Composable
 private fun TypeMenu(kinds: List<String>, picked: Set<String>, onPicked: (Set<String>) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
@@ -275,15 +254,15 @@ private fun SectionHead(title: String, note: String) {
     ) {
         Text(
             title,
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleSmall,
             color = AlpyTheme.colors.title,
             modifier = Modifier.weight(1f)
         )
-        Text(note, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(note, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
-/** List card: white, Elevation/1 rows inside; official lists use the outlined card. */
+/** List card (official lists): white with the outline hairline, the rows inside. */
 @Composable
 private fun ListCard(content: @Composable () -> Unit) {
     Column(
@@ -316,14 +295,9 @@ private fun LiftRow(lift: LiftStatus, divider: Boolean, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space16),
     ) {
-        AlpyIcon(liftKindIcon(lift.kind), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        AlpyIcon(liftKindIcon(lift.kind), tint = AlpyTheme.colors.title)
         Column(Modifier.weight(1f)) {
-            Text(
-                lift.name,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1
-            )
+            Text(lift.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             Text(
                 stringResource(liftKindLabel(lift.kind)),
                 style = MaterialTheme.typography.bodyMedium,
@@ -397,7 +371,7 @@ enum class Difficulty { EASY, INTERMEDIATE, DIFFICULT }
 data class Piste(val id: Long, val name: String, val difficulty: Difficulty, val lengthM: Int)
 
 /** Pistes tab (part-2 `pistemap`): quick facts, difficulty filter, the pistes; rows open the 3D map. */
-@Suppress("LongMethod")
+@Suppress("LongMethod", "CyclomaticComplexMethod")
 @Composable
 fun AreaPistesScreen(areaId: String, actions: AreaActions) {
     val state by areaViewModel(areaId).ui.collectAsStateWithLifecycle()
@@ -408,99 +382,119 @@ fun AreaPistesScreen(areaId: String, actions: AreaActions) {
         resort.id
     ) { value = withContext(Dispatchers.IO) { loadPistes(context, resort) } }
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
+    AlpyStatusBar()
     AreaScaffold(resort.name, AreaTab.PISTES, actions) {
-        TabPage(resort.name, actions.onBack) {
-            OfficialCard(onClick = {}) {
-                if (resort.isLive) {
-                    FactLine(
-                        R.drawable.ski_alpy_ic_piste,
-                        stringResource(R.string.ski_alpy_pistes_open_figure, resort.pistesOpenKm, resort.pistesTotalKm),
-                        stringResource(R.string.ski_alpy_lifts_open_suffix)
-                    )
-                } else {
-                    FactLine(
-                        R.drawable.ski_alpy_ic_piste,
-                        stringResource(R.string.ski_alpy_pistes_km, resort.pistesTotalKm),
-                        "",
-                        boldFirst = true
-                    )
-                }
-                if (resort.snowSummitCm > 0) {
-                    FactLine(
-                        R.drawable.ski_alpy_ic_snow_depth,
-                        stringResource(R.string.ski_alpy_pistes_snow_valley, resort.snowValleyCm),
-                        stringResource(R.string.ski_alpy_pistes_snow_top, resort.snowSummitCm),
-                        boldFirst = false,
-                    )
-                }
-                OfficialSource(resort.freshness)
-            }
-            Row(
-                Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
+        TabScroll {
+            val open = stringResource(R.string.ski_alpy_of_total_km, resort.pistesOpenKm, resort.pistesTotalKm)
+            val valley = resort.snowValleyCm.takeIf { it > 0 }
+            val top = resort.snowSummitCm.takeIf { it > 0 }
+            FactsHero(
+                resort.name,
+                actions.onBack,
+                scene = when {
+                    valley == null -> R.drawable.ski_alpy_pistes_section_novalley
+                    top == null -> R.drawable.ski_alpy_pistes_section_notop
+                    else -> R.drawable.ski_alpy_pistes_section
+                },
+                snowfall = R.drawable.ski_alpy_pistemap_snowfall,
+                labels = listOfNotNull(
+                    valley?.let {
+                        SceneLabel(
+                            "$it",
+                            "cm",
+                            stringResource(R.string.ski_alpy_snow_valley),
+                            PISTE_VALLEY_X,
+                            PISTE_VALLEY_B
+                        )
+                    },
+                    top?.let {
+                        SceneLabel(
+                            "$it",
+                            "cm",
+                            stringResource(R.string.ski_alpy_snow_top),
+                            PISTE_TOP_X,
+                            PISTE_TOP_B
+                        )
+                    },
+                ),
+                openLabel = stringResource(R.string.ski_alpy_pistes_open_today_label),
+                openValue = open,
+                share = resort.pistesOpenKm.toFloat() / resort.pistesTotalKm.coerceAtLeast(1),
+                freshness = resort.freshness,
+                description = stringResource(R.string.ski_alpy_pistes_scene, resort.name, open, top ?: 0, valley ?: 0),
+            )
+            Column(
+                Modifier.padding(horizontal = AlpyDimens.space16),
+                verticalArrangement = Arrangement.spacedBy(AlpyDimens.space16),
             ) {
-                FilterChip(
-                    stringResource(R.string.ski_alpy_filter_all),
-                    selected = filter == null,
-                    leading = if (filter == null) R.drawable.ski_alpy_ic_check else null
-                ) { filter = null }
-                Difficulty.entries.forEach { d ->
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Row(
-                            Modifier.height(AlpyDimens.sizeContainerXs).clip(AlpyShapes.small)
-                                .background(
-                                    if (filter == d.name) {
-                                        MaterialTheme.colorScheme.secondaryContainer
-                                    } else {
-                                        MaterialTheme.colorScheme.surfaceContainerLowest
-                                    }
+                Row(
+                    Modifier.padding(top = AlpyDimens.space24).horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
+                ) {
+                    FilterChip(
+                        stringResource(R.string.ski_alpy_filter_all),
+                        selected = filter == null,
+                        leading = if (filter == null) R.drawable.ski_alpy_ic_check else null
+                    ) { filter = null }
+                    Difficulty.entries.forEach { d ->
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Row(
+                                Modifier.height(AlpyDimens.sizeContainerXs).clip(AlpyShapes.small)
+                                    .background(
+                                        if (filter == d.name) {
+                                            MaterialTheme.colorScheme.secondaryContainer
+                                        } else {
+                                            MaterialTheme.colorScheme.surfaceContainerLowest
+                                        }
+                                    )
+                                    .border(
+                                        AlpyDimens.strokeHairline,
+                                        MaterialTheme.colorScheme.outline,
+                                        AlpyShapes.small
+                                    )
+                                    .clickable { filter = if (filter == d.name) null else d.name }.padding(
+                                        horizontal = AlpyDimens.space12
+                                    ),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
+                            ) {
+                                DifficultyMark(d)
+                                Text(
+                                    stringResource(difficultyColour(d)),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
-                                .border(AlpyDimens.strokeHairline, MaterialTheme.colorScheme.outline, AlpyShapes.small)
-                                .clickable { filter = if (filter == d.name) null else d.name }.padding(
-                                    horizontal = AlpyDimens.space12
-                                ),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
-                        ) {
-                            DifficultyMark(d)
+                            }
                             Text(
-                                stringResource(difficultyColour(d)),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onSurface
+                                stringResource(difficultyWord(d)),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Text(
-                            stringResource(difficultyWord(d)),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                    }
+                }
+                SectionHead(stringResource(R.string.ski_alpy_pistes_list_title), "${pistes.size}")
+                val shown = pistes.filter { filter == null || it.difficulty.name == filter }
+                if (pistes.isEmpty()) {
+                    Text(
+                        stringResource(R.string.ski_alpy_pistes_none),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = AlpyTheme.colors.onSurfaceSecondary
+                    )
+                } else {
+                    SnowCapped(CapTier.of(resort.newSnowCm)) {
+                        ListCard {
+                            shown.forEachIndexed { i, piste ->
+                                PisteRow(
+                                    piste,
+                                    i > 0
+                                ) { actions.onShowOn3d(piste.id.toString()) }
+                            }
+                        }
                     }
                 }
             }
-            SectionHead(stringResource(R.string.ski_alpy_pistes_list_title), "${pistes.size}")
-            Text(
-                stringResource(R.string.ski_alpy_pistes_help),
-                style = MaterialTheme.typography.bodySmall,
-                color = AlpyTheme.colors.onSurfaceSecondary,
-                modifier = Modifier.padding(start = AlpyDimens.space4).padding(top = 0.dp),
-            )
-            val shown = pistes.filter { filter == null || it.difficulty.name == filter }
-            if (pistes.isEmpty()) {
-                Text(
-                    stringResource(R.string.ski_alpy_pistes_none),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = AlpyTheme.colors.onSurfaceSecondary
-                )
-            } else {
-                ListCard {
-                    shown.forEachIndexed { i, piste ->
-                        PisteRow(
-                            piste,
-                            i > 0
-                        ) { actions.onShowOn3d(piste.id.toString()) }
-                    }
-                }
-            }
+            PageEnding(Modifier.padding(top = AlpyDimens.space8))
         }
     }
 }
@@ -530,12 +524,7 @@ private fun PisteRow(piste: Piste, divider: Boolean, onClick: () -> Unit) {
     ) {
         DifficultyMark(piste.difficulty)
         Column(Modifier.weight(1f)) {
-            Text(
-                piste.name,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1
-            )
+            Text(piste.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             Text(
                 stringResource(
                     R.string.ski_alpy_piste_length,
@@ -546,8 +535,7 @@ private fun PisteRow(piste: Piste, divider: Boolean, onClick: () -> Unit) {
                 color = AlpyTheme.colors.onSurfaceSecondary,
             )
         }
-        // no day score per piste yet: no number, no bar (D137)
-        DayScoreSquare(null)
+        // no conditions score per piste yet (the sun model): no number, no pill (D137)
         AlpyIcon(R.drawable.ski_alpy_ic_chevron_right, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -615,5 +603,15 @@ private fun difficultyOf(value: String?) = when (value) {
 private fun JsonObject.string(key: String) = this[key]?.jsonPrimitive?.takeIf { it.isString }?.content
 
 private const val KM_PER_DEGREE = 111.0
+
+/* The scene labels' leaders in the 360 x 190 art (design: kv-pf1__lab --x, --b). */
+private const val LIFT_VALLEY_X = 60.7f
+private const val LIFT_VALLEY_B = 106f
+private const val LIFT_TOP_X = 291.8f
+private const val LIFT_TOP_B = 46f
+private const val PISTE_VALLEY_X = 60f
+private const val PISTE_VALLEY_B = 94f
+private const val PISTE_TOP_X = 258f
+private const val PISTE_TOP_B = 50f
 private const val REACH_KM = 6.0
 private const val DIAMOND = 45f

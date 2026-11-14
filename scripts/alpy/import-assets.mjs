@@ -26,7 +26,7 @@ const ICONS = [
     "gondola", "help", "home", "home_filled", "info", "live", "location_on",
     "magic_carpet", "map", "map_filled", "my_location", "piste", "play_arrow", "profile",
     "profile_filled", "remove", "resorts", "resorts_filled", "schedule", "search", "shade",
-    "snow_depth", "sort", "summit", "sun", "sunrise", "temperature", "update", "warning",
+    "snow_depth", "sort", "summit", "sun", "temperature", "update", "warning",
     "wind_gust", "cable_car", "pause", "dark_mode",
 ];
 /** Kit icons (part assets), name → file. */
@@ -35,9 +35,21 @@ const KIT_ICONS = { day_score: "icon-day-score.svg", priority_high: "icon-priori
 const ILLUSTRATIONS = [
     "illustration_spot_evening_brief", "illustration_spot_fresh_snow", "illustration_spot_source_offline",
 ];
-/** Screen art of the part folders, rasterised. */
+/**
+ * Screen art of the part folders, rasterised (paths under `<part>/assets/`, newest part first). The header skies
+ * (`head_clear`, `head_snow`) and the area photo sit in drawable-nodpi and are not touched.
+ */
 const ART = [
-    "basemap-tyrol", "area-hero", "story-sunshade", "story-lift-closed", "badge-sun", "spot-sun-shade-light",
+    "basemap-tyrol", "badge-sun", "story-sunshade", "char-nav-1-happy", "char-nav-1-neutral",
+    "visual/story-lift-gate", "visual/band-home-bluehour", "visual/ground-lift", "visual/glyph-sun-high",
+    "visual/snow-dust-pellet", "visual/snow-near-pellet", "visual/cap-6", "visual/cap-12", "visual/cap-18",
+    "visual/peek-brief-nussi", "visual/peek-choosing-nussi", "visual/peek-moresnow-nussi", "visual/peek-sun-nussi",
+    "visual/dayfc-temp", "visual/lifts-up", "visual/pistes-section", "visual/pistes-section-notop",
+    "visual/pistes-section-novalley", "visual/placed/page.snowfall", "visual/placed/forecast.snowfall",
+    "visual/placed/lifts.snowfall", "visual/placed/pistemap.snowfall",
+    "../../design-system/assets/warnings/avalanches_no-level", "../../design-system/assets/warnings/avalanches_tolerable",
+    "../../design-system/assets/warnings/avalanches_difficult", "../../design-system/assets/warnings/avalanches_danger",
+    "../../design-system/assets/warnings/avalanches_extreme",
 ];
 
 /** Screen art is spread over the part folders; the first part holding a file wins (newest part first). */

@@ -70,7 +70,6 @@
     <string name="ski_alpy_live_cams">Live cams</string>
     <string name="ski_alpy_live">Live</string>
     <string name="ski_alpy_live_cam_open">Live cam %1$s. Opens the live picture</string>
-    <string name="ski_alpy_pistes_km">%1$d km of pistes</string>
     <string name="ski_alpy_source_resort">Resort website · %1$s</string>
     <string name="ski_alpy_source_live">Live · resort website · %1$d min ago</string>
     <string name="ski_alpy_source_tourispo">TouriSpo base data · no live status</string>
@@ -92,7 +91,6 @@
     <string name="ski_alpy_optin_title">Know tonight where to ski tomorrow</string>
     <string name="ski_alpy_optin_text">For your stay in %1$s.</string>
     <string name="ski_alpy_optin_evening">every evening</string>
-    <string name="ski_alpy_optin_morning">only if conditions change</string>
     <string name="ski_alpy_optin_turn_on">Turn on my ski brief</string>
     <string name="ski_alpy_not_now">Not now</string>
     <string name="ski_alpy_brief_on_title">Ski brief on</string>
@@ -115,9 +113,6 @@
     <string name="ski_alpy_story3_text">When a lift in your ski area closes, you hear it first.</string>
     <string name="ski_alpy_story3_notification_title">Gipfelbahn just closed</string>
     <string name="ski_alpy_story3_notification_text">Summit wind. See what\'s still open.</string>
-    <string name="ski_alpy_story_notification_title">%1$s: great ski day tomorrow, %2$s</string>
-    <string name="ski_alpy_story_notification_text">Best from %1$s to %2$s.</string>
-    <string name="ski_alpy_story_notification_skip">Best from %1$s to %2$s. Skip %3$s.</string>
     <string name="ski_alpy_story_previous">Previous story</string>
     <string name="ski_alpy_story_next">Next story</string>
     <string name="ski_alpy_story_progress">Story %1$d of %2$d</string>
@@ -138,9 +133,7 @@
     <string name="ski_alpy_favourite_state_on">Favourite</string>
     <string name="ski_alpy_favourite_state_off">Not a favourite</string>
     <string name="ski_alpy_back_to">Back to %1$s</string>
-    <string name="ski_alpy_windy_from">Windy at the top from %1$s.</string>
     <string name="ski_alpy_hours_range">%1$s to %2$s</string>
-    <string name="ski_alpy_coldest_at">coldest %1$s</string>
     <string name="ski_alpy_hour_by_hour">Hour by hour</string>
     <string name="ski_alpy_at_altitude">At %1$s</string>
     <string name="ski_alpy_key_temp">Temp</string>
@@ -149,23 +142,14 @@
     <string name="ski_alpy_key_gusts">Gusts</string>
     <string name="ski_alpy_key_kmh">km/h</string>
     <string name="ski_alpy_dry_all_day">No snow or rain all day</string>
-    <string name="ski_alpy_legend_arrow">Arrow: where the wind blows</string>
+    <string name="ski_alpy_legend_arrow">Where the wind blows</string>
     <string name="ski_alpy_legend_gusts">Gusts from 50 km/h</string>
-    <string name="ski_alpy_best_skiing_short">Best skiing</string>
-    <string name="ski_alpy_next_snow">Next snow</string>
-    <string name="ski_alpy_not_this_week">Not this week</string>
-    <string name="ski_alpy_dry_until">Dry until at least %1$s</string>
     <string name="ski_alpy_snow_cm">%1$d cm</string>
     <string name="ski_alpy_hourly_description">Hours 07 to 18, scroll sideways</string>
     <string name="ski_alpy_forecast_none">No forecast right now</string>
     <string name="ski_alpy_forecast_service_down">Weather service not answering</string>
     <string name="ski_alpy_try_again">Try again</string>
-    <string name="ski_alpy_lifts_open_suffix">open today</string>
-    <string name="ski_alpy_lifts_run">Lifts run</string>
-    <string name="ski_alpy_sort_open_first">Open first</string>
-    <string name="ski_alpy_sort_a_to_z">A to Z</string>
     <string name="ski_alpy_filter_type">Type</string>
-    <string name="ski_alpy_closed_today">Closed today</string>
     <string name="ski_alpy_status_open">Open</string>
     <string name="ski_alpy_status_closed">Closed</string>
     <string name="ski_alpy_status_later">Opens later</string>
@@ -176,9 +160,6 @@
     <string name="ski_alpy_lift_drag">Drag lift</string>
     <string name="ski_alpy_lift_carpet">Carpet</string>
     <string name="ski_alpy_lifts_all">Lifts</string>
-    <string name="ski_alpy_pistes_open_figure">%1$d of %2$d km</string>
-    <string name="ski_alpy_pistes_snow_valley">Snow %1$d cm in the valley,</string>
-    <string name="ski_alpy_pistes_snow_top">%1$d cm at the top</string>
     <string name="ski_alpy_filter_all">All</string>
     <string name="ski_alpy_piste_blue">Blue</string>
     <string name="ski_alpy_piste_red">Red</string>
@@ -187,7 +168,6 @@
     <string name="ski_alpy_piste_intermediate">Intermediate</string>
     <string name="ski_alpy_piste_difficult">Difficult</string>
     <string name="ski_alpy_pistes_list_title">Pistes</string>
-    <string name="ski_alpy_pistes_help">Day score per piste comes with the sun model.</string>
     <string name="ski_alpy_no_day_score">No day score</string>
     <string name="ski_alpy_piste_length">%1$s · %2$s</string>
     <string name="ski_alpy_pistes_none">No piste plan for this ski area yet.</string>
@@ -203,10 +183,6 @@
     <plurals name="ski_alpy_areas_show">
         <item quantity="one">Show %1$d on the map</item>
         <item quantity="other">Show %1$d on the map</item>
-    </plurals>
-    <plurals name="ski_alpy_lifts_open_figure">
-        <item quantity="one">%1$d of %2$d lift</item>
-        <item quantity="other">%1$d of %2$d lifts</item>
     </plurals>
     <plurals name="ski_alpy_open_count">
         <item quantity="one">%1$d open</item>
@@ -240,4 +216,26 @@
     <string name="ski_alpy_aval_none_title">No bulletin for this area</string>
     <string name="ski_alpy_aval_none_text">Ask the resort before you go off-piste</string>
     <string name="ski_alpy_aval_description">Avalanche danger at %1$s: level %2$d of 5, %3$s. Official avalanche bulletin. Opens the weather.</string>
+    <string name="ski_alpy_stat_snow">Snow</string>
+    <string name="ski_alpy_from_hour">from %1$s</string>
+    <string name="ski_alpy_average_feels">%1$s on average at the top, feels like %2$s.</string>
+    <string name="ski_alpy_can_still_change">%1$s\'s forecast can still change.</string>
+    <string name="ski_alpy_aval_section">Avalanche danger</string>
+    <string name="ski_alpy_aval_word_1">Low</string>
+    <string name="ski_alpy_aval_word_2">Moderate</string>
+    <string name="ski_alpy_aval_word_3">Considerable</string>
+    <string name="ski_alpy_aval_word_4">High</string>
+    <string name="ski_alpy_aval_word_5">Very high</string>
+    <string name="ski_alpy_average_temperature">Average temperature</string>
+    <string name="ski_alpy_at_the_top">at the top</string>
+    <string name="ski_alpy_more_snow">More snow</string>
+    <string name="ski_alpy_day_short">%1$s %2$d</string>
+    <string name="ski_alpy_first_lift_up">first lift up</string>
+    <string name="ski_alpy_last_lift_down">last lift down</string>
+    <string name="ski_alpy_lifts_open_today_label">Lifts open today</string>
+    <string name="ski_alpy_pistes_open_today_label">Pistes open today</string>
+    <string name="ski_alpy_snow_valley">snow in the valley</string>
+    <string name="ski_alpy_snow_top">snow at the top</string>
+    <string name="ski_alpy_lifts_scene">Lifts in %1$s: %2$s lifts open today. First lift up %3$s, last lift down %4$s.</string>
+    <string name="ski_alpy_pistes_scene">Pistes in %1$s: %2$s open today. Snow height %3$d cm at the top, %4$d cm in the valley.</string>
 </resources>

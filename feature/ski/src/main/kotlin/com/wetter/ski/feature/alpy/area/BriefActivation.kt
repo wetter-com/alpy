@@ -395,7 +395,7 @@ private fun OptInStep(stay: String, onTurnOn: () -> Unit, onNotNow: () -> Unit) 
         Image(
             painterResource(R.drawable.ski_alpy_spot_evening_brief),
             null,
-            Modifier.size(OPTIN_HERO).align(Alignment.TopCenter)
+            Modifier.size(OPTIN_SPOT_W, OPTIN_HERO).align(Alignment.TopCenter)
         )
         ArtBadge(
             "19:00",
@@ -403,14 +403,9 @@ private fun OptInStep(stay: String, onTurnOn: () -> Unit, onNotNow: () -> Unit) 
             icon = R.drawable.ski_alpy_ic_dark_mode,
             words = stringResource(R.string.ski_alpy_optin_evening)
         )
-        ArtBadge(
-            "06:30",
-            Modifier.align(Alignment.BottomEnd).offset(y = AlpyDimens.space32),
-            icon = R.drawable.ski_alpy_ic_sunrise,
-            words = stringResource(R.string.ski_alpy_optin_morning),
-        )
     }
-    Spacer(Modifier.height(AlpyDimens.space48))
+    // one label on the art, "19:00 every evening" (D332 #1); the text starts 32 under it (D327 #3)
+    Spacer(Modifier.height(AlpyDimens.space32))
     Text(
         stringResource(R.string.ski_alpy_optin_title),
         style = MaterialTheme.typography.headlineSmall,
@@ -546,6 +541,7 @@ private const val BRIEF_EVENING = "19:00"
 private const val BRIEF_MORNING = "06:30"
 
 private val TILE = 72.dp
-private val OPTIN_HERO = 168.dp
+private val OPTIN_SPOT_W = 168.dp
+private val OPTIN_HERO = 126.dp
 private const val MAX_TILES = 5
 private const val DISABLED = 0.38f

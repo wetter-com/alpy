@@ -145,7 +145,7 @@ fun AvalancheCard(avalanche: Avalanche, areaName: String, onOpen: () -> Unit, mo
 
 @Suppress("MagicNumber") // the European scale, 1 to 5
 @DrawableRes
-private fun avalancheIcon(level: Int?): Int = when (level) {
+internal fun avalancheIcon(level: Int?): Int = when (level) {
     null -> R.drawable.ski_alpy_avalanches_no_level
     1, 2 -> R.drawable.ski_alpy_avalanches_tolerable
     3 -> R.drawable.ski_alpy_avalanches_difficult
@@ -274,11 +274,16 @@ fun FeatureRowCard(
     }
 }
 
-/** Three equal fact cells with hairlines between them (kv-facts): icon and label over the value. */
+/** One fact cell: icon and label, the value, an optional note under it ("07 to 12"). */
+data class Fact(@param:DrawableRes val icon: Int, val label: String, val value: String, val note: String? = null)
+
+/** Three equal fact cells with hairlines between them (kv-facts): icon and label over the value and its note. */
 @Composable
-fun FactCells(facts: List<Triple<Int, String, String>>, modifier: Modifier = Modifier) {
+fun FactCells(facts: List<Fact>, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-        facts.forEachIndexed { i, (icon, label, value) ->
+        facts.forEachIndexed { i, fact ->
+            val (icon, label, value) = fact
+            val note = fact.note
             if (i > 0) {
                 Box(
                     Modifier.width(AlpyDimens.strokeHairline).fillMaxHeight()
@@ -302,6 +307,13 @@ fun FactCells(facts: List<Triple<Int, String, String>>, modifier: Modifier = Mod
                     )
                 }
                 Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
+                note?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }

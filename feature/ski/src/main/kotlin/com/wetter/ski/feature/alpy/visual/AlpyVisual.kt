@@ -155,15 +155,18 @@ enum class Peek(@param:DrawableRes val art: Int, val width: Float, val height: F
  * [card] with the character behind its top edge, [inset] from the right (16 dp; the brief 8 dp). [air] above the
  * drawing (12 dp; under the hero 16 dp). Only where the card's fresh data earns the pose; at most one per viewport.
  */
+@Suppress("LongParameterList")
 @Composable
 fun Peeking(
     peek: Peek,
     modifier: Modifier = Modifier,
     inset: Dp = PEEK_INSET,
     air: Dp = PEEK_AIR,
+    headroom: Boolean = true,
     card: @Composable () -> Unit,
 ) {
-    Box(modifier.padding(top = peek.edge.dp + air - PAGE_GAP)) {
+    // without headroom the drawing stands beside the head above (kv-perch--beside): the head keeps the room
+    Box(modifier.padding(top = if (headroom) peek.edge.dp + air - PAGE_GAP else 0.dp)) {
         Image(
             painterResource(peek.art),
             contentDescription = null,
@@ -179,22 +182,27 @@ fun Peeking(
 }
 
 /**
- * The tear line's card shape (kit/visual-pass.md): rounded rect [corner] minus a half circle of radius 9 dp at both
- * edges [tearAt] from the top.
+ * The tear line's card shape (kit/visual-pass.md): rounded rect ([corner] at the top, [bottomCorner] at the foot)
+ * minus a half circle of radius 9 dp at both edges [tearAt] from the top.
  */
-class TearShape(private val corner: Dp, private val tearAt: Dp) : Shape {
+class TearShape(
+    private val corner: Dp,
+    private val tearAt: Dp,
+    private val bottomCorner: Dp = corner,
+) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val r = with(density) { corner.toPx() }
+        val top = androidx.compose.ui.geometry.CornerRadius(with(density) { corner.toPx() })
+        val bottom = androidx.compose.ui.geometry.CornerRadius(with(density) { bottomCorner.toPx() })
         val y = with(density) { tearAt.toPx() }
         val notch = with(density) { NOTCH.toPx() }
         val card = Path().apply {
             addRoundRect(
                 androidx.compose.ui.geometry.RoundRect(
-                    0f,
-                    0f,
-                    size.width,
-                    size.height,
-                    androidx.compose.ui.geometry.CornerRadius(r),
+                    androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height),
+                    topLeft = top,
+                    topRight = top,
+                    bottomRight = bottom,
+                    bottomLeft = bottom,
                 ),
             )
         }

@@ -434,6 +434,6 @@ private fun CoachMark(score: String, onClose: () -> Unit, modifier: Modifier = M
 private val TIME = DateTimeFormatter.ofPattern("HH:mm")
 
 /** The low detent: head, pill, strip and the action, 16 dp under it (kit/map-sheet.md). */
-private val SHEET_PEEK = 304.dp
+private val SHEET_PEEK = 296.dp
 
 private val HEART = 28.dp
