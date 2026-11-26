@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wetter.ski.core.host.ConsentProvider
 import com.wetter.ski.core.host.SkiAnalytics
+import com.wetter.ski.feature.game.GameRun
 import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.data.PickedSkiArea
 import com.wetter.ski.feature.planner.data.PlannerRepository
@@ -62,9 +63,9 @@ class AlpyOnboardingViewModel(
 
     fun gameOpened() = analytics.trackEvent(PlannerEvents.gameOpened("onboarding"))
 
-    fun gameRunEnded(score: Int, distance: Int, animal: String) {
-        store.gamePlayed()
-        analytics.trackEvent(PlannerEvents.gameRunEnded(score, distance, animal))
+    fun gameRunEnded(run: GameRun) {
+        store.gamePlayed(run.score, run.flakes)
+        analytics.trackEvent(PlannerEvents.gameRunEnded(run.score, run.distance, run.animal))
     }
 
     fun query(text: String) {

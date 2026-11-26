@@ -85,6 +85,11 @@ data class Resort(
     val isFavourite: Boolean = false,
     /** The wetter.com ski area (matlocq id), for the avalanche level; null when the area is not known there. */
     val skiAreaId: String? = null,
+    /** The winter season as month and day ("12-05" to "04-12"); null for areas open all year or without dates. */
+    val seasonFrom: String? = null,
+    val seasonTo: String? = null,
+    /** The resort's official piste map (image), null when the resort gives none. */
+    val pisteMapUrl: String? = null,
 )
 
 data class PlanStep(val time: String, val title: String, val detail: String? = null, val couldChange: Boolean = false)

@@ -76,7 +76,7 @@ fun SnowRushOverlay(
     onExpand: () -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
-    onRunEnd: (score: Int, distance: Int, animal: String) -> Unit = { _, _, _ -> },
+    onRunEnd: (GameRun) -> Unit = {},
 ) {
     if (mode == GameMode.HIDDEN) return
     val full = mode == GameMode.FULL
@@ -196,7 +196,7 @@ private fun rememberGameView(
     lang: String,
     leaderboard: GameLeaderboard?,
     onClose: () -> Unit,
-    onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
+    onRunEnd: (GameRun) -> Unit,
 ): WebView {
     val context = LocalContext.current
     val close by rememberUpdatedState(onClose)
@@ -206,7 +206,7 @@ private fun rememberGameView(
             context,
             gameConfig(lang, leaderboard),
             onExit = { close() },
-            onRunEnd = { s, d, a -> runEnd(s, d, a) }
+            onRunEnd = { run -> runEnd(run) }
         )
     }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -249,7 +249,7 @@ private fun createGameView(
     context: Context,
     config: String,
     onExit: () -> Unit,
-    onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
+    onRunEnd: (GameRun) -> Unit,
 ): WebView {
     val loader = WebViewAssetLoader.Builder().setDomain(GAME_HOST)
         .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(context)).build()
@@ -270,7 +270,7 @@ private fun createGameView(
 private class GameHost(
     private val config: String,
     private val onExit: () -> Unit,
-    private val onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
+    private val onRunEnd: (GameRun) -> Unit,
 ) {
     private val main = Handler(Looper.getMainLooper())
 
@@ -286,7 +286,13 @@ private class GameHost(
     @JavascriptInterface
     fun runEnd(result: String) {
         val run = runCatching { JSONObject(result) }.getOrNull() ?: return
-        main.post { onRunEnd(run.optInt("score"), run.optInt("distance"), run.optString("animal")) }
+        val ended = GameRun(
+            score = run.optInt("score"),
+            distance = run.optInt("distance"),
+            animal = run.optString("animal"),
+            flakes = run.optInt("flakes"),
+        )
+        main.post { onRunEnd(ended) }
     }
 }
 

@@ -25,6 +25,8 @@ data class MapUiState(
     val favourites: Set<String> = emptySet(),
     val selectedId: String? = null,
     val coachSeen: Boolean = true,
+    /** The day the scores are for: an area closed for the season on it shows when it opens instead. */
+    val date: LocalDate = LocalDate.now().plusDays(1),
 ) {
     /** The best day score of the day, the dark marker. */
     val topPick: AreaDay? get() = areas.filter { it.score != null }.maxByOrNull { it.score!!.value }
@@ -91,7 +93,7 @@ class AlpyMapViewModel(
         viewModelScope.launch {
             val date = LocalDate.now().plusDays(if (day == MapDay.TOMORROW) 1 else 0)
             val days = repository.days(repository.areas(), date)
-            state.update { if (it.day == day) it.copy(areas = days, loading = false) else it }
+            state.update { if (it.day == day) it.copy(areas = days, loading = false, date = date) else it }
         }
     }
 }

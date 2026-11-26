@@ -38,7 +38,10 @@ class AlpyAreaRepository(
 
     suspend fun day(resort: Resort, date: LocalDate): AreaDay {
         val (forecast, at) = forecast(resort)
-        val score = forecast?.let { DayScoreCalculator.score(it, date, resort.liftsFrom, resort.liftsTo) }
+        // closed for the season: no lift day, so nothing to score (no fake numbers, part-8)
+        val inSeason = resort.seasonState(date) is SeasonState.Open
+        val score = forecast?.takeIf { inSeason }
+            ?.let { DayScoreCalculator.score(it, date, resort.liftsFrom, resort.liftsTo) }
         return AreaDay(resort, forecast, score, at)
     }
 

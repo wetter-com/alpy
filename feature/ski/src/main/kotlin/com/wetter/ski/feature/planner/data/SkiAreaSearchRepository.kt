@@ -2,6 +2,7 @@ package com.wetter.ski.feature.planner.data
 
 import com.wetter.ski.core.network.MatlocqApi
 import com.wetter.ski.core.network.model.SkiAreaDto
+import com.wetter.ski.feature.alpy.data.Season
 import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.pow
@@ -94,6 +95,9 @@ class SkiAreaSearchRepository(private val api: MatlocqApi) {
             easyPercent = share(slopes.blue),
             intermediatePercent = share(slopes.red),
             difficultPercent = share(slopes.black),
+            seasonFrom = Season.stored(season.start),
+            seasonTo = Season.stored(season.end),
+            pisteMapUrl = mapUrls.slope?.takeIf { it.isNotBlank() },
         )
     }
 

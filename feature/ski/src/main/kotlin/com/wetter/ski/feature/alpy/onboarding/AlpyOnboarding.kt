@@ -94,6 +94,7 @@ import com.wetter.ski.feature.alpy.visual.Peeking
 import com.wetter.ski.feature.alpy.visual.SnowPage
 import com.wetter.ski.feature.alpy.visual.SnowPageTone
 import com.wetter.ski.feature.game.GameMode
+import com.wetter.ski.feature.game.GameRun
 import com.wetter.ski.feature.game.SnowRushOverlay
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
@@ -139,7 +140,7 @@ private fun GameStep(
     onBack: () -> Unit,
     onContinue: () -> Unit,
     onOpened: () -> Unit,
-    onRunEnd: (score: Int, distance: Int, animal: String) -> Unit,
+    onRunEnd: (GameRun) -> Unit,
 ) {
     var full by rememberSaveable { mutableStateOf(false) }
     if (!full) AlpyStatusBar()

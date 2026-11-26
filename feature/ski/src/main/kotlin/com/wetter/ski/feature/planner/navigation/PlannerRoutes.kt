@@ -11,20 +11,28 @@ sealed interface PlannerRoute {
 }
 
 /**
- * Routes inside the main screen: the four global tabs, the ski area with its in-area tabs (design/alpy part-1 to
- * part-3), and [Planned] for every screen the design has not delivered yet.
+ * Routes inside the main screen: the four global tabs, the brief and Settings, the ski area with its in-area tabs
+ * and piste map (design/alpy, all 31 screens), and [Planned] for the pages the design has not delivered yet.
  */
 sealed interface TabRoute {
-    /** Home (design/alpy parts 4 to 6, 8): not built yet. */
+    /** Home, the start tab (design/alpy parts 4 to 6, part-8 `offseason-home`). */
     @Serializable data object Home : TabRoute
 
     @Serializable data object Map : TabRoute
 
-    /** Ski areas (part-7 `resorts`): not built yet. */
+    /** Ski areas (part-7 `resorts`). */
     @Serializable data object SkiAreas : TabRoute
 
-    /** Profile (part-7 `profile`): not built yet. */
+    /** Profile (part-7 `profile`). */
     @Serializable data object Profile : TabRoute
+
+    // pushed over the tabs, without the navigation bar
+
+    /** Your ski brief (part-4 `brief`), with its share sheet. */
+    @Serializable data object Brief : TabRoute
+
+    /** Settings (part-7 `settings`), from the Profile's gear. */
+    @Serializable data object Settings : TabRoute
 
     // inside a ski area: the in-area bar replaces the global one
 
@@ -43,6 +51,9 @@ sealed interface TabRoute {
         val feature: String? = null
     ) : TabRoute
 
-    /** A screen of the design that is not built yet (the brief, the live cam, the piste map): "To be continued…". */
+    /** The resort's official piste map (part-1 `pisteplan`). */
+    @Serializable data class PistePlan(val areaId: String) : TabRoute
+
+    /** A page the design has not delivered (the live cam viewer, Units, Data sources, About): "To be continued…". */
     @Serializable data class Planned(val title: String) : TabRoute
 }

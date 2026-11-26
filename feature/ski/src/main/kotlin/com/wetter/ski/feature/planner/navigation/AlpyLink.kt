@@ -2,11 +2,14 @@ package com.wetter.ski.feature.planner.navigation
 
 /**
  * The app's own links (`alpy://…`), for Braze pushes and in-app messages:
- * `alpy://home`, `alpy://map`, `alpy://resorts`, `alpy://profile`, `alpy://game`,
+ * `alpy://home`, `alpy://brief`, `alpy://map`, `alpy://resorts`, `alpy://profile`, `alpy://game`,
  * `alpy://area/<id>` and `alpy://area/<id>/weather|lifts|pistes|3d`.
  */
 sealed interface AlpyLink {
     data object Home : AlpyLink
+
+    /** Tomorrow's ski brief (the 19:00 push). */
+    data object Brief : AlpyLink
     data object Map : AlpyLink
     data object Resorts : AlpyLink
     data object Profile : AlpyLink
@@ -23,6 +26,7 @@ sealed interface AlpyLink {
             val parts = rest.substringBefore('?').trim('/').split('/').filter(String::isNotEmpty)
             return when (parts.firstOrNull()) {
                 "home" -> Home
+                "brief" -> Brief
                 "map" -> Map
                 "resorts" -> Resorts
                 "profile" -> Profile

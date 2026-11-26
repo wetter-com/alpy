@@ -2,6 +2,7 @@
 
 package com.wetter.ski.feature.alpy.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -143,6 +145,60 @@ fun DayScoreSquare(score: Double?, modifier: Modifier = Modifier, size: Dp = Alp
                 ),
                 color = content,
             )
+        }
+    }
+}
+
+/**
+ * Day score row pill (kit-day-score--row): the band's word and the number in one full pill ("Great 8.2"), on list rows
+ * and cards. [lead]: the bigger pill of the change card ("Good 5.4 now").
+ */
+@Composable
+fun DayScoreRowPill(value: Double, modifier: Modifier = Modifier, lead: Boolean = false) {
+    val band = ScoreBand.of(value)
+    val (container, content) = band.containerColors()
+    Row(
+        modifier.heightIn(min = AlpyDimens.sizeContainerXs).clip(AlpyShapes.full).background(container)
+            .padding(
+                horizontal = if (lead) AlpyDimens.space16 else AlpyDimens.space12,
+                vertical = if (lead) AlpyDimens.space6 else AlpyDimens.space0,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(if (lead) AlpyDimens.space8 else AlpyDimens.space6),
+    ) {
+        Text(
+            band.word(),
+            style = if (lead) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge,
+            color = content,
+        )
+        Text(
+            "%.1f".format(java.util.Locale.ROOT, value),
+            style = if (lead) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleSmall,
+            color = content,
+        )
+    }
+}
+
+/**
+ * Score missing (kit/score-missing.md): in place of the pill and the bars, no number at all; a 32 dp neutral disc with
+ * the glyph of what is missing, "Can't judge tomorrow yet" and the reason in plain words.
+ */
+@Composable
+fun ScoreMissing(@DrawableRes icon: Int, title: String, text: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier.semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space12),
+    ) {
+        Box(
+            Modifier.size(AlpyDimens.sizeContainerXs).clip(AlpyShapes.full)
+                .background(MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            AlpyIcon(icon, tint = MaterialTheme.colorScheme.onSecondaryContainer, size = AlpyDimens.sizeIconSm)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(AlpyDimens.space2)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
         }
     }
 }
@@ -293,12 +349,24 @@ fun ScoreMarker(
             verticalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
         ) {
             if (score == null) {
-                Text(
-                    noScore,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (dark) AlpyDarkScore.onSurface else MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space4),
+                ) {
+                    Text(
+                        noScore,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (dark) AlpyDarkScore.onSurface else MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                    )
+                    if (favourite) {
+                        AlpyIcon(
+                            R.drawable.ski_alpy_ic_favorite_filled,
+                            tint = if (dark) AlpyDarkScore.onSurface else AlpyTheme.colors.favourite,
+                            size = 12.dp,
+                        )
+                    }
+                }
             } else {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

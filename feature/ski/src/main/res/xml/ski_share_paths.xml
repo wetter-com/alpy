@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What SkiShareProvider may hand to other apps: the brief's picture in the cache folder "ski_share" -->
+<paths>
+    <cache-path
+        name="ski_share"
+        path="ski_share/" />
+</paths>

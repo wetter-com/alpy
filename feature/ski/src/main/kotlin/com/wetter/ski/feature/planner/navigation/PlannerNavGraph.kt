@@ -49,13 +49,21 @@ import com.wetter.ski.feature.alpy.area.AreaLiftsScreen
 import com.wetter.ski.feature.alpy.area.AreaPageScreen
 import com.wetter.ski.feature.alpy.area.AreaPistesScreen
 import com.wetter.ski.feature.alpy.area.AreaWeatherScreen
+import com.wetter.ski.feature.alpy.area.PistePlanScreen
+import com.wetter.ski.feature.alpy.areas.SkiAreasScreen
 import com.wetter.ski.feature.alpy.components.AlpyNavigationBar
 import com.wetter.ski.feature.alpy.components.AlpyTab
 import com.wetter.ski.feature.alpy.components.AreaTab
 import com.wetter.ski.feature.alpy.components.NAV_HEIGHT
 import com.wetter.ski.feature.alpy.components.ToBeContinued
+import com.wetter.ski.feature.alpy.home.BriefScreen
+import com.wetter.ski.feature.alpy.home.HomeActions
+import com.wetter.ski.feature.alpy.home.HomeScreen
 import com.wetter.ski.feature.alpy.map.AlpyMapTab
 import com.wetter.ski.feature.alpy.onboarding.AlpyOnboarding
+import com.wetter.ski.feature.alpy.profile.ProfileActions
+import com.wetter.ski.feature.alpy.profile.ProfileScreen
+import com.wetter.ski.feature.alpy.profile.SettingsScreen
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
 import com.wetter.ski.feature.game.GameMode
 import com.wetter.ski.feature.game.SnowRushOverlay
@@ -67,9 +75,9 @@ import org.koin.compose.getKoin
 import org.koin.compose.koinInject
 
 /**
- * The app: the Alpy onboarding on the first start, then the main screen. Only the screens of the design handoff
- * (design/alpy, 17 screens) are built; every other screen is a "Coming soon" placeholder. [deepLink] is an alpy://
- * link (Braze push or in-app message); [onDeepLinkHandled] clears it so it is applied once.
+ * The app: the Alpy onboarding on the first start, then the main screen with every screen of the design handoff
+ * (design/alpy, 31 screens); pages the design has not delivered are "To be continued…" placeholders. [deepLink] is an
+ * alpy:// link (Braze push or in-app message); [onDeepLinkHandled] clears it so it is applied once.
  */
 @Composable
 fun PlannerApp(
@@ -91,7 +99,8 @@ fun PlannerApp(
                 })
             }
             composable<PlannerRoute.Main> {
-                MainScreen(deepLink, onDeepLinkHandled)
+                // the onboarding ends on the Map tab; every later start opens Home, the start tab
+                MainScreen(deepLink, onDeepLinkHandled, startOnMap = start == PlannerRoute.AlpyOnboarding)
             }
         }
     }
@@ -100,7 +109,7 @@ fun PlannerApp(
 /** Main screen: the four tabs with the Alpy navigation bar, the ski areas with their in-area bar, the 3D map. */
 @Suppress("CyclomaticComplexMethod", "LongMethod")
 @Composable
-private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
+private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit, startOnMap: Boolean) {
     val nav = rememberNavController()
     val analytics: SkiAnalytics = koinInject()
     val repository: PlannerRepository = koinInject()
@@ -122,7 +131,10 @@ private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
         ?.takeIf { it.configured && consentState.allows(ConsentPurpose.GAME_LEADERBOARD) }
     LaunchedEffect(gameOpen) { if (gameOpen) analytics.trackScreen("game") }
 
-    var selectedTab by rememberSaveable { mutableStateOf(AlpyTab.MAP) }
+    // decided when the main screen first opens, and kept across restores
+    val startedOnMap = rememberSaveable { startOnMap }
+    val startTab: TabRoute = if (startedOnMap) TabRoute.Map else TabRoute.Home
+    var selectedTab by rememberSaveable { mutableStateOf(if (startedOnMap) AlpyTab.MAP else AlpyTab.HOME) }
     val currentEntry by nav.currentBackStackEntryAsState()
     LaunchedEffect(currentEntry) {
         val d = currentEntry?.destination ?: return@LaunchedEffect
@@ -148,17 +160,22 @@ private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
         analytics.trackEvent(PlannerEvents.resortOpened(areaId, repository.resort(areaId)?.isLive == true, source))
         nav.navigate(TabRoute.AreaPage(areaId))
     }
+    fun openGame(source: String) {
+        analytics.trackEvent(PlannerEvents.gameOpened(source))
+        gameOpen = true
+    }
     fun openLink(link: AlpyLink) {
         analytics.trackEvent(PlannerEvents.linkOpened(link::class.simpleName.orEmpty().lowercase()))
         when (link) {
             AlpyLink.Home -> selectTab(AlpyTab.HOME)
+            AlpyLink.Brief -> {
+                selectTab(AlpyTab.HOME)
+                nav.navigate(TabRoute.Brief) { launchSingleTop = true }
+            }
             AlpyLink.Map -> selectTab(AlpyTab.MAP)
             AlpyLink.Resorts -> selectTab(AlpyTab.SKI_AREAS)
             AlpyLink.Profile -> selectTab(AlpyTab.PROFILE)
-            AlpyLink.Game -> {
-                analytics.trackEvent(PlannerEvents.gameOpened("link"))
-                gameOpen = true
-            }
+            AlpyLink.Game -> openGame("link")
             is AlpyLink.Area -> {
                 if (repository.resort(link.areaId) == null) return selectTab(AlpyTab.MAP)
                 openArea(link.areaId, source = "link")
@@ -171,8 +188,22 @@ private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
             }
         }
     }
-    val briefTitle = stringResource(R.string.ski_alpy_brief_title)
     val webcamTitle = stringResource(R.string.ski_alpy_webcam_viewer)
+    fun openPlanned(title: String) = nav.navigate(TabRoute.Planned(title))
+    val homeActions = HomeActions(
+        onOpenArea = { openArea(it, source = "home") },
+        onOpenBrief = { nav.navigate(TabRoute.Brief) },
+        onScoreMap = { selectTab(AlpyTab.MAP) },
+        onSunMap = { nav.navigate(TabRoute.Area3d(it, sun = true)) },
+        onWeather = {
+            openArea(it, source = "home")
+            nav.navigate(TabRoute.AreaWeather(it))
+        },
+        onLifts = {
+            openArea(it, source = "home")
+            nav.navigate(TabRoute.AreaLifts(it))
+        },
+    )
     fun areaActions(areaId: String) = AreaActions(
         onBack = { nav.popBackStack() },
         onHome = { selectTab(AlpyTab.HOME) },
@@ -193,8 +224,12 @@ private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
                 popUpTo<TabRoute.AreaPage> { inclusive = false }
             }
         },
-        onOpenBrief = { nav.navigate(TabRoute.Planned(briefTitle)) },
-        onWebcam = { nav.navigate(TabRoute.Planned(webcamTitle)) },
+        onOpenBrief = { nav.navigate(TabRoute.Brief) },
+        onPisteMap = {
+            analytics.trackEvent(PlannerEvents.pisteMap(areaId, "open"))
+            nav.navigate(TabRoute.PistePlan(areaId))
+        },
+        onWebcam = { openPlanned(webcamTitle) },
     )
 
     LaunchedEffect(deepLink) {
@@ -210,13 +245,13 @@ private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
     Box(Modifier.fillMaxSize()) {
         NavHost(
             nav,
-            startDestination = TabRoute.Map,
+            startDestination = startTab,
             modifier = Modifier.fillMaxSize(),
             // tabs cross-fade; screens opened from a tab slide in from the side (see pushEnter)
             enterTransition = { fadeIn(tween(TAB_FADE_MILLIS)) },
             exitTransition = { fadeOut(tween(TAB_FADE_MILLIS)) },
         ) {
-            composable<TabRoute.Home> { ToBeContinued(stringResource(AlpyTab.HOME.label), Modifier.fillMaxSize()) }
+            composable<TabRoute.Home> { HomeScreen(homeActions) }
             composable<TabRoute.Map> {
                 // the map sheet rests on the navigation bar
                 Box(Modifier.padding(bottom = navInset)) {
@@ -226,16 +261,28 @@ private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
                     )
                 }
             }
-            composable<TabRoute.SkiAreas> {
-                ToBeContinued(
-                    stringResource(AlpyTab.SKI_AREAS.label),
-                    Modifier.fillMaxSize()
+            composable<TabRoute.SkiAreas> { SkiAreasScreen(onOpenArea = { openArea(it, source = "ski_areas") }) }
+            composable<TabRoute.Profile> {
+                ProfileScreen(
+                    ProfileActions(
+                        onSettings = { nav.navigate(TabRoute.Settings) },
+                        onPlay = { openGame("profile") },
+                        onPlanned = ::openPlanned,
+                    ),
                 )
             }
-            composable<TabRoute.Profile> {
-                ToBeContinued(
-                    stringResource(AlpyTab.PROFILE.label),
-                    Modifier.fillMaxSize()
+            composable<TabRoute.Brief>(enterTransition = pushEnter, popExitTransition = pushPopExit) {
+                BriefScreen(onBack = nav::popBackStack, actions = homeActions)
+            }
+            composable<TabRoute.Settings>(enterTransition = pushEnter, popExitTransition = pushPopExit) {
+                SettingsScreen(onBack = nav::popBackStack, onPlanned = ::openPlanned)
+            }
+            composable<TabRoute.PistePlan>(enterTransition = pushEnter, popExitTransition = pushPopExit) { entry ->
+                val id = entry.toRoute<TabRoute.PistePlan>().areaId
+                PistePlanScreen(
+                    id,
+                    onBack = nav::popBackStack,
+                    onAction = { analytics.trackEvent(PlannerEvents.pisteMap(id, it)) },
                 )
             }
             composable<TabRoute.AreaPage>(enterTransition = pushEnter, popExitTransition = pushPopExit) { entry ->
@@ -282,9 +329,9 @@ private fun MainScreen(deepLink: String?, onDeepLinkHandled: () -> Unit) {
             onExpand = {},
             onBack = { gameOpen = false },
             onClose = { gameOpen = false },
-            onRunEnd = { score, distance, animal ->
-                store.gamePlayed()
-                analytics.trackEvent(PlannerEvents.gameRunEnded(score, distance, animal))
+            onRunEnd = { run ->
+                store.gamePlayed(run.score, run.flakes)
+                analytics.trackEvent(PlannerEvents.gameRunEnded(run.score, run.distance, run.animal))
             },
         )
     }
@@ -311,6 +358,9 @@ private fun screenName(destination: NavDestination): String? = when {
     destination.hasRoute<TabRoute.AreaLifts>() -> "area_lifts"
     destination.hasRoute<TabRoute.AreaPistes>() -> "area_pistes"
     destination.hasRoute<TabRoute.Area3d>() -> "area_3d"
+    destination.hasRoute<TabRoute.Brief>() -> "brief"
+    destination.hasRoute<TabRoute.Settings>() -> "settings"
+    destination.hasRoute<TabRoute.PistePlan>() -> "piste_map"
     destination.hasRoute<TabRoute.Planned>() -> "planned"
     else -> null
 }

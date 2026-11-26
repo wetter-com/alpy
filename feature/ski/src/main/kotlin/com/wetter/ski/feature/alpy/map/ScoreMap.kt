@@ -30,6 +30,7 @@ import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -84,6 +85,8 @@ fun ScoreMap(
     focusTop: Dp = 96.dp,
     focusBottom: Dp? = null,
     onMarker: ((String) -> Unit)? = null,
+    /** The word in the number's place for areas without a score, by area id ("From 20 Nov"); else "No score yet". */
+    noScoreWords: Map<String, String> = emptyMap(),
     /** Drawn under the top pick's pointer, full width (the one-time coach mark). */
     belowTopPick: (@Composable (Modifier) -> Unit)? = null,
 ) {
@@ -167,6 +170,8 @@ fun ScoreMap(
                         favourite = p.day.resort.id in favourites,
                         // the dark card: the area the sheet shows (tapped, else the top pick)
                         dark = p.day.resort.id == (selectedId ?: topPickId),
+                        noScore = noScoreWords[p.day.resort.id]
+                            ?: stringResource(R.string.ski_alpy_marker_no_score_word),
                         onClick = onMarker?.let { { it(p.day.resort.id) } },
                         modifier = Modifier.wrapContentSize(unbounded = true).anchoredAbove(x, y),
                     )

@@ -26,18 +26,22 @@ const ICONS = [
     "gondola", "help", "home", "home_filled", "info", "live", "location_on",
     "magic_carpet", "map", "map_filled", "my_location", "piste", "play_arrow", "profile",
     "profile_filled", "remove", "resorts", "resorts_filled", "schedule", "search", "shade",
-    "snow_depth", "sort", "summit", "sun", "temperature", "update", "warning",
+    "snow_depth", "summit", "sun", "temperature", "update", "warning",
     "wind_gust", "cable_car", "pause", "dark_mode",
+    // parts 4 to 8 and the piste map viewer (delivery 2)
+    "calendar_today", "download", "group", "language", "lift", "lock", "settings", "share", "sunrise", "tune",
+    "zoom_in", "zoom_out",
 ];
 /** Kit icons (part assets), name → file. */
 const KIT_ICONS = { day_score: "icon-day-score.svg", priority_high: "icon-priority-high.svg" };
 /** Illustrations of the WebP set (assets/android, all densities, Dark in drawable-night-*). */
 const ILLUSTRATIONS = [
     "illustration_spot_evening_brief", "illustration_spot_fresh_snow", "illustration_spot_source_offline",
+    "illustration_first_sun_scene",
 ];
 /**
  * Screen art of the part folders, rasterised (paths under `<part>/assets/`, newest part first). The header skies
- * (`head_clear`, `head_snow`) and the area photo sit in drawable-nodpi and are not touched.
+ * (`head_clear`, `head_snow`, `head_clouds`) and the area photo sit in drawable-nodpi and are not touched.
  */
 const ART = [
     "basemap-tyrol", "badge-sun", "story-sunshade", "char-nav-1-happy", "char-nav-1-neutral",
@@ -50,6 +54,30 @@ const ART = [
     "../../design-system/assets/warnings/avalanches_no-level", "../../design-system/assets/warnings/avalanches_tolerable",
     "../../design-system/assets/warnings/avalanches_difficult", "../../design-system/assets/warnings/avalanches_danger",
     "../../design-system/assets/warnings/avalanches_extreme",
+    // parts 4 to 8 and the piste map (delivery 2): the worried peek, the reasons, the season card, the Profile
+    "visual/peek-worried-nussi", "visual/peek-worried-wind-nussi", "visual/peek-asleep-nussi",
+    "visual/why-snow", "visual/why-sun", "visual/why-wind", "visual/why-cloud", "visual/why-cold",
+    "visual/reason-clock", "visual/reason-flag", "visual/windsock-spot", "visual/glyph-pistemap",
+    "visual/profile-hero-happy", "visual/profile-hero-neutral", "visual/profile-hero-frozen",
+    "visual/profile-hero-hello", "visual/profile-skip", "visual/profile-skip-none", "visual/profile-record",
+    "visual/profile-flakes",
+    // official weather warnings, levels 1 to 4 (the card of parts 4 and 5)
+    "../../design-system/assets/warnings/wind_tolerable", "../../design-system/assets/warnings/wind_difficult",
+    "../../design-system/assets/warnings/wind_danger", "../../design-system/assets/warnings/wind_extreme",
+    "../../design-system/assets/warnings/snowfall_tolerable", "../../design-system/assets/warnings/snowfall_difficult",
+    "../../design-system/assets/warnings/snowfall_danger", "../../design-system/assets/warnings/snowfall_extreme",
+    "../../design-system/assets/warnings/heavy_rain_tolerable", "../../design-system/assets/warnings/heavy_rain_difficult",
+    "../../design-system/assets/warnings/heavy_rain_danger", "../../design-system/assets/warnings/heavy_rain_extreme",
+    "../../design-system/assets/warnings/frost_tolerable", "../../design-system/assets/warnings/frost_difficult",
+    "../../design-system/assets/warnings/frost_danger", "../../design-system/assets/warnings/frost_extreme",
+    "../../design-system/assets/warnings/fog_tolerable", "../../design-system/assets/warnings/fog_difficult",
+    "../../design-system/assets/warnings/fog_danger", "../../design-system/assets/warnings/fog_extreme",
+    "../../design-system/assets/warnings/thunderstorm_tolerable", "../../design-system/assets/warnings/thunderstorm_difficult",
+    "../../design-system/assets/warnings/thunderstorm_danger", "../../design-system/assets/warnings/thunderstorm_extreme",
+    "../../design-system/assets/warnings/glaze_tolerable", "../../design-system/assets/warnings/glaze_difficult",
+    "../../design-system/assets/warnings/glaze_danger", "../../design-system/assets/warnings/glaze_extreme",
+    "../../design-system/assets/warnings/general_tolerable", "../../design-system/assets/warnings/general_difficult",
+    "../../design-system/assets/warnings/general_danger", "../../design-system/assets/warnings/general_extreme",
 ];
 
 /** Screen art is spread over the part folders; the first part holding a file wins (newest part first). */
@@ -106,7 +134,10 @@ function vectorDrawable(svg) {
 
 const drawable = resolve(res, "drawable");
 mkdirSync(drawable, { recursive: true });
-for (const f of readdirSync(drawable)) if (f.startsWith("ski_alpy_ic_")) rmSync(resolve(drawable, f));
+// `ski_alpy_ic_block.xml` (part-5 `icon-block.svg`, a stroked sign) is converted by hand and kept
+for (const f of readdirSync(drawable)) {
+    if (f.startsWith("ski_alpy_ic_") && f !== "ski_alpy_ic_block.xml") rmSync(resolve(drawable, f));
+}
 for (const name of ICONS) {
     const file = resolve(alpy, `design-system/assets/icons/${name}.svg`);
     if (!existsSync(file)) throw new Error(`missing icon ${name}`);

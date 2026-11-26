@@ -95,6 +95,8 @@ data class StayUiState(
     val located: Place? = null,
     val locationDenied: Boolean = false,
     val picked: Place? = null,
+    /** False while [picked] is only the default (the nearest place). */
+    val pickedByUser: Boolean = false,
 )
 
 class StayViewModel(
@@ -124,12 +126,12 @@ class StayViewModel(
         }
     }
 
-    fun pick(place: Place) = state.update { it.copy(picked = place) }
+    fun pick(place: Place) = state.update { it.copy(picked = place, pickedByUser = true) }
 
     fun useLocation() = viewModelScope.launch {
         when (val result = location.locate()) {
             is LocateResult.Success -> places.nearby(result.lat, result.lng, limit = 1).firstOrNull()?.let { place ->
-                state.update { it.copy(located = place, picked = place, locationDenied = false) }
+                state.update { it.copy(located = place, picked = place, pickedByUser = true, locationDenied = false) }
             }
             else -> state.update { it.copy(locationDenied = true) }
         }
@@ -154,14 +156,14 @@ fun BriefActivation(
     step: BriefStep?,
     resort: Resort,
     onStep: (BriefStep?) -> Unit,
-    onTurnOn: (String) -> Unit,
+    onTurnOn: (Place) -> Unit,
 ) {
     if (step == null) return
     val viewModel: StayViewModel = koinViewModel(key = "stay-${resort.id}") { parametersOf(resort) }
     val state by viewModel.ui.collectAsStateWithLifecycle()
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        state.picked?.let { onTurnOn(it.name) }
+        state.picked?.let(onTurnOn)
         onStep(null)
     }
     ModalBottomSheet(
@@ -180,14 +182,22 @@ fun BriefActivation(
             ).navigationBarsPadding().padding(bottom = AlpyDimens.space24)
         ) {
             when (step) {
-                BriefStep.STAY -> StayStep(state, resort, viewModel) { onStep(BriefStep.OPTIN) }
+                BriefStep.STAY -> StayStep(
+                    state = state,
+                    resort = resort,
+                    viewModel = viewModel,
+                    nearLabel = stringResource(R.string.ski_alpy_stay_near, resort.name),
+                    action = stringResource(R.string.ski_alpy_continue),
+                    actionEnabled = state.picked?.let(viewModel::withinReach) == true,
+                    onAction = { onStep(BriefStep.OPTIN) },
+                )
                 BriefStep.OPTIN -> OptInStep(
                     stay = state.picked?.name.orEmpty(),
                     onTurnOn = {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                             permission.launch(Manifest.permission.POST_NOTIFICATIONS)
                         } else {
-                            state.picked?.let { onTurnOn(it.name) }
+                            state.picked?.let(onTurnOn)
                             onStep(null)
                         }
                     },
@@ -210,9 +220,54 @@ private fun SheetHandle() {
     }
 }
 
-@Suppress("LongMethod")
+/**
+ * The place switcher (part-4 `place`): the stay sheet reused over Home and Settings. The places around [resort], the
+ * stay of now marked "Your stay now"; Save is on once another place is picked, and closes the sheet.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewModel, onContinue: () -> Unit) {
+fun PlaceSwitcher(resort: Resort, currentStay: String?, onSave: (Place) -> Unit, onDismiss: () -> Unit) {
+    val viewModel: StayViewModel = koinViewModel(key = "place-${resort.id}") { parametersOf(resort) }
+    val state by viewModel.ui.collectAsStateWithLifecycle()
+    // the sheet opens on the stay of now, not on the nearest place
+    val current = state.nearby.firstOrNull { it.name == currentStay }
+    val picked = state.picked?.takeIf { state.pickedByUser || currentStay == null } ?: current
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        dragHandle = { SheetHandle() },
+    ) {
+        Column(
+            Modifier.padding(horizontal = AlpyDimens.space24).navigationBarsPadding()
+                .padding(bottom = AlpyDimens.space24),
+        ) {
+            StayStep(
+                state = state.copy(picked = picked),
+                resort = resort,
+                viewModel = viewModel,
+                nearLabel = stringResource(R.string.ski_alpy_stay_near_areas),
+                action = stringResource(R.string.ski_alpy_save),
+                actionEnabled = picked != null && picked.name != currentStay && viewModel.withinReach(picked),
+                currentStay = currentStay,
+                onAction = { picked?.let(onSave) },
+            )
+        }
+    }
+}
+
+@Suppress("LongMethod", "LongParameterList", "CyclomaticComplexMethod")
+@Composable
+private fun StayStep(
+    state: StayUiState,
+    resort: Resort,
+    viewModel: StayViewModel,
+    nearLabel: String,
+    action: String,
+    actionEnabled: Boolean,
+    currentStay: String? = null,
+    onAction: () -> Unit,
+) {
     Text(
         stringResource(R.string.ski_alpy_stay_title),
         style = MaterialTheme.typography.headlineSmall,
@@ -248,13 +303,7 @@ private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewMode
         else -> state.nearby
     }
     Text(
-        if (results != null) {
-            stringResource(
-                R.string.ski_alpy_stay_results
-            )
-        } else {
-            stringResource(R.string.ski_alpy_stay_near, resort.name)
-        },
+        if (results != null) stringResource(R.string.ski_alpy_stay_results) else nearLabel,
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = AlpyDimens.space4, bottom = AlpyDimens.space8),
@@ -279,6 +328,10 @@ private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewMode
                             stringResource(R.string.ski_alpy_stay_your_location),
                             place.region
                         ).filter { it.isNotBlank() }.joinToString(" · ")
+                        place.name == currentStay -> listOf(
+                            stringResource(R.string.ski_alpy_stay_now),
+                            place.region
+                        ).filter { it.isNotBlank() }.joinToString(" · ")
                         else -> place.region
                     },
                     selected = place == state.picked,
@@ -289,17 +342,17 @@ private fun StayStep(state: StayUiState, resort: Resort, viewModel: StayViewMode
     }
     Spacer(Modifier.height(AlpyDimens.space32))
     AlpyButton(
-        stringResource(R.string.ski_alpy_continue),
-        onContinue,
+        action,
+        onAction,
         size = AlpyButtonSize.M,
-        enabled = state.picked?.let(viewModel::withinReach) == true,
+        enabled = actionEnabled,
         modifier = Modifier.fillMaxWidth(),
     )
 }
 
 /** The library Search bar: white, Elevation/2, full pill, 56 (the one raised element on the sheet). */
 @Composable
-private fun SearchBar(value: String, placeholder: String, onValue: (String) -> Unit) {
+internal fun SearchBar(value: String, placeholder: String, onValue: (String) -> Unit) {
     Row(
         Modifier.fillMaxWidth().height(
             AlpyDimens.sizeContainerM

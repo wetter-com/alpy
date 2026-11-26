@@ -5,6 +5,14 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -150,6 +159,10 @@ enum class Peek(@param:DrawableRes val art: Int, val width: Float, val height: F
     BRIEF(R.drawable.ski_alpy_peek_brief_nussi, PEEK_BRIEF_W, PEEK_BRIEF_H, PEEK_BRIEF_H),
     MORE_SNOW(R.drawable.ski_alpy_peek_moresnow_nussi, PEEK_SNOW_W, PEEK_SNOW_H, PEEK_SNOW_H),
     CHOOSING(R.drawable.ski_alpy_peek_choosing_nussi, PEEK_CHOOSE_W, PEEK_CHOOSE_H, PEEK_CHOOSE_EDGE),
+
+    /** Over "Official warnings": only the worried eyes and the paws; with a wind warning the ears blown back. */
+    WORRIED(R.drawable.ski_alpy_peek_worried_nussi, PEEK_WORRIED_W, PEEK_WORRIED_H, PEEK_WORRIED_H),
+    WORRIED_WIND(R.drawable.ski_alpy_peek_worried_wind_nussi, PEEK_WIND_W, PEEK_WORRIED_H, PEEK_WORRIED_H),
 }
 
 /**
@@ -215,6 +228,31 @@ class TearShape(
     }
 }
 
+/**
+ * A pass (kit/visual-pass.md): one white card torn in two at the dashed line, [main] above it and [stub] below, each
+ * with the card's 16 dp padding. The tear follows the height of [main].
+ */
+@Composable
+fun TearCard(
+    modifier: Modifier = Modifier,
+    main: @Composable ColumnScope.() -> Unit,
+    stub: @Composable ColumnScope.() -> Unit,
+) {
+    var tearAt by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
+    val outline = MaterialTheme.colorScheme.outline
+    Column(
+        modifier.fillMaxWidth().cardLight(CARD_CORNER).clip(TearShape(CARD_CORNER, tearAt))
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest).tearDashes(tearAt, outline),
+    ) {
+        Column(
+            Modifier.fillMaxWidth().onSizeChanged { tearAt = with(density) { it.height.toDp() } }.padding(CARD_CORNER),
+            content = main,
+        )
+        Column(Modifier.fillMaxWidth().padding(CARD_CORNER), content = stub)
+    }
+}
+
 /** The dashes of the tear line at [tearAt], from notch + 8 dp to notch + 8 dp, colour `outline`. */
 fun Modifier.tearDashes(tearAt: Dp, color: Color): Modifier = drawWithContent {
     drawContent()
@@ -264,7 +302,11 @@ private const val PEEK_SNOW_H = 58.1f
 private const val PEEK_CHOOSE_W = 92.8f
 private const val PEEK_CHOOSE_H = 78.0f
 private const val PEEK_CHOOSE_EDGE = 66.8f
+private const val PEEK_WORRIED_W = 40f
+private const val PEEK_WIND_W = 58.3f
+private const val PEEK_WORRIED_H = 28.5f
 
+private val CARD_CORNER = 16.dp
 private val NOTCH = 9.dp
 private val DASH_INSET = 8.dp
 private val DASH = 6.dp

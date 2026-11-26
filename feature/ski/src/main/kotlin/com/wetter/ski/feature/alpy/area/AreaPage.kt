@@ -57,9 +57,12 @@ import com.wetter.ski.feature.alpy.components.AreaTab
 import com.wetter.ski.feature.alpy.components.DayScorePill
 import com.wetter.ski.feature.alpy.components.HourStrip
 import com.wetter.ski.feature.alpy.components.NAV_HEIGHT
+import com.wetter.ski.feature.alpy.components.ScoreMissing
 import com.wetter.ski.feature.alpy.components.alpyLocale
+import com.wetter.ski.feature.alpy.data.SeasonState
 import com.wetter.ski.feature.alpy.data.liftsFrom
 import com.wetter.ski.feature.alpy.data.liftsTo
+import com.wetter.ski.feature.alpy.data.seasonState
 import com.wetter.ski.feature.alpy.map.ForecastFreshness
 import com.wetter.ski.feature.alpy.map.ScoreExplainer
 import com.wetter.ski.feature.alpy.map.forecastAge
@@ -73,6 +76,7 @@ import com.wetter.ski.feature.alpy.visual.Peek
 import com.wetter.ski.feature.alpy.visual.Peeking
 import com.wetter.ski.feature.alpy.visual.SnowPage
 import com.wetter.ski.feature.alpy.visual.cardLight
+import com.wetter.ski.feature.planner.ShortDateFormat
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import java.time.LocalDate
@@ -211,6 +215,15 @@ fun AreaPageContent(
                     onLifts = { actions.onTab(AreaTab.LIFTS) },
                     onPistes = { actions.onTab(AreaTab.PISTES) },
                 )
+                // the resort's official piste map; no map from the resort, no card at all (D381)
+                if (resort.pisteMapUrl != null) {
+                    FeatureRowCard(
+                        R.drawable.ski_alpy_glyph_pistemap,
+                        stringResource(R.string.ski_alpy_piste_map),
+                        stringResource(R.string.ski_alpy_piste_map_text),
+                        onClick = actions.onPisteMap,
+                    )
+                }
                 val sunHours = state.tomorrow?.forecast?.day(tomorrow)?.sunHours ?: 0.0
                 val followTheSun = @Composable {
                     FeatureRowCard(
@@ -331,29 +344,40 @@ private fun PhotoHero(state: AreaUiState, date: LocalDate, onBack: () -> Unit, o
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f).forecastAge(forecastAge(day)),
                 )
-                day?.let { ForecastFreshness(it) }
+                // "Forecast not loading" only when the forecast is missing, not for an area closed for the season
+                day?.takeIf { it.forecast == null }?.let { ForecastFreshness(it) }
             }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
-            ) {
-                DayScorePill(day?.score, stringResource(R.string.ski_alpy_no_forecast_tomorrow))
-                Box(
-                    Modifier.size(AlpyDimens.sizeTouchTarget).clip(AlpyShapes.full)
-                        .clickable(
-                            onClickLabel = stringResource(R.string.ski_alpy_what_makes_great)
-                        ) { explainer = !explainer },
-                    contentAlignment = Alignment.Center,
+            val closed = resort.seasonState(date) as? SeasonState.Closed
+            if (closed != null) {
+                // closed for the season: no pill, no bars; when it opens, in the same words as the map (part-8)
+                ScoreMissing(
+                    R.drawable.ski_alpy_ic_calendar_today,
+                    stringResource(R.string.ski_alpy_opens_on, ShortDateFormat.format(closed.opens)),
+                    stringResource(R.string.ski_alpy_closed_until_then),
+                )
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8)
                 ) {
-                    AlpyIcon(
-                        R.drawable.ski_alpy_ic_help,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        contentDescription = stringResource(R.string.ski_alpy_what_makes_great),
-                    )
+                    DayScorePill(day?.score, stringResource(R.string.ski_alpy_no_forecast_tomorrow))
+                    Box(
+                        Modifier.size(AlpyDimens.sizeTouchTarget).clip(AlpyShapes.full)
+                            .clickable(
+                                onClickLabel = stringResource(R.string.ski_alpy_what_makes_great)
+                            ) { explainer = !explainer },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        AlpyIcon(
+                            R.drawable.ski_alpy_ic_help,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            contentDescription = stringResource(R.string.ski_alpy_what_makes_great),
+                        )
+                    }
                 }
+                if (explainer) ScoreExplainer { explainer = false }
+                day?.score?.let { HourStrip(it, day.resort.liftsFrom, day.resort.liftsTo) }
             }
-            if (explainer) ScoreExplainer { explainer = false }
-            day?.score?.let { HourStrip(it, day.resort.liftsFrom, day.resort.liftsTo) }
         }
     }
 }

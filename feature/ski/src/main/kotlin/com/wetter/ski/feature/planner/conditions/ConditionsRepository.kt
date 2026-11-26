@@ -17,6 +17,10 @@ data class WeatherWarning(
     /** 1 (minor) to 4 (extreme). */
     val severity: Int,
     val until: OffsetDateTime?,
+    /** When it starts; null when the service gives no start. */
+    val from: OffsetDateTime? = null,
+    /** What it warns of, as the service names it ("STORM", "SNOW"); null when unknown. */
+    val group: String? = null,
 )
 
 /** Avalanche danger (European scale 1–5, from the wetter.com ski area) and the region's weather warnings. */
@@ -53,11 +57,13 @@ class ConditionsRepository(private val api: MatlocqApi) {
 
     suspend fun safety(resort: Resort, now: OffsetDateTime = OffsetDateTime.now()): Safety = coroutineScope {
         val avalanche = async { avalanche(resort).getOrNull() }
-        val warnings = async {
-            runCatching { api.getWarningsNearby(resort.latitude, resort.longitude) }.getOrNull()?.active(now).orEmpty()
-        }
+        val warnings = async { warnings(resort, now) }
         Safety(avalanche.await(), warnings.await())
     }
+
+    /** The official weather warnings of the resort's region that are active or still to come, strongest first. */
+    suspend fun warnings(resort: Resort, now: OffsetDateTime = OffsetDateTime.now()): List<WeatherWarning> =
+        runCatching { api.getWarningsNearby(resort.latitude, resort.longitude) }.getOrNull()?.active(now).orEmpty()
 
     /**
      * The ski area's official avalanche level (1 to 5): null when the area has no bulletin (no ski area, no level),
@@ -90,7 +96,8 @@ class ConditionsRepository(private val api: MatlocqApi) {
         val until = w.expires?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
         val headline = w.headline?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
         if (until != null && until.isBefore(now)) return@mapNotNull null
-        WeatherWarning(w.id ?: headline, headline, w.severity ?: 1, until)
+        val from = (w.onset ?: w.effective)?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
+        WeatherWarning(w.id ?: headline, headline, w.severity ?: 1, until, from, w.groups?.firstOrNull())
     }.sortedByDescending { it.severity }
 
     private fun ClimateDto.toClimate(): ResortClimate? {

@@ -31,6 +31,7 @@ object MockSkiData {
     val resorts: List<Resort> = listOf(
         Resort(
             id = "hochzillertal",
+            seasonFrom = "12-05", seasonTo = "04-12",
             name = "Hochzillertal",
             countryCode = "AT",
             countryName = "Austria",
@@ -72,7 +73,9 @@ object MockSkiData {
             similarResortIds = listOf("arena", "mayrhofen"), isFavourite = true,
         ),
         Resort(
-            id = "arena", name = "Zillertal Arena", countryCode = "AT", countryName = "Austria", region = "Zillertal",
+            id = "arena",
+            seasonFrom = "12-05", seasonTo = "04-12",
+            name = "Zillertal Arena", countryCode = "AT", countryName = "Austria", region = "Zillertal",
             driveMinutes = 55,
             distanceKm = 150,
             latitude = 47.2369,
@@ -109,6 +112,7 @@ object MockSkiData {
         ),
         Resort(
             id = "serfaus",
+            seasonFrom = "12-10", seasonTo = "04-18",
             name = "Serfaus-Fiss-Ladis",
             countryCode = "AT",
             countryName = "Austria",
@@ -184,7 +188,9 @@ object MockSkiData {
             similarResortIds = listOf("mayrhofen"),
         ),
         Resort(
-            id = "spieljoch", name = "Spieljoch", countryCode = "AT", countryName = "Austria", region = "Zillertal",
+            id = "spieljoch",
+            seasonFrom = "12-12", seasonTo = "04-06",
+            name = "Spieljoch", countryCode = "AT", countryName = "Austria", region = "Zillertal",
             driveMinutes = 38,
             distanceKm = 22,
             latitude = 47.3355,
@@ -213,7 +219,9 @@ object MockSkiData {
             similarResortIds = listOf("hochzillertal"),
         ),
         Resort(
-            id = "mayrhofen", name = "Mayrhofen", countryCode = "AT", countryName = "Austria", region = "Zillertal",
+            id = "mayrhofen",
+            seasonFrom = "12-04", seasonTo = "04-12",
+            name = "Mayrhofen", countryCode = "AT", countryName = "Austria", region = "Zillertal",
             driveMinutes = 50,
             distanceKm = 142,
             latitude = 47.1638,
@@ -276,6 +284,7 @@ object MockSkiData {
         ),
         Resort(
             id = "portes-du-soleil",
+            seasonFrom = "12-17", seasonTo = "04-22",
             name = "Portes du Soleil",
             // the wetter.com ski area (fixture ski_area_4105)
             skiAreaId = "4105",

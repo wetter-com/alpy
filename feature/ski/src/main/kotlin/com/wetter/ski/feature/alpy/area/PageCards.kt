@@ -95,8 +95,16 @@ fun BriefGetCard(onStart: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 /** The official avalanche danger (kit warning card, kv-aval): the library icon, the official word, never a number. */
+@Suppress("LongMethod")
 @Composable
-fun AvalancheCard(avalanche: Avalanche, areaName: String, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+fun AvalancheCard(
+    avalanche: Avalanche,
+    areaName: String,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    /** Home and the brief name the area in the card's line ("Hintertux · Latest official bulletin"). */
+    showArea: Boolean = false,
+) {
     val level = (avalanche as? Avalanche.Level)?.level
     val severe = level != null && level >= SEVERE_FROM
     val title = when {
@@ -104,11 +112,12 @@ fun AvalancheCard(avalanche: Avalanche, areaName: String, onOpen: () -> Unit, mo
         avalanche == Avalanche.Broken -> stringResource(R.string.ski_alpy_aval_broken)
         else -> stringResource(R.string.ski_alpy_aval_none_title)
     }
-    val line = if (level != null) {
+    val words = if (level != null) {
         stringResource(R.string.ski_alpy_aval_latest)
     } else {
         stringResource(R.string.ski_alpy_aval_none_text)
     }
+    val line = if (showArea) stringResource(R.string.ski_alpy_warning_line, areaName, words) else words
     val description = level?.let { stringResource(R.string.ski_alpy_aval_description, areaName, it, title) }
         ?: "$title. $line"
     val shape = AlpyShapes.large

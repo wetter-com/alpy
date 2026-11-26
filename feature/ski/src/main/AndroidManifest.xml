@@ -4,5 +4,16 @@
     <!-- asked in the ski brief opt-in (design/alpy part-3) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <application android:supportsRtl="true" />
+    <application android:supportsRtl="true">
+        <!-- the brief's picture for Android's share menu (design/alpy part-4 share) -->
+        <provider
+            android:name="com.wetter.ski.feature.share.SkiShareProvider"
+            android:authorities="${applicationId}.ski.share"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/ski_share_paths" />
+        </provider>
+    </application>
 </manifest>

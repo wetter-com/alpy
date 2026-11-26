@@ -29,6 +29,9 @@ data class PickedSkiArea(
     val easyPercent: Int = 0,
     val intermediatePercent: Int = 0,
     val difficultPercent: Int = 0,
+    val seasonFrom: String? = null,
+    val seasonTo: String? = null,
+    val pisteMapUrl: String? = null,
 ) {
     @Suppress("CyclomaticComplexMethod") // one default per missing API value, no branching logic
     fun toResort(): Resort = Resort(
@@ -64,6 +67,9 @@ data class PickedSkiArea(
         hourlySummit = emptyList(),
         lifts = emptyList(),
         skiAreaId = id,
+        seasonFrom = seasonFrom,
+        seasonTo = seasonTo,
+        pisteMapUrl = pisteMapUrl,
     )
 }
 

@@ -8,6 +8,7 @@ class AlpyLinkTest {
     @Test
     fun `tabs and the game`() {
         assertEquals(AlpyLink.Home, AlpyLink.parse("alpy://home"))
+        assertEquals(AlpyLink.Brief, AlpyLink.parse("alpy://brief"))
         assertEquals(AlpyLink.Map, AlpyLink.parse("alpy://map/"))
         assertEquals(AlpyLink.Game, AlpyLink.parse("alpy://game?source=push"))
     }

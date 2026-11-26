@@ -2,11 +2,17 @@ package com.wetter.ski.feature.planner.data
 
 import android.content.Context
 import androidx.core.content.edit
+import com.wetter.ski.feature.alpy.data.AlpyNotification
+import com.wetter.ski.feature.alpy.data.BriefSnapshot
+import com.wetter.ski.feature.alpy.data.GameProgress
+import com.wetter.ski.feature.alpy.data.GameStreak
+import com.wetter.ski.feature.alpy.data.StayPlace
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
+import java.time.LocalDate
 
 data class PlannerSettings(
     val favourites: Set<String> = emptySet(),
@@ -20,6 +26,14 @@ data class PlannerSettings(
     val alpyBriefAreaId: String? = null,
     /** At least one Snow Rush game was played: the Profile tab's Nussi changes from neutral to happy. */
     val gamePlayed: Boolean = false,
+    /** Where the user stays (Home's place button); kept when the brief is off. */
+    val alpyStay: StayPlace? = null,
+    /** Last evening's brief, for "Changed since last night's brief" on Home Today. */
+    val briefSnapshot: BriefSnapshot? = null,
+    /** The Snow Rush streak, record and flakes of the Profile. */
+    val game: GameProgress = GameProgress(),
+    /** The pushes turned off in Settings (names of [AlpyNotification]); all others are on. */
+    val notificationsOff: Set<String> = emptySet(),
 )
 
 /** The user's choices on the device (SharedPreferences). [initial] replaces what is stored, for tests. */
@@ -34,8 +48,14 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
         write(_settings.value)
     }
 
-    fun gamePlayed() {
-        if (!settings.value.gamePlayed) update { it.copy(gamePlayed = true) }
+    /** A Snow Rush run ended: the Profile's streak, record and flakes follow ([GameStreak]). */
+    fun gamePlayed(score: Int = 0, flakes: Int = 0, today: LocalDate = LocalDate.now()) = update {
+        it.copy(gamePlayed = true, game = GameStreak.played(it.game, today, score, flakes))
+    }
+
+    fun setNotification(notification: AlpyNotification, on: Boolean) = update {
+        val off = if (on) it.notificationsOff - notification.name else it.notificationsOff + notification.name
+        it.copy(notificationsOff = off)
     }
 
     fun toggleFavourite(resortId: String) = update {
@@ -54,7 +74,14 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
         alpyBriefStay = prefs.getString("alpy_brief_stay", null),
         alpyBriefAreaId = prefs.getString("alpy_brief_area", null),
         gamePlayed = prefs.getBoolean("game_played", false),
+        alpyStay = decoded("alpy_stay"),
+        briefSnapshot = decoded("alpy_brief_snapshot"),
+        game = decoded("game_progress") ?: GameProgress(),
+        notificationsOff = prefs.getStringSet("notifications_off", null).orEmpty(),
     )
+
+    private inline fun <reified T> decoded(key: String): T? =
+        prefs.getString(key, null)?.let { runCatching { json.decodeFromString<T>(it) }.getOrNull() }
 
     private fun write(s: PlannerSettings) {
         prefs.edit {
@@ -65,6 +92,10 @@ class PlannerStore(context: Context, initial: PlannerSettings? = null) {
             putString("alpy_brief_stay", s.alpyBriefStay)
             putString("alpy_brief_area", s.alpyBriefAreaId)
             putBoolean("game_played", s.gamePlayed)
+            putString("alpy_stay", s.alpyStay?.let { json.encodeToString(it) })
+            putString("alpy_brief_snapshot", s.briefSnapshot?.let { json.encodeToString(it) })
+            putString("game_progress", json.encodeToString(s.game))
+            putStringSet("notifications_off", s.notificationsOff)
             // settings of screens that no longer exist
             LEGACY_KEYS.forEach(::remove)
         }

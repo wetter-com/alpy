@@ -55,18 +55,27 @@ import com.wetter.ski.feature.alpy.components.FactChip
 import com.wetter.ski.feature.alpy.components.Freshness
 import com.wetter.ski.feature.alpy.components.FreshnessLine
 import com.wetter.ski.feature.alpy.components.HourStrip
+import com.wetter.ski.feature.alpy.components.ScoreMissing
 import com.wetter.ski.feature.alpy.components.word
 import com.wetter.ski.feature.alpy.data.AreaDay
 import com.wetter.ski.feature.alpy.data.ScoreBand
+import com.wetter.ski.feature.alpy.data.SeasonState
 import com.wetter.ski.feature.alpy.data.liftsFrom
 import com.wetter.ski.feature.alpy.data.liftsTo
+import com.wetter.ski.feature.alpy.data.seasonState
+import com.wetter.ski.feature.alpy.home.OpeningDate
+import com.wetter.ski.feature.alpy.home.RowDivider
 import com.wetter.ski.feature.alpy.theme.AlpyDimens
 import com.wetter.ski.feature.alpy.theme.AlpyShapes
 import com.wetter.ski.feature.alpy.theme.AlpyStatusBar
 import com.wetter.ski.feature.alpy.theme.AlpyTheme
+import com.wetter.ski.feature.planner.ShortDateFormat
+import com.wetter.ski.feature.planner.data.Resort
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /**
  * Map tab (part-1 `map`, `area`; onboarding `mapfirst`, `skipped`): the score map for tomorrow with the day and
@@ -139,8 +148,16 @@ fun AlpyMapContent(
                     .padding(start = AlpyDimens.space16, end = AlpyDimens.space16, bottom = AlpyDimens.space16),
                 verticalArrangement = Arrangement.spacedBy(AlpyDimens.space12),
             ) {
-                if (shown != null) {
-                    MapSheetContent(state, shown, onOpenArea) { toggle(shown) }
+                val closed = closedAreas(state)
+                when {
+                    // nothing tapped and every one of the user's areas closed: when they open, and what is open now
+                    state.selectedId == null && closed.isNotEmpty() -> SeasonSheetContent(state, closed, onOpenArea)
+                    shown != null -> MapSheetContent(state, shown, onOpenArea) { toggle(shown) }
+                    !state.loading -> ScoreMissing(
+                        R.drawable.ski_alpy_ic_cloud_off,
+                        stringResource(R.string.ski_alpy_cant_judge_now),
+                        stringResource(R.string.ski_alpy_try_again_10),
+                    )
                 }
             }
         },
@@ -148,6 +165,13 @@ fun AlpyMapContent(
     ) { _ ->
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
             val top = state.topPick
+            val opens = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
+            // a closed area's marker carries a word, never a dash: "From 20 Nov"
+            val words = state.areas.mapNotNull { day ->
+                (day.resort.seasonState(state.date) as? SeasonState.Closed)?.let {
+                    day.resort.id to stringResource(R.string.ski_alpy_marker_from, it.opens.format(opens))
+                }
+            }.toMap()
             ScoreMap(
                 areas = state.areas,
                 topPickId = state.topPick?.resort?.id,
@@ -155,6 +179,7 @@ fun AlpyMapContent(
                 favourites = state.favourites,
                 focusBottom = maxHeight - SHEET_PEEK,
                 onMarker = onMarker,
+                noScoreWords = words,
                 modifier = Modifier.fillMaxSize(),
                 belowTopPick = if (!state.coachSeen && top?.score != null) {
                     { modifier ->
@@ -219,22 +244,111 @@ private fun MapSheetContent(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.forecastAge(forecastAge(shown)),
             )
-            ForecastFreshness(shown)
             Text(shown.resort.name, style = MaterialTheme.typography.titleLarge, color = AlpyTheme.colors.title)
         }
         SheetHeart(shown.resort.name, favourite, onFavourite, Modifier.align(Alignment.TopEnd))
     }
-    DayScorePill(
-        shown.score,
-        stringResource(if (tomorrow) R.string.ski_alpy_no_forecast_tomorrow else R.string.ski_alpy_no_forecast_today),
-    )
-    shown.score?.let { HourStrip(it, shown.resort.liftsFrom, shown.resort.liftsTo) }
+    val score = shown.score
+    val closed = shown.resort.seasonState(state.date) as? SeasonState.Closed
+    when {
+        score != null -> {
+            DayScorePill(score, stringResource(R.string.ski_alpy_no_day_score))
+            HourStrip(score, shown.resort.liftsFrom, shown.resort.liftsTo)
+        }
+        // no number and no bar, the reason in plain words; the ski area page still opens (part-8)
+        closed != null -> ScoreMissing(
+            R.drawable.ski_alpy_ic_calendar_today,
+            stringResource(R.string.ski_alpy_opens_on, ShortDateFormat.format(closed.opens)),
+            stringResource(R.string.ski_alpy_closed_until_then),
+        )
+        else -> ScoreMissing(
+            R.drawable.ski_alpy_ic_cloud,
+            stringResource(if (tomorrow) R.string.ski_alpy_cant_judge_tomorrow else R.string.ski_alpy_cant_judge_today),
+            stringResource(R.string.ski_alpy_forecast_not_in, shown.resort.name),
+        )
+    }
     AlpyButton(
         stringResource(R.string.ski_alpy_open_area, shown.resort.name),
         { onOpenArea(shown.resort.id) },
         modifier = Modifier.fillMaxWidth().padding(top = AlpyDimens.space4),
     )
     ExpandedSheet(state, shown)
+}
+
+/** The user's areas with their first lift day, soonest first, when every one of them is closed for the season. */
+private fun closedAreas(state: MapUiState): List<Pair<Resort, LocalDate>> {
+    val yours = state.areas.filter { it.resort.id in state.favourites }
+    val closed = yours.mapNotNull { day ->
+        (day.resort.seasonState(state.date) as? SeasonState.Closed)?.let { day.resort to it.opens }
+    }
+    return if (closed.size == yours.size) closed.sortedBy { it.second } else emptyList()
+}
+
+/**
+ * The off-season sheet (part-8 `offseason`): "Your areas" / "Season starts soon", when each opens, what is open now,
+ * and one Filled action into the open top pick. No number for a closed area, ever.
+ */
+@Composable
+private fun SeasonSheetContent(
+    state: MapUiState,
+    closed: List<Pair<Resort, LocalDate>>,
+    onOpenArea: (String) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(AlpyDimens.space4)) {
+        Text(
+            stringResource(R.string.ski_alpy_your_areas),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            stringResource(R.string.ski_alpy_season_soon),
+            style = MaterialTheme.typography.titleLarge,
+            color = AlpyTheme.colors.title,
+        )
+    }
+    Column {
+        closed.forEachIndexed { i, (resort, opens) ->
+            if (i > 0) RowDivider(inset = AlpyDimens.space0)
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = AlpyDimens.sizeTouchTarget)
+                    .semantics(mergeDescendants = true) {},
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    resort.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f),
+                )
+                OpeningDate(opens)
+            }
+        }
+    }
+    val open = state.areas.filter { it.score != null }.sortedByDescending { it.score?.value }.map { it.resort.name }
+    if (open.isNotEmpty()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space8),
+        ) {
+            AlpyIcon(R.drawable.ski_alpy_ic_gondola, tint = AlpyTheme.colors.title)
+            Text(
+                if (open.size == 1) {
+                    stringResource(R.string.ski_alpy_open_now_one, open[0])
+                } else {
+                    stringResource(R.string.ski_alpy_open_now_two, open[0], open[1])
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+    }
+    state.topPick?.let { pick ->
+        AlpyButton(
+            stringResource(R.string.ski_alpy_open_area, pick.resort.name),
+            { onOpenArea(pick.resort.id) },
+            modifier = Modifier.fillMaxWidth().padding(top = AlpyDimens.space4),
+        )
+    }
 }
 
 /** The sheet's favourite control (`kit-sheet-fav`): a 28 dp heart in a 48 dp target, no words. */

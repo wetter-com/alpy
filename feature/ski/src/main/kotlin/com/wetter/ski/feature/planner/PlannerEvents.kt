@@ -42,8 +42,25 @@ object PlannerEvents {
     /** The ski brief was turned on from a ski area (part-3). */
     fun briefActivated(resortId: String) = SkiEvent("brief_activate", mapOf("resort_id" to resortId))
 
-    /** Snow Rush opened: from the onboarding sheet or a link. */
+    /** Snow Rush opened: from the onboarding sheet, a link or the Profile. */
     fun gameOpened(source: String) = SkiEvent("game_open", mapOf("source" to source))
+
+    /** Home: today or tomorrow. */
+    fun homeDay(day: String) = SkiEvent("home_day", mapOf("day" to day))
+
+    /** The stay was changed in the place switcher (Home or Settings). */
+    fun stayChanged() = SkiEvent("stay_change")
+
+    /** The brief's picture went to Android's share menu. */
+    fun briefShared() = SkiEvent("brief_share")
+
+    /** A push was turned on or off in Settings. */
+    fun notificationChanged(notification: String, on: Boolean) =
+        SkiEvent("notification_change", mapOf("notification" to notification, "on" to on))
+
+    /** The official piste map: opened, downloaded or shared. */
+    fun pisteMap(resortId: String, action: String) =
+        SkiEvent("piste_map", mapOf("resort_id" to resortId, "action" to action))
 
     /** A Snow Rush run ended (the game's onRunEnd). */
     fun gameRunEnded(score: Int, distance: Int, animal: String) =

@@ -2,6 +2,7 @@ package com.wetter.ski.feature.alpy.map
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -34,9 +35,15 @@ import com.wetter.ski.feature.alpy.theme.alpyShadow
  * selected one in `secondary` with the check. 40 high, 48 dp targets.
  */
 @Composable
-fun DayPill(day: MapDay, onDay: (MapDay) -> Unit, modifier: Modifier = Modifier) {
+fun DayPill(day: MapDay, onDay: (MapDay) -> Unit, modifier: Modifier = Modifier, onPage: Boolean = false) {
+    // on a page (Home's answer, kv-daypill) the pill is flat with a hairline; over the map it floats
+    val edge = if (onPage) {
+        Modifier.border(AlpyDimens.strokeHairline, MaterialTheme.colorScheme.outlineVariant, AlpyShapes.full)
+    } else {
+        Modifier.alpyShadow(AlpyTheme.elevation.level2, 20.dp)
+    }
     Row(
-        modifier.alpyShadow(AlpyTheme.elevation.level2, 20.dp).clip(AlpyShapes.full)
+        modifier.then(edge).clip(AlpyShapes.full)
             .background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(AlpyDimens.space4)
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(AlpyDimens.space2),

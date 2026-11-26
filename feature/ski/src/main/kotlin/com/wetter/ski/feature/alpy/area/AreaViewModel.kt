@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.wetter.ski.core.host.SkiAnalytics
 import com.wetter.ski.feature.alpy.data.AlpyAreaRepository
 import com.wetter.ski.feature.alpy.data.AreaDay
+import com.wetter.ski.feature.alpy.data.Place
+import com.wetter.ski.feature.alpy.data.toStay
 import com.wetter.ski.feature.planner.PlannerEvents
 import com.wetter.ski.feature.planner.conditions.ConditionsRepository
 import com.wetter.ski.feature.planner.data.LivecamRepository
@@ -88,9 +90,9 @@ class AreaViewModel(
     }
 
     /** The brief is on for [stay], started from this area (row 3). */
-    fun turnOnBrief(stay: String) {
+    fun turnOnBrief(stay: Place) {
         store.update {
-            it.copy(alpyBriefStay = stay, alpyBriefAreaId = areaId)
+            it.copy(alpyBriefStay = stay.name, alpyBriefAreaId = areaId, alpyStay = stay.toStay())
         }
         // the brief's notifications come with the brief's design (design/alpy row 4)
         analytics.trackEvent(PlannerEvents.briefActivated(areaId))
